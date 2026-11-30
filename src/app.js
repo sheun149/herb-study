@@ -57,6 +57,7 @@ function streak(){
 const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s||"").toLowerCase().replace(/\s+/g,"");
 S = load();
+if(S.migrated) save();
 
 /* ── 복습 큐 (망각곡선) ── */
 function dueList(){
