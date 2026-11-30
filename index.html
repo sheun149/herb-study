@@ -2905,7 +2905,6 @@ function render(){
   else if(tab === "review") renderReview();
 }
 render();
-if(location.hash === "#qa"){ window.__hs = { get S(){ return S; }, render, renderReview, renderToday, dayKey, openFormula, openHerb }; }
 if(S.migrated){ setTimeout(()=>toast("이전 기록(북마크·퀴즈·학습일)을 옮겼어요"), 600); S.migrated = false; save(); }
 
 </script>
