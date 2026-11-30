@@ -459,7 +459,7 @@ function renderReaction(){
       let cls = "opt"; let mark = "";
       if(picked){ if(k === r.answer) cls += " is-correct"; else if(k === picked) cls += " is-wrong"; }
       return `<button class="${cls}" type="button" data-act="react" data-id="${k}" ${picked?"disabled":""} style="margin-bottom:8px">
-        <span class="opt-key">${k==="keep"?"유":k==="adjust"?"조":"중"}</span>
+        <span class="opt-key">${String.fromCharCode(65+["keep","adjust","stop"].indexOf(k))}</span>
         <span class="opt-txt">${label[k]}</span><span class="opt-mark">${k===r.answer?I.check:I.x}</span></button>`;
     }).join("")}
     ${picked ? `<div class="explain"><div class="explain-head">${ok?I.check:I.warn} ${ok?"정답":"다시 볼 지점"} · 왜 그런가</div><p>${esc(r.why)}</p></div>
