@@ -2108,7 +2108,7 @@ function renderToday(){
       </div>
       <div class="hero-stats">
         <div class="stat"><span class="v">${F.length}</span><span class="l">30처방 전수</span></div>
-        <div class="stat"><span class="v">${Object.keys(S.review).length}</span><span class="l">복습 대기</span></div>
+        <div class="stat"><span class="v">${Object.keys(S.review).length}</span><span class="l">복습 등록</span></div>
         <div class="stat"><span class="v">${Object.keys(S.quiz).length ? Math.round(QUIZ.filter(q=>S.quiz[q.id]&&S.quiz[q.id].ok).length / Object.keys(S.quiz).length * 100) : 0}%</span><span class="l">퀴즈 정답률</span></div>
       </div>
     </section>

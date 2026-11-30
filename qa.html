@@ -20,7 +20,7 @@ f.addEventListener("load", () => {
   setTimeout(() => {
     try {
       const w = f.contentWindow, d = f.contentDocument;
-      try { d.head.insertAdjacentHTML("beforeend", "<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{overflow-x:hidden}</style>"); } catch(e){}
+      try { d.head.insertAdjacentHTML("beforeend", "<style>*{scrollbar-width:none}*::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}body{overflow-x:hidden}</style>"); } catch(e){}
       if (tabName !== "today") { const b = d.querySelector('.tab[data-tab="' + tabName + '"]'); if (b) b.click(); }
       setTimeout(() => {
         try {
