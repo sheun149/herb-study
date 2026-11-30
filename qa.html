@@ -15,7 +15,7 @@ const act = p.get("act") || "";
 const extra = p.get("x") || "";
 const js = p.get("js") || "";
 const f = document.getElementById("f");
-f.src = "./index.html?v=" + (p.get("v") || Date.now());
+f.src = "./index.html?v=" + (p.get("v") || Date.now()) + "#qa";
 f.addEventListener("load", () => {
   setTimeout(() => {
     try {
