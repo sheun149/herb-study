@@ -546,10 +546,10 @@ function renderQuiz(){
   const picked = ui.qPicked;
   const answered = picked != null;
   view.innerHTML = `
-    <div class="list-head" style="padding-top:6px"><h3>${cs?`케이스 ${cs.no}`:"문제"}</h3><span>${ui.qPos+1} / ${queue.length}${cs?" · 단계 "+q.step+"/4 · "+esc(q.stepLabel):""}</span></div>
+    <div class="list-head" style="padding-top:6px"><h3>${cs?`케이스 ${cs.no}`:"문제"}</h3><span>${ui.qPos+1} / ${queue.length}</span></div>
     ${cs ? `<div class="stem" style="margin-top:12px"><b>${esc(cs.title)}</b><br>${esc(cs.stem)}</div>
       <div class="step-dots">${[1,2,3,4].map(n=>`<i class="${n<=(q.step||0)?"on":""}"></i>`).join("")}</div>
-      <p class="hint" style="margin:8px 4px 0">단계 ${q.step} / 4 · ${esc(q.stepLabel)}</p>` : ""}
+` : ""}
     <section class="card qcard">
       <div class="qhead"><span class="pill">${esc(q.cat || q.stepLabel || "문제")}</span><span class="qidx">${cs?"케이스 "+cs.no:"단독"}</span></div>
       <p class="qtext">${esc(q.q)}</p>
