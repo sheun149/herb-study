@@ -76,7 +76,7 @@ function reviewDone(key, ok){
 }
 function nextDueText(){
   const t = dayKey(); const ds = Object.keys(S.review).map(k => S.review[k].due).filter(d => d > t).sort();
-  if(!ds.length) return "등록된 복습이 없어요";
+  if(!ds.length) return "아직 등록된 복습이 없어요";
   return ds[0] === addDays(t,1) ? "다음 복습은 내일이에요" : ds[0] + "에 다시 만나요";
 }
 function reviewCard(key){
@@ -205,7 +205,7 @@ function renderToday(){
       </button>`
       : `<div class="due-empty" style="margin-top:12px">
           <div>${I.check}</div>
-          <p><b>오늘 복습은 비어 있어요.</b><br>${esc(nextDueText())} — 처방·본초에서 <b>어렵다</b>를 누르면 1·3·7·21일 뒤 자동으로 다시 만나요.</p>
+          <p><b>오늘 복습은 비어 있어요.</b><br>${esc(nextDueText())}<br>처방·본초에서 <b>어렵다</b>, 카드에서 <b>헷갈려요</b>를 누르면 1·3·7·21일 뒤 다시 만나요.</p>
         </div>`}
 
     <button class="continue" type="button" data-act="lesson" data-id="${nextLesson.id}">

@@ -13,15 +13,18 @@ const p = new URLSearchParams(location.search);
 const tabName = p.get("tab") || "today";
 const act = p.get("act") || "";
 const extra = p.get("x") || "";
+const js = p.get("js") || "";
 const f = document.getElementById("f");
 f.addEventListener("load", () => {
   setTimeout(() => {
     try {
       const w = f.contentWindow, d = f.contentDocument;
+      try { d.head.insertAdjacentHTML("beforeend", "<style>html{scrollbar-width:none}html::-webkit-scrollbar{display:none}body{overflow-x:hidden}</style>"); } catch(e){}
       if (tabName !== "today") { const b = d.querySelector('.tab[data-tab="' + tabName + '"]'); if (b) b.click(); }
       setTimeout(() => {
         try {
           if (act) { const parts = act.split(":"); const el = d.querySelector('[data-act="' + parts[0] + '"][data-id="' + parts.slice(1).join(":") + '"]'); if (el) el.click(); }
+          if (js) { try { w.eval(js); } catch(e){ window.__jsErr = String(e); } }
           if (extra) {
             extra.split("|").forEach(sel => { const el = d.querySelector(sel); if (el) el.click(); });
           }
