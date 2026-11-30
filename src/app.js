@@ -475,7 +475,6 @@ function renderCards(){
   const c = ui.deck[ui.dIdx];
   view.innerHTML = `
     <div class="list-head" style="padding-top:6px"><h3>플래시카드</h3><span>${ui.dIdx+1} / ${ui.deck.length} · ${esc(c.tag)}</span></div>
-    <div class="step-dots">${ui.deck.map((x,i)=>`<i class="${i<=ui.dIdx?"on":""}"></i>`).join("")}</div>
     <button class="flash" type="button" data-act="flip" style="display:block;width:100%;border:0;background:none;padding:0;text-align:left">
       <span class="flash-in">
         <span class="flash-k">${esc(c.tag)}</span>
@@ -527,8 +526,7 @@ function renderQuiz(){
   const picked = ui.qPicked;
   const answered = picked != null;
   view.innerHTML = `
-    <div class="list-head" style="padding-top:6px"><h3>${cs?`케이스 ${cs.no}`:"문제"}</h3><span>${ui.qPos+1} / ${queue.length}</span></div>
-    <div class="step-dots">${queue.map((x,i)=>`<i class="${i<=ui.qPos?"on":""}"></i>`).join("")}</div>
+    <div class="list-head" style="padding-top:6px"><h3>${cs?`케이스 ${cs.no}`:"문제"}</h3><span>${ui.qPos+1} / ${queue.length}${cs?" · 단계 "+q.step+"/4 · "+esc(q.stepLabel):""}</span></div>
     ${cs ? `<div class="stem" style="margin-top:12px"><b>${esc(cs.title)}</b><br>${esc(cs.stem)}</div>
       <div class="step-dots">${[1,2,3,4].map(n=>`<i class="${n<=(q.step||0)?"on":""}"></i>`).join("")}</div>
       <p class="hint" style="margin:8px 4px 0">단계 ${q.step} / 4 · ${esc(q.stepLabel)}</p>` : ""}
