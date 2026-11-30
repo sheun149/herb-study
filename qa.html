@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=430">
+<title>QA 390×844</title>
+<style>
+  html,body{margin:0;padding:0;background:#DDE3E8;font:13px/1.4 -apple-system,system-ui,sans-serif}
+  #wrap{width:390px;height:844px;overflow:hidden;background:#F7F8FA;margin:0}
+  iframe{width:390px;height:844px;border:0;display:block;background:#F7F8FA}
+</style></head>
+<body>
+<div id="wrap"><iframe id="f" src="./index.html"></iframe></div>
+<script>
+const p = new URLSearchParams(location.search);
+const tabName = p.get("tab") || "today";
+const act = p.get("act") || "";
+const extra = p.get("x") || "";
+const f = document.getElementById("f");
+f.addEventListener("load", () => {
+  setTimeout(() => {
+    try {
+      const w = f.contentWindow, d = f.contentDocument;
+      if (tabName !== "today") { const b = d.querySelector('.tab[data-tab="' + tabName + '"]'); if (b) b.click(); }
+      setTimeout(() => {
+        try {
+          if (act) { const parts = act.split(":"); const el = d.querySelector('[data-act="' + parts[0] + '"][data-id="' + parts.slice(1).join(":") + '"]'); if (el) el.click(); }
+          if (extra) {
+            extra.split("|").forEach(sel => { const el = d.querySelector(sel); if (el) el.click(); });
+          }
+        } catch(e){ window.__actErr = String(e); }
+        setTimeout(() => {
+          const de = d.documentElement;
+          const wide = [];
+          d.querySelectorAll("body *").forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.width > 392 && r.height > 0 && getComputedStyle(el).overflowX !== "auto" && getComputedStyle(el).overflowX !== "scroll") wide.push((el.className||el.tagName) + ":" + Math.round(r.width));
+          });
+          window.QA = {
+            tab: tabName, act: act, errors: (w.__errors || []).slice(0, 8),
+            scrollW: de.scrollWidth, clientW: de.clientWidth, bodyW: d.body.scrollWidth,
+            overflowX: de.scrollWidth > de.clientWidth,
+            wide: wide.slice(0, 8),
+            rows: d.querySelectorAll(".row").length,
+            view: (d.getElementById("view") || {}).innerText ? d.getElementById("view").innerText.replace(/\s+/g, " ").slice(0, 160) : "",
+            sheet: !!d.querySelector(".sheet.on"), sheetTitle: (d.getElementById("sheetTitle") || {}).textContent || ""
+          };
+        }, 450);
+      }, 320);
+    } catch (e) { window.QA = { err: String(e) }; }
+  }, 800);
+});
+</script>
+</body></html>
