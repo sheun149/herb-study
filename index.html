@@ -2205,20 +2205,38 @@ function worst(f){
   S.safety.forEach(c => { const v = f.safety && f.safety[c]; if(v === "금기") out = "금기"; else if(v === "주의" && out !== "금기") out = "주의"; });
   return out;
 }
-function renderFormulas(){
-  const list = F.filter(f => (ui.axis === "all" || f.axis === ui.axis)
+function formulaList(){
+  return F.filter(f => (ui.axis === "all" || f.axis === ui.axis)
     && (!ui.only100 || f.m100)
     && (!ui.memoOnly || memoOf(f.id).trim())
     && matchFormula(f, ui.q)
     && (!ui.hideBad || worst(f) !== "금기"));
+}
+function formulaListHtml(){
+  const list = formulaList();
+  return `<div class="list-head"><h3>${ui.axis==="all"?"30처방 전수":AXIS_BY_ID[ui.axis].label+" 축 "+FORMULAS_BY_AXIS[ui.axis].length+"처방"}</h3><span>${list.length}개</span></div>
+    ${list.length ? list.map(f => {
+      const w = worst(f), memo = memoOf(f.id).trim();
+      return `<button class="row" type="button" data-act="formula" data-id="${f.id}">
+        <span class="row-main">
+          <span class="row-top"><span class="row-name">${esc(f.name)}</span><span class="row-han">${esc(f.hanja)}</span>${w?pill(w, w==="금기"?"badge-danger":"badge-warn"):""}</span>
+          <span class="row-sub">${esc(f.signs[0])} · ${esc(f.signs[1]||"")}</span>
+          <span class="row-meta">${axisBadge(f.axis)}${f100(f)}${memo?`<span class="badge badge-out">${I.note} 필기</span>`:""}${starOn(f.id)?`<span class="badge badge-out">${I.star} 저장</span>`:""}</span>
+        </span>${I.chev}</button>`;
+    }).join("") : `<div class="empty">${I.search}<div>조건에 맞는 처방이 없어요</div></div>`}`;
+}
+function renderFormulaList(){
+  const el = document.getElementById("flist");
+  if(el) el.innerHTML = formulaListHtml(); else renderFormulas();
+}
+function renderFormulas(){
   const badCount = S.safety.length ? F.filter(f => worst(f) === "금기").length : 0;
-
   view.innerHTML = `
     <div class="subbar">
       <div class="search-wrap">
         ${I.search}
         <input class="search" id="q" type="search" inputmode="search" placeholder="처방·약재·증상·내 필기 검색" value="${esc(ui.q)}" autocomplete="off">
-        ${ui.q ? `<button class="search-clear" type="button" data-act="clearq">${I.x}</button>` : ""}
+        <button class="search-clear" id="qclear" type="button" data-act="clearq" style="${ui.q?"":"display:none"}">${I.x}</button>
       </div>
       <div class="chips">
         <button class="chip ${ui.axis==="all"&&!ui.only100&&!ui.memoOnly?"is-active":""}" type="button" data-act="axisf" data-id="all">전체 ${F.length}</button>
@@ -2233,38 +2251,19 @@ function renderFormulas(){
       ${badCount ? `<span class="cnt">금기 ${badCount}</span>` : `<span class="hint" style="margin-left:auto">${S.safety.length?"켜짐":"8가지"}</span>`}
     </button>
 
-    <div class="list-head"><h3>${ui.axis==="all"?"30처방 전수":AXIS_BY_ID[ui.axis].label+" 축 "+FORMULAS_BY_AXIS[ui.axis].length+"처방"}</h3><span>${list.length}개</span></div>
-    ${list.length ? list.map(f => {
-      const w = worst(f), memo = memoOf(f.id).trim();
-      return `<button class="row" type="button" data-act="formula" data-id="${f.id}">
-        <span class="row-main">
-          <span class="row-top"><span class="row-name">${esc(f.name)}</span><span class="row-han">${esc(f.hanja)}</span>${w?pill(w, w==="금기"?"badge-danger":"badge-warn"):""}</span>
-          <span class="row-sub">${esc(f.signs[0])} · ${esc(f.signs[1]||"")}</span>
-          <span class="row-meta">${axisBadge(f.axis)}${f100(f)}${memo?`<span class="badge badge-out">${I.note} 필기</span>`:""}${starOn(f.id)?`<span class="badge badge-out">${I.star} 저장</span>`:""}</span>
-        </span>${I.chev}</button>`;
-    }).join("") : `<div class="empty">${I.search}<div>조건에 맞는 처방이 없어요</div></div>`}
+    <div id="flist">${formulaListHtml()}</div>
   `;
 }
 
 /* ══════════ 본초 ══════════ */
-function renderHerbs(){
+function herbList(){
   const q = ui.hq;
-  const list = HERBS.filter(h => (ui.hcat==="all" || h.cat===ui.hcat) &&
+  return HERBS.filter(h => (ui.hcat==="all" || h.cat===ui.hcat) &&
     (!q || norm([h.name,h.hanja,h.jing,h.effect,h.meridian,h.cat].join(" ")).includes(norm(q))));
-  view.innerHTML = `
-    <div class="subbar">
-      <div class="search-wrap">
-        ${I.search}
-        <input class="search" id="hq" type="search" inputmode="search" placeholder="본초·약징 검색 (예: 자한, 담, 습)" value="${esc(q)}" autocomplete="off">
-        ${q ? `<button class="search-clear" type="button" data-act="clearhq">${I.x}</button>` : ""}
-      </div>
-      <div class="chips">
-        <button class="chip ${ui.hcat==="all"?"is-active":""}" type="button" data-act="hcat" data-id="all">전체 ${HERBS.length}</button>
-        ${["보기","보혈","활혈","이수","화담","이기","청열","해표","온리","기타"].map(c =>
-          `<button class="chip ${ui.hcat===c?"is-active":""}" type="button" data-act="hcat" data-id="${c}">${c}</button>`).join("")}
-      </div>
-    </div>
-    <div class="list-head"><h3>본초 약징 사전</h3><span>${list.length}종</span></div>
+}
+function herbListHtml(){
+  const list = herbList();
+  return `<div class="list-head"><h3>본초 약징 사전</h3><span>${list.length}종</span></div>
     ${list.map(h => {
       const n = herbFormulas(h.name).length;
       return `<button class="row" type="button" data-act="herb" data-id="${esc(h.name)}">
@@ -2273,7 +2272,28 @@ function renderHerbs(){
           <span class="row-sub">${esc(h.jing)}</span>
           <span class="row-meta"><span class="hint">${esc(h.nature)} · ${esc(h.flavor)} · ${esc(h.meridian)}</span></span>
         </span>${I.chev}</button>`;
-    }).join("") || `<div class="empty">${I.leaf}<div>찾는 본초가 없어요</div></div>`}
+    }).join("") || `<div class="empty">${I.leaf}<div>찾는 본초가 없어요</div></div>`}`;
+}
+function renderHerbList(){
+  const el = document.getElementById("hlist");
+  if(el) el.innerHTML = herbListHtml(); else renderHerbs();
+}
+function renderHerbs(){
+  const q = ui.hq;
+  view.innerHTML = `
+    <div class="subbar">
+      <div class="search-wrap">
+        ${I.search}
+        <input class="search" id="hq" type="search" inputmode="search" placeholder="본초·약징 검색 (예: 자한, 담, 습)" value="${esc(q)}" autocomplete="off">
+        <button class="search-clear" id="hqclear" type="button" data-act="clearhq" style="${q?"":"display:none"}">${I.x}</button>
+      </div>
+      <div class="chips">
+        <button class="chip ${ui.hcat==="all"?"is-active":""}" type="button" data-act="hcat" data-id="all">전체 ${HERBS.length}</button>
+        ${["보기","보혈","활혈","이수","화담","이기","청열","해표","온리","기타"].map(c =>
+          `<button class="chip ${ui.hcat===c?"is-active":""}" type="button" data-act="hcat" data-id="${c}">${c}</button>`).join("")}
+      </div>
+    </div>
+    <div id="hlist">${herbListHtml()}</div>
   `;
 }
 
@@ -2779,7 +2799,7 @@ document.addEventListener("click", e => {
   const t = e.target.closest("[data-act]");
   if(!t) return;
   const act = t.dataset.act, id = t.dataset.id;
-  if(act === "close"){ closeSheet(); return; }
+  if(act === "close"){ closeSheet(); if(tab==="form") renderFormulaList(); if(tab==="herb") renderHerbList(); return; }
   if(act === "formula"){ openFormula(id); return; }
   if(act === "herb"){ openHerb(id); return; }
   if(act === "lesson"){ openLesson(id); return; }
@@ -2832,8 +2852,8 @@ document.addEventListener("click", e => {
   if(act === "reset"){ if(confirm("학습 기록을 모두 지울까요? 되돌릴 수 없어요.")){ S = DEFAULT_STATE(); save(); closeSheet(); tab="today"; render(); toast("기록을 초기화했어요"); } return; }
 });
 document.addEventListener("input", e => {
-  if(e.target.id === "q"){ ui.q = e.target.value; const pos = e.target.selectionStart; renderFormulas(); const el = document.getElementById("q"); if(el){ el.focus(); el.setSelectionRange(pos,pos); } }
-  if(e.target.id === "hq"){ ui.hq = e.target.value; const pos = e.target.selectionStart; renderHerbs(); const el = document.getElementById("hq"); if(el){ el.focus(); el.setSelectionRange(pos,pos); } }
+  if(e.target.id === "q"){ ui.q = e.target.value; renderFormulaList(); const c = document.getElementById("qclear"); if(c) c.style.display = ui.q ? "grid" : "none"; }
+  if(e.target.id === "hq"){ ui.hq = e.target.value; renderHerbList(); const c = document.getElementById("hqclear"); if(c) c.style.display = ui.hq ? "grid" : "none"; }
 });
 document.getElementById("scrim").addEventListener("click", closeSheet);
 document.getElementById("sheetClose").addEventListener("click", () => { closeSheet(); if(tab==="form") renderFormulas(); });
