@@ -412,7 +412,7 @@ td b{font-weight:660;color:var(--ink)}
 .qa li::before{content:"?";position:absolute;left:11px;top:10px;width:14px;height:14px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:9px;font-weight:800;display:grid;place-items:center}
 .signs{display:flex;flex-wrap:wrap;gap:6px}
 .signs span{font-size:11.5px;padding:5px 9px;border-radius:8px;background:#F6F8FA;border:1px solid var(--line);color:var(--ink-2)}
-.safe-table{width:100%;border-collapse:collapse;font-size:11.5px}
+.safe-table{width:100%;min-width:0;border-collapse:collapse;font-size:11.5px}
 .safe-table th,.safe-table td{padding:7px 6px;border-top:1px solid var(--line-2);text-align:left}
 .safe-table thead th{border-top:0;color:var(--ink-3);font-size:10.5px;font-weight:700}
 .safe-table td.v{font-weight:700}
@@ -427,7 +427,7 @@ td b{font-weight:660;color:var(--ink)}
 .h-meta span{font-size:10px;color:var(--ink-3);font-weight:600}
 
 /* 감별 매트릭스 */
-.matrix-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:11.5px}
+.matrix-table{width:100%;min-width:0;border-collapse:collapse;table-layout:fixed;font-size:11.5px}
 .matrix-table th,.matrix-table td{padding:9px 8px;border-top:1px solid var(--line-2);vertical-align:top;line-height:1.5}
 .matrix-table thead th{border-top:0;background:#FAFBFC;font-size:11px;font-weight:750;color:var(--ink)}
 .matrix-table tbody th{width:22%;background:#FCFDFD;color:var(--ink-3);font-weight:650;font-size:10.5px}
@@ -2882,7 +2882,7 @@ function render(){
   else if(tab === "review") renderReview();
 }
 render();
-if(S.migrated){ setTimeout(()=>toast("이전 기록(북마크·퀴즈·학습일)을 옮겼어요"), 600); }
+if(S.migrated){ setTimeout(()=>toast("이전 기록(북마크·퀴즈·학습일)을 옮겼어요"), 600); S.migrated = false; save(); }
 
 </script>
 </body>

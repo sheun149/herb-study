@@ -967,4 +967,4 @@ function render(){
   else if(tab === "review") renderReview();
 }
 render();
-if(S.migrated){ setTimeout(()=>toast("이전 기록(북마크·퀴즈·학습일)을 옮겼어요"), 600); }
+if(S.migrated){ setTimeout(()=>toast("이전 기록(북마크·퀴즈·학습일)을 옮겼어요"), 600); S.migrated = false; save(); }
