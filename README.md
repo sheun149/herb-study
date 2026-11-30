@@ -1,7 +1,8 @@
 # 한약 공부방 · 단일 HTML PWA
 
 수현님의 한약 공부용 모바일 웹앱 — https://sheun149.github.io/herb-study/
- 외부 CDN·라이브러리 없이 `index.html` 한 파일로 동작하며, 홈 화면에 추가해 앱처럼 쓸 수 있습니다.
+
+외부 CDN·라이브러리 없이 `index.html` 한 파일로 동작하며, 홈 화면에 추가해 앱처럼 쓸 수 있습니다.
 
 ## 구성
 
