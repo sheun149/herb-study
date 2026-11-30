@@ -1,0 +1,2484 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한약 공부방 · 수현</title>
+<meta name="theme-color" content="#F7F8FA">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="한약 공부방">
+<meta name="description" content="한방병리 5축부터 빈용 처방, 방약합편, 실전 투약·금기까지 — 한약 공부 노트">
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%ED%95%9C%EC%95%BD%20%EA%B3%B5%EB%B6%80%EB%B0%A9%22%2C%22short_name%22%3A%22%ED%95%9C%EC%95%BD%EA%B3%B5%EB%B6%80%EB%B0%A9%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22orientation%22%3A%22portrait%22%2C%22background_color%22%3A%22%23F7F8FA%22%2C%22theme_color%22%3A%22%23F7F8FA%22%2C%22lang%22%3A%22ko%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Bcharset%3Dutf-8%2C%253Csvg%2520xmlns%253D%2522http%253A%252F%252Fwww.w3.org%252F2000%252Fsvg%2522%2520viewBox%253D%25220%25200%2520512%2520512%2522%253E%253Crect%2520width%253D%2522512%2522%2520height%253D%2522512%2522%2520rx%253D%2522112%2522%2520fill%253D%2522%25231F6E58%2522%252F%253E%253Cpath%2520d%253D%2522M256%2520396c0-100%252050-182%2520138-212%25200%2520112-58%2520182-138%2520212z%2522%2520fill%253D%2522%2523FFFFFF%2522%2520opacity%253D%25220.95%2522%252F%253E%253Cpath%2520d%253D%2522M256%2520396c0-100-50-182-138-212%25200%2520112%252058%2520182%2520138%2520212z%2522%2520fill%253D%2522%2523FFFFFF%2522%2520opacity%253D%25220.55%2522%252F%253E%253Cpath%2520d%253D%2522M256%2520400V268%2522%2520stroke%253D%2522%25231F6E58%2522%2520stroke-width%253D%252216%2522%2520stroke-linecap%253D%2522round%2522%252F%253E%253C%252Fsvg%253E%22%2C%22sizes%22%3A%22any%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+<link rel="apple-touch-icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%231F6E58%22%2F%3E%3Cpath%20d%3D%22M256%20396c0-100%2050-182%20138-212%200%20112-58%20182-138%20212z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.95%22%2F%3E%3Cpath%20d%3D%22M256%20396c0-100-50-182-138-212%200%20112%2058%20182%20138%20212z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.55%22%2F%3E%3Cpath%20d%3D%22M256%20400V268%22%20stroke%3D%22%231F6E58%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%231F6E58%22%2F%3E%3Cpath%20d%3D%22M256%20396c0-100%2050-182%20138-212%200%20112-58%20182-138%20212z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.95%22%2F%3E%3Cpath%20d%3D%22M256%20396c0-100-50-182-138-212%200%20112%2058%20182%20138%20212z%22%20fill%3D%22%23FFFFFF%22%20opacity%3D%220.55%22%2F%3E%3Cpath%20d%3D%22M256%20400V268%22%20stroke%3D%22%231F6E58%22%20stroke-width%3D%2216%22%20stroke-linecap%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --bg:#F7F8FA;
+  --bg-soft:#F1F3F6;
+  --card:#FFFFFF;
+  --ink:#171B21;
+  --ink-2:#59616D;
+  --ink-3:#8B93A0;
+  --line:#E7EAF0;
+  --line-2:#EEF1F5;
+  --accent:#1F6E58;
+  --accent-ink:#184F40;
+  --accent-soft:#E8F2EE;
+  --accent-line:#CFE3DB;
+  --danger:#B4472F;
+  --danger-soft:#FBEDE9;
+  --warn:#96621C;
+  --warn-soft:#FBF3E4;
+  --radius:18px;
+  --shadow:0 1px 2px rgba(18,28,40,.04), 0 10px 24px -16px rgba(18,28,40,.18);
+  --shadow-lift:0 2px 4px rgba(18,28,40,.05), 0 18px 36px -20px rgba(18,28,40,.28);
+  --tab-h:58px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Pretendard Variable","Noto Sans KR",system-ui,sans-serif;
+  font-size:15px;line-height:1.5;letter-spacing:-.012em;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  word-break:keep-all;
+  overflow-wrap:break-word;
+}
+body::before{
+  content:"";position:fixed;inset:0 0 auto 0;height:280px;pointer-events:none;z-index:0;
+  background:radial-gradient(120% 100% at 50% 0%, #FFFFFF 0%, rgba(247,248,250,0) 72%);
+}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea{font:inherit;color:inherit}
+input[type="search"]::-webkit-search-decoration,
+input[type="search"]::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+::selection{background:var(--accent-soft)}
+.app{position:relative;z-index:1;max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh}
+
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:30;background:rgba(247,248,250,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px)}
+.topbar-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(14px + env(safe-area-inset-top)) 20px 12px}
+.eyebrow{margin:0 0 4px;font-size:11.5px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.app-title{margin:0;font-size:26px;font-weight:740;letter-spacing:-.035em;line-height:1.15}
+.icon-btn{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink-2);box-shadow:0 1px 2px rgba(18,28,40,.04);transition:transform .16s ease,background .16s ease}
+.icon-btn:active{transform:scale(.94);background:var(--bg-soft)}
+.view{padding:6px 16px calc(var(--tab-h) + 34px + env(safe-area-inset-bottom));animation:viewIn .3s cubic-bezier(.22,.7,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+
+/* ---------- generic ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.sec{margin-top:26px}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:0 4px 10px}
+.sec-title{margin:0;font-size:16px;font-weight:700;letter-spacing:-.02em}
+.sec-meta{margin:0;font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.hint{margin:0;font-size:12.5px;line-height:1.5;color:var(--ink-3)}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;background:var(--bg-soft);border:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
+.pill-accent{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent-ink)}
+.pill-warn{background:var(--warn-soft);border-color:#F0E0C2;color:var(--warn)}
+.pill-out{background:#FBF1E2;border-color:#EFDDBC;color:#8A5A17}
+.pill-in{background:transparent;border-color:#DDE7E2;color:#5C7A6E;font-weight:600}
+.pill-danger{background:var(--danger-soft);border-color:#F2D8D0;color:var(--danger)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 18px;border-radius:14px;font-size:15px;font-weight:650;letter-spacing:-.01em;transition:transform .14s ease,filter .14s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 16px -8px rgba(31,110,88,.55)}
+.btn-primary[disabled]{background:#C6D3CE;box-shadow:none;color:#fff}
+.btn-ghost{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn-soft{background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--accent-line)}
+.btn-block{width:100%}
+.icon{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.icon-sm{width:16px;height:16px}
+
+/* ---------- hero progress ---------- */
+.hero{position:relative;overflow:hidden;padding:18px 18px 16px}
+.hero-top{display:flex;align-items:center;gap:16px}
+.hero::after{content:"";position:absolute;right:-46px;top:-64px;width:168px;height:168px;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(31,110,88,.11),rgba(31,110,88,0) 68%);pointer-events:none}
+.ring{position:relative;width:92px;height:92px;flex:none}
+.ring svg{transform:rotate(-90deg);display:block}
+.ring-track{stroke:#EDF0F3}
+.ring-bar{stroke:url(#ringGrad);stroke-linecap:round;transition:stroke-dashoffset .7s cubic-bezier(.22,.7,.3,1)}
+.ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.ring-num{font-size:23px;font-weight:740;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.ring-num small{font-size:11px;font-weight:650;letter-spacing:0;color:var(--ink-3);margin-left:1px}
+.ring-cap{font-size:10px;font-weight:650;color:var(--ink-3);letter-spacing:.02em}
+.hero-body{flex:1;min-width:0}
+.hero-title{margin:0 0 3px;font-size:15px;font-weight:700}
+.hero-sub{margin:0 0 11px;font-size:12.5px;color:var(--ink-2)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:14px;padding-top:13px;border-top:1px solid var(--line-2)}
+.stat{display:flex;flex-direction:column;align-items:center;gap:3px;font-variant-numeric:tabular-nums}
+.stat+.stat{border-left:1px solid var(--line-2)}
+.stat .v{display:inline-flex;align-items:center;gap:5px;font-size:14.5px;font-weight:720;letter-spacing:-.02em;color:var(--ink)}
+.stat .v .icon{width:14px;height:14px;stroke-width:1.8;color:var(--accent)}
+.stat .l{font-size:10.5px;font-weight:600;color:var(--ink-3)}
+
+/* ---------- today lesson ---------- */
+.today{margin-top:12px;padding:16px 16px 15px;background:linear-gradient(168deg,#FFFFFF 0%,#F4F9F6 100%);position:relative;overflow:hidden}
+.today-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.today-tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--accent);text-transform:uppercase}
+.today-title{margin:0 0 4px;font-size:18px;font-weight:720;letter-spacing:-.03em;line-height:1.32}
+.today-desc{margin:0 0 13px;font-size:13px;color:var(--ink-2);line-height:1.5}
+.today .btn{min-height:42px;font-size:14px;padding:0 16px}
+
+/* ---------- roadmap ---------- */
+.stage{margin-bottom:12px;overflow:hidden}
+.stage-head{padding:15px 16px 13px;border-bottom:1px solid var(--line-2)}
+.stage-top{display:flex;align-items:center;gap:12px}
+.stage-axes{display:flex;flex-wrap:wrap;gap:5px;margin:9px 0 0 48px}
+.stage-axes span{font-size:10.5px;font-weight:650;color:var(--accent-ink);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 7px}
+.stage-no{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:12px;background:var(--accent-soft);color:var(--accent-ink);font-size:12px;font-weight:750;letter-spacing:.02em;font-variant-numeric:tabular-nums;border:1px solid var(--accent-line)}
+.stage-done .stage-no{background:var(--accent);color:#fff;border-color:var(--accent)}
+.stage-info{flex:1;min-width:0}
+.stage-name{margin:0;font-size:15.5px;font-weight:680;letter-spacing:-.02em}
+.stage-sub{margin:1px 0 0;font-size:11.5px;line-height:1.42;color:var(--ink-3);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.stage-count{font-size:11.5px;font-weight:650;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.lesson{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:11px 14px 11px 16px;text-align:left;border-top:1px solid var(--line-2);transition:background .16s ease}
+.lesson:first-of-type{border-top:0}
+.lesson:active{background:var(--bg-soft)}
+.check{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;border:1.6px solid #D6DCE4;color:transparent;transition:all .18s ease}
+.check .icon{width:13px;height:13px;stroke-width:2.4}
+.lesson.is-done .check{background:var(--accent);border-color:var(--accent);color:#fff}
+.lesson-body{flex:1;min-width:0}
+.lesson-title{display:block;font-size:14.5px;font-weight:600;letter-spacing:-.018em;line-height:1.36;color:var(--ink)}
+.lesson.is-done .lesson-title{color:var(--ink-3);font-weight:550}
+.lesson-meta{display:block;margin-top:2px;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chev{width:17px;height:17px;flex:none;color:#C2C9D3;stroke-width:1.9}
+
+/* ---------- search / chips ---------- */
+.search-wrap{position:relative;margin-top:2px}
+.search-wrap .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--ink-3)}
+.search{width:100%;height:48px;padding:0 42px 0 42px;border-radius:15px;border:1px solid var(--line);background:var(--card);font-size:16px;outline:none;-webkit-appearance:none;appearance:none;box-shadow:var(--shadow);transition:border-color .16s ease,box-shadow .16s ease}
+.search::placeholder{color:#A8AFBA}
+.search:focus{border-color:var(--accent-line);box-shadow:0 0 0 3.5px rgba(31,110,88,.09)}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:var(--ink-3)}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:12px 2px 2px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent)}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 13px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--ink-2);white-space:nowrap;transition:all .16s ease}
+.chip.is-active{background:var(--ink);border-color:var(--ink);color:#fff}
+.chip .icon{width:14px;height:14px;stroke-width:1.9}
+.chip.is-active .icon{color:#F5D27A;fill:#F5D27A;stroke:#F5D27A}
+.result-line{display:flex;align-items:center;justify-content:space-between;padding:16px 4px 8px}
+.result-count{font-size:12.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ---------- dictionary rows ---------- */
+.dict-card{padding:13px 14px 12px;margin-bottom:9px;display:flex;gap:10px;align-items:flex-start;transition:transform .16s ease,box-shadow .16s ease;text-align:left;width:100%}
+.dict-card:active{transform:scale(.99);box-shadow:var(--shadow-lift)}
+.dict-main{flex:1;min-width:0}
+.dict-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dict-name{font-size:16px;font-weight:700;letter-spacing:-.025em}
+.dict-han{margin-left:2px;font-size:11.5px;font-weight:500;color:var(--ink-3)}
+.dict-desc{margin:5px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink-2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dict-tags{display:flex;gap:5px;margin-top:7px;flex-wrap:wrap;align-items:center}
+.dict-tags .pill{font-size:11px;padding:3px 8px}
+.star{display:grid;place-items:center;width:34px;height:34px;flex:none;border-radius:50%;color:#C7CDD6;margin:-3px -3px 0 0}
+.star .icon{width:18px;height:18px}
+.star.on{color:#D9A227}
+.star.on .icon{fill:#F6D57E;stroke:#D9A227}
+.empty{padding:38px 20px;text-align:center;color:var(--ink-3);font-size:13.5px}
+.empty .icon{width:26px;height:26px;margin-bottom:8px;color:#C3CAD4}
+
+/* ---------- quiz ---------- */
+.qstat{padding:16px;display:flex;align-items:center;gap:16px}
+.qstat-left{flex:none;min-width:88px}
+.qstat-row{display:flex;justify-content:space-between;gap:8px;margin-top:6px;font-size:10.5px;font-weight:600;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qstat-num{font-size:27px;font-weight:740;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.qstat-num small{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.qstat-label{font-size:11.5px;color:var(--ink-3);font-weight:600;margin-top:4px}
+.qstat-body{flex:1;min-width:0}
+.bar{height:7px;border-radius:99px;background:var(--bg-soft);overflow:hidden}
+.bar-fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#2C8468,#1F6E58);transition:width .5s cubic-bezier(.22,.7,.3,1)}
+.seg{display:flex;gap:4px;padding:4px;border-radius:13px;background:var(--bg-soft);border:1px solid var(--line);margin-top:14px}
+.seg button{flex:1;height:36px;border-radius:9px;font-size:13px;font-weight:650;color:var(--ink-2);transition:all .16s ease}
+.seg button.is-active{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(18,28,40,.09)}
+.qcard{margin-top:14px;padding:18px 16px 16px}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.qidx{font-size:11.5px;font-weight:650;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.qtext{margin:0 0 16px;font-size:16.5px;font-weight:660;line-height:1.52;letter-spacing:-.022em}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;align-items:flex-start;gap:11px;width:100%;min-height:52px;padding:12px 13px;border-radius:13px;border:1px solid var(--line);background:var(--card);text-align:left;font-size:14px;line-height:1.45;color:var(--ink);transition:all .15s ease}
+.opt:active{transform:scale(.995)}
+.opt-key{display:grid;place-items:center;width:23px;height:23px;flex:none;border-radius:50%;border:1.4px solid #DBE0E7;font-size:11px;font-weight:700;color:var(--ink-3);margin-top:1px}
+.opt-txt{flex:1;min-width:0}
+.opt-mark{width:19px;height:19px;flex:none;margin-top:2px;opacity:0}
+.opt.is-correct{border-color:var(--accent-line);background:var(--accent-soft)}
+.opt.is-correct .opt-key{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.is-correct .opt-mark{opacity:1;color:var(--accent)}
+.opt.is-wrong{border-color:#F0D5CD;background:var(--danger-soft)}
+.opt.is-wrong .opt-key{background:var(--danger);border-color:var(--danger);color:#fff}
+.opt.is-wrong .opt-mark{opacity:1;color:var(--danger)}
+.opt[disabled]{opacity:1}
+.opts.locked .opt:not(.is-correct):not(.is-wrong){color:var(--ink-3);border-color:var(--line-2)}
+.explain{margin-top:14px;padding:14px;border-radius:14px;background:#FAFBFC;border:1px solid var(--line);animation:viewIn .28s ease both}
+.explain-head{display:flex;align-items:center;gap:6px;margin-bottom:7px;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--accent)}
+.explain p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+.explain p+p{margin-top:7px}
+.explain .why{margin-top:9px;padding-top:9px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ink-2)}
+.explain .why b{color:var(--ink);font-weight:650}
+.qfoot{display:flex;gap:8px;margin-top:14px}
+.qfoot .btn{flex:1}
+.qdone{padding:26px 18px;text-align:center}
+.qdone .icon{width:30px;height:30px;color:var(--accent);margin-bottom:10px}
+.qdone h3{margin:0 0 5px;font-size:17px;font-weight:700}
+.qdone p{margin:0 0 16px;font-size:13px;color:var(--ink-2)}
+
+/* ---------- records ---------- */
+.rec-grid{display:flex;gap:9px;margin-top:12px}
+.rec-cell{flex:1;padding:12px;border-radius:14px;background:var(--bg-soft);border:1px solid var(--line);text-align:center}
+.rec-cell b{display:block;font-size:19px;font-weight:730;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.rec-cell span{font-size:11px;color:var(--ink-3);font-weight:600}
+.io-row{display:flex;gap:8px;margin-top:10px}
+.io-row .btn{flex:1;min-height:44px;font-size:13.5px}
+.ta{width:100%;min-height:118px;padding:12px;border-radius:13px;border:1px solid var(--line);background:var(--bg-soft);font-size:16px;line-height:1.5;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical;outline:none}
+.ta:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px rgba(31,110,88,.08)}
+.io-note{margin:9px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.5}
+.btn-link{display:inline-flex;align-items:center;gap:4px;margin-top:9px;font-size:11.5px;font-weight:650;color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.btn-link .icon{width:13px;height:13px}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(251,252,253,.95);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid rgba(226,230,236,.9);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar-inner{max-width:480px;margin:0 auto;display:flex;height:var(--tab-h)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9AA2AE;font-size:10px;font-weight:600;letter-spacing:.01em;transition:color .16s ease}
+.tab .icon{width:22px;height:22px;stroke-width:1.7}
+.tab.is-active{color:var(--accent)}
+.sheet-close .icon{width:18px;height:18px}
+.tab:active{opacity:.7}
+
+/* ---------- sheet ---------- */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(16,22,30,.28);opacity:0;pointer-events:none;transition:opacity .32s ease}
+.scrim.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;z-index:60;left:0;right:0;bottom:0;top:0;max-width:480px;margin:0 auto;background:var(--bg);display:flex;flex-direction:column;transform:translateY(100%);transition:transform .42s cubic-bezier(.32,.72,0,1);visibility:hidden;border-radius:20px 20px 0 0;overflow:hidden;box-shadow:0 -20px 60px rgba(16,22,30,.18)}
+.sheet.on{transform:none;visibility:visible}
+.sheet-head{flex:none;padding-top:env(safe-area-inset-top);background:rgba(247,248,250,.92);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.handle{width:38px;height:4px;border-radius:99px;background:#D6DBE2;margin:8px auto 2px}
+.sheet-bar{display:flex;align-items:center;gap:10px;padding:6px 14px 11px 12px;min-height:44px}
+.sheet-close{display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;background:var(--card);border:1px solid var(--line);color:var(--ink-2)}
+.sheet-title{flex:1;min-width:0;font-size:15px;font-weight:680;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:18px 18px 26px}
+.sheet-foot{flex:none;padding:10px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.sheet-foot .btn{width:100%}
+
+/* lesson sheet */
+.l-hero{margin:0 0 18px}
+.l-kicker{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.l-title{margin:0 0 8px;font-size:22px;font-weight:740;letter-spacing:-.035em;line-height:1.34;word-break:keep-all}
+.l-lead{margin:0;font-size:14px;line-height:1.62;color:var(--ink-2)}
+.block{margin-top:22px}
+.block-title{display:flex;align-items:center;gap:7px;margin:0 0 10px;font-size:13px;font-weight:700;letter-spacing:.01em;color:var(--ink)}
+.block-title .icon{width:16px;height:16px;color:var(--accent);stroke-width:1.9}
+.block-title .n{font-size:10.5px;font-weight:700;color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:2px 6px;font-variant-numeric:tabular-nums}
+.points{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.points li{position:relative;padding:13px 14px 13px 40px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:13.5px;line-height:1.58;color:var(--ink-2)}
+.points li b{color:var(--ink);font-weight:670}
+.points li .dot{position:absolute;left:14px;top:15px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:9.5px;font-weight:750;font-variant-numeric:tabular-nums}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;background:var(--card);position:relative}
+table.t4{table-layout:fixed;min-width:0;width:100%}
+table.t4 th,table.t4 td{padding:9px 7px;font-size:11.5px;line-height:1.46}
+table.t4 thead th{font-size:10.5px;letter-spacing:-.02em}
+table.t4 tbody th{font-size:11px}
+table.t4 th:first-child,table.t4 td:first-child{width:21%}
+table{border-collapse:collapse;width:100%;min-width:400px}
+th,td{padding:10px 12px;text-align:left;vertical-align:top;font-size:12.5px;line-height:1.5;border-top:1px solid var(--line-2)}
+thead th{background:#FAFBFC;border-top:0;font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
+tbody th{font-weight:650;color:var(--ink);background:#FCFDFD;white-space:nowrap}
+.table-wrap thead th:first-child,.table-wrap tbody th:first-child{position:sticky;left:0;z-index:2;box-shadow:1px 0 0 var(--line-2)}
+.table-wrap thead th:first-child{background:#F7F9FA}
+.table-hint{display:flex;align-items:center;gap:5px;margin:7px 3px 0;font-size:11px;color:var(--ink-3)}
+.table-hint .icon{width:13px;height:13px;color:#B3BAC5}
+td b{font-weight:660;color:var(--ink)}
+.callout{padding:14px 15px 14px 15px;border-radius:14px;background:var(--accent-soft);border:1px solid var(--accent-line);font-size:13px;line-height:1.6;color:#1B4E40}
+.callout strong{display:block;margin-bottom:4px;font-size:11.5px;letter-spacing:.04em;color:var(--accent-ink)}
+.callout.warn{background:var(--warn-soft);border-color:#EFDFC0;color:#6B4A16}
+.callout.warn strong{color:var(--warn)}
+.callout.danger{background:var(--danger-soft);border-color:#F0D5CD;color:#7C3320}
+.callout.danger strong{color:var(--danger)}
+.memo{margin-top:8px}
+.memo textarea{width:100%;min-height:104px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-size:16px;line-height:1.6;resize:vertical;outline:none;transition:border-color .16s,box-shadow .16s;-webkit-appearance:none;appearance:none}
+.memo textarea::placeholder{color:#ABB2BD}
+.memo textarea:focus{border-color:var(--accent-line);box-shadow:0 0 0 3px rgba(31,110,88,.08)}
+.memo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:6px;padding:0 3px;font-size:11px;color:var(--ink-3)}
+.saved-flag{color:var(--accent);font-weight:650;opacity:0;transition:opacity .3s}
+.saved-flag.on{opacity:1}
+
+/* formula sheet */
+.f-sec{margin-top:13px;padding:15px;border-radius:15px;background:var(--card);border:1px solid var(--line)}
+.f-sec h4{display:flex;align-items:center;gap:7px;margin:0 0 8px;font-size:12px;font-weight:700;color:var(--ink)}
+.f-sec h4 .n{display:grid;place-items:center;width:19px;height:19px;border-radius:6px;background:var(--accent-soft);color:var(--accent-ink);font-size:10px;font-weight:750;font-variant-numeric:tabular-nums;border:1px solid var(--accent-line)}
+.f-sec p{margin:0;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+.f-sec p+p{margin-top:6px}
+.f-sec ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.62;color:var(--ink-2)}
+.f-sec li+li{margin-top:5px}
+.f-sec.caution{border-color:#EFDFC0;background:#FEFBF5}
+.f-sec.caution h4 .n{background:var(--warn-soft);border-color:#EFDFC0;color:var(--warn)}
+.herb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.herb-chip{padding:5px 10px;border-radius:9px;background:var(--bg-soft);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2)}
+.herb-chip b{font-weight:700;color:var(--ink)}
+.herb-chip i{font-style:normal;color:var(--ink-3);font-size:11px;margin-left:3px}
+.meta-grid{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;padding:14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:13px}
+.meta-grid dt{color:var(--ink-3);font-weight:600;font-size:12px}
+.meta-grid dd{margin:0;color:var(--ink);font-weight:600}
+
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + 22px + env(safe-area-inset-bottom));transform:translate(-50%,14px);z-index:80;padding:10px 16px;border-radius:12px;background:rgba(23,27,33,.94);color:#fff;font-size:12.5px;font-weight:600;opacity:0;pointer-events:none;transition:all .28s cubic-bezier(.22,.7,.3,1);backdrop-filter:blur(8px);max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div>
+        <p class="eyebrow" id="todayLabel">한방병리 · 처방 · 실전</p>
+        <h1 class="app-title">한약 공부방</h1>
+      </div>
+      <button class="icon-btn" id="btnRecords" type="button" aria-label="내 기록과 백업">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="3" width="15" height="18" rx="3.2"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4.5"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="view" id="view"></main>
+  <nav class="tabbar" aria-label="주요 탭">
+    <div class="tabbar-inner">
+      <button class="tab is-active" type="button" data-tab="study" aria-label="학습">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.6A2.6 2.6 0 0 1 6.6 3H20v14.4H6.6A2.6 2.6 0 0 0 4 20V5.6Z"/><path d="M20 17.4V21H6.6A2.6 2.6 0 0 1 4 18.4"/><path d="M8.2 7.4h7.6"/></svg>
+        <span>학습</span>
+      </button>
+      <button class="tab" type="button" data-tab="dict" aria-label="사전">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8.4 4.7L12 12.4 3.6 7.7 12 3Z"/><path d="m3.6 12 8.4 4.7 8.4-4.7"/><path d="m3.6 16.2 8.4 4.7 8.4-4.7"/></svg>
+        <span>사전</span>
+      </button>
+      <button class="tab" type="button" data-tab="quiz" aria-label="퀴즈">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><circle cx="12" cy="12" r="3.1"/><path d="m17.6 6.4.9-.9"/></svg>
+        <span>퀴즈</span>
+      </button>
+    </div>
+  </nav>
+</div>
+<div class="scrim" id="scrim"></div>
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="상세 보기">
+  <div class="sheet-head">
+    <div class="handle"></div>
+    <div class="sheet-bar">
+      <button class="sheet-close" id="sheetClose" type="button" aria-label="닫기">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6.5 6.5 11 11M17.5 6.5l-11 11"/></svg>
+      </button>
+      <div class="sheet-title" id="sheetTitle"></div>
+      <button class="icon-btn" id="sheetStar" type="button" aria-label="북마크" style="display:none">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</section>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+/* 한약 공부방 — 처방 데이터 : 《빈용 101 처방》 기초 20방 + 빈용 처방 10선 */
+const FORMULAS = [
+  {
+    id:"sagunja", name:"사군자탕", hanja:"四君子湯", cat:"tonic", line:"補氣",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 上統 補劑",
+    herbs:[["인삼",4],["백출",4],["복령",4],["감초",2]],
+    path:"비(脾)의 기가 허해 운화(運化)가 느려진 상태. 밥은 먹어도 기운이 나지 않고 말소리가 약하며 변이 묽고 맥이 무력하다. 기허의 기본 틀 — 여기에 담이 겹치면 육군자탕, 혈이 모자라면 사물탕과 합쳐 팔물탕이 된다.",
+    indic:["식욕 저하·쉽게 피로","묽은 변·복부 팽만","병후·수술 후 기력 회복","자한(저절로 나는 땀)·말소리 약함"],
+    period:"2~4주 단위로 평가. 만성 피로·병후 회복은 4주 복용 후 1~2주 쉬는 식으로 끊어 쓴다. 2주를 써도 식욕·기력 변화가 없으면 변증을 다시 본다.",
+    caution:"감초 함유 → 고혈압·부종·저칼륨 환자는 장기 복용 주의. 실열(고열·설 황)·변비에는 맞지 않는다. 인삼은 항응고제·혈당강하제와 상호작용 가능. 전통적 18반(인삼–여로) 배합은 피한다.",
+    modify:"담이 겹치면 진피·반하(육군자탕), 혈허 동반 시 당귀·숙지황(팔물탕), 소화가 안 되면 사인·산사, 냉증엔 건강·계지.",
+    differ:"육군자탕 = 사군자탕 + 진피·반하(기허+담). 이중탕 = 인삼·건강·백출·감초로 중초의 한을 데우는 처방. 보중익기탕 = 기허에 중기하함(처짐·식후 졸림)이 겹친 경우."
+  },
+  {
+    id:"ijung", name:"이중탕", hanja:"理中湯", cat:"digest", line:"溫中",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["인삼",4],["건강",3],["백출",4],["감초",2]],
+    path:"중초(脾胃)가 한(寒)에 상해 양기(陽氣)가 돌지 못하는 상태. 배가 차고 아프며, 먹은 것이 소화되지 않고 설사가 잦다. 열은 없고 손발이 차다 — 사군자탕에서 복령 대신 건강을 넣어 '데우는 힘'을 더한 구조.",
+    indic:["배가 차고 아픈 복통·복만","묽은 변·설사","구역·식욕 부진","손발 냉증·맥 침지"],
+    period:"급성 3~5일, 만성 1~2주. 설사가 멎고 복통이 가라앉으면 2~3일 더 쓰고 끊는다. 1주 이상 묽은 변이 지속되면 탈수·감염 여부를 먼저 확인.",
+    caution:"열성 설사(발열·설 홍·변 냄새 심함)·세균성 장염에는 쓰지 않는다. 건강의 자극으로 위염이 심하면 식후 복용. 임신 중 복통은 진단이 먼저다.",
+    modify:"냉증 심하면 부자(부자이중탕), 설사 심하면 백복령·저령, 구역엔 반하·생강, 복통엔 작약.",
+    differ:"사군자탕(기허 위주, 열 없음)과 달리 이중탕은 '한'이 뚜렷하다. 진무탕은 신양까지 허해 어지럼·심계가 동반. 곽향정기산은 습·식중독성 설사."
+  },
+  {
+    id:"samul", name:"사물탕", hanja:"四物湯", cat:"tonic", line:"補血",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 上統 補劑",
+    herbs:[["숙지황",6],["당귀",4],["백작약",4],["천궁",3]],
+    path:"혈(血)이 부족해 장부·피부·자궁을 채우지 못하는 상태. 얼굴이 창백하고 어지럽고 손발이 저리며 생리량이 적다. 혈허의 기본 틀 — 기허를 더하면 팔물탕, 심비까지 허하면 귀비탕이 된다.",
+    indic:["안색 창백·어지럼","생리 불순·생리량 적음","손발 저림·피부 건조","산후 회복(전통)"],
+    period:"2~4주 단위. 생리 주기와 맞춰 쓰는 경우 2~3주기까지 평가. 소화가 안 되면 더 길게 끌지 말고 비위를 먼저 조정한다.",
+    caution:"습열·설사·소화력 저하에는 자윤(滋潤)한 숙지황이 부담. 감기 중에는 쓰지 않는다. 당귀·천궁은 항응고제(와파린·아스피린)와 출혈 위험, 수술 전 중단.",
+    modify:"기허 동반 시 인삼·백출(팔물탕), 냉증엔 오수유·계지, 어혈 동반 시 도인·홍화, 월경통엔 향부자·현호색.",
+    differ:"귀비탕 = 사물탕 계열 + 심비 보익(불면·건망). 당귀수산 = 사물탕 + 활혈(어혈·타박). 십전대보탕 = 팔물탕 + 황기·계지."
+  },
+  {
+    id:"ijin", name:"이진탕", hanja:"二陳湯", cat:"cold", line:"化痰",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["반하",6],["진피",4],["복령",4],["감초",2]],
+    path:"비의 운화가 약해 생긴 진액이 담(痰)으로 뭉친 상태. 가래가 많고 희며, 머리가 무겁고 어지럽고 가슴이 답답하다. '담음의 기본방' — 기허가 겹치면 육군자탕, 열이 겹치면 황금·과루를 더한다.",
+    indic:["가래 많고 흰 기침","머리 무거움·어지럼","메스꺼움·가슴 답답","비만·설태 백니"],
+    period:"3~7일. 가래·어지럼이 줄면 중단하고, 만성 담음이면 2주까지 보되 2주 후 재평가.",
+    caution:"마른기침(담 없음)·음허(입 마름·설 홍)에는 부적합. 반하는 임신 중 신중, 생것은 독성이 있어 법제한 것만 쓴다. 위산 과다·역류에는 반하 자극 주의.",
+    modify:"열담엔 황금·과루인(청기화담환), 한담엔 건강·세신, 기허엔 인삼·백출(육군자탕), 어지럼엔 천마·백출.",
+    differ:"육군자탕 = 이진탕 + 인삼·백출(기허+담). 소청룡탕 = 표한+수음(맑은 콧물·오한). 청기화담환 = 담열(노란 가래·설 황)."
+  },
+  {
+    id:"oryeong", name:"오령산", hanja:"五苓散", cat:"digest", line:"利水",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["택사",6],["저령",4],["복령",4],["백출",4],["계지",2]],
+    path:"수(水)의 순환이 막혀 물이 제자리에 머무는 상태. 소변이 적고 몸이 붓고, 물을 마시면 토하거나(水逆) 배에서 꾸륵거린다. 기허·수습이 겹친 부종·설사의 대표 처방.",
+    indic:["부종·소변 불리","물 마시면 토함(수역)","묽은 변·복명","여름철 수분 정체·어지럼"],
+    period:"3~7일. 부종·소변 변화를 보며, 1주에도 변화 없으면 심장·신장·갑상선 원인을 먼저 확인한다.",
+    caution:"탈수·전해질 이상 환자에게 이뇨를 더하면 위험. 임신 중 부종은 진단 우선. 계지 포함 → 출혈 경향·항응고제 주의. 신부전 환자는 칼륨·수분 관리 필요.",
+    modify:"열이 겹치면 인진·치자(인진오령산), 기허엔 인삼·황기, 부종 심하면 택사 증량·차전자.",
+    differ:"진무탕 = 신양허(손발 냉·심계) 중심의 수기. 인진오령산 = 습열 황달. 방기황기탕 = 기허+부종."
+  },
+  {
+    id:"pyeongwi", name:"평위산", hanja:"平胃散", cat:"digest", line:"和胃",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 中統 和劑",
+    herbs:[["창출",6],["후박",3],["진피",3],["감초",2]],
+    path:"비위에 습담(濕痰)과 식적(食積)이 끼어 위가 '가라앉지' 못하는 상태. 식후 더부룩하고 트림이 나며 위가 무겁고 입맛이 없다. 설태는 백니(白膩) — 열이 아니라 습이 핵심.",
+    indic:["식후 팽만·더부룩","트림·속 울렁거림","위가 무겁고 물이 걸림","입맛 저하·설태 백니"],
+    period:"1~2주. 식후 30분~1시간 복용. 증상이 풀리면 3~5일 더 쓰고 끊고, 재발하면 식습관을 먼저 본다.",
+    caution:"위음허(입 마름·설 홍·소태)에는 창출이 부담. 급성 복통(맹장·담낭)에는 감별 없이 쓰지 않는다. 임신 중 구역은 진단 우선.",
+    modify:"식적엔 산사·신곡·맥아, 습열엔 황련·황금, 한증엔 건강, 구역엔 반하·곽향.",
+    differ:"반하사심탕 = 한열착잡(속쓰림·설 황). 육군자탕 = 기허+담. 보중익기탕 = 기허+중기하함(식후 졸림)."
+  },
+  {
+    id:"hyangso", name:"향소산", hanja:"香蘇散", cat:"digest", line:"理氣",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["향부자",6],["자소엽",4],["진피",3],["창출",3],["감초",2]],
+    path:"기(氣)가 울체되어 명치·옆구리가 답답하고 소화가 안 되는 상태. 스트레스 뒤 체한 듯하고 트림이 나며 기분이 가라앉는다. 기울(氣鬱)의 기본 처방 — 몸은 차지 않고 '막힌' 느낌이 핵심.",
+    indic:["스트레스 후 명치 답답·트림","신경성 식욕 저하","월경 전 긴장·복부 팽만","기침 초기(전통, 四時傷寒)"],
+    period:"1~2주. 정서적 요인이 크므로 2주에도 그대로면 원인 상담·수면 점검.",
+    caution:"기허(무기력·자한)가 주된 경우엔 부적합. 임신 중에는 향부자 사용을 신중히. 열성 감기·고열에는 쓰지 않는다.",
+    modify:"소화엔 사인·신곡, 월경통엔 당귀·천궁, 불안엔 시호·울금, 담엔 반하·복령.",
+    differ:"평위산 = 습담(설태 백니·위 무거움). 반하사심탕 = 열이 섞임. 귀비탕 = 심비양허(불면·건망)."
+  },
+  {
+    id:"sosoho", name:"소시호탕", hanja:"小柴胡湯", cat:"cold", line:"和解",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 中統 和劑",
+    herbs:[["시호",7],["반하",5],["인삼",3],["황금",3],["감초",2],["생강",3],["대조",3]],
+    path:"병이 표와 리 사이(少陽)에 머물러 나가지도 들어가지도 못하는 상태. 오한과 오열이 번갈아 오고, 옆구리가 결리며, 입이 쓰고 목이 마르고 메스껍다. '화해(和解)'가 치료 원리.",
+    indic:["흉협고만(옆구리 결림)","오한·오열 교체","구고인건(입 씀·목 마름)","스트레스성 위장 증상·식욕 저하"],
+    period:"1~2주. 감기엔 3~5일, 만성 위장 증상은 2주 평가 후 연장 여부 결정.",
+    caution:"순수한 표증·리증에는 단독 사용 부적합. 기허가 심하면 신중. 시호·황금의 드문 간손상 보고 → 황달·피로·진한 소변이면 중단·검사. 임신 중 신중.",
+    modify:"열이 높으면 석고·황금 증량, 변비엔 대황(대시호탕), 기침엔 오미자·건강, 불면엔 용골·모려(시호가용골모려탕).",
+    differ:"대시호탕 = 소시호탕 + 변비·복만(실증). 시호소간산 = 기울·간화(스트레스). 반하사심탕 = 한열착잡 위염."
+  },
+  {
+    id:"soseunggi", name:"소승기탕", hanja:"小承氣湯", cat:"digest", line:"攻下",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 下統 攻劑",
+    herbs:[["대황",4],["후박",3],["지실",3]],
+    path:"장 안에 조열(燥熱)과 변이 막혀 배가 불룩하고 눌러 아픈 실증. 변비·복만·트림에 열이 동반되고 맥이 유력하다. '공하(攻下)'의 기본 — 대승기탕에서 망초를 뺀 형태.",
+    indic:["변비·복만·통증(거안)","열성 변비·구취","장폐색 전 단계 감별(전문 진료)","식체로 인한 심한 팽만"],
+    period:"1~2일 단 1~2회. 변이 나오면 즉시 중단 — 연속 복용 금지. 만성 변비에는 쓰지 않는다.",
+    caution:"임신·수유·노약자·허증(맥 무력·설 담)·장폐색·복막염 의심에는 절대 금기. 대황은 신장·전해질에 부담, 장기 복용 시 대장 무력증. 복통이 심하고 배가 딱딱하면 병원 우선.",
+    modify:"조열이 심하면 망초(대승기탕), 복만 위주면 지실·후박 증량, 기허 동반 시 황기·인삼(황룡탕 계열, 전문).",
+    differ:"대승기탕 = +망초(조实·조열 심). 도핵승기탕? 대신 조위승기탕 = 군신 구성 다름. 마자인환 = 노인·산후의 윤장(潤腸) 변비."
+  },
+  {
+    id:"jakyak", name:"작약감초탕", hanja:"芍藥甘草湯", cat:"pain", line:"緩急止痛",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["작약",8],["감초",4]],
+    path:"근육·힘줄의 긴장(攣急)이 풀리지 않아 통증이 생긴 상태. 다리에 쥐가 나고, 배가 당기고, 생리통이 찌르듯 아프다. 두 약을 2:1로 배합해 '당긴 것을 부드럽게 푸는' 것이 원리.",
+    indic:["다리·종아리 경련","복직근 긴장·복통","생리통·치질 통증","신경통·근육통(보조)"],
+    period:"3~7일, 증상 있을 때 수시. 만성 경련은 2주 평가 후 원인(전해질·약물) 확인.",
+    caution:"감초 함유 → 저칼륨·고혈압·부종·신장질환·디기탈리스/이뇨제 병용 주의. 임신 중 고용량 금지. 위산 과다·소화성 궤양에는 작약 자극 주의.",
+    modify:"냉증 동반 시 부자(작약감초부자탕, 독성 주의), 복통엔 건강, 경련엔 모려·용골, 하지 부종엔 복령.",
+    differ:"계지가작약탕 = 땀·복통·냉증 동반. 황기건중탕 = 허로성 복통. 대건중탕 = 심한 냉증·구토·설사."
+  },
+  {
+    id:"hwangryeon", name:"황련해독탕", hanja:"黃連解毒湯", cat:"cold", line:"淸熱",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["황련",3],["황금",3],["황백",3],["치자",3]],
+    path:"전신에 실열(實熱)·화독(火毒)이 치성한 상태. 얼굴이 붉고 열이 오르며 구내염·인후통·코피가 나고 잠을 못 잔다. '청열사화(淸熱瀉火)'의 대표 — 허한 사람에게는 반드시 감량·단기.",
+    indic:["심한 인후통·구내염","얼굴 붉음·열감·불면","피부 발진·여드름(실열)","술 후 열·소변 황단"],
+    period:"3~7일 단기. 쓴맛·한성으로 비위를 상하게 하므로 2주를 넘기지 않고, 필요하면 보중·건비를 합한다.",
+    caution:"허한(손발 냉·묽은 변·맥 무력)·임신에는 신중. 장기 고용량 시 간·신장 부담. 중증 세균 감염에는 항생제가 우선이며 한약은 보조로만.",
+    modify:"인후엔 길경·우방자·박하, 피부엔 연교·금은화, 코피엔 백모근, 불면엔 지모·죽엽.",
+    differ:"은교산 = 상초 표열(목·코). 용담사간탕 = 간화(짜증·두통). 도적산 = 심열(구설창)."
+  },
+  {
+    id:"jinmu", name:"진무탕", hanja:"眞武湯", cat:"digest", line:"溫陽利水",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["복령",6],["작약",4],["백출",3],["부자",3],["생강",3]],
+    path:"신(腎)의 양기가 허해 물을 데우지 못하는 상태. 손발이 차고 어지럽고 가슴이 두근거리며, 아랫배가 무겁고 소변이 잘 안 나온다. 이중탕이 비를 데운다면 진무탕은 신양까지 살린다.",
+    indic:["어지럼·심계·몸이 무거움","손발 냉증·아랫배 냉감","부종·소변 불리","묽은 변·복통"],
+    period:"1~2주 평가, 만성은 4주까지. 부자 독성 누적을 피하기 위해 반드시 법제품·규정 용량.",
+    caution:"부자는 아코니틴 독성 — 구순 마비·두근거림·부정맥이 나타나면 즉시 중단·응급. 임신 금기, 심장질환 약물(디기탈리스) 병용 금지. 열성·음허(입 마름·도한)에는 쓰지 않는다.",
+    modify:"기침·부종엔 오미자·세신, 설사엔 건강, 어지럼엔 천마·백출, 수기 심하면 택사·저령.",
+    differ:"오령산 = 물 정체 위주(열 없음). 이중탕 = 비한(복통·설사). 팔미지황원 = 신양허 만성 보익."
+  },
+  {
+    id:"seungma", name:"승마갈근탕", hanja:"升麻葛根湯", cat:"cold", line:"解表透疹",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["승마",3],["갈근",6],["작약",3],["감초",2]],
+    path:"표(表)에 열이 막혀 발진이 잘 나오지 못하는 상태. 열이 있고 얼굴·몸에 붉은 발진이 돋거나, 두통·인후통이 동반된다. 발진을 '밖으로 밀어내는' 원리 — 소아 홍역 초기의 전통 처방.",
+    indic:["발진 초기·발진이 잘 안 돎","발열·두통·인후통(표열)","홍역·수두 초기(전통)","목·어깨 결림 동반"],
+    period:"3~5일. 발진이 충분히 돋고 열이 내리면 중단. 고열이 3일 이상 지속되면 소아과 진료가 먼저.",
+    caution:"고열·경련·탈수 동반 소아는 병원 우선. 허약·음허에는 발산이 부담. 승마·갈근은 위장 장애 가능, 임신 중 신중.",
+    modify:"열 높으면 석고·지모, 인후통엔 길경·우방자, 기침엔 행인, 설사엔 백출.",
+    differ:"갈근탕 = 오한·근육통(표한). 은교산 = 상초 열(목·코). 승마갈근탕은 '발진'이 열쇠."
+  },
+  {
+    id:"oyak", name:"오약순기산", hanja:"烏藥順氣散", cat:"pain", line:"理氣祛風",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["오약",4],["진피",3],["마황",2],["지각",3],["길경",3],["강활",3],["백지",3],["천궁",3],["백강잠",2],["건강",2],["감초",2]],
+    path:"기(氣)가 순환하지 못하고 풍(風)이 겸해 몸이 저리고 마비되는 상태. 중풍 후유증이나 신경 압박으로 한쪽이 저릿하고, 말이 어눌하며 팔다리가 무겁다. '기를 돌려 마비를 푸는' 처방.",
+    indic:["팔다리 저림·마비감","중풍 후유증(회복기 보조)","안면신경마비 초기(전통)","목·어깨 결림·통증"],
+    period:"2~4주, 회복기엔 4주 단위 재평가. 급성 중풍(갑자기 마비·말 어눌)은 한약이 아니라 즉시 119.",
+    caution:"마황 함유 → 고혈압·협심증·부정맥·갑상선 항진·임신 금기, MAO 억제제 병용 금지. 급성 뇌졸중 의심 시 절대 금지(119). 출혈 경향 주의.",
+    modify:"통증엔 우슬·위령선, 담엔 반하·남성, 기허 동반 시 황기·인삼(보익 가미).",
+    differ:"구미강활탕 = 표한+두통(감기). 대진교탕? 소속명탕 = 중풍 초기 담열. 오약순기산 = 기울+마비."
+  },
+  {
+    id:"daeyeong", name:"대영전", hanja:"大營煎", cat:"tonic", line:"補血益精",
+    src:"《빈용 101 처방》 기초 20방 · 《경악전서》",
+    herbs:[["숙지황",8],["당귀",5],["구기자",4],["두충",4],["우슬",3],["육계",2],["감초",2]],
+    path:"진음(眞陰)과 정혈(精血)이 함께 고갈된 상태. 허리와 무릎이 시큰하고 힘이 없으며, 머리가 어지럽고 손발이 차다. 사물탕보다 '아래(신)'를 더 채우는 보혈·익정 처방.",
+    indic:["허리·무릎 시큰·무력","만성 피로·어지럼","산후·병후 정혈 회복","손발 냉증 동반 빈혈감"],
+    period:"4주 단위, 2~3개월까지. 소화 상태를 보며 조정하고 4주마다 재평가.",
+    caution:"소화력이 약하면 숙지황이 부담(복만·설사). 습열·감기 중 금기. 육계·감초 → 고혈압·부종 주의. 임신 중에는 전문가 판단.",
+    modify:"기허엔 인삼·백출, 냉증 심하면 부자·건강, 요통엔 속단·골쇄보, 불면엔 산조인.",
+    differ:"육미지황원 = 신음허(도한·입 마름). 십전대보탕 = 기혈양허 전반. 대영전 = 정혈+허리·무릎."
+  },
+  {
+    id:"yukmi", name:"육미지황원", hanja:"六味地黃元", cat:"tonic", line:"補陰",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 上統 補劑",
+    herbs:[["숙지황",8],["산약",4],["산수유",4],["복령",3],["목단피",3],["택사",3]],
+    path:"신(腎)의 음(陰)이 부족해 열이 겉도는 상태. 허리·무릎이 시큰하고 야간뇨·도한(식은땀)이 있으며 입이 마르고 귀가 울린다. '보음(補陰)'의 기본 — 양허면 팔미지황원으로 간다.",
+    indic:["허리·무릎 시큰·무력","야간뇨·도한·입 마름","이명·어지럼","갱년기 증상·소아 발육 부진(전통)"],
+    period:"4주 단위, 2~3개월. 4주마다 소화·증상 재평가. 감기·설사 중에는 쉰다.",
+    caution:"소화력 저하·습담·비만에는 자윤한 숙지황이 부담(복만·설사). 감기 중 금기. 당뇨·신장질환자는 혈당·신기능 확인 후.",
+    modify:"열감엔 지모·황백(지백지황환), 눈 침침엔 구기자·국화(기국지황환), 양허엔 부자·계지(팔미지황원), 기침엔 오미자(도화환?).",
+    differ:"팔미지황원 = 육미 + 부자·계지(손발 냉·야간뇨 심). 십전대보탕 = 기혈양허. 대보음환 = 음허+화(마른기침·도한)."
+  },
+  {
+    id:"bojung", name:"보중익기탕", hanja:"補中益氣湯", cat:"tonic", line:"補氣升陽",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 上統 補劑",
+    herbs:[["황기",8],["인삼",4],["백출",4],["감초",2],["당귀",3],["진피",3],["승마",2],["시호",2]],
+    path:"비기(脾氣)가 허해 중기(中氣)가 아래로 처진 상태. 식후 졸리고 무기력하며, 오래된 소화불량과 함께 탈항·자궁하수·치질 같은 '내려앉는' 증상이 온다. 사군자탕에 승양(升陽)을 더한 구조.",
+    indic:["식후 졸림·만성 피로","오래된 소화불량·식욕 저하","탈항·자궁하수·치질(중기하함)","과로 후 미열·자한"],
+    period:"2주에 한 번 평가, 4~8주까지. 4주에도 변화가 없으면 변증·기저질환 재검.",
+    caution:"실열·감염성 발열에는 금기(황기·인삼이 열을 돕는다). 조절되지 않는 고혈압·부종에는 황기·감초 주의. 소화가 안 되는데 계속 보하면 복만이 심해진다.",
+    modify:"냉증엔 건강·계지, 설사엔 백출 증량, 피로 심하면 인삼 증량, 기침엔 오미자·맥문동.",
+    differ:"사군자탕 = 기허 기본. 쌍화탕 = 병후 통증·허로. 귀비탕 = 심비양허(불면·건망)."
+  },
+  {
+    id:"gwibi", name:"귀비탕", hanja:"歸脾湯", cat:"tonic", line:"補心脾",
+    src:"《빈용 101 처방》 기초 20방 · 방약합편 上統 補劑",
+    herbs:[["인삼",3],["황기",3],["백출",3],["복령",3],["당귀",3],["용안육",3],["산조인",3],["원지",2],["목향",1.5],["감초",1.5]],
+    path:"심(心)과 비(脾)가 함께 허해 혈을 만들지 못하고 신(神)을 붙잡지 못하는 상태. 불면·건망·가슴 두근거림에 식욕 저하·피로가 겹친다. '혈을 만들고 마음을 편하게' 하는 처방.",
+    indic:["불면·잠들기 어려움","건망·집중력 저하","가슴 두근거림·불안","식욕 저하·안색 창백·생리 과다 후"],
+    period:"2~4주. 수면제를 끊는 중이거나 스트레스가 크면 4주 이상 보되 2주마다 상담.",
+    caution:"습열(설 황니·구취)·감기 중에는 부적합. 감초 장기 복용 주의. 불면이 3주 이상 지속되면 수면장애·우울·갑상선 감별 필요.",
+    modify:"불면 심하면 산조인 증량·야교등, 불안엔 시호·모려, 빈혈감엔 숙지황·백작약, 소화엔 진피.",
+    differ:"산조인탕 = 심담허로 잠만 안 옴(기허 적음). 천왕보심단 = 음허화동(입 마름·도한). 보중익기탕 = 비기허 위주."
+  },
+  {
+    id:"insam", name:"인삼패독산", hanja:"人蔘敗毒散", cat:"cold", line:"益氣解表",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["인삼",3],["강활",3],["독활",3],["시호",3],["전호",3],["천궁",3],["지각",3],["길경",3],["복령",3],["감초",2]],
+    path:"기(氣)가 허한 사람이 풍한(風寒)에 감염된 상태. 감기인데 몸이 무겁고 기운이 없으며, 코가 막히고 열이 오르내린다. '약한 몸을 보하면서 병사를 내보내는' 익기해표(益氣解表)의 틀.",
+    indic:["기허자·노약자의 감기","몸이 무겁고 오한·발열","코막힘·기침·근육통","회복기 재감염 반복"],
+    period:"2~4일. 감기 증상이 가라앉으면 인삼은 빼고 1~2일 더, 이후 보익으로 넘긴다.",
+    caution:"고열·인후 농양·폐렴 의심에는 부적합(병원 우선). 인삼 → 고혈압·불면·항응고제 주의. 마른 몸에 열이 많은 사람(음허화동)에는 맞지 않는다.",
+    modify:"오한 심하면 마황·계지, 기침엔 행인·전호 증량, 설사엔 백출·곽향.",
+    differ:"구미강활탕 = 표한+내열(갈증·설 황). 인삼패독산 = 기허+감기(무력감). 소청룡탕 = 맑은 콧물·수음."
+  },
+  {
+    id:"gumi", name:"구미강활탕", hanja:"九味羌活湯", cat:"cold", line:"解表淸裏",
+    src:"《빈용 101 처방》 기초 20방",
+    herbs:[["강활",4],["방풍",3],["창출",3],["세신",2],["천궁",3],["백지",3],["생지황",3],["황금",3],["감초",2]],
+    path:"겉은 풍한(風寒)에 막혔는데 속에는 열이 있는 상태. 오한·몸살과 함께 목이 마르고 입이 쓴다. 사계절 감기 중 '추위+열'이 겹친 형태를 한 번에 다루는 처방.",
+    indic:["오한·몸살+갈증·구고","두통·목덜미 통증","사계절 감기(한열 겸반)","관절 통증 동반 감기"],
+    period:"2~3일. 열이 내리고 몸살이 풀리면 중단. 3일 이상 고열이면 진료.",
+    caution:"허한·음허(땀 많음·입 마름 심)에는 부적합. 세신·강활은 위장 자극·발한 과다 주의. 임신 중 신중, 고혈압 환자 용량 주의.",
+    modify:"두통엔 천마·만형자, 인후통엔 길경, 기침엔 행인, 습엔 창출 증량.",
+    differ:"갈근탕 = 오한·근육(열 없음). 인삼패독산 = 기허자 감기. 소청룡탕 = 맑은 콧물·수음."
+  },
+  {
+    id:"galgeun", name:"갈근탕", hanja:"葛根湯", cat:"cold", line:"解表",
+    src:"빈용 처방 · 《상한론》",
+    herbs:[["갈근",8],["계지",3],["작약",3],["감초",2],["생강",4],["대조",2]],
+    path:"풍한이 표를 막아 경항부(목덜미·어깨)의 근육이 긴장한 상태. 오한이 있고 땀은 나지 않으며, 목덜미가 뻣뻣하고 몸살이 온다. 갈근이 근육의 진액을 올려 긴장을 푸는 구조.",
+    indic:["초기 감기 오한·발열(무한)","목덜미·어깨 근육 뻣뻣","두통·몸살","숙취·어깨 결림(전통 응용)"],
+    period:"2~3일. 증상이 풀리면 1~2일 더 쓰고 끊는다. 3일을 넘겨 열이 오르면 은교산·진료로 전환.",
+    caution:"고열·심한 갈증의 열성 감기(은교산 적응)에는 부적합. 땀을 많이 흘리는 사람·허약자 주의. 계지 → 출혈 경향·항응고제 주의. 임신 중 신중.",
+    modify:"인후통엔 길경·석고, 기침엔 행인·전호, 오한 심하면 마황 소량, 비염엔 신이·창이자.",
+    differ:"계지탕 = 땀이 있고 오한(영위불화). 은교산 = 목·코 열, 오한 없음. 소청룡탕 = 맑은 콧물·수음."
+  },
+  {
+    id:"eungyo", name:"은교산", hanja:"銀翹散", cat:"cold", line:"辛涼解表",
+    src:"빈용 처방 · 《온병조변》",
+    herbs:[["은화",6],["연교",6],["길경",4],["박하",4],["형개",4],["방풍",3],["우방자",3],["죽엽",2],["감초",2],["두시",4]],
+    path:"상초(인후·코)에 온열(溫熱)이 침입한 상태. 목이 아프고 코가 막혀 노란 콧물이 나며, 열이 있고 목이 마르고 땀이 난다. 오한은 거의 없다 — '열을 식히고 위로 퍼뜨리는' 처방.",
+    indic:["인후통·편도 붓기","코막힘·노란 콧물","발열·갈증·미열","초기 독감·상기도 감염"],
+    period:"2~3일. 3일 이상 고열·인후 농양 의심이면 진료. 증상 소실 후 중단.",
+    caution:"오한이 뚜렷한 표한증·허약자·산후 땀 많은 사람에는 부적합. 비위 허약(설사) 시 주의. 박하·형개는 발한 과다 가능.",
+    modify:"열 높으면 석고·황금, 기침엔 행인·패모, 인후통 심하면 마발·현삼, 코막힘엔 창이자.",
+    differ:"갈근탕 = 목덜미 근육·오한. 소청룡탕 = 맑은 콧물·오한. 쌍화탕 = 허로(열 없음)."
+  },
+  {
+    id:"socheongryong", name:"소청룡탕", hanja:"小青龍湯", cat:"cold", line:"解表化飮",
+    src:"빈용 처방 · 《상한론》",
+    herbs:[["마황",4],["계지",3],["작약",3],["세신",2],["오미자",2],["반하",3],["건강",2],["감초",2]],
+    path:"겉은 풍한에 막히고 속에는 수음(水飮)이 고인 상태. 맑은 콧물이 줄줄 나고 가래가 맑고 거품이 나며, 오한과 천명(쌕쌕거림)이 동반된다. 알레르기 비염·한성 기침의 대표 처방.",
+    indic:["맑은 콧물·재채기(알레르기 비염)","기침·가래 맑고 거품","오한·천명·숨참","몸이 무겁고 붓는 느낌"],
+    period:"2~5일(급성), 알레르기엔 2주 단위. 2주에도 그대로면 항히스타민·검사 병행 검토.",
+    caution:"마황 함유 → 고혈압·협심증·부정맥·갑상선 항진·임신 금기, MAO 억제제·감기약(슈도에페린) 중복 금지. 노란 가래·고열의 열성 기침에는 부적합. 땀 많은 허약자 주의.",
+    modify:"천식엔 행인·후박, 비염엔 신이·창이자, 열 겹치면 석고 소량(소청룡가석고탕), 기허엔 황기.",
+    differ:"마행감석탕 = 열+천식(노란 가래·갈증). 갈근탕 = 근육통. 은교산 = 목·코 열."
+  },
+  {
+    id:"mahaeng", name:"마행감석탕", hanja:"麻杏甘石湯", cat:"cold", line:"淸肺平喘",
+    src:"빈용 처방 · 《상한론》",
+    herbs:[["마황",4],["행인",4],["감초",2],["석고",8]],
+    path:"폐에 열이 쌓여 기가 위로 치솟는 상태. 기침이 심하고 쌕쌕거리며 가래가 노랗고 끈적하다. 갈증과 땀이 있고 숨이 차다 — 소청룡탕과 달리 '열'이 뚜렷하다.",
+    indic:["천식·기관지염(열성)","노란 가래·끈적한 기침","발열·갈증·숨참","소아 천식·모세기관지염 보조"],
+    period:"3~7일. 소아는 1/3~1/2 용량으로 짧게. 흡입기·항생제가 필요한 중증은 병원 우선.",
+    caution:"마황 → 심혈관·고혈압·불면 주의, 소아 용량 엄수. 한성 천식(맑은 가래·오한)에는 부적합. 땀 많은 기허자 주의.",
+    modify:"열 높으면 황금·지모, 가래 심하면 과루인·패모, 기침엔 전호·자완, 소아엔 황금·지골피.",
+    differ:"소청룡탕 = 한성(맑은 콧물·오한). 정천탕 = 담열(가래 많고 누런색). 사자탕 = 기허 천식."
+  },
+  {
+    id:"ssanghwa", name:"쌍화탕", hanja:"雙和湯", cat:"tonic", line:"補氣血",
+    src:"빈용 처방",
+    herbs:[["숙지황",6],["당귀",4],["천궁",3],["백작약",4],["계지",3],["황기",4],["감초",2],["생강",3],["대조",2]],
+    path:"병을 앓고 난 뒤 기혈이 함께 모자라 몸이 쑤시고 기운이 없는 상태(허로). 사물탕에 황기·계지를 더해 '기혈을 채우고 속을 데우는' 구조. 열은 없고 피로·오한이 핵심.",
+    indic:["감기 후 몸살·기운 없음","과로·병후 회복","산후 회복(전통)","손발 냉증·식욕 저하"],
+    period:"1~2주, 회복기엔 4주까지. 열이 없고 기운이 도는 것을 확인하며 조정.",
+    caution:"급성 열성 감기 초기(고열·오한·인후통)에는 쓰지 않는다 — 병을 붙잡을 수 있다. 소화력이 매우 약하면 숙지황이 부담. 감초·황기 → 고혈압·부종 주의.",
+    modify:"기운 없으면 인삼·백출, 통증엔 오가피·우슬, 냉증엔 건강, 기침엔 오미자.",
+    differ:"보중익기탕 = 식후 졸림·중기하함. 십전대보탕 = 기혈양허 중증. 갈근탕 = 급성 감기."
+  },
+  {
+    id:"banhasasim", name:"반하사심탕", hanja:"半夏瀉心湯", cat:"digest", line:"辛開苦降",
+    src:"빈용 처방 · 《상한론》",
+    herbs:[["반하",5],["황금",3],["건강",3],["인삼",3],["감초",2],["대조",3],["황련",2]],
+    path:"한(寒)과 열(熱)이 뒤엉켜 위가 조화를 잃은 상태(한열착잡). 명치가 답답하고(비만) 속이 쓰리며, 트림·메스꺼움·입 냄새가 있고 설태는 황하다. 찬 것과 더운 것이 함께 있는 것이 특징.",
+    indic:["명치 답답·속쓰림·신물","트림·메스꺼움·구취","스트레스성 위염·역류성 식도염","설 황·맥 삭"],
+    period:"1~2주. 2주에도 그대로면 위내시경 등 원인 검사. 최대 4주, 그 뒤엔 감량·휴약.",
+    caution:"순수 허한(손발 냉·묽은 변·맥 무력)에는 부적합. 황련·황금 → 임신 신중, 장기 고용량 시 간 부담. PPI·제산제와 동시 복용 시 1시간 이상 간격.",
+    modify:"역류엔 오적골·모려, 불면 동반 시 시호·용골, 변비엔 대황 소량, 냉증엔 건강 증량.",
+    differ:"평위산 = 습담(설태 백니·위 무거움). 육군자탕 = 기허+담. 좌금환 = 간화(짜증·두통)."
+  },
+  {
+    id:"yukgunja", name:"육군자탕", hanja:"六君子湯", cat:"digest", line:"補氣化痰",
+    src:"빈용 처방 · 《의학정전》",
+    herbs:[["인삼",4],["백출",4],["복령",4],["감초",2],["진피",3],["반하",3]],
+    path:"비기가 허한 데다 담(痰)이 겹친 상태. 밥맛이 없고 먹으면 더부룩하며, 메스꺼움과 묽은 변이 있고 맥은 무력하다. 사군자탕에 담을 다스리는 진피·반하를 더한 구조.",
+    indic:["식욕 부진·식후 팽만","묽은 변·잦은 설사","메스꺼움·가래","병후·노인의 소화 회복"],
+    period:"2~4주. 2주마다 식욕·변 상태 확인. 감초 장기 복용은 피한다.",
+    caution:"실증·열성(설 홍·태황·변비)에는 부적합. 감초 → 고혈압·부종·저칼륨. 인삼 → 항응고제·혈당제 상호작용.",
+    modify:"식욕 없으면 산사·신곡, 설사엔 건강·백두구, 빈혈 동반 시 당귀·숙지황(향사육군자탕), 복만엔 목향·사인.",
+    differ:"사군자탕 = 담 없음. 이진탕 = 담습 실증. 보중익기탕 = 중기하함(처짐·식후 졸림)."
+  },
+  {
+    id:"sipjeon", name:"십전대보탕", hanja:"十全大補湯", cat:"tonic", line:"補氣血",
+    src:"빈용 처방 · 방약합편 上統 補劑",
+    herbs:[["인삼",4],["백출",4],["복령",4],["감초",2],["당귀",4],["천궁",3],["백작약",4],["숙지황",6],["황기",4],["계지",3]],
+    path:"기와 혈이 모두 허한 상태(기혈양허). 팔물탕에 황기·계지를 더해 보하는 힘을 키운 처방. 얼굴이 창백하고 손발이 차며, 병후·수술 후 회복이 더디고 쉽게 지친다.",
+    indic:["병후·수술 후 회복","만성 피로·빈혈감","식욕 저하·손발 냉증","산후 회복(전통)"],
+    period:"4주 단위, 2~3개월. 4주마다 평가하고 감기·설사 중에는 쉰다.",
+    caution:"실열·감염성 발열에는 금기. 소화력이 약하면 먼저 비위를 조정한 뒤 쓴다. 황기·감초 → 고혈압·부종, 계지 → 출혈 경향·항응고제 주의.",
+    modify:"소화 나쁘면 진피·사인, 냉증엔 건강·부자, 불면엔 산조인·용안육, 기침엔 오미자·맥문동.",
+    differ:"팔물탕 = 사물+사군자(황기·계지 없음). 쌍화탕 = 사물+황기·계지(구성 단순). 보중익기탕 = 기허+중기하함."
+  },
+  {
+    id:"ojeok", name:"오적산", hanja:"五積散", cat:"digest", line:"解表溫中",
+    src:"빈용 처방 · 《화제국방》",
+    herbs:[["창출",8],["마황",2],["진피",3],["후박",3],["건강",2],["계지",2],["지각",3],["백작약",3],["백지",3],["반하",3],["복령",3],["당귀",3],["천궁",2],["감초",2]],
+    path:"겉의 풍한과 속의 식적·담음이 겹친 상태. 감기 기운에 체한 듯 배가 아프고 설사하며, 몸이 무겁고 어깨가 결린다. '표를 풀고 속을 데우는' 복합 처방.",
+    indic:["감기+소화불량(복통·설사)","몸살·어깨 결림+식체","생리통·냉증(전통)","여름철 냉방병성 복통"],
+    period:"2~5일. 급성 증상이 풀리면 중단. 만성 복통·설사에는 1주 이상 쓰지 않는다.",
+    caution:"마황 함유 → 고혈압·심혈관·갑상선·임신 금기. 열성·허약자 주의. 설사가 심해 탈수 기운이 있으면 병원 우선.",
+    modify:"설사엔 택사·저령, 두통엔 천마, 복통엔 작약 증량, 구역엔 곽향.",
+    differ:"곽향정기산 = 여름 습+식중독(구토·설사). 평위산 = 담음·식체(표증 없음). 갈근탕 = 표한+근육."
+  },
+  {
+    id:"danggwi", name:"당귀수산", hanja:"當歸鬚散", cat:"pain", line:"活血祛瘀",
+    src:"빈용 처방 · 《의학입문》",
+    herbs:[["당귀",4],["천궁",3],["백작약",3],["숙지황",3],["도인",3],["홍화",2],["지각",3],["향부자",3],["오약",2],["목단피",2],["현호색",2],["감초",2],["진피",3]],
+    path:"어혈(瘀血)이 막혀 새 피가 돌지 못하는 상태. 다친 부위가 붓고 멍들며 찌르듯 아프고, 생리혈에 덩어리가 섞인다. '피를 살리고 막힌 것을 푸는' 활혈 처방.",
+    indic:["타박상·좌상 후 멍·부종·통증","생리통(어혈)·월경 불순","산후 오로 정체(전통)","만성 통증(찌르는 양상)"],
+    period:"타박은 3~7일, 생리는 2~3주기. 외상 직후엔 냉찜질이 먼저, 골절 의심이면 영상검사.",
+    caution:"임신 중 절대 금기(활혈·축어). 출혈 경향·항응고제(와파린·아스피린) 병용 금지, 수술 전 중단. 빈혈이 심한 허약자에게 장기 사용 주의.",
+    modify:"통증엔 몰약·유향, 부종엔 택란·복령, 냉증엔 계지·오수유, 허리 통증엔 두충·속단.",
+    differ:"계지복령환 = 어혈+복부 종괴·생리 불순. 소복축어탕 = 하복부 어혈(급성). 궁귀교애탕 = 빈혈+냉증."
+  }
+];
+
+/* 《30처방으로 보는 한방병리》 5축 보강 처방 + 100처방 대조 */
+const FORMULAS_EXTRA = [
+  {
+    id:"gyeji", name:"계지탕", hanja:"桂枝湯", cat:"cold", line:"調和營衛",
+    src:"《30처방으로 보는 한방병리》 체열 축 · 《상한론》", axis:"체열",
+    herbs:[["계지",4],["작약",4],["감초",2],["생강",3],["대조",3]],
+    path:"풍한이 표를 상해 영위(營衛)의 조화가 깨진 상태. 오한과 발열이 있고 땀이 저절로 나며(자한), 바람을 싫어한다. 갈근탕과 달리 '땀이 이미 나는' 것이 열쇠 — 땀을 더 내는 것이 아니라 조화를 되찾는 처방.",
+    indic:["오한·발열+자한","바람 싫어함·목덜미 결림(경도)","감기 초기 허약자","식은땀·냉감(전통 응용)"],
+    period:"2~3일. 땀이 나고 오한이 가라앉으면 중단. 땀을 억지로 더 내지 않는다.",
+    caution:"땀이 많은 허약자·고열·갈증 심한 열성에는 부적합. 계지 → 출혈 경향·항응고제 주의. 임신 중 신중.",
+    modify:"목덜미 결림엔 갈근(계지가갈근탕), 기침엔 행인·후박(계지가후박행자탕), 냉증엔 부자(계지가부자탕).",
+    differ:"갈근탕 = 땀 없이 근육 뻣뻣. 소청룡탕 = 맑은 콧물·수음. 계지탕은 '자한+오한'이 표지."
+  },
+  {
+    id:"bujaijung", name:"부자이중탕", hanja:"附子理中湯", cat:"digest", line:"溫陽",
+    src:"《30처방으로 보는 한방병리》 체열 축 · 이중탕 가미", axis:"체열",
+    herbs:[["인삼",4],["건강",3],["백출",4],["감초",2],["부자",3]],
+    path:"비위의 양기가 허한 데서 더 나아가 신양(腎陽)까지 식은 상태. 배가 차고 아프며 손발이 얼음장 같고, 먹은 것을 그대로 설사한다. 이중탕에 부자를 더해 '열의 뿌리'를 살리는 구조.",
+    indic:["심한 복냉·복통","손발 냉증·몸이 차고 처짐","새벽 설사·소화 안 됨","구역·식욕 부진(한성)"],
+    period:"3~7일 관찰, 만성은 2주 단위. 부자 독성 누적을 피해 법제품·규정 용량만, 장기 연속은 피한다.",
+    caution:"부자는 아코니틴 독성 — 입·혀 저림, 두근거림, 부정맥 시 즉시 중단·응급. 임신 금기, 디기탈리스 등 심장약 병용 금지. 열성·음허에는 금기.",
+    modify:"설사엔 백복령·저령, 구역엔 반하·생강, 복통엔 작약, 냉증 심하면 육계.",
+    differ:"이중탕 = 비한(복통·설사)까지. 진무탕 = 신양허+수기(어지럼·심계·부종). 사역탕 = 사지궐냉 응급."
+  },
+  {
+    id:"baekho", name:"백호탕", hanja:"白虎湯", cat:"cold", line:"淸氣分熱",
+    src:"《30처방으로 보는 한방병리》 체열 축 · 《상한론》", axis:"체열",
+    herbs:[["석고",10],["지모",4],["감초",2],["갱미",6]],
+    path:"열이 기분(氣分)에 깊이 들어가 진액을 태우는 상태. 고열·대갈(찬물을 크게 마심)·대한(땀 범벅)·맥 홍대가 사대 증상. 표에 아직 사기가 남아 있으면 쓰지 않는다.",
+    indic:["고열·심한 갈증","땀 많음·얼굴 붉음","열로 인한 불안·번조","구내 건조·설 홍태조"],
+    period:"1~3일 단기. 열이 내리고 갈증이 줄면 즉시 중단. 고열 3일 이상은 원인 검사가 먼저.",
+    caution:"표증(오한)·허열·비위 허한(설사)에는 금기 — 열을 억누르다 사기가 갇힌다. 석고 장기 복용은 위 부담·전해질 주의. 임신 중 신중.",
+    modify:"기허 동반 시 인삼(백호가인삼탕), 진액 손상 시 맥문동·생지황, 열독엔 황련·황금.",
+    differ:"황련해독탕 = 화독(구내염·출혈). 대청룡탕 = 표한+리열. 백호탕은 '대갈·대한·맥 홍대'가 표지."
+  },
+  {
+    id:"daehwajung", name:"대화중음", hanja:"大和中飮", cat:"digest", line:"溫中理氣",
+    src:"《30처방으로 보는 한방병리》 에너지 축 · 《경악전서》", axis:"에너지",
+    herbs:[["백출",4],["진피",3],["후박",3],["건강",3],["택사",3],["복령",3],["지실",2],["사인",2],["목향",1.5],["감초",2]],
+    path:"중초의 양기가 허하고 기가 막혀 음식이 머무는 상태. 배가 차고 더부룩하며, 먹으면 막히고 트림이 나며 묽은 변이 잦다. '데우고(溫) 풀어주는(和)' 두 축을 함께 쓰는 처방.",
+    indic:["찬 음식 뒤 복만·복통","식후 더부룩+묽은 변","구역·트림·식욕 저하","냉방·과음 후 소화불량"],
+    period:"1~2주. 증상이 풀리면 3~5일 더 쓰고 끊는다. 2주 이상 지속되면 위내시경 등 원인 확인.",
+    caution:"열성·습열(설 황·구취)·변비에는 부적합. 건강·후박의 자극으로 위염이 심하면 식후 복용. 임신 중 복통은 진단 우선.",
+    modify:"설사엔 백두구·곽향, 복통엔 작약, 식적엔 산사·신곡, 기허 심하면 인삼·황기.",
+    differ:"평위산 = 습담 위주(설태 백니). 이중탕 = 순수 한증(복냉). 대화중음은 '허+체(滯)'가 겹친 형태."
+  },
+  {
+    id:"cheonga", name:"청아환", hanja:"靑娥丸", cat:"tonic", line:"補腎强腰",
+    src:"《30처방으로 보는 한방병리》 체액 축 · 《화제국방》", axis:"체액",
+    herbs:[["두충",8],["파고지",4],["호두육",6],["대산",2]],
+    path:"신(腎)이 허해 허리와 다리의 뼈·힘줄을 지탱하지 못하는 상태. 허리가 시큰하고 무거우며, 오래 서거나 앉아 있으면 아프고 무릎에 힘이 없다. 체액(정)이 뼈를 채우지 못하는 축의 처방.",
+    indic:["만성 허리 시큰·무력","무릎 힘 빠짐","오래 앉아 있으면 심한 요통","한랭으로 심해지는 요통"],
+    period:"4주 단위, 2~3개월. 4주마다 통증·기능 평가. 급성 추간판 탈출 의심(다리 저림·근력 저하)은 영상검사 먼저.",
+    caution:"습열·급성 염증(붓고 열감)에는 부적합. 파고지·호두는 소화 부담, 설사 시 주의. 임신 중 요통은 진단 우선.",
+    modify:"냉증엔 육계·부자, 어혈 동반 시 당귀·천궁, 신음허엔 숙지황·구기자.",
+    differ:"대영전 = 정혈 전반 보익. 육미지황원 = 신음허(도한·입 마름). 청아환은 '허리 국소' 중심."
+  },
+  {
+    id:"sogeonjung", name:"소건중탕", hanja:"小建中湯", cat:"digest", line:"建中緩急",
+    src:"《30처방으로 보는 한방병리》 형체 축 · 《상한론》", axis:"형체",
+    herbs:[["계지",4],["백작약",8],["감초",3],["생강",3],["대조",3],["교이",20]],
+    path:"중초가 허하고 차서 근육·힘줄이 당기는 상태. 배가 당기며 아프고(복직근 긴장), 피로하고 손발이 차며, 아이가 자주 배 아프다고 한다. 교이(엿)로 '중초를 세우는' 처방.",
+    indic:["배가 당기고 아픔(허성)","피로·손발 냉증","소아 복통·식욕 부진","야간 다리 경련(전통)"],
+    period:"1~2주, 만성은 4주까지. 당질(교이) 부담이 있어 당뇨 환자는 주의·감량.",
+    caution:"열성 복통·급성 충수염 의심에는 금기. 당뇨·비만·과당 섭취 제한 시 교이 감량. 감초 함유 → 고혈압·부종 주의.",
+    modify:"냉증엔 건강·오수유, 설사엔 백출·복령, 경련엔 모려, 빈혈 동반 시 당귀.",
+    differ:"작약감초탕 = 근경련 국소(교이 없음). 황기건중탕 = 허로+복통. 대건중탕 = 심한 냉증·구토."
+  },
+  {
+    id:"mahuang", name:"마황탕", hanja:"麻黃湯", cat:"cold", line:"發汗解表",
+    src:"《30처방으로 보는 한방병리》 형체 축 · 《상한론》", axis:"형체",
+    herbs:[["마황",6],["계지",4],["행인",4],["감초",2]],
+    path:"풍한이 피모를 단단히 막아 땀이 나지 못하는 표실증. 오한이 심하고 열이 있으며, 땀이 없고 몸살·두통이 강하다. 발한(發汗)의 기본 처방 — 땀을 내 병을 내보낸다.",
+    indic:["오한 심함·무한(땀 없음)","몸살·관절통·두통","기침·천명(한성)","초기 감기(체력 있는 사람)"],
+    period:"1~2일 단 1~2회. 땀이 나면 즉시 중단 — 과발한은 정기를 상하게 한다.",
+    caution:"마황 → 고혈압·협심증·부정맥·갑상선 항진·불면·임신 금기, MAO 억제제·감기약 중복 금지. 허약자·노인·산후에는 쓰지 않는다.",
+    modify:"기침엔 행인 증량, 목 통증엔 길경, 습엔 백출(마황가출탕), 열 겹치면 석고(대청룡탕).",
+    differ:"계지탕 = 땀이 나는 표허. 갈근탕 = 경항부 근육. 마황탕은 '무한+강한 오한'이 표지이자 금기 기준."
+  },
+  {
+    id:"seogak", name:"서각지황탕", hanja:"犀角地黃湯", cat:"cold", line:"淸熱凉血",
+    src:"《30처방으로 보는 한방병리》 순환 축 · 《천금방》", axis:"순환",
+    herbs:[["서각",2],["생지황",8],["작약",4],["목단피",3]],
+    path:"열이 혈분(血分)에 들어가 피가 끓고 순환이 어그러진 상태. 고열에 피부 발진·반점, 코피·잇몸 출혈, 소변에 피가 섞이는 양상. '피의 열을 식히는' 처방.",
+    indic:["고열+피부 반점·발진","코피·잇몸 출혈(열성)","혈뇨·혈변(열성, 감별 필수)","열로 인한 불안·섬망(중증)"],
+    period:"1~3일 단기, 응급 성격. 출혈이 멎고 열이 내리면 중단. 원인 검사 없이 반복 복용 금지.",
+    caution:"서각은 국제 거래·대체(수각) 문제로 실제 사용에 제한 — 수각·현삼 등 대체. 허한 출혈·임신 금기, 항응고제 병용 금지. 중증 출혈·패혈증 의심은 즉시 응급.",
+    modify:"열독엔 황련·황금, 출혈엔 백모근·측백엽, 발진엔 은화·연교.",
+    differ:"황련해독탕 = 기분의 화독. 청영탕 = 열이 영분. 서각지황탕은 '혈분+출혈'이 열쇠."
+  },
+  {
+    id:"sopung", name:"소풍산", hanja:"消風散", cat:"cold", line:"祛風淸熱",
+    src:"《30처방으로 보는 한방병리》 순환 축 · 《외과정종》 (교재 표기: 소풍탕)", axis:"순환",
+    herbs:[["형개",3],["방풍",3],["우방자",3],["시호",3],["당귀",3],["생지황",3],["석고",5],["지모",3],["목통",2],["고삼",2],["창출",3],["감초",2]],
+    path:"풍(風)과 습열이 피부에 몰려 가려움과 발진이 도는 상태. 두드러기·습진이 번지고 긁으면 진물이 나며, 열감이 동반된다. '풍을 몰아내고 열을 식히는' 피부 순환 처방.",
+    indic:["두드러기·가려움(열감)","습진·진물·발진","피부 건조+홍반","알레르기성 피부 증상"],
+    period:"1~2주. 2주에도 그대로면 알레르기 검사·피부과 진료. 장기 복용 시 간·위 부담.",
+    caution:"허한·임신 중 신중(목통·고삼). 고삼은 위장 장애·간손상 보고. 급성 전신 알레르기(입술·목 부종, 호흡곤란)는 즉시 응급.",
+    modify:"열독엔 연교·금은화, 습엔 택사·의이인, 가려움 심하면 백선피·지부자.",
+    differ:"황련해독탕 = 전신 실열. 소청룡탕 = 코·기관지 알레르기. 소풍산은 '피부+풍열'이 표지."
+  }
+];
+
+/* ——— 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」 별표2: 100처방 ———
+   출처: 국가법령정보센터 [별표 2] (제4조 제2항 관련), 고시 제2025-241호(시행 2026.1.1) 기준 목록
+   ※ 앱의 tag 계산은 아래 배열과 처방의 m100(별표2 수재명) 필드로만 한다. */
+/* 처방 id → 별표2 수재명 (null이면 100처방 외) */
+const MAP100 = {
+  sagunja:"사군자탕", ijung:"이중환", samul:"사물탕", ijin:"이진탕", oryeong:null, pyeongwi:"평위산",
+  hyangso:null, sosoho:"소시호탕", soseunggi:null, jakyak:null, hwangryeon:"황련해독탕", jinmu:"진무탕",
+  seungma:"승마갈근탕", oyak:"오약순기산", daeyeong:null, yukmi:"육미지황환", bojung:"보중익기탕",
+  gwibi:"귀비탕", insam:"인삼패독산", gumi:"구미강활탕", galgeun:"갈근탕", eungyo:null,
+  socheongryong:"소청룡탕", mahaeng:null, ssanghwa:"쌍화탕", banhasasim:"반하사심탕", yukgunja:"육군자탕",
+  sipjeon:"십전대보탕", ojeok:"오적산", danggwi:"당귀수산",
+  gyeji:null, bujaijung:null, baekho:null, daehwajung:null, cheonga:null, sogeonjung:"소건중탕",
+  mahuang:null, seogak:null, sopung:"소풍산"
+};
+
+const LIST100 = [
+  "가미온담탕","가미패독산","갈근탕","강활유풍탕","계지가용골모려탕","계지작약지모탕","곽향정기산","구미강활탕",
+  "궁귀교애탕","귀비탕","귀출파징탕","금수육군전","녹용대보탕","당귀사역가오수유생강탕","당귀수산","당귀육황탕",
+  "당귀작약산","대강활탕","대건중탕","대금음자","대방풍탕","대청룡탕","대황목단피탕","독활기생탕","마행의감탕",
+  "마황부자세신탕","반하백출천마탕","반하사심탕","반하후박탕","방기황기탕","방풍통성산","배농산급탕","백출산",
+  "보생탕","보중익기탕","복령음","분심기음","사군자탕","사물탕","삼령백출산","삼소음","삼출건비탕","삼황사심탕",
+  "생혈윤부탕","세간명목탕","소건중탕","소시호탕","소요산","소자강기탕","소적정원산","소청룡탕","소풍산",
+  "소풍활혈탕","속명탕","승마갈근탕","시함탕","시호계지건강탕","시호억간탕","시호청간탕","십전대보탕","쌍화탕",
+  "안중산","양격산","연령고본단","영감강미신하인탕","영계출감탕","오약순기산","오적산","온경탕","온백원",
+  "용담사간탕","월비탕","위령탕","육군자탕","육미지황환","육울탕","이기거풍산","이중환","이진탕","인삼양영탕",
+  "인삼양위탕","인삼패독산","인진오령산","자감초탕","자음강화탕","자음건비탕","저령탕","조경종옥탕","지황음자",
+  "진무탕","청간해울탕","청금강화탕","청상방풍탕","청서익기탕","청심연자음","평위산","형개연교탕","형방패독산",
+  "황련아교탕","황련해독탕"
+];
+
+/* 별표2 수재명이 실제 목록에 있는지 런타임에 검증 (불일치 시 콘솔 경고용) */
+const LIST100_SET = new Set(LIST100);
+
+/* 핵심 본초 20선 */
+const HERBS = [
+  {
+    id:"h_mahuang", name:"마황", hanja:"麻黃", nature:"溫", flavor:"辛·微苦", meridian:"肺·膀胱",
+    effect:"발한해표(發汗解表)·선폐평천(宣肺平喘)·이수소종(利水消腫). 표를 열어 땀을 내고 폐기를 펴 기침·천식을 다스린다.",
+    formula:["mahuang","socheongryong","mahaeng","oyak","ojeok"],
+    dose:"2~6g (규정 용량 엄수)",
+    caution:"에페드린 성분 — 고혈압·협심증·부정맥·갑상선 항진·불면·임신 금기. MAO 억제제 병용 금지, 종합감기약(슈도에페드린)과 중복 금지. 땀을 많이 흘린 사람·노약자 주의."
+  },
+  {
+    id:"h_gyeji", name:"계지", hanja:"桂枝", nature:"溫", flavor:"辛·甘", meridian:"肺·心·膀胱",
+    effect:"발한해기·온통경맥(溫通經脈)·조화영위(調和營衛). 몸을 데워 혈관을 열고 땀과 열의 균형을 맞춘다.",
+    formula:["gyeji","galgeun","socheongryong","ssanghwa","sipjeon","sogeonjung"],
+    dose:"3~6g",
+    caution:"출혈 경향·항응고제(와파린·아스피린) 병용 시 주의. 열이 많은 사람·임신 중 신중. 땀이 지나치게 많은 사람에게는 감량."
+  },
+  {
+    id:"h_galgeun", name:"갈근", hanja:"葛根", nature:"平(凉)", flavor:"辛·甘", meridian:"脾·胃·肺",
+    effect:"해기(解肌)·승양지사(升陽止瀉)·생진(生津)·투진(透疹). 목덜미·어깨 근육의 긴장을 풀고 진액을 올린다.",
+    formula:["galgeun","seungma"],
+    dose:"6~10g",
+    caution:"대체로 안전하나 위장이 약하면 묽은 변·복만. 열성 고열에는 단독으로 쓰지 않는다. 임신 중 대량 사용 신중."
+  },
+  {
+    id:"h_gamcho", name:"감초", hanja:"甘草", nature:"平", flavor:"甘", meridian:"心·肺·脾·胃",
+    effect:"보기(補氣)·청열해독·완급지통(緩急止痛)·조화제약(調和諸藥). 처방 전체의 성질을 부드럽게 묶는다.",
+    formula:["sagunja","ijung","jakyak","sosoho","galgeun","sogeonjung"],
+    dose:"1.5~4g",
+    caution:"장기 고용량 → 가성 알도스테론증(고혈압·부종·저칼륨). 디기탈리스·이뇨제 병용 시 부정맥 위험. 고혈압·신장질환·부종 환자 주의. 전통 18반(감수·대극·원화·해조) 배합 금지."
+  },
+  {
+    id:"h_insam", name:"인삼", hanja:"人蔘", nature:"微溫", flavor:"甘·微苦", meridian:"脾·肺·心",
+    effect:"대보원기(大補元氣)·보비익폐·생진안신. 기력이 크게 떨어졌을 때 근본을 세운다.",
+    formula:["sagunja","ijung","sosoho","bojung","gwibi","insam","sipjeon","yukgunja"],
+    dose:"3~6g",
+    caution:"실열·감염성 발열·고혈압 조절 불량 시 주의. 항응고제·혈당강하제와 상호작용. 불면·두근거림 유발 가능. 18반(여로) 배합 금지."
+  },
+  {
+    id:"h_baekchul", name:"백출", hanja:"白朮", nature:"溫", flavor:"苦·甘", meridian:"脾·胃",
+    effect:"보기건비(補氣健脾)·조습이수(燥濕利水)·안태(安胎). 비의 운화를 세우고 습을 말린다.",
+    formula:["sagunja","ijung","bojung","yukgunja","sipjeon","jinmu","pyeongwi"],
+    dose:"3~6g",
+    caution:"입이 마르고 변비가 있는 음허·습열에는 부적합. 임신 중에는 전문가 판단(전통적으로 안태 목적 사용)."
+  },
+  {
+    id:"h_bokryeong", name:"복령", hanja:"茯笭", nature:"平", flavor:"甘·淡", meridian:"心·肺·脾·腎",
+    effect:"이수삼습(利水滲濕)·건비(健脾)·영심안신(寧心安神). 물을 빼고 마음을 가라앉힌다.",
+    formula:["sagunja","ijin","oryeong","yukgunja","yukmi","cheonga","jinmu"],
+    dose:"3~8g",
+    caution:"대체로 안전. 신장기능 저하·전해질 이상 환자는 칼륨·수분 관리 필요. 소변을 지나치게 많이 보는 사람은 감량."
+  },
+  {
+    id:"h_banha", name:"반하", hanja:"半夏", nature:"溫", flavor:"辛", meridian:"脾·胃·肺",
+    effect:"조습화담(燥濕化痰)·강역지구(降逆止嘔)·산결소비(散結消痞). 담을 없애고 올라오는 기를 내린다.",
+    formula:["ijin","banhasasim","sosoho","socheongryong","yukgunja"],
+    dose:"3~6g (반드시 법제품)",
+    caution:"생것은 점막 자극·독성 — 법제(薑制)한 것만 사용. 임신 중 신중. 마른목·음허(입 마름)에는 부적합. 18반(오두) 배합 금지."
+  },
+  {
+    id:"h_hwanggeum", name:"황금", hanja:"黃芩", nature:"寒", flavor:"苦", meridian:"肺·心·小腸·膽",
+    effect:"청열조습(淸熱燥濕)·사화해독·청열안태. 상초(폐·심)의 열과 습열을 내린다.",
+    formula:["sosoho","banhasasim","hwangryeon","gumi"],
+    dose:"2~4g",
+    caution:"비위가 허한 사람(묽은 변·복냉)에는 부적합. 드물게 간손상 보고 — 황달·진한 소변 시 중단. 임신 중 대량·장기 사용 신중. 항응고제와 상호작용 가능."
+  },
+  {
+    id:"h_siho", name:"시호", hanja:"柴胡", nature:"微寒", flavor:"苦·辛", meridian:"肝·膽",
+    effect:"해표화리(解表和裏)·소간해울(疏肝解鬱)·승양거하(升陽擧陷). 표와 리 사이의 병을 풀고 기를 소통시킨다.",
+    formula:["sosoho","gumi","insam","bojung","sopung"],
+    dose:"3~7g",
+    caution:"기허가 심한 사람에게는 신중. 드물게 간손상·약진 보고. 임신 중 신중. 자가면역질환·면역억제제 복용자는 상의."
+  },
+  {
+    id:"h_daehwang", name:"대황", hanja:"大黃", nature:"寒", flavor:"苦", meridian:"脾·胃·肝·大腸",
+    effect:"사열통장(瀉熱通腸)·축어(逐瘀)·청열해독·이수. 장에 쌓인 열과 변을 내보낸다.",
+    formula:["soseunggi"],
+    dose:"1.5~4g (단기)",
+    caution:"임신·수유·만성 변비·신장기능 저하·장폐색 금기. 장기 복용 시 대장 무력증·전해질 이상. 복통이 심하고 배가 딱딱하면 병원 우선."
+  },
+  {
+    id:"h_sukjihwang", name:"숙지황", hanja:"熟地黃", nature:"微溫", flavor:"甘", meridian:"肝·腎",
+    effect:"보혈자음(補血滋陰)·익정전수(益精塡髓). 혈과 정을 채워 뼈·자궁·피부를 기른다.",
+    formula:["samul","danggwi","sipjeon","yukmi","daeyeong","ssanghwa"],
+    dose:"6~10g",
+    caution:"소화력이 약하면 복만·설사. 습담·비만·감기 중에는 부적합. 당뇨 환자는 혈당 확인."
+  },
+  {
+    id:"h_danggwi", name:"당귀", hanja:"當歸", nature:"溫", flavor:"甘·辛", meridian:"肝·心·脾",
+    effect:"보혈조경(補血調經)·활혈지통·윤장(潤腸). 혈을 채우고 자궁·순환을 조절한다.",
+    formula:["samul","gwibi","danggwi","sipjeon","daeyeong","bojung"],
+    dose:"3~6g",
+    caution:"항응고제·출혈 경향·수술 전 주의. 설사·복만 시 감량. 임신 중 고용량 신중."
+  },
+  {
+    id:"h_cheongung", name:"천궁", hanja:"川芎", nature:"溫", flavor:"辛", meridian:"肝·膽·心",
+    effect:"활혈행기(活血行氣)·거풍지통(祛風止痛)·개울(開鬱). 머리·심혈의 막힌 기혈을 뚫는다.",
+    formula:["samul","danggwi","sipjeon","daeyeong","oyak"],
+    dose:"2~4g",
+    caution:"항응고제 병용·출혈 경향 주의. 임신 중 고용량 금지. 음허화동(입 마름·상열)에는 부적합."
+  },
+  {
+    id:"h_jakyak", name:"작약", hanja:"芍藥", nature:"微寒", flavor:"苦·酸", meridian:"肝·脾",
+    effect:"평간지통(平肝止痛)·양혈수음(養血收陰)·완급(緩急). 근육의 긴장과 복통을 풀고 음혈을 지킨다.",
+    formula:["jakyak","gyeji","sogeonjung","sipjeon","samul","jinmu"],
+    dose:"4~8g",
+    caution:"설사·복만 시 감량. 저칼륨·신장질환 주의(감초와 배합 시 특히). 18반(여로) 배합 금지. 임신 중 고용량 신중."
+  },
+  {
+    id:"h_buja", name:"부자", hanja:"附子", nature:"大熱", flavor:"辛·甘", meridian:"心·腎·脾",
+    effect:"회양구역(回陽救逆)·보화조양(補火助陽)·산한지통. 꺼져가는 양기를 되살린다.",
+    formula:["jinmu","bujaijung"],
+    dose:"1.5~3g (법제품만, 규정 용량)",
+    caution:"아코니틴 독성 — 입·혀 저림, 두근거림, 부정맥 시 즉시 중단·응급. 임신 금기, 심장약(디기탈리스)·항부정맥제 병용 금지. 열성·음허 금기. 반드시 법제·장시간 달임."
+  },
+  {
+    id:"h_seokgo", name:"석고", hanja:"石膏", nature:"大寒", flavor:"辛·甘", meridian:"肺·胃",
+    effect:"청열사화(淸熱瀉火)·제번지갈(除煩止渴). 기분의 큰 열과 갈증을 식힌다.",
+    formula:["baekho","mahaeng","gumi","sopung"],
+    dose:"8~15g",
+    caution:"비위 허한(묽은 변·복냉)에는 부적합. 장기 복용 시 위장 장애·전해질 주의. 열이 표에 남아 오한이 있으면 쓰지 않는다."
+  },
+  {
+    id:"h_hwanggi", name:"황기", hanja:"黃芪", nature:"微溫", flavor:"甘", meridian:"脾·肺",
+    effect:"보기승양(補氣升陽)·익위고표(益衛固表)·이수소종·탁창생기. 기를 올리고 땀·부종을 다스린다.",
+    formula:["bojung","gwibi","sipjeon","ssanghwa"],
+    dose:"4~10g",
+    caution:"실열·감염성 발열 금기. 고혈압·부종·신장질환 주의. 면역억제제 복용 시 상의. 자가면역질환 악화 가능성 보고."
+  },
+  {
+    id:"h_jinpi", name:"진피", hanja:"陳皮", nature:"溫", flavor:"辛·苦", meridian:"脾·肺",
+    effect:"이기건비(理氣健脾)·조습화담(燥濕化痰). 체한 기를 돌리고 담을 삭힌다.",
+    formula:["ijin","yukgunja","pyeongwi","hyangso","oyak","daehwajung"],
+    dose:"3~5g",
+    caution:"음허(입 마름·설 홍)·실열에는 부적합. 위산 과다·역류 시 자극 가능."
+  },
+  {
+    id:"h_sansa", name:"산사", hanja:"山楂", nature:"微溫", flavor:"酸·甘", meridian:"脾·胃·肝",
+    effect:"소식화적(消食化積)·행기산어(行氣散瘀). 고기·기름진 음식의 적체를 푼다.",
+    formula:[],
+    dose:"3~6g",
+    caution:"위산 과다·공복·위궤양에는 자극. 임신 중 대량 사용 신중(자궁 자극 보고). 장기 복용 시 위산 증가."
+  }
+];
+
+/* 커리큘럼 · 레슨 */
+const STAGES = [
+  { no:1, name:"한방병리 기초 & 30처방 입문", book:"《30처방으로 보는 한방병리》", sub:"5축 병리 · 30처방", axes:["에너지","체열","체액","순환","형체"] },
+  { no:2, name:"빈용 101 처방 — 기초 20방 & 질환별 처방", book:"《빈용 101 처방》", sub:"기초 20방 · 질환별 처방" },
+  { no:3, name:"새로 보는 방약합편 — 상·중·하통 & 활투침선", book:"《새로 보는 방약합편》", sub:"상통·중통·하통 · 활투" },
+  { no:4, name:"실전 임상 — 투약기간·금기·가감·증례 훈련", book:"약국 실전", sub:"투약기간 · 금기 · 증례" }
+];
+
+const LESSONS = [
+  {
+    id:"L1", no:1, stage:1, title:"팔강변증① — 한증(寒)과 열증(熱) 가르기",
+    sub:"처방의 '온도'를 정하는 첫 갈림길", min:7,
+    lead:"팔강변증은 증상을 여덟 개의 축으로 나눠 병이 어디에(표리), 어떤 성질로(한열), 어느 쪽이 강한지(허실)를 정하는 틀이다. 그중 한열은 처방의 온도 — 寒藥을 쓸지 溫藥을 쓸지 — 를 결정한다.",
+    points:[
+      "팔강은 표리·한열·허실·음양. 음양은 나머지 여섯의 총합으로, 한·허·리(속)는 음, 열·실·표(겉)는 양에 묶인다.",
+      "한증: 오한이 심해 따뜻하면 편하다. 갈증이 없고 따뜻한 물을 찾으며, 소변이 맑고 잦고 변이 묽다. 설은 담백·백활, 맥은 침(沈)하고 지(遲)하다.",
+      "열증: 오열·얼굴 붉음. 갈증이 심해 찬물을 찾고, 소변은 황단하고 적으며 변비가 온다. 설은 홍하고 태가 황조하며 맥은 삭(數)하다.",
+      "세 질문이면 대개 갈린다 — <b>오한이 있나? 물을 찾나? 대변·소변 색은?</b>",
+      "한열혼재: 위는 열(속쓰림·구취·설 황), 아래는 냉(손발·묽은 변)인 경우가 흔하다. 반하사심탕·소시호탕 계열 — 한쪽만 보고 단정하지 않는다.",
+      "처방의 온도: 한증에는 계지·건강·부자(이중탕·진무탕), 열증에는 황금·황련·석고(황련해독탕·백호탕)."
+    ],
+    table:{
+      head:["감별점","한증","열증","한열혼재"],
+      rows:[
+        ["오한·오열","오한 심함, 담요를 덮어도 춥다","오열·얼굴 붉음, 열이 오름","위는 쓰리고 아래는 냉"],
+        ["갈증","없음 / 따뜻한 물","심함 / 찬물","목은 마르나 배는 찬 느낌"],
+        ["대소변","묽은 변·소변 맑고 잦음","변비·소변 황단","묽은 변 + 구취·속쓰림"],
+        ["설","설질 담백·태 백활","설 홍·태 황조","첨단은 홍, 중부는 백"],
+        ["맥","침(沈)·지(遲)","삭(數)·홍(洪)","침삭이 섞임"],
+        ["대표 처방","이중탕·진무탕·부자이중탕","황련해독탕·백호탕","반하사심탕·소시호탕"]
+      ]
+    },
+    callout:{type:"accent", label:"임상 감각", text:"한열은 체온계 숫자가 아니라 '증상의 방향'이다. 38℃가 나도 오한이 심하고 갈증이 없으면 표한으로 본다. 열이 높다는 이유만으로 청열제부터 쓰면 병을 안으로 들일 수 있다."}
+  },
+  {
+    id:"L2", no:2, stage:1, title:"팔강변증② — 허증(虛)과 실증(實), 표(表)와 리(裏)",
+    sub:"'싸울 힘이 있는가'와 '병이 어디까지 들어왔는가'", min:7,
+    lead:"한열로 병의 성질을 정했으면, 이제 사람이 약한 것인지(허) 병이 센 것인지(실)를 가른다. 그리고 병이 겉에 있는지 속에 있는지(표리)를 보면 처방군과 투약 기간이 함께 정해진다.",
+    points:[
+      "허증: 정기가 부족한 상태. 피로·무기력, 말소리가 약하고 자한(저절로 나는 땀)이 있으며, 통증을 눌러주면 편하다(喜按). 맥은 무력하고 설은 담백하다.",
+      "실증: 병사가 강한 상태. 발열·오한이 강하고, 통증을 누르면 싫어하며(拒按), 복만·변비가 온다. 맥은 유력하고 설태가 두껍다.",
+      "표증: 병이 피모·근육에 있다. 오한·발열, 두통·몸살, 맥 부(浮). 급성 감기 초기.",
+      "리증: 병이 장부에 들어왔다. 오래된 발열, 복통·구토·설사 같은 장부 증상, 맥 침(沈).",
+      "허실을 틀리면 처벌이 크다. 허증에 마황·대황으로 발산·사하하면 정기가 더 빠지고(노약자·산후·병후), 실증에 보익만 하면 사기가 갇혀 열이 오른다.",
+      "표리는 투약 기간과 직결된다. 표증은 2~3일 짧게 땀 내고 끊고, 리증은 원인에 따라 길어진다."
+    ],
+    table:{
+      head:["","허증","실증"],
+      rows:[
+        ["기력","피로·말소리 약함","발열·흥분, 힘이 넘침"],
+        ["통증","눌러주면 편함(喜按)","누르면 싫어함(拒按)"],
+        ["대소변","묽은 변·소변 맑음","변비·복만·소변 단적"],
+        ["맥","무력·세약","유력·긴장"],
+        ["치법","보(補) — 사군자탕·보중익기탕","사(瀉) — 소승기탕·황련해독탕"]
+      ]
+    },
+    callout:{type:"warn", label:"표리 감별 포인트", text:"표증은 '몸살+오한'이 앞서고 장부 증상이 없다. 리증은 장부 증상(복통·설사·구토·고열)이 뚜렷하다. 표증에 보익제를 쓰면 병을 붙잡고, 리증에 발산만 하면 속의 열이 남는다."}
+  },
+  {
+    id:"L3", no:3, stage:1, title:"약재 성질 읽는 법 — 사기(四氣)·오미(五味)·군신좌사(君臣佐使)",
+    sub:"처방을 외우지 않고 읽는 법", min:8,
+    lead:"본초 하나를 볼 때 네 가지를 같이 본다 — 차가운가 따뜻한가(사기), 어떤 맛인가(오미), 어디로 가는가(귀경), 처방에서 무슨 역할인가(군신좌사). 이 네 가지가 처방 해석의 뼈대다.",
+    points:[
+      "사기(四氣): 한(寒)·열(熱)·온(溫)·량(涼) + 평(平). 병의 한열에 반대되는 성질을 쓴다 — 열증에 황금·황련·석고, 한증에 건강·계지·부자.",
+      "오미(五味): 신(辛)은 발산·행기, 감(甘)은 보익·완화, 고(苦)는 청열·조습·사하, 산(酸)은 수렴·고삽, 함(鹹)은 연견·윤하. 담(淡)은 이수(利水).",
+      "승강부침(升降浮沈): 꽃·잎은 위로 퍼지고(승부), 뿌리·씨·무거운 광물은 아래로 가라앉는다(침강).",
+      "귀경(歸經): 간·심·비·폐·신 중 어디를 겨냥하는지. 처방이 어느 장부의 병을 다루는지 알려준다.",
+      "군신좌사: 군약은 주증을 직접 다스리고, 신약은 군약을 돕고, 좌약은 부작용을 줄이며, 사약은 길을 안내하고 조화시킨다.",
+      "예 — 갈근탕: 갈근이 군약(목덜미 근육의 긴장을 풀고 진액을 올림), 계지·작약이 신약, 감초·생강·대조가 좌사약."
+    ],
+    table:{
+      head:["오미","작용","대표 약재"],
+      rows:[
+        ["辛(신)","발산·행기·활혈","마황·계지·천궁·진피"],
+        ["甘(감)","보익·완화·조화","인삼·황기·감초·숙지황"],
+        ["苦(고)","청열·조습·사하","황금·황련·대황·후박"],
+        ["酸(산)","수렴·고삽·진정","오미자·산수유·작약"],
+        ["鹹(함)","연견·윤하","해조·모려·별갑"],
+        ["淡(담)","이수삼습","복령·택사·저령"]
+      ]
+    },
+    callout:{type:"accent", label:"처방 읽는 3단계", text:"① 군약이 무엇인가 ② 성질의 방향(한열·승강) ③ 보(補)와 사(瀉)의 비율. 이 셋만 잡으면 처음 보는 처방도 어디에 쓰는지 절반은 읽힌다."}
+  },
+  {
+    id:"L4", no:4, stage:1, title:"30처방의 5축 — 에너지·체열·체액·순환·형체",
+    sub:"병명 대신 '몸의 상태'로 보는 프레임", min:9,
+    lead:"《30처방으로 보는 한방병리》는 병명을 붙이기 전에 몸의 상태를 다섯 축으로 나눠 본다. 에너지(氣)·체열·체액·순환·형체 — 같은 증상도 어느 축의 문제인지에 따라 처방이 완전히 달라진다.",
+    points:[
+      "<b>에너지</b>: 기의 양과 흐름. 모자람(보중익기탕), 중초가 차서 응체(대화중음), 습담으로 막힘(평위산), 실열로 막혀 내려가지 못함(소승기탕).",
+      "<b>체열</b>: 열의 위치와 성질. 표의 영위불화(계지탕), 허한·냉(부자이중탕), 기분의 실열(백호탕), 화독(황련해독탕), 한열왕래(소시호탕).",
+      "<b>체액</b>: 물과 피의 양과 분포. 혈 부족(사물탕), 물 정체(오령산), 담음(이진탕), 정(精)의 고갈(청아환).",
+      "<b>순환</b>: 막힘과 과열. 심비 허로 순환이 약해짐(귀비탕), 열이 혈분에 들어가 피가 끓음(서각지황탕), 풍열이 피부에 몰림(소풍산).",
+      "<b>형체</b>: 근육·뼈·피부·자궁 같은 형태를 지탱하는 것. 기육(사군자탕), 골(육미지황원), 근(소건중탕), 표(향소산·승마갈근탕·인삼패독산·마황탕), 어혈(당귀수산).",
+      "판단 순서: ① 위험 신호 확인 ② 어느 축인가 ③ 한열·허실 ④ 처방 선택 ⑤ 금기·투약기간. 축은 진단명이 아니라 상태를 놓치지 않기 위한 지도다."
+    ],
+    table:{
+      head:["축","묻는 질문","대표 처방"],
+      rows:[
+        ["에너지","기가 모자란가, 막혔는가, 처졌는가?","보중익기탕·대화중음·평위산·소승기탕"],
+        ["체열","열이 어디에 있고 어떤 성질인가?","계지탕·부자이중탕·백호탕·황련해독탕·소시호탕"],
+        ["체액","물과 피가 모자란가, 고였는가?","사물탕·오령산·이진탕·청아환"],
+        ["순환","피가 도는가, 막혔는가, 끓는가?","귀비탕·서각지황탕·소풍산"],
+        ["형체","근육·뼈·피부·자궁이 지탱되는가?","사군자탕·육미지황원·소건중탕·향소산·승마갈근탕·인삼패독산·마황탕·당귀수산"]
+      ]
+    },
+    callout:{type:"warn", label:"교재와 조제 범위는 별개", text:"이 30처방 중에도 한약조제지침서 100처방 밖인 것이 있다 — 계지탕·부자이중탕·백호탕·대화중음·청아환·서각지황탕·마황탕. 배우는 처방과 한약국에서 바로 조제할 수 있는 처방은 다르므로 사전 탭의 100처방 뱃지로 확인한다."}
+  },
+  {
+    id:"L5", no:5, stage:1, title:"5축으로 처방 읽기 — 보·화·사의 지도",
+    sub:"30처방을 한 장의 표로 정리", min:8,
+    lead:"처방을 만나면 ① 군약 ② 어느 축인가 ③ 보(補)와 사(瀉) 중 어디에 가까운가를 본다. 30처방을 이 세 기준으로 배치하면 서로 헷갈리지 않는다.",
+    points:[
+      "같은 축 안에서도 보하는 처방·화하는 처방·공격하는 처방이 나뉜다. 에너지 축에서 보중익기탕은 보, 평위산은 화, 소승기탕은 공격이다.",
+      "체열 축은 온도 조절이다. 부자이중탕은 데우고, 계지탕은 조화시키고, 백호탕·황련해독탕은 식힌다.",
+      "체액 축은 채우기(사물탕·청아환)와 빼기(오령산·이진탕)로 갈린다. 같은 어지럼도 물이 고여서(이진탕) 생기거나 피가 모자라서(사물탕) 생긴다.",
+      "형체 축은 '무엇을 지탱하는가'로 나뉜다 — 기육·골·근·피부·자궁. 당귀수산은 형태를 망가뜨린 어혈을 푼다.",
+      "처방을 외울 때 '축 + 보/사' 두 글자만 붙여도 기억이 오래간다. 예: 청아환=체액·보, 소승기탕=에너지·사."
+    ],
+    table:{
+      head:["축","보하는 처방","화하는 처방","공격하는 처방"],
+      rows:[
+        ["에너지","보중익기탕·대화중음","평위산","소승기탕"],
+        ["체열","부자이중탕","계지탕·소시호탕","백호탕·황련해독탕"],
+        ["체액","사물탕·청아환","오령산","이진탕"],
+        ["순환","귀비탕","소풍산","서각지황탕"],
+        ["형체","사군자탕·육미지황원·소건중탕","향소산·승마갈근탕·인삼패독산","마황탕·당귀수산"]
+      ]
+    },
+    callout:{type:"accent", label:"같은 증상, 다른 축", text:"'어지럽다'는 말만으로는 처방을 고를 수 없다. 물이 고여 어지러우면 오령산·이진탕, 기가 처져 어지러우면 보중익기탕, 열이 올라 어지러우면 소시호탕·황련해독탕이다. 증상 이름보다 상태를 먼저 정한다."}
+  },
+  {
+    id:"L6", no:6, stage:2, title:"기초 20방 — 병리별 네 계열로 묶기",
+    sub:"20개를 4개로 줄이는 방법", min:9,
+    lead:"《빈용 101 처방》의 기초 20방은 외우는 목록이 아니라 병리별 묶음이다. 기(氣)·혈(血)·수(水)·표와 화해(和解) 네 계열로 묶으면 20개가 4개로 줄고, 여기에 가감·합방을 더하면 101처방이 된다.",
+    points:[
+      "기 계열: 사군자탕(기허)·이중탕(중초 한)·평위산(습담·식적)·향소산(기울)·보중익기탕(기허+중기하함)·소승기탕(조열 변비).",
+      "혈 계열: 사물탕(혈허)·대영전(정혈+허리)·귀비탕(심비양허)·육미지황원(신음허)·십전대보탕(기혈양허).",
+      "수 계열: 이진탕(담음)·오령산(수 정체)·진무탕(신양허 수기).",
+      "표·화해 계열: 갈근탕·승마갈근탕·인삼패독산·구미강활탕·소청룡탕·쌍화탕·소시호탕.",
+      "공하·청열: 소승기탕(공하)·황련해독탕(청열사화).",
+      "계열을 먼저 정하면 후보가 3~4개로 줄어든다. '무슨 병'보다 '어느 계열'이 먼저다."
+    ],
+    table:{
+      head:["계열","병리","기초 20방"],
+      rows:[
+        ["기(氣)","기허·기울·중기하함","사군자탕·이중탕·평위산·향소산·보중익기탕·소승기탕"],
+        ["혈(血)","혈허·정허·심비허","사물탕·대영전·귀비탕·육미지황원·십전대보탕"],
+        ["수(水)","담음·수 정체·신양허","이진탕·오령산·진무탕"],
+        ["표·화해","표한·표열·소양","갈근탕·승마갈근탕·인삼패독산·구미강활탕·소청룡탕·쌍화탕·소시호탕"],
+        ["청열·공하","화독·조열 변비","황련해독탕·소승기탕"]
+      ]
+    },
+    callout:{type:"accent", label:"20방은 부품이다", text:"사군자탕+진피·반하=육군자탕, 사물탕+사군자탕=팔물탕, 이진탕+인삼·백출=육군자탕, 소시호탕+대황·지실=대시호탕. 기초 20방이 합쳐지고 더해져 101처방이 된다."}
+  },
+  {
+    id:"L7", no:7, stage:2, title:"감기 처방 감별 — 갈근탕 vs 은교산 vs 소청룡탕 vs 쌍화탕",
+    sub:"같은 감기, 네 갈래", min:8,
+    lead:"약국에서 가장 많이 나오는 질문이 감기다. 네 처방은 '열의 위치'와 '땀·콧물의 성질'로 갈린다. 병명이 아니라 지금 몸의 상태를 본다.",
+    points:[
+      "갈근탕: 오한이 있고 땀은 없다. 목덜미·어깨 근육이 뻣뻣하고 몸살이 온다. 갈근이 근육의 진액을 올려 긴장을 푼다.",
+      "은교산: 오한은 거의 없고 목이 아프며 코가 막혀 노란 콧물이 난다. 갈증과 미열 — 상초(인후·코)의 열을 식힌다.",
+      "소청룡탕: 맑은 콧물이 줄줄, 가래도 맑고 거품. 오한과 쌕쌕거림. 표한+수음 — 마황이 들어가 고혈압·심장질환은 금기.",
+      "쌍화탕: 감기를 앓고 난 뒤 몸이 쑤시고 기운이 없다. 열은 없고 허로 상태 — 급성 열성기에는 쓰지 않는다.",
+      "중복 확인: 종합감기약(슈도에페드린·아세트아미노펜)과 마황 계열은 겹치지 않게. 고혈압·갑상선·임신은 마황 함유 처방을 피한다."
+    ],
+    table:{
+      head:["처방","열쇠 증상","구분 포인트"],
+      rows:[
+        ["갈근탕","오한+땀 없음, 목덜미·어깨 뻣뻣","열 높고 갈증 심하면 은교산으로"],
+        ["은교산","오한 거의 없음, 목 통증·노란 콧물","100처방 외 — 원리·감별 학습용"],
+        ["소청룡탕","맑은 콧물·거품 가래, 오한","마황 — 고혈압·심장·임신 금기"],
+        ["쌍화탕","병후 몸살·무기력, 열 없음","급성 열성기에는 쓰지 않음"]
+      ]
+    },
+    callout:{type:"warn", label:"마황 3종 확인", text:"소청룡탕·마행감석탕·마황탕은 마황 함유다. 혈압·심장질환·갑상선 항진·불면·임신이면 피하고, MAO 억제제나 종합감기약과 겹치지 않게 한다. 100처방 수재 여부와 안전성은 별개다."}
+  },
+  {
+    id:"L8", no:8, stage:2, title:"소화기 처방 감별 — 평위산 vs 반하사심탕 vs 보중익기탕",
+    sub:"더부룩함의 세 가지 얼굴", min:8,
+    lead:"'소화가 안 된다'는 말은 세 갈래로 나뉜다. 습담이 끼었는지(평위산), 한열이 뒤엉켰는지(반하사심탕), 기가 처졌는지(보중익기탕). 설태와 식후 양상이 갈림길이다.",
+    points:[
+      "평위산: 위가 무겁고 물이 걸리며 트림·입맛 저하. 설태는 백니(白膩). 습담·식적 — 창출이 습을 말린다.",
+      "반하사심탕: 명치가 답답하고 속이 쓰리며 입 냄새·메스꺼움. 설은 황하다. 한열착잡 — 황련·황금(한)과 건강(열)을 함께 쓴다.",
+      "보중익기탕: 식후 졸리고 무기력, 오래된 소화불량에 탈항·자궁하수 같은 '처짐'. 설은 담백, 맥은 무력. 기허+중기하함.",
+      "감별 순서: 설태(백니/황) → 통증 양상(무거움/쓰림/무기력) → 식후 양상(더부룩/역류/졸림).",
+      "위험 신호: 검은 변·토혈·체중 급감·삼킴 곤란·야간통은 한약이 아니라 내시경이 먼저다."
+    ],
+    table:{
+      head:["","평위산","반하사심탕","보중익기탕"],
+      rows:[
+        ["핵심","습담·식적","한열착잡","기허·중기하함"],
+        ["증상","위 무거움·트림·물 걸림","속쓰림·구취·메스꺼움","식후 졸림·무기력·처짐"],
+        ["설","백니(白膩)","황(黃)","담백"],
+        ["맥","유력하거나 활","삭(數)","무력"],
+        ["기간","1~2주","1~2주(최대 4주)","2주 평가, 4~8주"],
+        ["주의","위음허·급성 복통","순수 허한·PPI 간격","실열·감염 발열"]
+      ]
+    },
+    callout:{type:"accent", label:"겹치는 경우", text:"기허에 담이 겹치면 육군자탕, 습담에 열이 겹치면 황련·황금을 더한다. 세 처방은 배타적이지 않으므로 '주된 축'을 정하고 한두 개만 가감한다."}
+  },
+  {
+    id:"L9", no:9, stage:2, title:"질환별 처방 고르기 — 두통·생리통·불면·부종",
+    sub:"같은 증상, 다른 병리", min:7,
+    lead:"질환별 처방은 '병명 → 처방'이 아니라 '병명 → 병리 → 처방'이다. 네 가지 흔한 증상으로 연습한다.",
+    points:[
+      "두통: 목덜미가 뻣뻣하면 갈근탕, 옆머리·편두통에 입이 쓰면 소시호탕, 감기와 함께면 오적산, 혈허로 비어서면 사물탕·천궁.",
+      "생리통: 찌르고 덩어리가 있으면 어혈 — 당귀수산. 당기고 경련 같으면 작약감초탕. 피로·창백이 동반되면 귀비탕·사물탕.",
+      "불면: 잠들기 어렵고 건망·두근거림이면 귀비탕, 스트레스·옆구리 결림이면 소시호탕 계열, 얼굴 붉고 열이 오르면 황련해독탕.",
+      "부종: 아침 얼굴·손이 붓고 소변이 적으면 오령산, 손발이 차고 어지러우면 진무탕, 기허로 처지면 보중익기탕.",
+      "모든 경우에 먼저 확인할 것 — 임신 가능성, 복용 중인 양약, 기저질환(고혈압·신장·간)."
+    ],
+    table:{
+      head:["증상","변증 포인트","처방"],
+      rows:[
+        ["두통","목덜미 긴장 / 옆머리 / 혈허","갈근탕 / 소시호탕 / 사물탕"],
+        ["생리통","어혈 / 경련 / 허로","당귀수산 / 작약감초탕 / 귀비탕"],
+        ["불면","심비허 / 간울 / 실열","귀비탕 / 소시호탕 / 황련해독탕"],
+        ["부종","수습 / 신양허 / 기허","오령산 / 진무탕 / 보중익기탕"]
+      ]
+    },
+    callout:{type:"warn", label:"임신 가능성", text:"가임기 여성의 생리통·부종·불면에서 임신 가능성을 먼저 묻는다. 당귀수산·대황·부자·홍화·도인은 임신 중 금기다."}
+  },
+  {
+    id:"L10", no:10, stage:3, title:"방약합편 구조 — 상통 보제·중통 화제·하통 공제",
+    sub:"실무 처방집을 읽는 지도", min:8,
+    lead:"《방약합편》은 황도연이 펴낸 방제·본초 종합서로, 한약국에서 가장 많이 참조하는 처방집이다. 이종대 선생의 《새로 보는 방약합편》은 이 구조를 다시 정리해 상통·중통·하통과 활투로 읽는다.",
+    points:[
+      "상통(上統)은 보제(補劑) — 기혈·음양을 채우는 처방. 사군자탕·사물탕·육미지황환·보중익기탕·귀비탕·십전대보탕.",
+      "중통(中統)은 화제(和劑) — 조화·해표·이수·화담. 소시호탕·평위산·이진탕·오령산·향소산·갈근탕·오적산·인삼패독산·구미강활탕.",
+      "하통(下統)은 공제(攻劑) — 사하·공격. 소승기탕 계열(대황·망초·지실·후박).",
+      "활투(活套)는 고정 처방이 아니라 증상별 가감의 틀. 병증도표(病證圖表)로 주증과 겸증을 조합한다.",
+      "손익본초(損益本草)는 약재의 이로움과 해로움을 함께 적은 목록 — 같은 약도 상태에 따라 손(損)이 되고 익(益)이 된다.",
+      "읽는 순서: 이 증상이 어느 통에 속하는가 → 그 통의 기본 처방 → 활투로 가감."
+    ],
+    table:{
+      head:["구분","성격","대표 처방"],
+      rows:[
+        ["상통 보제","채우는 처방","사군자탕·사물탕·육미지황환·보중익기탕·귀비탕·십전대보탕"],
+        ["중통 화제","조화·해표·이수·화담","소시호탕·평위산·이진탕·오령산·향소산·갈근탕·오적산"],
+        ["하통 공제","내보내는 처방","소승기탕(대황·망초 계열)"],
+        ["활투","가감의 틀","주증+겸증 조합, 병증도표"]
+      ]
+    },
+    callout:{type:"warn", label:"100처방과의 관계", text:"100처방 목록은 방약합편의 처방을 상당수 포함하지만 전부는 아니다. 교재에서 배운 처방이 곧 한약국 조제 범위는 아니므로, 사전 탭의 100처방 뱃지로 확인한다."}
+  },
+  {
+    id:"L11", no:11, stage:3, title:"활투침선 — 주증에 겸증을 붙이는 가감법",
+    sub:"처방을 '살아 있게' 쓰는 법", min:8,
+    lead:"활투(活套)는 '정해진 처방을 그대로 쓰는 것'이 아니라 주증에 겸증을 붙여 가감하는 틀이다. 병증도표는 세로축에 주증, 가로축에 겸증을 놓고 교차점에서 처방·가감을 고른다.",
+    points:[
+      "① 주증을 하나 정한다(예: 목덜미 근육통). ② 겸증을 고른다(인후통·기침·소화불량). ③ 교차점의 기본 처방을 잡는다(갈근탕). ④ 가감은 한두 개만.",
+      "가감 예: 갈근탕+인후통 → 길경·석고 / 사군자탕+담 → 진피·반하 / 소시호탕+변비 → 대황·지실 / 육미지황원+열 → 지모·황백 / 보중익기탕+냉 → 건강·계지.",
+      "손익본초: 인삼은 기허엔 익, 실열엔 손. 숙지황은 혈허엔 익, 습담엔 손. 마황은 표실엔 익, 고혈압엔 손. 약재의 '이름'보다 상태를 본다.",
+      "용량 조절도 가감이다. 군약을 올리고 좌사약을 줄이면 성질이 강해지고, 그 반대면 부드러워진다.",
+      "가감은 한두 개가 원칙. 여러 축을 동시에 건드리면 무엇이 들었는지 알 수 없고 부작용 추적도 안 된다."
+    ],
+    table:{
+      head:["주증","겸증","가감 예"],
+      rows:[
+        ["목덜미 근육통(갈근탕)","인후통","길경·석고"],
+        ["기허 소화불량(사군자탕)","담·메스꺼움","진피·반하 → 육군자탕"],
+        ["옆구리 결림(소시호탕)","변비·복만","대황·지실 → 대시호탕"],
+        ["신음허(육미지황원)","상열·도한","지모·황백 → 지백지황환"],
+        ["기허 처짐(보중익기탕)","냉증","건강·계지"]
+      ]
+    },
+    callout:{type:"accent", label:"기록의 힘", text:"가감을 했으면 무엇을 왜 더했는지 메모해 둔다. 다음 방문에서 '그 가감이 들었는지'가 다음 처방을 정한다. 이 앱의 레슨 메모를 그대로 써도 된다."}
+  },
+  {
+    id:"L12", no:12, stage:4, title:"약국 최다 질문 — 투약 기간, 며칠 쓰고 언제 끊나",
+    sub:"기간을 정하는 다섯 가지 기준", min:9,
+    lead:"한약에서 가장 많이 받는 질문은 '며칠 먹어야 하나요'다. 답은 병명이 아니라 병리와 반응으로 정한다. 원칙은 '짧게 시작하고, 반응을 보고, 끊는 신호를 미리 정한다'.",
+    points:[
+      "1첩은 보통 1일분, 하루 2~3회 분복. 식후 30분~1시간이 기본이고, 보익제는 공복도 가능하지만 위장이 예민하면 식후로.",
+      "급성 표증(감기): 2~3일. 3일을 넘겨 열이 오르거나 증상이 바뀌면 변증을 다시 본다.",
+      "소화기: 1~2주. 2주에도 그대로면 위내시경 등 원인 검사가 먼저다.",
+      "통증: 급성 3~5일, 만성은 2주 단위 평가. 4주 이상 통증 변화가 없으면 원인 재확인.",
+      "보익·만성: 4주 단위 재평가하며 2~3개월까지. 4주마다 중간 점검 없이 계속 늘리지 않는다.",
+      "아기·노인·간신장 저하: 용량 1/2~2/3, 기간은 더 짧게."
+    ],
+    table:{
+      head:["상황","투약 기간","재평가·중단"],
+      rows:[
+        ["급성 감기·표증","2~3일","3일 후 열·증상 변화 확인"],
+        ["소화기 증상","1~2주","2주 무변화 시 검사"],
+        ["급성 통증·타박","3~7일","부종·통증 감소 확인"],
+        ["만성 통증","2주 단위","4주 무변화 시 원인 재확인"],
+        ["보익·만성 피로","4주 단위, 2~3개월","4주마다 평가, 감기·설사 중 휴약"]
+      ]
+    },
+    callout:{type:"danger", label:"끊는 신호 — 바로 중단", text:"발진·입술 부종·두근거림·심한 설사·소변 색 변화·황달·심한 어지럼이 새로 생기면 즉시 중단하고 상담한다. 증상이 좋아졌어도 정해둔 기간을 넘겨 습관적으로 계속하지 않는다."}
+  },
+  {
+    id:"L13", no:13, stage:4, title:"절대 놓치면 안 되는 금기 — 임신·간/신장·양약 상호작용",
+    sub:"100처방 안에 있어도 금기는 있다", min:10,
+    lead:"금기는 '나쁜 약'의 목록이 아니라 '이 사람에게는 지금 쓰면 안 되는 조건'이다. 임신·간·신장·양약 네 가지를 먼저 확인하면 사고의 대부분을 막는다.",
+    points:[
+      "임신: 대황·부자·홍화·도인·목단피·우슬 등 공하·활혈·독성 약재 금기. 당귀수산(활혈)은 임신 중 절대 금기. 반하·천남성도 신중.",
+      "간: 황금·시호·대황의 장기 고용량, 하수오(간손상 보고), 부자·초오(아코니틴). 간기능 저하 시 감량·단기, 황달·진한 소변 시 중단.",
+      "신장: 감초(가성 알도스테론증·저칼륨·부종), 관목통(아리스톨로킨산 신독성 — 사용 제한), 이뇨 약재의 전해질. 신부전 환자는 칼륨·수분 관리.",
+      "마황: 고혈압·협심증·부정맥·갑상선 항진·불면·임신 금기. MAO 억제제 병용 금지, 종합감기약(슈도에페드린) 중복 금지.",
+      "감초: 디기탈리스(저칼륨→디곡신 독성), 이뇨제, 스테로이드와 상호작용. 고혈압·부종·저칼륨 환자 장기 복용 금지.",
+      "부자: 심장 독성 — 디기탈리스·항부정맥제 병용 금지, 임신 금기. 구순 마비·부정맥 시 즉시 응급.",
+      "당귀·천궁·홍화: 와파린·아스피린·클로피도그렐과 출혈 위험. 수술 전 중단."
+    ],
+    table:{
+      head:["약재·처방","위험","대응"],
+      rows:[
+        ["마황(소청룡탕·마행감석탕)","혈압 상승·부정맥·불면","고혈압·심장·임신 금기, 감기약 중복 금지"],
+        ["감초(다수 처방)","저칼륨·부종·고혈압","디기탈리스·이뇨제 병용 금지, 단기"],
+        ["부자(진무탕·부자이중탕)","아코니틴 독성·부정맥","법제·규정 용량, 심장약 병용 금지"],
+        ["당귀·천궁·홍화(당귀수산)","출혈 증가","항응고제 병용·수술 전 금지"],
+        ["대황(소승기탕)","탈수·전해질·대장 무력","임신·만성 변비·신장질환 금기"]
+      ]
+    },
+    callout:{type:"danger", label:"원칙", text:"100처방 수재 여부는 '조제 범위'이고, 안전성은 '이 사람의 상태'가 정한다. 임신·간신장 질환·양약 복용은 처방 선택보다 먼저 확인한다. 확신이 없으면 조제하지 않고 상담으로 넘긴다."}
+  },
+  {
+    id:"L14", no:14, stage:4, title:"병원 이송 기준(Red Flag) — 한약으로 볼 증상 vs 바로 보낼 신호",
+    sub:"한약보다 119가 먼저인 순간", min:8,
+    lead:"한약국에서 가장 중요한 판단은 '무엇을 치료할까'가 아니라 '무엇을 치료하지 말아야 하는가'다. 아래 신호가 하나라도 있으면 한약을 먼저 권하지 않고 의료기관으로 보낸다.",
+    points:[
+      "즉시 응급(119/응급실): 흉통·호흡곤란, 의식 변화·경련, 한쪽 마비·말 어눌함(FAST), 심한 두통+발열+목 경직, 토혈·혈변·검은 변, 배가 딱딱하고 압통, 소변 정지.",
+      "소아: 생후 3개월 미만 38℃ 이상은 즉시. 수유 저하·소변 감소·축 처짐·경련도 즉시.",
+      "임신: 출혈·복통·태동 감소는 즉시 산부인과. 한약 상담보다 진단이 먼저다.",
+      "알레르기: 입술·목 부종, 두드러기와 호흡곤란이 함께 오면 즉시 응급.",
+      "한약으로 볼 수 있는 것: 열 없는 초기 감기, 기능성 소화불량, 긴장성 두통, 생리통, 피로·불면 등 만성·기능성 증상.",
+      "2주 이상 지속·반복, 체중 감소, 야간통, 삼킴 곤란, 약 복용 후 악화는 원인 검사 대상이다."
+    ],
+    table:{
+      head:["증상","판단","행동"],
+      rows:[
+        ["흉통·호흡곤란","심장·폐 응급","119"],
+        ["한쪽 마비·말 어눌","뇌졸중 의심","119, 한약 금지"],
+        ["검은 변·토혈","소화관 출혈","응급실"],
+        ["3개월 미만 아기 38℃+","영아 발열","즉시 소아과·응급"],
+        ["2주 이상 기침·체중 감소","원인 검사 필요","의료기관"],
+        ["열 없는 초기 감기","한약 적응","2~3일 관찰"]
+      ]
+    },
+    callout:{type:"danger", label:"기록", text:"한약을 시작하기 전에 복용 중인 양약·기저질환·임신 가능성을 확인해 적어 둔다. 이 세 가지가 Red Flag 판단의 기본이고, 응급 상황에서 가장 먼저 필요한 정보이기도 하다."}
+  },
+  {
+    id:"L15", no:15, stage:4, title:"실전 종합 케이스 3제 — 판단 순서 연습",
+    sub:"① 위험 신호 ② 축 ③ 처방 ④ 금기 ⑤ 기간", min:10,
+    lead:"배운 것을 한 줄로 꿰는 연습. 세 증례를 같은 순서로 풀어본다. 정답보다 '순서를 지키는 것'이 중요하다.",
+    points:[
+      "증례 A — 32세 여성, 3일 전부터 맑은 콧물·재채기, 가래 맑고 거품, 오한, 열 37.6℃, 고혈압 없음. 위험 신호 없음 → 체열·표한+수음 → 소청룡탕. 마황 금기(임신·고혈압) 확인 → 2~3일, 3일 후 재평가.",
+      "증례 B — 45세 남성, 명치 답답·속쓰림·트림·구취, 설 황, 스트레스 심함, PPI 복용 중. 위험 신호 없음 → 에너지·한열착잡 → 반하사심탕. PPI와 1시간 간격 → 1~2주, 2주 후 내시경 검토.",
+      "증례 C — 67세 여성, 만성 피로·식후 졸림·무기력, 설 담, 맥 무력, 고혈압약·이뇨제 복용. 위험 신호 없음 → 에너지·기허+중기하함 → 보중익기탕. 감초·황기 주의(혈압·부종·저칼륨) → 2주 평가, 4주 단위.",
+      "공통 순서: ① 위험 신호(Red Flag) ② 어느 축인가 ③ 한열·허실 ④ 처방 ⑤ 금기·양약 ⑥ 기간·재평가.",
+      "확신이 없을 때: 한약을 권하지 않고 상담·진료로 넘긴다. '모르겠다'고 말하는 것이 가장 안전한 처방이다."
+    ],
+    table:{
+      head:["증례","핵심 축","처방","기간"],
+      rows:[
+        ["A. 맑은 콧물·오한 37.6℃","체열·표한+수음","소청룡탕","2~3일"],
+        ["B. 속쓰림·구취·설 황","에너지·한열착잡","반하사심탕","1~2주"],
+        ["C. 식후 졸림·무기력·고혈압약","에너지·기허 처짐","보중익기탕","2주 평가, 4주 단위"]
+      ]
+    },
+    callout:{type:"accent", label:"마지막 확인", text:"처방을 고른 뒤 항상 세 가지를 다시 본다 — 임신 가능성, 복용 중인 양약, 기저질환(고혈압·간·신장). 이 셋을 통과하지 못하면 처방은 아직 끝난 것이 아니다."}
+  }
+];
+
+/* 실전 퀴즈 28문항 */
+const QUIZ = [
+  {
+    id:"Q1", cat:"변증", stage:1,
+    q:"35세 여성. 2일 전부터 오한이 심해 담요를 덮어도 춥고 열은 38.1℃. 갈증은 없고 따뜻한 물을 찾으며 소변은 맑고 잦다. 설은 담백하고 맥은 부(浮)하면서 긴장되어 있다. 한열 중 어느 쪽인가?",
+    opts:["열증 — 체온이 38℃를 넘으므로","한증(표한) — 오한·무갈증·맑은 소변이 우세","음허증 — 열이 겉도는 상태","실열증 — 열이 속에 쌓인 상태"],
+    ans:1,
+    exp:"오한이 오열보다 강하고, 갈증이 없으며 소변이 맑고 설이 담백한 것은 한증의 전형이다. 맥이 부(浮)한 것은 병이 표(表)에 있다는 뜻으로, 표한증으로 본다.",
+    why:"체온 숫자만으로 열증이라 하면 청열제를 쓰게 되어 병을 안으로 들일 수 있다. 음허는 입 마름·도한·설 홍이, 실열은 갈증 심함·소변 황단·변비가 함께 와야 한다."
+  },
+  {
+    id:"Q2", cat:"변증", stage:1,
+    q:"다음 중 열증의 소견이 아닌 것은?",
+    opts:["갈증이 심해 찬물을 찾는다","소변이 황단하고 양이 적다","손발이 차고 묽은 변을 자주 본다","설이 홍하고 태가 황조하다"],
+    ans:2,
+    exp:"손발이 차고 묽은 변을 보는 것은 한증의 소견이다. 열증은 오열·갈증·황단한 소변·변비·설 홍태황으로 나타난다.",
+    why:"나머지 세 가지는 모두 열이 진액을 태우고 아래로 내려가는 양상이다. 한열이 섞인 경우도 있으므로 한쪽 소견만으로 단정하지 않는다."
+  },
+  {
+    id:"Q3", cat:"변증", stage:1,
+    q:"60세 남성. 만성 소화불량으로 명치가 아픈데 손으로 눌러주면 편하다고 한다. 말소리가 약하고 자한이 있으며 맥은 무력하다. 허증과 실증 중 어느 쪽인가?",
+    opts:["실증 — 통증이 만성이므로","허증 — 희안(喜按)·자한·무력맥","표증 — 맥이 부(浮)하므로","열증 — 명치 통증이 있으므로"],
+    ans:1,
+    exp:"통증을 눌러주면 편해지는 희안(喜按), 자한, 무력맥, 약한 말소리는 정기가 부족한 허증의 전형이다.",
+    why:"실증은 누르면 싫어하고(거안) 복만·변비가 오며 맥이 유력하다. 허증에 발산·사하를 쓰면 정기가 더 빠지므로 보익이 먼저다."
+  },
+  {
+    id:"Q4", cat:"변증", stage:1,
+    q:"감기 3일째. 오한과 발열, 목덜미 통증, 몸살이 있고 복통·설사 같은 장부 증상은 없다. 맥은 부(浮)하다. 병위는?",
+    opts:["표증 — 피모·근육에 병이 있다","리증 — 장부에 병이 들어갔다","반표반리 — 소양에 있다","허증 — 기력이 없다"],
+    ans:0,
+    exp:"오한·발열·몸살·부맥에 장부 증상이 없는 것은 병이 아직 표(表)에 있다는 뜻이다. 이 단계는 2~3일 짧게 땀을 내고 끊는 것이 원칙이다.",
+    why:"리증이면 복통·구토·설사·고열이 뚜렷하고 맥이 침(沈)하다. 표증에 보익제를 쓰면 병을 붙잡고, 리증에 발산만 하면 속의 열이 남는다."
+  },
+  {
+    id:"Q5", cat:"본초", stage:1,
+    q:"오미(五味) 중 신미(辛味)의 주된 작용은?",
+    opts:["보익·완화","발산·행기","청열·조습","수렴·고삽"],
+    ans:1,
+    exp:"신미는 발산하고 기를 돌린다. 마황·계지가 표를 열고, 천궁·진피가 기혈을 소통시키는 것이 이 작용이다.",
+    why:"감미는 보익·완화(인삼·감초), 고미는 청열·조습(황금·황련), 산미는 수렴·고삽(오미자·산수유)이다."
+  },
+  {
+    id:"Q6", cat:"본초", stage:1,
+    q:"갈근탕(갈근·계지·작약·감초·생강·대조)에서 군약(君藥)은?",
+    opts:["갈근 — 목덜미 근육의 긴장을 풀고 진액을 올린다","계지 — 표를 열어 땀을 낸다","작약 — 복통을 완화한다","감초 — 처방을 조화시킨다"],
+    ans:0,
+    exp:"군약은 주증을 직접 다스리는 약이다. 갈근탕의 주증은 경항부 근육의 긴장이므로 갈근이 군약이고, 계지·작약이 신약, 감초·생강·대조가 좌사약이다.",
+    why:"계지·작약은 군약을 돕는 신약이고, 감초는 조화 역할의 좌사약이다. 군약을 찾으면 처방이 무엇을 겨냥하는지 바로 보인다."
+  },
+  {
+    id:"Q7", cat:"병리5축", stage:1,
+    q:"《30처방으로 보는 한방병리》의 5축 중 '체액' 축에 속하는 처방은?",
+    opts:["계지탕","사물탕","사군자탕","보중익기탕"],
+    ans:1,
+    exp:"체액 축은 물과 피의 양·분포를 본다. 사물탕은 혈 부족, 오령산은 물 정체, 이진탕은 담음, 청아환은 정(精)의 고갈을 다룬다.",
+    why:"계지탕은 체열, 사군자탕은 형체(기육), 보중익기탕은 에너지 축이다. 축을 먼저 정하면 후보가 3~4개로 줄어든다."
+  },
+  {
+    id:"Q8", cat:"병리5축", stage:1,
+    q:"5축 중 '형체' 축의 대표 처방이 아닌 것은?",
+    opts:["육미지황원 — 골(骨)","소건중탕 — 근(筋)","당귀수산 — 어혈로 망가진 형태","황련해독탕 — 화독"],
+    ans:3,
+    exp:"형체 축은 근육·뼈·피부·자궁 같은 형태를 지탱하는 것을 본다. 황련해독탕은 열·화독을 다루는 체열 축이다.",
+    why:"육미지황원(골), 소건중탕(근), 당귀수산(어혈)은 모두 형태를 지탱하거나 회복하는 처방이다."
+  },
+  {
+    id:"Q9", cat:"처방감별", stage:2,
+    q:"40세 여성. 어지럽고 머리가 무거우며, 아침에 얼굴이 붓고 소변이 적다. 물을 마시면 배에서 꾸륵거린다. 가장 맞는 처방은?",
+    opts:["사물탕","오령산","황련해독탕","보중익기탕"],
+    ans:1,
+    exp:"물이 제자리에 머물러 생긴 어지럼·부종·소변 감소·복명은 수습(水濕) 정체다. 오령산이 물길을 돌려 배출한다.",
+    why:"사물탕은 혈허(창백·어지럼)이지만 부종·소변 감소가 핵심이 아니다. 황련해독탕은 실열, 보중익기탕은 기허로 처진 상태에 쓴다."
+  },
+  {
+    id:"Q10", cat:"처방감별", stage:2,
+    q:"《빈용 101 처방》 기초 20방 중 '수(水)' 계열로 묶이는 것은?",
+    opts:["사물탕","이진탕","향소산","소승기탕"],
+    ans:1,
+    exp:"수 계열은 담음·수 정체·신양허를 다룬다 — 이진탕(담음), 오령산(수 정체), 진무탕(신양허 수기).",
+    why:"사물탕은 혈, 향소산은 기울, 소승기탕은 조열 변비(공하)다. 계열을 먼저 정하는 것이 20방을 줄이는 방법이다."
+  },
+  {
+    id:"Q11", cat:"처방감별", stage:2,
+    q:"29세 남성. 어제부터 오한과 몸살, 목덜미와 어깨가 뻣뻣하다. 땀은 나지 않고 열은 높지 않으며 갈증이 적다. 가장 맞는 처방은?",
+    opts:["은교산","갈근탕","소청룡탕","황련해독탕"],
+    ans:1,
+    exp:"오한이 있고 땀이 없으며 목덜미·어깨 근육이 뻣뻣한 것은 표한이 경항부에 걸린 상태다. 갈근이 근육의 진액을 올려 긴장을 푼다.",
+    why:"은교산은 목·코의 열(갈증·노란 콧물)에, 소청룡탕은 맑은 콧물·수음에, 황련해독탕은 화독에 쓴다. 땀이 없고 근육이 뻣뻣한 것이 갈근탕의 표지다."
+  },
+  {
+    id:"Q12", cat:"처방감별", stage:2,
+    q:"33세 여성. 목이 아프고 코가 막혀 노란 콧물이 나며, 열과 갈증이 있고 오한은 거의 없다. 가장 맞는 처방은?",
+    opts:["갈근탕","은교산","쌍화탕","이중탕"],
+    ans:1,
+    exp:"오한 없이 인후통·노란 콧물·갈증·미열이 있으면 상초(인후·코)의 온열이다. 은교산이 열을 식히고 위로 퍼뜨린다.",
+    why:"갈근탕은 오한·근육통, 쌍화탕은 병후 허로(열 없음), 이중탕은 중초의 한이다. 다만 은교산은 한약조제지침서 100처방 외이므로 한약국 조제 범위가 아니고, 원리·감별 학습용으로만 익힌다."
+  },
+  {
+    id:"Q13", cat:"금기", stage:4,
+    q:"58세 남성, 고혈압약을 복용 중이다. 맑은 콧물과 거품 가래, 오한, 쌕쌕거림으로 소청룡탕이 떠오른다. 가장 먼저 할 판단은?",
+    opts:["소청룡탕을 그대로 조제한다","마황 함유 처방이므로 고혈압·심장질환 금기를 확인하고 대안을 상담한다","마행감석탕으로 바꾼다","황련해독탕으로 바꾼다"],
+    ans:1,
+    exp:"소청룡탕은 마황 함유다. 마황은 혈압 상승·부정맥·불면을 유발할 수 있어 고혈압·협심증·갑상선 항진·임신에서는 금기다. 혈압 조절 상태와 복용 약을 확인하고 마황 없는 대안을 상담한다.",
+    why:"마행감석탕도 마황 함유라 같은 문제다. 황련해독탕은 실열 처방으로 이 증상에 맞지 않는다. 마황이 든 처방은 '먼저 금기 확인'이 원칙이다."
+  },
+  {
+    id:"Q14", cat:"처방감별", stage:2,
+    q:"감기를 앓고 난 뒤 열은 없는데 몸이 쑤시고 기운이 없으며 손발이 차다. 가장 맞는 처방은?",
+    opts:["쌍화탕","은교산","소승기탕","황련해독탕"],
+    ans:0,
+    exp:"병후 기혈이 함께 모자라 몸이 쑤시고 기운이 없는 상태(허로)에는 사물탕에 황기·계지를 더한 쌍화탕이 맞다.",
+    why:"은교산은 열이 있는 상초 열증, 소승기탕은 변비 실증, 황련해독탕은 화독이다. 열이 없다는 점이 쌍화탕의 표지다."
+  },
+  {
+    id:"Q15", cat:"처방감별", stage:2,
+    q:"45세 남성. 명치가 답답하고 속이 쓰리며 트림과 입 냄새가 있다. 설은 황하고 스트레스를 받으면 심해진다. 가장 맞는 처방은?",
+    opts:["평위산","반하사심탕","보중익기탕","이중탕"],
+    ans:1,
+    exp:"명치 답답(비만)·속쓰림·구취·황태는 한열이 뒤엉킨 한열착잡이다. 반하사심탕이 황련·황금으로 열을 내리고 건강으로 찬 속을 데운다.",
+    why:"평위산은 습담(백니·위 무거움), 보중익기탕은 기허(식후 졸림·무력), 이중탕은 순수 한증(복냉·설사)이다. 설이 황한 것이 반하사심탕 쪽이다."
+  },
+  {
+    id:"Q16", cat:"처방감별", stage:2,
+    q:"식후에 위가 무겁고 더부룩하며 트림이 나고 물을 마시면 걸리는 느낌이 있다. 설태는 백니(白膩)하다. 가장 맞는 처방은?",
+    opts:["반하사심탕","평위산","황련해독탕","작약감초탕"],
+    ans:1,
+    exp:"위가 무겁고 물이 걸리며 설태가 백니한 것은 습담·식적이다. 평위산의 창출이 습을 말리고 후박·진피가 기를 내린다.",
+    why:"반하사심탕은 설이 황한 한열착잡, 황련해독탕은 실열, 작약감초탕은 근경련·복통이다. 설이 백니라는 점이 평위산의 열쇠다."
+  },
+  {
+    id:"Q17", cat:"처방감별", stage:2,
+    q:"67세 여성. 식후마다 심하게 졸리고 기운이 없으며, 오래된 소화불량이 있다. 탈항감을 호소하고 맥은 무력하다. 가장 맞는 처방은?",
+    opts:["보중익기탕","평위산","소승기탕","이진탕"],
+    ans:0,
+    exp:"식후 졸림·무기력·오래된 소화불량에 탈항(중기하함)이 겹친 것은 비기가 허해 중기가 처진 상태다. 보중익기탕이 기를 올린다.",
+    why:"평위산은 습담, 소승기탕은 변비 실증, 이진탕은 담음이다. '처짐(탈항·식후 졸림)'은 보중익기탕의 표지다."
+  },
+  {
+    id:"Q18", cat:"처방감별", stage:2,
+    q:"잠들기 어렵고 건망이 있으며 가슴이 두근거린다. 식욕이 없고 얼굴이 창백하며 생리량이 줄었다. 가장 맞는 처방은?",
+    opts:["황련해독탕","귀비탕","소승기탕","계지탕"],
+    ans:1,
+    exp:"불면·건망·심계에 식욕 저하·창백이 겹치면 심비양허다. 귀비탕이 혈을 만들고 마음을 편하게 한다.",
+    why:"황련해독탕은 얼굴 붉고 열이 오르는 실열 불면, 소승기탕은 변비, 계지탕은 표한에 쓴다. 창백·식욕 저하가 심비허의 단서다."
+  },
+  {
+    id:"Q19", cat:"처방감별", stage:2,
+    q:"55세 남성. 허리와 무릎이 시큰하고 힘이 없으며 야간뇨와 도한(식은땀)이 있다. 입이 마르고 귀가 울린다. 가장 맞는 처방은?",
+    opts:["청아환","육미지황원","보중익기탕","진무탕"],
+    ans:1,
+    exp:"허리·무릎 시큰 + 야간뇨·도한·입 마름·이명은 신음허다. 육미지황원이 신음을 채운다.",
+    why:"청아환은 허리 국소 위주(도한·입 마름이 핵심 아님), 보중익기탕은 기허, 진무탕은 신양허(손발 냉·부종)다. 도한·입 마름은 음허 쪽이다."
+  },
+  {
+    id:"Q20", cat:"방약합편", stage:3,
+    q:"《방약합편》의 상통(上統)에 해당하는 것은?",
+    opts:["보제(補劑) — 기혈·음양을 채우는 처방","화제(和劑) — 조화·해표·이수","공제(攻劑) — 사하·공격","활투 — 증상별 가감의 틀"],
+    ans:0,
+    exp:"상통은 보제, 중통은 화제, 하통은 공제다. 사군자탕·사물탕·육미지황환 같은 보익 처방이 상통에 있다.",
+    why:"화제는 중통(소시호탕·평위산), 공제는 하통(소승기탕 계열), 활투는 통과 별개의 가감 틀이다."
+  },
+  {
+    id:"Q21", cat:"방약합편", stage:3,
+    q:"활투(活套)로 가감할 때 가장 적절한 원칙은?",
+    opts:["주증을 정하고 겸증에 따라 한두 개를 가감한다","좋을 것 같은 약을 최대한 많이 더한다","군약을 빼고 좌사약만 남긴다","증상이 여러 개면 처방도 여러 개를 겹쳐 쓴다"],
+    ans:0,
+    exp:"활투는 주증에 겸증을 붙여 가감하는 틀이다. 가감은 한두 개가 원칙이어야 무엇이 들었는지 알 수 있다.",
+    why:"여러 축을 동시에 건드리면 효과·부작용을 구분할 수 없고, 군약을 빼면 처방의 방향 자체가 사라진다."
+  },
+  {
+    id:"Q22", cat:"투약기간", stage:4,
+    q:"급성 감기 3일째, 갈근탕을 복용하며 증상이 좋아지고 있다. 다음 조치로 가장 적절한 것은?",
+    opts:["2~3일 더 복용하고 증상이 사라지면 중단한다","증상이 나아져도 2주는 계속 복용한다","효과가 있으니 한 달 보약처럼 계속한다","즉시 다른 처방으로 바꾼다"],
+    ans:0,
+    exp:"급성 표증은 2~3일이 기본 단위다. 호전되면 짧게 마무리하고, 3일을 넘겨 열이 오르거나 증상이 바뀌면 변증을 다시 본다.",
+    why:"표증을 장기 복용하면 정기를 상하게 하고 병의 변화를 놓친다. 호전 중인데 처방을 바꾸는 것도 근거가 없다."
+  },
+  {
+    id:"Q23", cat:"투약기간", stage:4,
+    q:"보익제(보중익기탕·육미지황원 등)를 장기 복용할 때 재평가 주기로 가장 적절한 것은?",
+    opts:["매일","4주 단위","6개월마다","증상이 없어질 때까지 무기한"],
+    ans:1,
+    exp:"보익·만성 질환은 4주 단위로 재평가하며 2~3개월까지 쓴다. 4주마다 중간 점검 없이 계속 늘리지 않는다.",
+    why:"매일 평가는 과하고, 6개월·무기한은 부작용(감초·황기·숙지황 부담)을 놓친다. 감기·설사 중에는 휴약한다."
+  },
+  {
+    id:"Q24", cat:"금기", stage:4,
+    q:"디기탈리스(디곡신)를 복용 중인 환자가 감초가 든 처방을 장기 복용하려 한다. 가장 큰 위험은?",
+    opts:["감초가 디곡신의 흡수를 막아 효과가 사라진다","감초로 칼륨이 낮아져 디곡신 독성(부정맥)이 커진다","감초가 디곡신을 몸 밖으로 즉시 배출한다","위장 장애만 생기고 전신 영향은 없다"],
+    ans:1,
+    exp:"감초의 글리시리진은 칼륨 배출을 늘린다. 저칼륨은 디곡신 독성을 증가시켜 부정맥 위험을 높인다. 장기·고용량은 금기다.",
+    why:"상호작용은 '흡수 차단'이 아니라 전해질을 통한 독성 증폭이다. 이뇨제·스테로이드 병용도 같은 이유로 주의한다."
+  },
+  {
+    id:"Q25", cat:"금기", stage:4,
+    q:"임신 8주 여성이 넘어져 멍이 들었다며 당귀수산을 요청한다. 가장 적절한 대응은?",
+    opts:["당귀수산을 3일분 조제한다","활혈 처방은 임신 중 절대 금기이므로 조제하지 않고 냉찜질·진료를 안내한다","용량을 절반으로 줄여 조제한다","당귀수산 대신 홍화만 단독으로 준다"],
+    ans:1,
+    exp:"당귀수산은 도인·홍화 등 활혈·축어 약재가 들어 임신 중 절대 금기다. 유산·출혈 위험이 있어 용량을 줄여도 안 된다.",
+    why:"홍화 단독도 같은 위험이다. 임신 중 외상은 산부인과 진료가 우선이며, 한약은 진단 후 전문가 판단이 있어야 한다."
+  },
+  {
+    id:"Q26", cat:"응급", stage:4,
+    q:"68세 남성이 갑자기 한쪽 팔에 힘이 빠지고 말이 어눌해졌다. 30분째 지속된다. 가장 먼저 할 일은?",
+    opts:["오약순기산을 조제한다","즉시 119에 신고하고 한약은 주지 않는다","당귀수산으로 어혈을 푼다","물을 마시게 하고 30분 더 지켜본다"],
+    ans:1,
+    exp:"갑작스러운 편측 마비와 언어장애는 뇌졸중 의심 신호다. 시간이 곧 뇌손상이므로 즉시 119. 한약은 금기다.",
+    why:"오약순기산은 중풍 후유증 회복기 보조로 쓰는 처방이지 급성기 치료가 아니다. 지켜보는 동안 치료 가능 시간이 사라진다."
+  },
+  {
+    id:"Q27", cat:"응급", stage:4,
+    q:"생후 5개월 아기가 38.3℃의 열이 난다. 가장 적절한 조치는?",
+    opts:["해열 한약을 소량 먹인다","즉시 소아과·응급 진료를 받도록 안내한다","물수건으로 닦으며 하루 지켜본다","쌍화탕을 1/3 용량으로 준다"],
+    ans:1,
+    exp:"생후 3개월 미만은 38℃ 이상이면 즉시 응급 평가 대상이다. 5개월이라도 고열·축 처짐·수유 저하가 있으면 진료가 우선이다.",
+    why:"영아에게 한약을 임의로 먹이는 것은 금기다. 지켜보는 사이 중증 감염을 놓칠 수 있다."
+  },
+  {
+    id:"Q28", cat:"100처방", stage:3,
+    q:"다음 중 한약조제지침서(보건복지부 고시) 별표2 100처방에 수재되지 않은 처방은?",
+    opts:["갈근탕","소청룡탕","은교산","평위산"],
+    ans:2,
+    exp:"은교산은 100처방 목록에 없다. 100처방에는 갈근탕·소청룡탕·평위산이 수재되어 있고, 은교산과 유사한 자리에는 형개연교탕·형방패독산이 있다.",
+    why:"100처방 수재 여부는 조제 범위일 뿐 효능 판단이 아니다. 수재되지 않은 처방은 원리·감별 학습용으로 익히고, 실제 조제는 수재 처방 범위에서 한다."
+  }
+];
+
+</script>
+<script>
+/* ============ state ============ */
+const KEY = "herb-study-v1";
+const ALL_F = FORMULAS.concat(FORMULAS_EXTRA).map(f => {
+  const m = MAP100[f.id] || null;
+  if (m && !LIST100_SET.has(m)) console.warn("[100처방] 목록 불일치:", f.name, m);
+  return Object.assign({}, f, { m100: m, in100: !!m });
+});
+const F_BY_ID = Object.fromEntries(ALL_F.map(f => [f.id, f]));
+const H_BY_ID = Object.fromEntries(HERBS.map(h => [h.id, h]));
+const Q_BY_ID = Object.fromEntries(QUIZ.map(q => [q.id, q]));
+const TOTAL_L = LESSONS.length;
+
+const DEFAULT_STATE = () => ({ v:1, lessons:{}, bookmarks:[], quiz:{}, studyDates:[], updatedAt:null });
+let S = load();
+
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(!raw) return DEFAULT_STATE();
+    const o = JSON.parse(raw);
+    if(!o || typeof o !== "object") return DEFAULT_STATE();
+    return Object.assign(DEFAULT_STATE(), o, {
+      lessons: o.lessons && typeof o.lessons === "object" ? o.lessons : {},
+      quiz: o.quiz && typeof o.quiz === "object" ? o.quiz : {},
+      bookmarks: Array.isArray(o.bookmarks) ? o.bookmarks : [],
+      studyDates: Array.isArray(o.studyDates) ? o.studyDates : []
+    });
+  }catch(e){ console.warn("저장값을 읽지 못했습니다", e); return DEFAULT_STATE(); }
+}
+function save(){
+  try{
+    S.updatedAt = new Date().toISOString();
+    localStorage.setItem(KEY, JSON.stringify(S));
+  }catch(e){ toast("저장 공간이 부족해 저장하지 못했어요"); }
+}
+const pad = n => String(n).padStart(2,"0");
+const dayKey = (d=new Date()) => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+function markStudy(){
+  const k = dayKey();
+  if(!S.studyDates.includes(k)){ S.studyDates.push(k); if(S.studyDates.length>400) S.studyDates = S.studyDates.slice(-400); }
+}
+function streak(){
+  const set = new Set(S.studyDates);
+  const d = new Date();
+  if(!set.has(dayKey(d))) d.setDate(d.getDate()-1);
+  let n = 0;
+  while(set.has(dayKey(d))){ n++; d.setDate(d.getDate()-1); }
+  return n;
+}
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const doneCount = () => LESSONS.filter(l => S.lessons[l.id] && S.lessons[l.id].done).length;
+const pct = n => Math.round(n * 100);
+const bookmarked = id => S.bookmarks.includes(id);
+
+/* ============ icons ============ */
+const I = {
+  check:'<svg class="icon" viewBox="0 0 24 24"><path d="m5 12.6 4.6 4.6L19 7"/></svg>',
+  flame:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.2c3.2 3.4 4.6 6.1 4.6 8.6a4.6 4.6 0 0 1-9.2 0c0-1.5.6-2.8 1.5-4 .4 1.3 1.1 2 2 2.4-.1-2.6.5-4.9 1.1-7Z"/></svg>',
+  star:'<svg class="icon" viewBox="0 0 24 24"><path d="m12 3.6 2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></svg>',
+  chev:'<svg class="icon chev" viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg>',
+  search:'<svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.8"/><path d="m20 20-3.7-3.7"/></svg>',
+  spark:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg>',
+  leaf:'<svg class="icon" viewBox="0 0 24 24"><path d="M5 19c0-7 5.2-12 14-12 0 8.6-5.3 13-14 12Z"/><path d="M9.5 14.5C12 12 14 10.5 17 9.5"/></svg>',
+  table:'<svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg>',
+  note:'<svg class="icon" viewBox="0 0 24 24"><path d="M6 3.5h8.5L19 8v12.5H6z"/><path d="M14 3.5V8h5"/><path d="M9 12.5h6M9 16h4"/></svg>',
+  warn:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 4 21 19.5H3z"/><path d="M12 9.5v4.5M12 17h.01"/></svg>',
+  arrow:'<svg class="icon" viewBox="0 0 24 24"><path d="M5 12h13M13 7l5 5-5 5"/></svg>',
+  copy:'<svg class="icon" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2.4"/><path d="M15.5 8.5v-2a2.4 2.4 0 0 0-2.4-2.4H6a2.4 2.4 0 0 0-2.4 2.4v7.1A2.4 2.4 0 0 0 6 16h2"/></svg>',
+  down:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5"/><path d="M4.5 19.5h15"/></svg>',
+  up:'<svg class="icon" viewBox="0 0 24 24"><path d="M12 20V9M7.5 13.5 12 9l4.5 4.5"/><path d="M4.5 4.5h15"/></svg>',
+  target:'<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.4"/></svg>',
+  x:'<svg class="icon" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17"/></svg>'
+};
+
+/* ============ toast ============ */
+let toastT = null;
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg; el.classList.add("on");
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200);
+}
+
+/* ============ tabs ============ */
+let tab = "study";
+const view = document.getElementById("view");
+document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => {
+  tab = b.dataset.tab;
+  document.querySelectorAll(".tab").forEach(x => x.classList.toggle("is-active", x === b));
+  window.scrollTo({top:0});
+  render();
+}));
+
+function render(){
+  if(tab === "study") renderStudy();
+  if(tab === "dict") renderDict();
+  if(tab === "quiz") renderQuiz();
+}
+
+/* ============ study ============ */
+function renderStudy(){
+  const done = doneCount();
+  const p = pct(done / TOTAL_L);
+  const R = 34, C = 2 * Math.PI * R;
+  const firstOpen = LESSONS.find(l => !(S.lessons[l.id] && S.lessons[l.id].done));
+  const next = firstOpen || LESSONS[LESSONS.length - 1];
+  const allDone = done === TOTAL_L;
+  const st = streak();
+
+  const stagesHtml = STAGES.map(sg => {
+    const ls = LESSONS.filter(l => l.stage === sg.no);
+    const sd = ls.filter(l => S.lessons[l.id] && S.lessons[l.id].done).length;
+    const rows = ls.map(l => {
+      const isDone = !!(S.lessons[l.id] && S.lessons[l.id].done);
+      const hasNote = !!(S.lessons[l.id] && S.lessons[l.id].note);
+      return `<button class="lesson${isDone ? " is-done" : ""}" type="button" data-lesson="${l.id}">
+        <span class="check">${I.check}</span>
+        <span class="lesson-body">
+          <span class="lesson-title">${esc(l.no)}강 · ${esc(l.title.split(" — ")[0])}</span>
+          <span class="lesson-meta">약 ${l.min}분 · ${esc(l.sub)}${hasNote ? " · 메모" : ""}</span>
+        </span>
+        ${I.chev}
+      </button>`;
+    }).join("");
+    return `<section class="card stage${sd === ls.length && ls.length ? " stage-done" : ""}">
+      <div class="stage-head">
+        <div class="stage-top">
+          <span class="stage-no">${pad(sg.no)}</span>
+          <div class="stage-info">
+            <p class="stage-name">${esc(sg.name)}</p>
+            <p class="stage-sub">${esc(sg.book)} · ${esc(sg.sub)}</p>
+          </div>
+          <span class="stage-count">${sd}/${ls.length}</span>
+        </div>
+        ${sg.axes ? `<div class="stage-axes">${sg.axes.map(a => `<span>${esc(a)}</span>`).join("")}</div>` : ""}
+      </div>
+      ${rows}
+    </section>`;
+  }).join("");
+
+  view.innerHTML = `
+    <section class="card hero">
+      <div class="hero-top">
+      <div class="ring">
+        <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+          <defs><linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2E8A6C"/><stop offset="100%" stop-color="#175445"/>
+          </linearGradient></defs>
+          <circle class="ring-track" cx="46" cy="46" r="${R}" fill="none" stroke-width="7"/>
+          <circle class="ring-bar" cx="46" cy="46" r="${R}" fill="none" stroke-width="7"
+            stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C * (1 - p / 100)).toFixed(1)}"/>
+        </svg>
+        <div class="ring-center"><span class="ring-num">${p}<small>%</small></span><span class="ring-cap">진도</span></div>
+      </div>
+      <div class="hero-body">
+        <p class="hero-title">${done === TOTAL_L ? "커리큘럼을 모두 마쳤어요" : "차근차근, 한 처방씩"}</p>
+        <p class="hero-sub">${TOTAL_L}강 중 ${done}강 완료 · 처방 ${ALL_F.length}개 수록</p>
+      </div>
+      </div>
+      <div class="hero-stats">
+        <span class="stat"><span class="v">${I.flame}${st}일</span><span class="l">연속 학습</span></span>
+        <span class="stat"><span class="v">${I.check}${done}강</span><span class="l">완료한 레슨</span></span>
+        <span class="stat"><span class="v">${I.leaf}${ALL_F.length}개</span><span class="l">수록 처방</span></span>
+      </div>
+    </section>
+
+    <section class="card today">
+      <div class="today-row">
+        <span class="today-tag">${I.spark} ${allDone ? "복습 추천" : "오늘의 레슨"}</span>
+        <span class="pill">${esc(next.no)}강 · 약 ${next.min}분</span>
+      </div>
+      <p class="today-title">${esc(next.title)}</p>
+      <p class="today-desc">${esc(next.sub)}</p>
+      <button class="btn btn-primary" type="button" data-lesson="${next.id}">
+        ${allDone ? "마지막 레슨 복습하기" : (S.lessons[next.id] && S.lessons[next.id].note ? "이어서 공부하기" : "시작하기")} ${I.arrow}
+      </button>
+    </section>
+
+    <div class="sec">
+      <div class="sec-head">
+        <h2 class="sec-title">커리큘럼</h2>
+        <p class="sec-meta">${done} / ${TOTAL_L} 완료</p>
+      </div>
+      ${stagesHtml}
+    </div>
+
+    <div class="sec">
+      <div class="sec-head"><h2 class="sec-title">공부 기준</h2></div>
+      <section class="card" style="padding:15px 16px">
+        <p class="hint" style="margin-bottom:10px">이종대 선생(감천) 3단계 시리즈 순서로 구성했어요 — 한방병리 30처방 → 빈용 101처방 → 방약합편. 마지막 단계에서 투약 기간·금기·증례로 마무리합니다.</p>
+        <button class="btn btn-soft btn-block" type="button" data-act="info100" style="min-height:42px;font-size:13.5px">
+          ${I.note} 한약조제지침서 100처방 보기
+        </button>
+      </section>
+    </div>`;
+}
+
+/* ============ dictionary ============ */
+let dictQ = "", dictFilter = "all";
+
+const CHIPS = [
+  {k:"all", label:"전체"},
+  {k:"in100", label:"100처방만"},
+  {k:"cold", label:"감기·호흡"},
+  {k:"digest", label:"소화·대사"},
+  {k:"tonic", label:"보약·피로"},
+  {k:"pain", label:"통증·순환"},
+  {k:"herb", label:"본초"},
+  {k:"star", label:"북마크", star:true}
+];
+const CAT_LABEL = {cold:"감기·호흡", digest:"소화·대사", tonic:"보약·피로", pain:"통증·순환"};
+
+function renderDict(){
+  view.innerHTML = `
+    <div class="search-wrap">
+      ${I.search}
+      <input class="search" id="dictSearch" type="search" inputmode="search" autocomplete="off"
+        placeholder="처방·본초·증상으로 찾기" aria-label="사전 검색" value="${esc(dictQ)}">
+      <button class="search-clear" id="dictClear" type="button" aria-label="검색어 지우기" style="display:${dictQ ? "grid" : "none"}">${I.x}</button>
+    </div>
+    <div class="chips" id="dictChips" role="tablist" aria-label="분류">
+      ${CHIPS.map(c => `<button class="chip${dictFilter === c.k ? " is-active" : ""}" type="button" role="tab" aria-selected="${dictFilter === c.k}" data-chip="${c.k}">${c.star ? I.star : ""}${c.label}</button>`).join("")}
+    </div>
+    <div class="result-line">
+      <span class="result-count" id="dictCount"></span>
+      <span class="hint">${dictFilter === "in100" ? "한약국 조제 범위" : "별표2 100처방 대조"}</span>
+    </div>
+    <div id="dictList"></div>
+    <p class="hint" style="padding:14px 4px 6px">뱃지는 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」 별표2 100처방과의 대조 결과예요. 조제 범위와 안전성은 별개입니다.</p>`;
+
+  renderDictList();
+  const input = document.getElementById("dictSearch");
+  const clear = document.getElementById("dictClear");
+  input.addEventListener("input", () => {
+    dictQ = input.value;
+    clear.style.display = dictQ ? "grid" : "none";
+    renderDictList();
+  });
+  clear.addEventListener("click", () => {
+    dictQ = ""; input.value = ""; clear.style.display = "none"; input.focus(); renderDictList();
+  });
+  document.getElementById("dictChips").addEventListener("click", e => {
+    const b = e.target.closest("[data-chip]"); if(!b) return;
+    dictFilter = b.dataset.chip;
+    document.querySelectorAll("#dictChips .chip").forEach(c => {
+      const on = c.dataset.chip === dictFilter;
+      c.classList.toggle("is-active", on); c.setAttribute("aria-selected", on);
+    });
+    renderDictList();
+  });
+}
+
+function matchFormulas(){
+  const q = dictQ.trim().toLowerCase().replace(/\s+/g, "");
+  const score = f => {
+    if(!q) return 0;
+    const n = f.name.toLowerCase();
+    if(n === q) return 0;
+    if(n.startsWith(q)) return 1;
+    if(n.includes(q)) return 2;
+    return 3;
+  };
+  return ALL_F.filter(f => {
+    if(dictFilter === "in100" && !f.in100) return false;
+    if(dictFilter === "herb") return false;
+    if(dictFilter === "star" && !bookmarked(f.id)) return false;
+    if(["cold","digest","tonic","pain"].includes(dictFilter) && f.cat !== dictFilter) return false;
+    if(!q) return true;
+    const hay = [f.name, f.hanja, f.line, f.path, f.src, f.indic.join(" "), (f.m100 || ""), f.herbs.map(h => h[0]).join(" ")].join(" ").toLowerCase().replace(/\s+/g, "");
+    return hay.includes(q);
+  }).sort((a, b) => score(a) - score(b));
+}
+function matchHerbs(){
+  const q = dictQ.trim().toLowerCase().replace(/\s+/g, "");
+  const allowed = ["all","herb","star"].includes(dictFilter);
+  if(!allowed) return [];
+  return HERBS.filter(h => {
+    if(dictFilter === "star" && !bookmarked(h.id)) return false;
+    if(!q) return true;
+    const hay = [h.name, h.hanja, h.nature, h.flavor, h.meridian, h.effect, h.caution].join(" ").toLowerCase().replace(/\s+/g, "");
+    return hay.includes(q);
+  });
+}
+
+function formulaCard(f){
+  return `<div class="card dict-card" role="button" tabindex="0" data-formula="${f.id}">
+    <div class="dict-main">
+      <div class="dict-top">
+        <span class="dict-name">${esc(f.name)}</span>
+        <span class="dict-han">${esc(f.hanja)}</span>
+        <span class="pill ${f.in100 ? "pill-in" : "pill-out"}">${f.in100 ? "100처방" : "100처방 외"}</span>
+      </div>
+      <p class="dict-desc">${esc(f.indic.slice(0, 2).join(" · "))}</p>
+      <div class="dict-tags">
+        <span class="pill">${esc(CAT_LABEL[f.cat] || "처방")}</span>
+        <span class="pill">${esc(f.line)}</span>
+        <span class="pill">${f.herbs.length}味</span>
+      </div>
+    </div>
+    <button class="star${bookmarked(f.id) ? " on" : ""}" type="button" data-star="${f.id}" aria-label="북마크" aria-pressed="${bookmarked(f.id)}">${I.star}</button>
+  </div>`;
+}
+function herbCard(h){
+  return `<div class="card dict-card" role="button" tabindex="0" data-herb="${h.id}">
+    <div class="dict-main">
+      <div class="dict-top">
+        <span class="dict-name">${esc(h.name)}</span>
+        <span class="dict-han">${esc(h.hanja)}</span>
+        <span class="pill">${esc(h.nature)} · ${esc(h.flavor)}</span>
+      </div>
+      <p class="dict-desc">${esc(h.effect.split(". ")[0])}</p>
+      <div class="dict-tags">
+        <span class="pill">귀경 ${esc(h.meridian)}</span>
+        <span class="pill">본초</span>
+      </div>
+    </div>
+    <button class="star${bookmarked(h.id) ? " on" : ""}" type="button" data-star="${h.id}" aria-label="북마크" aria-pressed="${bookmarked(h.id)}">${I.star}</button>
+  </div>`;
+}
+
+function renderDictList(){
+  const fs = matchFormulas(), hs = matchHerbs();
+  const list = document.getElementById("dictList");
+  if(!list) return;
+  const count = document.getElementById("dictCount");
+  if(count){
+    const parts = [];
+    if(fs.length) parts.push(`처방 ${fs.length}`);
+    if(hs.length) parts.push(`본초 ${hs.length}`);
+    count.textContent = parts.length ? parts.join(" · ") : "결과 없음";
+  }
+
+  if(!fs.length && !hs.length){
+    list.innerHTML = `<div class="empty">${I.search}<br>${dictQ ? `‘${esc(dictQ)}’에 맞는 항목이 없어요` : "표시할 항목이 없어요"}</div>`;
+    return;
+  }
+  let html = "";
+  if(fs.length) html += fs.map(formulaCard).join("");
+  if(hs.length){
+    if(fs.length) html += `<div class="sec-head" style="padding:18px 4px 8px"><h2 class="sec-title" style="font-size:14px">본초 ${hs.length}</h2></div>`;
+    html += hs.map(herbCard).join("");
+  }
+  list.innerHTML = html;
+}
+
+/* ============ quiz ============ */
+let quizFilter = "all", quizPos = 0;
+
+function quizQueue(){
+  return QUIZ.filter(q => quizFilter === "wrong"
+    ? (S.quiz[q.id] !== undefined && S.quiz[q.id] !== q.ans)
+    : true);
+}
+function quizStats(){
+  const answered = QUIZ.filter(q => S.quiz[q.id] !== undefined).length;
+  const correct = QUIZ.filter(q => S.quiz[q.id] === q.ans).length;
+  const wrong = answered - correct;
+  return {answered, correct, wrong, rate: answered ? Math.round(correct / answered * 100) : 0};
+}
+function firstUnanswered(){
+  const i = QUIZ.findIndex(q => S.quiz[q.id] === undefined);
+  return i < 0 ? 0 : i;
+}
+
+function renderQuiz(){
+  const st = quizStats();
+  const queue = quizQueue();
+  const q = queue[Math.min(quizPos, queue.length - 1)];
+
+  view.innerHTML = `
+    <section class="card qstat">
+      <div class="qstat-left">
+        <div class="qstat-num">${st.correct}<small>/${QUIZ.length}</small></div>
+        <div class="qstat-label">정답 · 정답률 ${st.rate}%</div>
+      </div>
+      <div class="qstat-body">
+        <div class="bar"><div class="bar-fill" style="width:${pct(st.answered / QUIZ.length)}%"></div></div>
+        <div class="qstat-row">
+          <span>${st.answered}문제 풀이</span>
+          <span style="color:${st.wrong ? "#B4472F" : "var(--ink-3)"}">오답 ${st.wrong}</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="seg" role="tablist" aria-label="문제 필터">
+      <button type="button" class="${quizFilter === "all" ? "is-active" : ""}" data-qf="all" role="tab">전체 ${QUIZ.length}</button>
+      <button type="button" class="${quizFilter === "wrong" ? "is-active" : ""}" data-qf="wrong" role="tab" ${st.wrong ? "" : "disabled"} style="${st.wrong ? "" : "opacity:.45"}">오답만 ${st.wrong}</button>
+    </div>
+
+    <div id="quizMain">${quizBody(q, queue)}</div>`;
+}
+
+function quizBody(q, queue){
+  if(queue.length === 0){
+    return `<section class="card qdone">
+      <h3>오답이 없어요</h3>
+      <p>모든 문제를 맞혔어요. 전체 문제로 돌아가 복습해 볼까요?</p>
+      <button class="btn btn-primary btn-block" type="button" data-qf="all">전체 문제 보기</button>
+    </section>`;
+  }
+  if(quizPos >= queue.length){
+    const st = quizStats();
+    return `<section class="card qdone">
+      <h3>${quizFilter === "wrong" ? "오답 노트를 끝냈어요" : "문제를 모두 풀었어요"}</h3>
+      <p>정답률 ${st.rate}% · 오답 ${st.wrong}문제</p>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-soft" type="button" data-qrestart="all" style="flex:1">처음부터</button>
+        <button class="btn btn-primary" type="button" data-qrestart="wrong" style="flex:1" ${st.wrong ? "" : "disabled"}>오답 다시 풀기</button>
+      </div>
+    </section>`;
+  }
+  const picked = S.quiz[q.id];
+  const isAnswered = picked !== undefined;
+  const opts = q.opts.map((o, i) => {
+    let cls = "opt";
+    if(isAnswered){
+      if(i === q.ans) cls += " is-correct";
+      else if(i === picked) cls += " is-wrong";
+    }
+    return `<button class="${cls}" type="button" data-opt="${i}" ${isAnswered ? "disabled" : ""} aria-pressed="${picked === i}">
+      <span class="opt-key">${String.fromCharCode(65 + i)}</span>
+      <span class="opt-txt">${esc(o)}</span>
+      <span class="opt-mark">${i === q.ans ? I.check : I.x}</span>
+    </button>`;
+  }).join("");
+
+  const explain = isAnswered ? `<div class="explain">
+      <div class="explain-head">${picked === q.ans ? I.check : I.warn} ${picked === q.ans ? "정답" : "오답"} · 임상 해설</div>
+      <p>${esc(q.exp)}</p>
+      <div class="why"><b>왜 다른 선택은 아닌가</b> — ${esc(q.why)}</div>
+    </div>` : "";
+
+  const isLast = quizPos >= queue.length - 1;
+  return `<section class="card qcard">
+    <div class="qhead">
+      <span class="pill">${esc(q.cat)}</span>
+      <span class="qidx">문제 ${quizPos + 1} / ${queue.length}</span>
+    </div>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts${isAnswered ? " locked" : ""}">${opts}</div>
+    ${explain}
+    ${isAnswered ? `<div class="qfoot">
+      <button class="btn btn-primary" type="button" data-next="1">${isLast ? "결과 보기" : "다음 문제"} ${I.arrow}</button>
+    </div>` : ""}
+  </section>`;
+}
+
+/* ============ sheet ============ */
+const sheet = document.getElementById("sheet");
+const scrim = document.getElementById("scrim");
+const sheetTitle = document.getElementById("sheetTitle");
+const sheetBody = document.getElementById("sheetBody");
+const sheetFoot = document.getElementById("sheetFoot");
+const sheetStar = document.getElementById("sheetStar");
+let sheetStarId = null;
+let activeLessonId = null;
+
+function openSheet(){ sheet.classList.add("on"); scrim.classList.add("on"); document.body.style.overflow = "hidden"; sheetBody.scrollTop = 0; }
+function closeSheet(){
+  commitMemo();
+  sheet.classList.remove("on"); scrim.classList.remove("on"); document.body.style.overflow = "";
+  sheetStar.style.display = "none"; sheetStarId = null; sheetFoot.innerHTML = "";
+  activeLessonId = null;
+}
+function commitMemo(){
+  if(!activeLessonId) return;
+  const el = document.getElementById("lessonMemo");
+  if(!el) return;
+  const rec = S.lessons[activeLessonId] || {};
+  if(rec.note === el.value) return;
+  S.lessons[activeLessonId] = Object.assign({}, rec, { note: el.value, noteAt: new Date().toISOString() });
+  if(el.value.trim()) markStudy();
+  save();
+}
+document.getElementById("sheetClose").addEventListener("click", closeSheet);
+scrim.addEventListener("click", closeSheet);
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheet(); });
+
+function starSvg(on){ return I.star; }
+function syncStar(){
+  if(!sheetStarId) return;
+  sheetStar.style.display = "grid";
+  sheetStar.classList.toggle("on", bookmarked(sheetStarId));
+  sheetStar.style.color = bookmarked(sheetStarId) ? "#D9A227" : "";
+  sheetStar.querySelector("svg").style.fill = bookmarked(sheetStarId) ? "#F6D57E" : "none";
+  sheetStar.setAttribute("aria-pressed", String(bookmarked(sheetStarId)));
+}
+function toggleBookmark(id, silent){
+  const i = S.bookmarks.indexOf(id);
+  if(i >= 0) S.bookmarks.splice(i, 1); else S.bookmarks.push(id);
+  save(); syncStar();
+  if(!silent) toast(i >= 0 ? "북마크에서 뺐어요" : "북마크에 담았어요");
+  if(tab === "dict") renderDictList();
+}
+sheetStar.addEventListener("click", () => { if(sheetStarId) toggleBookmark(sheetStarId); });
+
+/* --- lesson sheet --- */
+function openLesson(id){
+  const l = LESSONS.find(x => x.id === id); if(!l) return;
+  activeLessonId = id;
+  const rec = S.lessons[id] || {};
+  const done = !!rec.done;
+  const stage = STAGES.find(s => s.no === l.stage);
+  sheetTitle.textContent = `${l.no}강`;
+  sheetStar.style.display = "none"; sheetStarId = null;
+
+  sheetBody.innerHTML = `
+    <div class="l-hero">
+      <div class="l-kicker">
+        <span class="pill pill-in">STEP ${stage.no}</span>
+        <span class="pill">${esc(stage.book)}</span>
+        <span class="pill">약 ${l.min}분</span>
+      </div>
+      <h2 class="l-title">${esc(l.title)}</h2>
+      <p class="l-lead">${esc(l.lead)}</p>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">${I.leaf} 핵심 요약</h3>
+      <ul class="points">
+        ${l.points.map((p, i) => `<li><span class="dot">${i + 1}</span>${p}</li>`).join("")}
+      </ul>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">${I.table} 비교표</h3>
+      <div class="table-wrap">
+        <table class="${l.table.head.length === 4 ? "t4" : ""}">
+          <thead><tr>${l.table.head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+          <tbody>${l.table.rows.map(r => `<tr>${r.map((c, i) => i === 0 ? `<th>${esc(c)}</th>` : `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table>
+      </div>
+      ${l.table.head.length >= 5 ? `<p class="table-hint">${I.arrow} 옆으로 넘겨서 마지막 열까지 보세요</p>` : ""}
+    </div>
+
+    <div class="block">
+      <div class="callout ${l.callout.type}">
+        <strong>${esc(l.callout.label)}</strong>
+        ${l.callout.text}
+      </div>
+    </div>
+
+    <div class="block memo">
+      <h3 class="block-title">${I.note} 내 공부 메모</h3>
+      <textarea id="lessonMemo" placeholder="헷갈린 점, 우리 약국에선 이렇게… 자유롭게 적어두세요." maxlength="4000">${esc(rec.note || "")}</textarea>
+      <div class="memo-foot">
+        <span id="memoCount">${(rec.note || "").length}자</span>
+        <span class="saved-flag" id="memoSaved">저장됨</span>
+      </div>
+    </div>`;
+
+  sheetFoot.innerHTML = `<button class="btn ${done ? "btn-ghost" : "btn-primary"} btn-block" type="button" data-lesson-toggle="${l.id}">
+    ${done ? I.check + " 완료 취소" : "이 강의 완료하기"}
+  </button>`;
+
+  const memo = document.getElementById("lessonMemo");
+  const count = document.getElementById("memoCount");
+  const flag = document.getElementById("memoSaved");
+  let t = null;
+  memo.addEventListener("input", () => {
+    count.textContent = memo.value.length + "자";
+    clearTimeout(t);
+    t = setTimeout(() => {
+      S.lessons[l.id] = Object.assign({}, S.lessons[l.id], { note: memo.value });
+      if(memo.value.trim()){ markStudy(); S.lessons[l.id].noteAt = new Date().toISOString(); }
+      save();
+      flag.classList.add("on");
+      setTimeout(() => flag.classList.remove("on"), 1600);
+    }, 420);
+  });
+
+  openSheet();
+}
+
+function toggleLessonDone(id){
+  const rec = S.lessons[id] || {};
+  const wasDone = !!rec.done;
+  S.lessons[id] = Object.assign({}, rec, { done: !wasDone, doneAt: !wasDone ? new Date().toISOString() : rec.doneAt });
+  if(!wasDone) markStudy();
+  save();
+  toast(!wasDone ? `${LESSONS.find(l => l.id === id).no}강 완료 · 연속 ${streak()}일` : "완료를 취소했어요");
+  render();
+  if(sheet.classList.contains("on")) openLesson(id);
+}
+
+/* --- formula sheet --- */
+function openFormula(id){
+  const f = F_BY_ID[id]; if(!f) return;
+  sheetTitle.textContent = f.name;
+  sheetStarId = id; syncStar();
+  const herbChips = f.herbs.map(([n, g]) => {
+    const h = HERBS.find(x => x.name === n);
+    return `<button class="herb-chip" type="button" ${h ? `data-herb="${h.id}"` : "disabled"} style="cursor:${h ? "pointer" : "default"}"><b>${esc(n)}</b><i>${g}g</i></button>`;
+  }).join("");
+
+  sheetBody.innerHTML = `
+    <div class="l-hero" style="margin-bottom:16px">
+      <div class="l-kicker">
+        <span class="pill ${f.in100 ? "pill-in" : "pill-out"}">${f.in100 ? "100처방" : "100처방 외"}</span>
+        <span class="pill">${esc(CAT_LABEL[f.cat] || "처방")}</span>
+        <span class="pill">${esc(f.line)}</span>
+      </div>
+      <h2 class="l-title">${esc(f.name)} <span style="font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0">${esc(f.hanja)}</span></h2>
+      <p class="l-lead">${esc(f.src)}</p>
+    </div>
+
+    <div class="herb-chips">${herbChips}</div>
+
+    <div class="f-sec">
+      <h4><span class="n">1</span> 병리 포인트</h4>
+      <p>${f.path}</p>
+    </div>
+    <div class="f-sec">
+      <h4><span class="n">2</span> 적응증</h4>
+      <ul>${f.indic.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>
+    <div class="f-sec">
+      <h4><span class="n">3</span> 투약 기간</h4>
+      <p>${f.period}</p>
+    </div>
+    <div class="f-sec caution">
+      <h4><span class="n">4</span> 금기 · 양약 상호작용</h4>
+      <p>${f.caution}</p>
+    </div>
+    <div class="f-sec">
+      <h4><span class="n">5</span> 가감 · 합방</h4>
+      <p>${f.modify}</p>
+    </div>
+    <div class="f-sec">
+      <h4><span class="n">6</span> 감별 처방</h4>
+      <p>${f.differ}</p>
+    </div>
+
+    <div class="block" style="margin-top:16px">
+      <div class="callout ${f.in100 ? "accent" : "warn"}">
+        <strong>${f.in100 ? "100처방 수재" : "100처방 외 — 원리·감별 학습용"}</strong>
+        ${f.in100
+          ? `보건복지부 고시 별표2에 <b>${esc(f.m100)}</b>으로 수재된 처방입니다. 조제 범위에 들지만, 임신·기저질환·복용 중인 양약에 따라 금기·감량은 그대로 적용됩니다.`
+          : `한약조제지침서 100처방에는 없는 처방입니다. 병리와 감별을 익히는 학습용으로 보고, 실제 조제는 100처방 범위 안에서 판단합니다.`}
+      </div>
+    </div>
+    <p class="hint" style="margin-top:12px">복용 전 임신 가능성·간신장 질환·복용 중인 양약을 확인하세요.</p>`;
+
+  sheetFoot.innerHTML = `<button class="btn ${bookmarked(id) ? "btn-soft" : "btn-primary"} btn-block" type="button" data-sheetbook="${id}">
+    ${bookmarked(id) ? "★ 북마크에 담김" : "☆ 북마크에 담기"}
+  </button>`;
+  openSheet();
+}
+
+/* --- herb sheet --- */
+function openHerb(id){
+  const h = H_BY_ID[id]; if(!h) return;
+  sheetTitle.textContent = h.name;
+  sheetStarId = id; syncStar();
+  const fs = h.formula.map(fid => F_BY_ID[fid]).filter(Boolean);
+  sheetBody.innerHTML = `
+    <div class="l-hero" style="margin-bottom:14px">
+      <div class="l-kicker"><span class="pill">본초</span><span class="pill">${esc(h.nature)} · ${esc(h.flavor)}</span></div>
+      <h2 class="l-title">${esc(h.name)} <span style="font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0">${esc(h.hanja)}</span></h2>
+    </div>
+    <dl class="meta-grid">
+      <dt>사기(四氣)</dt><dd>${esc(h.nature)}</dd>
+      <dt>오미(五味)</dt><dd>${esc(h.flavor)}</dd>
+      <dt>귀경</dt><dd>${esc(h.meridian)}</dd>
+      <dt>용량</dt><dd>${esc(h.dose)}</dd>
+    </dl>
+    <div class="f-sec"><h4><span class="n">效</span> 효능</h4><p>${esc(h.effect)}</p></div>
+    <div class="f-sec"><h4><span class="n">方</span> 주요 처방</h4>
+      <div class="herb-chips">${fs.length ? fs.map(f => `<button class="herb-chip" type="button" data-formula="${f.id}"><b>${esc(f.name)}</b> <i>${f.in100 ? "100처방" : "외"}</i></button>`).join("") : '<span class="hint">단독으로 쓰는 약재예요.</span>'}</div>
+    </div>
+    <div class="f-sec caution"><h4><span class="n">!</span> 주의</h4><p>${esc(h.caution)}</p></div>`;
+  sheetFoot.innerHTML = `<button class="btn ${bookmarked(id) ? "btn-soft" : "btn-primary"} btn-block" type="button" data-sheetbook="${id}">
+    ${bookmarked(id) ? "★ 북마크에 담김" : "☆ 북마크에 담기"}
+  </button>`;
+  openSheet();
+}
+
+/* --- 100처방 sheet --- */
+function openInfo100(){
+  sheetTitle.textContent = "한약조제지침서 100처방";
+  sheetStar.style.display = "none"; sheetStarId = null;
+  const inAppList = LIST100.filter(n => ALL_F.some(x => x.m100 === n));
+  const rest = LIST100.filter(n => !ALL_F.some(x => x.m100 === n));
+  const chip = n => {
+    const f = ALL_F.find(x => x.m100 === n);
+    return f
+      ? `<button class="herb-chip" type="button" data-formula="${f.id}" style="border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-ink)"><b>${esc(n)}</b></button>`
+      : `<span class="herb-chip" style="opacity:.66">${esc(n)}</span>`;
+  };
+  const inApp = ALL_F.filter(f => f.in100).length;
+  sheetBody.innerHTML = `
+    <div class="l-hero">
+      <div class="l-kicker"><span class="pill pill-accent">보건복지부 고시</span><span class="pill">별표2 · 100처방</span></div>
+      <h2 class="l-title">한약사가 조제할 수 있는 범위</h2>
+      <p class="l-lead">한의사 처방 없이 한약사·한약조제 자격 약사가 직접 조제할 수 있는 처방은 「한약처방의 종류 및 조제방법에 관한 규정」 별표2의 100처방으로 정해져 있어요. 이 앱의 처방 카드에는 수재 여부를 뱃지로 표시했습니다.</p>
+    </div>
+    <div class="callout accent" style="margin-bottom:14px">
+      <strong>기준</strong>
+      고시 제2025-241호(시행 2026. 1. 1.) 별표2 100처방 목록과 대조. 앱 수록 처방 ${ALL_F.length}개 중 <b>${inApp}개</b>가 수재, ${ALL_F.length - inApp}개가 100처방 외입니다.
+    </div>
+    <div class="sec-head" style="padding:2px 2px 8px"><h3 class="sec-title" style="font-size:13.5px">이 앱에 수록된 ${inAppList.length}방</h3><span class="sec-meta">눌러서 열기</span></div>
+    <div class="herb-chips">${inAppList.map(chip).join("")}</div>
+    <div class="sec-head" style="padding:18px 2px 8px"><h3 class="sec-title" style="font-size:13.5px">나머지 ${rest.length}방</h3><span class="sec-meta">이름만 확인</span></div>
+    <div class="herb-chips">${rest.map(chip).join("")}</div>
+    <p class="hint" style="margin-top:14px">※ 수재 여부는 조제 범위일 뿐 안전성·효능 판단이 아닙니다. 임신·간신장 질환·양약 복용에서는 수재 처방도 금기·감량 대상입니다.<br><br>※ 별표2 표기와 앱 이름이 다른 경우가 있습니다 — 이중탕=이중환, 육미지황원=육미지황환. 둘 다 같은 처방입니다.</p>`;
+  sheetFoot.innerHTML = `<button class="btn btn-ghost btn-block" type="button" data-close="1">닫기</button>`;
+  openSheet();
+}
+
+/* --- records / backup sheet --- */
+function openRecords(){
+  sheetTitle.textContent = "내 기록";
+  sheetStar.style.display = "none"; sheetStarId = null;
+  const st = quizStats();
+  const bm = S.bookmarks.length;
+  sheetBody.innerHTML = `
+    <div class="rec-grid">
+      <div class="rec-cell"><b>${doneCount()}/${TOTAL_L}</b><span>완료 레슨</span></div>
+      <div class="rec-cell"><b>${streak()}일</b><span>연속 학습</span></div>
+      <div class="rec-cell"><b>${st.rate}%</b><span>퀴즈 정답률</span></div>
+    </div>
+    <div class="rec-grid">
+      <div class="rec-cell"><b>${st.answered}</b><span>푼 문제</span></div>
+      <div class="rec-cell"><b>${bm}</b><span>북마크</span></div>
+      <div class="rec-cell"><b>${ALL_F.length}</b><span>수록 처방</span></div>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">${I.down} 백업 · 복원</h3>
+      <p class="hint" style="margin-bottom:10px">기록은 이 기기 브라우저에만 저장돼요. 아래 코드를 복사해 두면 폰을 바꾸거나 기록이 지워져도 되살릴 수 있어요.</p>
+      <textarea class="ta" id="ioText" placeholder="백업 코드를 여기에 붙여넣고 ‘가져오기’를 누르세요."></textarea>
+      <div class="io-row">
+        <button class="btn btn-soft" type="button" data-io="export">${I.copy} 내보내기</button>
+        <button class="btn btn-ghost" type="button" data-io="download">${I.down} 파일</button>
+      </div>
+      <div class="io-row">
+        <button class="btn btn-ghost" type="button" data-io="copy">${I.copy} 코드 복사</button>
+        <button class="btn btn-primary" type="button" data-io="import">${I.up} 가져오기</button>
+      </div>
+      <p class="io-note">가져오기는 기존 기록에 <b>병합</b>됩니다. 레슨 완료·메모·퀴즈 답·북마크가 합쳐지고, 비어 있던 항목만 채워집니다.</p>
+      <button class="btn-link" type="button" data-io="json">${I.copy} JSON 형식으로 내보내기</button>
+    </div>
+
+    <div class="block">
+      <h3 class="block-title">${I.note} 앱 정보</h3>
+      <div class="card" style="padding:14px">
+        <p class="hint">한약 공부방 · 학습 기록은 기기 안(localStorage)에만 저장되며 서버로 보내지 않아요.</p>
+        <p class="hint" style="margin-top:8px">공부 기준 — 《30처방으로 보는 한방병리》, 《빈용 101 처방》, 《새로 보는 방약합편》(이종대). 조제 범위 — 한약조제지침서 100처방.</p>
+      </div>
+    </div>`;
+  sheetFoot.innerHTML = `<button class="btn btn-ghost btn-block" type="button" data-close="1">닫기</button>`;
+  openSheet();
+}
+
+/* --- backup io --- */
+function toB64(str){
+  const bytes = new TextEncoder().encode(str);
+  let bin = "";
+  bytes.forEach(b => bin += String.fromCharCode(b));
+  return btoa(bin);
+}
+function fromB64(b64){
+  const bin = atob(b64.replace(/\s+/g, ""));
+  const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+function exportData(){
+  markStudy(); save();
+  const payload = { app:"herb-study", version:1, exportedAt:new Date().toISOString(), data:S };
+  return toB64(JSON.stringify(payload));
+}
+function doExport(fill){
+  const code = exportData();
+  const ta = document.getElementById("ioText");
+  if(ta && fill) ta.value = code;
+  return code;
+}
+function doImport(){
+  const ta = document.getElementById("ioText");
+  const raw = (ta.value || "").trim();
+  if(!raw){ toast("붙여넣은 코드가 없어요"); return; }
+  let obj = null;
+  try{ obj = JSON.parse(raw); }
+  catch(e){ try{ obj = JSON.parse(fromB64(raw)); }catch(e2){ obj = null; } }
+  const d = obj && obj.data ? obj.data : obj;
+  if(!d || typeof d !== "object" || (!d.lessons && !d.quiz)){ toast("백업 코드를 알아보지 못했어요"); return; }
+  let nl = 0, nq = 0;
+  Object.keys(d.lessons || {}).forEach(k => {
+    if(!LESSONS.some(l => l.id === k)) return;
+    const cur = S.lessons[k] || {};
+    const inc = d.lessons[k] || {};
+    S.lessons[k] = {
+      done: !!cur.done || !!inc.done,
+      note: (cur.note && cur.note.trim()) ? cur.note : (inc.note || ""),
+      doneAt: cur.doneAt || inc.doneAt || null,
+      noteAt: cur.noteAt || inc.noteAt || null
+    };
+    nl++;
+  });
+  Object.keys(d.quiz || {}).forEach(k => {
+    if(!Q_BY_ID[k]) return;
+    if(S.quiz[k] === undefined && Number.isInteger(d.quiz[k])){ S.quiz[k] = d.quiz[k]; nq++; }
+  });
+  (d.bookmarks || []).forEach(id => { if((F_BY_ID[id] || H_BY_ID[id]) && !S.bookmarks.includes(id)) S.bookmarks.push(id); });
+  (d.studyDates || []).forEach(k => { if(/^\d{4}-\d{2}-\d{2}$/.test(k) && !S.studyDates.includes(k)) S.studyDates.push(k); });
+  save(); render();
+  toast(`가져왔어요 · 레슨 ${nl}개, 퀴즈 ${nq}개`);
+}
+
+/* ============ global click / key ============ */
+document.addEventListener("click", e => {
+  const t = e.target.closest("button, [data-formula], [data-herb], [data-act], [data-lesson], [data-star], [data-qf], [data-qopt], [data-opt], [data-next], [data-sheetbook], [data-io], [data-close], [data-qrestart]");
+  if(!t) return;
+
+  if(t.dataset.star){
+    e.stopPropagation();
+    toggleBookmark(t.dataset.star);
+    return;
+  }
+  if(t.dataset.formula){ openFormula(t.dataset.formula); return; }
+  if(t.dataset.herb){ openHerb(t.dataset.herb); return; }
+  if(t.dataset.lessonToggle){ toggleLessonDone(t.dataset.lessonToggle); return; }
+  if(t.dataset.lesson){ openLesson(t.dataset.lesson); return; }
+  if(t.dataset.sheetbook){
+    const id = t.dataset.sheetbook;
+    toggleBookmark(id);
+    t.innerHTML = bookmarked(id) ? "★ 북마크에 담김" : "☆ 북마크에 담기";
+    t.className = "btn btn-block " + (bookmarked(id) ? "btn-soft" : "btn-primary");
+    return;
+  }
+  if(t.dataset.act === "info100"){ openInfo100(); return; }
+  if(t.dataset.close){ closeSheet(); return; }
+  if(t.dataset.io === "export"){ doExport(true); toast("백업 코드를 만들었어요"); return; }
+  if(t.dataset.io === "download"){
+    const code = doExport(false);
+    const blob = new Blob([code], {type:"text/plain"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `한약공부방-백업-${dayKey()}.txt`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    toast("백업 파일을 저장했어요");
+    return;
+  }
+  if(t.dataset.io === "copy"){
+    const code = doExport(false);
+    const done = () => toast("백업 코드를 복사했어요");
+    if(navigator.clipboard && navigator.clipboard.writeText){ navigator.clipboard.writeText(code).then(done, () => { doExport(true); toast("코드를 채웠어요 — 길게 눌러 복사하세요"); }); }
+    else { doExport(true); toast("코드를 채웠어요 — 길게 눌러 복사하세요"); }
+    return;
+  }
+  if(t.dataset.io === "json"){
+    const obj = { app:"herb-study", version:1, exportedAt:new Date().toISOString(), data:S };
+    const ta = document.getElementById("ioText");
+    if(ta) ta.value = JSON.stringify(obj);
+    toast("JSON으로 채웠어요");
+    return;
+  }
+  if(t.dataset.io === "import"){ doImport(); return; }
+
+  if(t.dataset.qf){
+    quizFilter = t.dataset.qf; quizPos = 0; renderQuiz(); return;
+  }
+  if(t.dataset.qrestart){
+    quizFilter = t.dataset.qrestart; quizPos = 0; renderQuiz(); return;
+  }
+  if(t.dataset.opt !== undefined){
+    const q = quizQueue()[quizPos]; if(!q) return;
+    if(S.quiz[q.id] !== undefined) return;
+    S.quiz[q.id] = Number(t.dataset.opt);
+    markStudy(); save(); renderQuiz();
+    return;
+  }
+  if(t.dataset.next){
+    quizPos++; renderQuiz();
+    const card = document.querySelector(".qcard");
+    if(card) window.scrollTo({top:0, behavior:"smooth"});
+    return;
+  }
+});
+document.addEventListener("keydown", e => {
+  if(e.key === "Enter" && e.target.classList && e.target.classList.contains("dict-card")){
+    e.target.click();
+  }
+});
+
+document.getElementById("btnRecords").addEventListener("click", openRecords);
+
+/* boot */
+document.getElementById("todayLabel").textContent =
+  new Intl.DateTimeFormat("ko-KR", {month:"long", day:"numeric", weekday:"long"}).format(new Date());
+quizPos = firstUnanswered();
+render();
+
+</script>
+</body>
+</html>
