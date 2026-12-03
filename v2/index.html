@@ -1,0 +1,3332 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="64x64" href="./favicon-64.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#0f766e">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="한약 공부방">
+<meta name="description" content="한약 공부방 · 30처방으로 보는 한방병리 41강 학습 앱 (상태의학 5대 축)">
+<title>한약 공부방 · 30처방으로 보는 한방병리</title>
+<style>
+/* ===== 한약 공부방 · design tokens ===== */
+:root{
+  --bg:#ffffff;
+  --soft:#f8fafc;
+  --soft2:#f1f5f9;
+  --line:#e2e8f0;
+  --line2:#cbd5e1;
+  --ink:#0f172a;
+  --ink2:#334155;
+  --muted:#64748b;
+  --muted2:#94a3b8;
+  --teal:#0f766e;
+  --teal2:#0d9488;
+  --teal3:#14b8a6;
+  --teal-ink:#115e59;
+  --teal-soft:#ecfdf5;
+  --teal-soft2:#f0fdfa;
+  --blue-soft:#eff6ff;
+  --amber:#b45309;
+  --amber-soft:#fffbeb;
+  --rose:#b91c1c;
+  --rose-soft:#fef2f2;
+  --r:18px;
+  --r-sm:12px;
+  --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -18px rgba(15,23,42,.28);
+  --nav-h:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Pretendard','Pretendard Variable','Noto Sans KR','Noto Sans CJK KR',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;
+  background:var(--soft);color:var(--ink);
+  font-size:15px;line-height:1.55;letter-spacing:-.1px;
+  -webkit-font-smoothing:antialiased;
+}
+button{font-family:inherit;font-size:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+input,textarea,select{font-family:inherit;font-size:inherit;color:inherit}
+a{color:var(--teal);text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+img{max-width:100%;display:block}
+::selection{background:#ccfbf1}
+
+/* shell */
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);padding-bottom:calc(var(--nav-h) + 18px);position:relative;box-shadow:0 0 60px -40px rgba(15,23,42,.35)}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;gap:8px;height:58px;padding:0 12px}
+.topbar .tb-title{flex:1;text-align:center;font-weight:800;font-size:17px;letter-spacing:-.4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.iconbtn{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink2);position:relative;flex:none}
+.iconbtn:hover{background:var(--soft)}
+.iconbtn .dot{position:absolute;top:8px;right:9px;width:7px;height:7px;border-radius:50%;background:var(--teal3);border:1.5px solid #fff}
+.main{padding:16px 16px 8px}
+
+/* type */
+.h1{font-size:26px;line-height:1.25;font-weight:850;letter-spacing:-.9px}
+.h1 small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:-.2px;margin-top:6px}
+.section-t{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:22px 2px 10px}
+.section-t h2{font-size:15.5px;font-weight:800;letter-spacing:-.4px}
+.section-t .link{font-size:12.5px;font-weight:700;color:var(--teal);display:flex;align-items:center;gap:2px}
+.muted{color:var(--muted)}
+.tiny{font-size:12px}
+.small{font-size:13px}
+
+/* cards */
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow)}
+.card.pad{padding:16px}
+.card.flat{box-shadow:none}
+.softbox{background:var(--soft);border:1px solid var(--line);border-radius:14px}
+.hero{padding:6px 2px 16px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:-.2px;background:var(--teal-soft);color:var(--teal-ink)}
+.badge.gray{background:var(--soft2);color:var(--muted)}
+.badge.amber{background:var(--amber-soft);color:var(--amber)}
+.badge.rose{background:var(--rose-soft);color:var(--rose)}
+.badge.blue{background:var(--blue-soft);color:#1d4ed8}
+.pill{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.pill.on{border-color:var(--teal2);background:var(--teal-soft);color:var(--teal-ink)}
+.dot-sep{color:var(--line2)}
+
+/* progress */
+.progress{height:9px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.progress > i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal3));transition:width .4s ease}
+.progress.thin{height:6px}
+
+/* main book */
+.bookcard{padding:16px 16px 14px;margin-top:4px}
+.book-head{display:flex;gap:14px;align-items:flex-start}
+.book-ico{width:76px;height:76px;border-radius:20px;background:linear-gradient(150deg,#0d9488,#0f766e);display:flex;align-items:center;justify-content:center;color:#fff;flex:none;box-shadow:0 10px 24px -12px rgba(13,148,136,.65)}
+.book-t{font-size:19px;font-weight:850;letter-spacing:-.6px;line-height:1.3;margin-top:6px}
+.book-s{font-size:12.5px;color:var(--muted);margin-top:4px}
+.book-mid{margin-top:16px;padding-top:14px;border-top:1px solid var(--soft2)}
+.row-between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pct{font-weight:800;font-size:14px;color:var(--ink2)}
+.review-strip{margin-top:14px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--teal-soft2);border:1px solid #d7f3ec}
+.review-strip .k{font-size:11.5px;font-weight:700;color:var(--teal-ink)}
+.review-strip .v{font-size:17px;font-weight:850;letter-spacing:-.4px}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:42px;padding:0 16px;border-radius:12px;font-weight:800;font-size:13.5px;letter-spacing:-.3px;border:1px solid transparent;transition:transform .06s ease, background .15s}
+.btn:active{transform:scale(.985)}
+.btn-pri{background:var(--teal2);color:#fff}
+.btn-pri:hover{background:var(--teal)}
+.btn-out{background:#fff;border-color:var(--teal2);color:var(--teal-ink)}
+.btn-soft{background:var(--teal-soft);color:var(--teal-ink)}
+.btn-ghost{background:var(--soft);border-color:var(--line);color:var(--ink2)}
+.btn-sm{height:34px;padding:0 12px;font-size:12.5px;border-radius:10px}
+.btn-block{width:100%}
+.btn:disabled{opacity:.45}
+
+/* tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.tile{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px 12px 12px;text-align:center;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;gap:8px}
+.tile .t-ico{width:52px;height:52px;border-radius:50%;background:var(--teal-soft);display:flex;align-items:center;justify-content:center;color:var(--teal);margin-bottom:2px}
+.tile .t-t{font-weight:850;font-size:14.5px;letter-spacing:-.4px}
+.tile .t-s{font-size:11.5px;color:var(--muted);line-height:1.4}
+.tile .chev{margin-top:auto;color:var(--teal);opacity:.8}
+
+/* quick quiz strip */
+.quizstrip{margin-top:14px;background:#eff6ff;border:1px solid #dbeafe;border-radius:16px;padding:14px;display:flex;align-items:center;gap:12px}
+.quizstrip .q-ico{width:46px;height:46px;border-radius:50%;background:#2563eb;color:#fff;display:flex;align-items:center;justify-content:center;flex:none}
+.quizstrip .q-t{font-weight:850;font-size:14.5px;letter-spacing:-.4px}
+.quizstrip .q-s{font-size:11.5px;color:#475569}
+.quizstrip .btn{margin-left:auto;border-color:#93c5fd;color:#1d4ed8;background:#fff}
+
+/* pace */
+.pace{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.pace-opt{border:1px solid var(--line);border-radius:14px;padding:10px 11px;background:#fff;text-align:left}
+.pace-opt.on{border-color:var(--teal2);background:var(--teal-soft2);box-shadow:0 0 0 2px #ccfbf1 inset}
+.pace-opt .p-t{font-size:12.5px;font-weight:850;color:var(--teal-ink);display:flex;align-items:center;gap:5px}
+.pace-opt .p-s{font-size:11px;color:var(--muted);margin-top:2px}
+.today-line{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12px;color:var(--ink2);align-items:center}
+.today-line b{color:var(--teal-ink)}
+
+/* list */
+.list{display:flex;flex-direction:column}
+.li{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--soft2)}
+.li:last-child{border-bottom:0}
+.li .num{width:26px;height:26px;border-radius:50%;background:var(--soft2);color:var(--muted);font-size:11.5px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.li .num.done{background:var(--teal2);color:#fff}
+.li .num.need{background:#fff7ed;color:#c2410c;border:1px solid #fed7aa}
+.li .txt{flex:1;min-width:0}
+.li .tt{display:block;font-size:13.5px;font-weight:700;letter-spacing:-.3px;line-height:1.35;word-break:keep-all}
+.li .ss{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;word-break:keep-all}
+.li .chev{color:var(--muted2);flex:none}
+.li.dim .tt{color:var(--muted)}
+
+/* accordions / steps */
+.stepbox{margin-top:12px}
+.step{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
+.step-head{width:100%;display:flex;align-items:center;gap:11px;padding:12px;text-align:left}
+.step-no{width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+.step-t{font-weight:800;font-size:14px;letter-spacing:-.4px}
+.step-s{font-size:11.5px;color:var(--muted);margin-top:1px}
+.step-body{padding:0 14px 14px;font-size:13.5px;color:var(--ink2);line-height:1.72}
+.step-body p+p{margin-top:9px}
+.klist{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px}
+.klist li{display:flex;gap:8px;font-size:13px;line-height:1.6}
+.klist li:before{content:'';width:5px;height:5px;border-radius:50%;background:var(--teal3);margin-top:8px;flex:none}
+.caret{color:var(--muted2);transition:transform .18s;flex:none}
+.step.open .caret{transform:rotate(90deg)}
+
+/* herb table */
+.ht{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.ht-row{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed var(--soft2)}
+.ht-row:last-child{border-bottom:0}
+.role{width:22px;height:22px;border-radius:7px;font-size:11px;font-weight:850;display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.role.군{background:#0f766e;color:#fff}
+.role.신{background:#ccfbf1;color:#115e59}
+.role.좌{background:#e0f2fe;color:#0369a1}
+.role.사{background:#f1f5f9;color:#64748b}
+.ht-n{font-weight:800;font-size:13px;letter-spacing:-.2px}
+.ht-h{font-size:10.5px;color:var(--muted2);margin-left:4px;font-weight:600}
+.ht-a{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* compare table */
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;margin-top:8px}
+.tbl th,.tbl td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--soft2);vertical-align:top}
+.tbl thead th{font-size:11px;color:var(--muted);font-weight:800;background:var(--soft)}
+.tbl tbody td:first-child{color:var(--muted);font-weight:700;white-space:nowrap;font-size:11.5px}
+.tbl tr:last-child td{border-bottom:0}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.chip.on{border-color:var(--teal2);background:var(--teal-soft);color:var(--teal-ink)}
+.chip.x{border-color:#99f6e4}
+.chip .rm{color:var(--teal);font-weight:900;font-size:13px;line-height:1}
+.chip.add{border-style:dashed;color:var(--muted);justify-content:center;width:100%;padding:10px}
+.chip-static{border:1px solid var(--line);background:var(--soft);color:var(--ink2)}
+.chip.good{border-color:#86efac;background:#f0fdf4;color:#166534}
+.chip.bad{border-color:#fecaca;background:#fef2f2;color:#991b1b}
+
+/* builder */
+.builder{margin-top:12px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:13px}
+.builder-h{display:flex;align-items:center;gap:7px;font-weight:850;font-size:13.5px;letter-spacing:-.4px}
+.builder-h .reset{margin-left:auto;font-size:11.5px;color:var(--muted);font-weight:700;display:flex;gap:3px;align-items:center}
+.build-result{margin-top:10px;font-size:12px;line-height:1.6;border-radius:10px;padding:9px 11px}
+.build-result.ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#166534}
+.build-result.no{background:var(--amber-soft);border:1px solid #fde68a;color:#92400e}
+
+/* segmented */
+.seg{display:flex;gap:6px}
+.seg button{flex:1;height:38px;border:1px solid var(--line);border-radius:10px;font-size:12.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:5px;background:#fff}
+.seg button.on{color:var(--teal-ink);border-color:var(--teal2);background:var(--teal-soft2);box-shadow:0 0 0 2px #ccfbf1 inset}
+.seg .o{width:9px;height:9px;border-radius:50%;border:2px solid var(--line2)}
+.seg button.on .o{border-color:var(--teal2);background:var(--teal2)}
+.seg button.need.on{color:#c2410c;border-color:#fb923c;background:#fff7ed;box-shadow:0 0 0 2px #ffedd5 inset}
+.seg button.need.on .o{border-color:#f97316;background:#f97316}
+
+/* quiz */
+.qcard{padding:16px;margin-top:10px}
+.qn{font-size:11.5px;font-weight:800;color:var(--teal);letter-spacing:.2px}
+.qtext{font-weight:800;font-size:15.5px;line-height:1.45;margin-top:6px;letter-spacing:-.4px}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:12px}
+.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--line);background:#fff;border-radius:11px;padding:10px 11px;font-size:13px;line-height:1.5}
+.opt .ol{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);font-size:10.5px;font-weight:800;color:var(--muted);display:flex;align-items:center;justify-content:center;flex:none;margin-top:1px}
+.opt.sel{border-color:var(--teal2);background:var(--teal-soft2)}
+.opt.sel .ol{border-color:var(--teal2);background:var(--teal2);color:#fff}
+.opt.right{border-color:#86efac;background:#f0fdf4}
+.opt.right .ol{border-color:#16a34a;background:#16a34a;color:#fff}
+.opt.wrong{border-color:#fca5a5;background:#fef2f2}
+.opt.wrong .ol{border-color:#dc2626;background:#dc2626;color:#fff}
+.exp{margin-top:10px;font-size:12.5px;color:var(--ink2);background:var(--soft);border-radius:10px;padding:10px 11px;line-height:1.6}
+.qfoot{display:flex;align-items:center;gap:8px;margin-top:12px}
+
+/* channels */
+.chcard{padding:14px;display:flex;align-items:center;gap:12px;margin-bottom:9px}
+.ch-ico{width:44px;height:44px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;font-weight:850;font-size:13px}
+.ch-t{font-weight:850;font-size:14.5px;letter-spacing:-.4px}
+.ch-s{font-size:11.5px;color:var(--muted);margin-top:1px}
+.ch-count{font-size:11px;color:var(--teal-ink);background:var(--teal-soft);padding:2px 7px;border-radius:99px;font-weight:800}
+.itemcard{border:1px solid var(--line);border-radius:13px;padding:11px;margin-bottom:8px;background:#fff}
+.itemcard img{border-radius:9px;margin-bottom:8px;border:1px solid var(--line)}
+.itemcard .im-memo{font-size:13px;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.itemcard .im-link{font-size:12px;color:var(--teal);word-break:break-all;display:inline-flex;gap:4px;align-items:center;margin-top:4px}
+.itemcard .im-meta{display:flex;align-items:center;gap:6px;margin-top:8px}
+.itemcard .im-date{font-size:10.5px;color:var(--muted2);margin-left:auto}
+
+/* forms */
+.field{margin-bottom:11px}
+.field > label{display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:5px;letter-spacing:-.1px}
+.inp,textarea.inp,select.inp{width:100%;border:1px solid var(--line);border-radius:11px;padding:10px 12px;background:#fff;font-size:13.5px;outline:none;transition:border .15s, box-shadow .15s}
+.inp:focus{border-color:var(--teal2);box-shadow:0 0 0 3px #ccfbf1}
+textarea.inp{min-height:76px;resize:vertical;line-height:1.6}
+select.inp{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='3'><path d='M6 9l6 6 6-6'/></svg>");background-repeat:no-repeat;background-position:right 12px center;padding-right:32px}
+.filebtn{display:inline-flex;align-items:center;gap:6px;border:1px dashed var(--line2);border-radius:10px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--ink2);background:var(--soft);cursor:pointer}
+.filebtn input{display:none}
+
+/* sheet / modal */
+.mask{position:fixed;inset:0;background:rgba(15,23,42,.42);z-index:80;display:flex;align-items:flex-end;justify-content:center;animation:fade .15s ease}
+.mask.center{align-items:center;padding:16px}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.sheet{width:100%;max-width:480px;background:#fff;border-radius:20px 20px 0 0;padding:8px 16px 20px;max-height:88vh;overflow:auto;animation:up .22s cubic-bezier(.3,.9,.3,1)}
+.mask.center .sheet{border-radius:20px;animation:pop .18s ease}
+@keyframes up{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+@keyframes pop{from{transform:scale(.97);opacity:.6}to{transform:none;opacity:1}}
+.sheet-handle{width:38px;height:4px;border-radius:99px;background:var(--line2);margin:6px auto 10px}
+.sheet-h{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.sheet-h .st{font-weight:850;font-size:16px;letter-spacing:-.4px;flex:1}
+
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--nav-h);background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:-.3px}
+.nav a.on{color:var(--teal)}
+.nav a .nicon{width:24px;height:24px;display:flex;align-items:center;justify-content:center}
+.nav a.on .nicon{color:var(--teal2)}
+
+/* misc */
+.empty{text-align:center;padding:26px 10px;color:var(--muted);font-size:12.5px}
+.empty .e-ico{width:44px;height:44px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;color:var(--muted2)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 14px);background:#0f172a;color:#fff;font-size:12.5px;font-weight:700;padding:10px 16px;border-radius:99px;z-index:200;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:88vw;text-align:center}
+.hr{height:1px;background:var(--soft2);margin:14px 0}
+.kv{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:5px 0}
+.kv span{color:var(--muted)}
+.kv b{font-weight:800}
+.notice{font-size:11.5px;line-height:1.6;color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.toolbar{display:flex;gap:8px;align-items:center;margin-top:10px}
+.search{flex:1;display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:0 11px;height:40px;background:#fff;color:var(--muted)}
+.search input{flex:1;border:0;outline:none;background:none;font-size:13.5px}
+.tagline{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.review-banner{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:16px;padding:16px;display:flex;align-items:center;gap:12px}
+.review-banner .rb-t{font-weight:850;font-size:16px;letter-spacing:-.4px}
+.review-banner .rb-s{font-size:11.5px;opacity:.85}
+.review-banner .rb-n{font-size:26px;font-weight:900;letter-spacing:-1px;line-height:1}
+.crumb{display:flex;align-items:center;gap:4px;font-size:11.5px;color:var(--muted);margin-bottom:8px}
+.axistabs{display:flex;gap:4px;overflow-x:auto;padding:2px 0 6px;margin:0 -2px;scrollbar-width:none}
+.axistabs::-webkit-scrollbar{display:none}
+.axistab{flex:none;padding:7px 11px;border-radius:9px;font-size:12px;font-weight:800;color:var(--muted);white-space:nowrap;border:1px solid transparent}
+.axistab.on{color:var(--teal-ink);background:var(--teal-soft);border-color:#c7f0e8}
+.lesson-head{padding:16px;margin-top:2px}
+.lesson-t{font-size:23px;font-weight:900;letter-spacing:-.9px;line-height:1.25}
+.lesson-t .han{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:0;margin-left:4px}
+.lesson-sub{font-size:12.5px;color:var(--muted);margin-top:5px}
+.treats{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.prompt{font-size:12.5px;color:var(--ink2);background:var(--teal-soft2);border:1px solid #d7f3ec;border-radius:12px;padding:12px;line-height:1.65;margin-top:10px}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;min-height:104px}
+.tool .ti{width:34px;height:34px;border-radius:10px;background:var(--teal-soft);color:var(--teal);display:flex;align-items:center;justify-content:center}
+.tool .tt{font-size:12.5px;font-weight:850;letter-spacing:-.3px;line-height:1.3}
+.tool .ts{font-size:10.5px;color:var(--muted);line-height:1.4}
+.mod-head{display:flex;gap:12px;align-items:center}
+.mod-no{width:46px;height:46px;border-radius:13px;background:linear-gradient(150deg,#0d9488,#0f766e);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1;flex:none;font-weight:800}
+.mod-no span{font-size:8.5px;opacity:.85;letter-spacing:.2px}
+.mod-no b{font-size:19px;letter-spacing:-.6px}
+.tabs{display:flex;gap:6px;margin-top:10px}
+.tab{flex:1;height:36px;border-radius:10px;font-size:12px;font-weight:800;color:var(--muted);background:var(--soft);border:1px solid var(--line)}
+.tab.on{background:#fff;color:var(--teal-ink);border-color:var(--teal2)}
+
+@media (min-width:760px){
+  .app{max-width:900px;border-radius:0;box-shadow:none;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .main{padding:22px 26px 12px}
+  .nav{max-width:900px;border-left:1px solid var(--line);border-right:1px solid var(--line)}
+  .sheet{max-width:520px}
+  .home-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:16px;align-items:start}
+  .home-grid .col{min-width:0}
+  .h1{font-size:30px}
+  .tool-grid{grid-template-columns:repeat(2,1fr)}
+  .tiles{gap:12px}
+}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="view"></div>
+  <nav class="nav" id="nav" aria-label="주요 메뉴"></nav>
+</div>
+<div id="toast" class="toast" style="display:none"></div>
+<script>
+/* ===== 3권 · 30처방 심화 해설 : 데이터 1/3 (에너지 · 체열) ===== */
+window.RX_PART1 = [
+{
+  id:'rx-bojungikgi', no:1, axis:'energy', name:'보중익기탕', hanja:'補中益氣湯',
+  tag:'기허 · 중기하함', treats:['오후 무기력','식욕부진','만성 설사','탈항·내장하수','허열'],
+  principle:[
+    '중기(中氣)가 아래로 처지면 몸을 붙들어 주는 힘이 빠집니다. 그래서 단순히 기운이 없는 것을 넘어, 서 있기 힘들고 밥을 먹으면 배가 내려앉는 듯하고 설사가 잦아집니다. 이때는 기를 채워 주는 것만으로 부족하고, 가라앉은 기를 끌어올려야 합니다.',
+    '황기로 기를 올리고 승마·시호로 승강(升降)을 회복시킵니다. 열이 나 보여도 이 열은 허열(虛熱)이라, 찬 약으로 누르면 더 나빠지고 오히려 甘溫으로 채워 주어야 물러갑니다. “甘溫除大熱”이라는 말이 이 처방의 성격입니다.'
+  ],
+  points:[
+    '아침보다 오후가 더 무겁고, 말할 때 숨이 차며 어깨가 축 처진다.',
+    '밥을 조금만 먹어도 배가 부글거리고 무른 변을 본다. 오래 서 있으면 아랫배가 빠지는 느낌.',
+    '열이 미약하게 오르는데 땀은 적고 얼굴은 창백하다. 찬 약을 쓰면 속이 불편해진다.'
+  ],
+  herbs:[
+    {n:'황기',h:'黃芪',r:'군',a:'기를 보하고 양기를 끌어올린다. 표를 굳혀 땀을 다스린다.'},
+    {n:'인삼',h:'人蔘',r:'신',a:'비위의 원기를 채운다.'},
+    {n:'백출',h:'白朮',r:'신',a:'비를 튼튼히 하고 습을 말린다.'},
+    {n:'감초',h:'甘草',r:'좌',a:'중초를 보하고 약들을 조화시킨다.'},
+    {n:'당귀',h:'當歸',r:'좌',a:'혈을 보해 기와 짝을 이루게 한다.'},
+    {n:'진피',h:'陳皮',r:'좌',a:'기를 돌려 보약이 속에 얹히지 않게 한다.'},
+    {n:'승마',h:'升麻',r:'사',a:'양기를 위로 끌어올린다.'},
+    {n:'시호',h:'柴胡',r:'사',a:'소양을 풀어 승강의 고리를 회복시킨다.'}
+  ],
+  compare:{with:'rx-sagunja', title:'보중익기탕 vs 사군자탕',
+    rows:[['병리','중기가 아래로 처짐(하함)','순수한 기허(채우면 회복)'],
+          ['주증','오후 무기력, 설사, 탈항, 내장하수','밥맛 없음, 맥 약함, 얼굴 노랑'],
+          ['구성','황기·승마·시호로 ‘올림’을 더함','인삼·백출·복령·감초 사군자 그대로'],
+          ['한 줄','처진 기를 올리는 데 쓴다','부족한 기를 채우는 데 쓴다']],
+    summary:'사군자탕으로 채웠는데도 처지는 느낌이 남으면 보중익기탕으로 ‘올림’을 더합니다. 반대로 설사·탈항 같은 하수 증후가 없으면 사군자탕이 더 깔끔합니다.'},
+  quiz:[
+    {q:'보중익기탕에서 기를 위로 끌어올리는 역할을 맡은 약재 짝은?',o:['황기·인삼','승마·시호','당귀·진피','백출·감초'],a:1,e:'승마와 시호가 승강을 회복시키는 ‘사(使)’ 약으로, 가라앉은 양기를 끌어올립니다.'},
+    {q:'보중익기탕이 다스리는 열의 성격은?',o:['양명의 실열','혈분의 열독','기허에서 생긴 허열','담음이 막아 생긴 열'],a:2,e:'기를 채워 주면 물러가는 허열입니다. 찬 약으로 내리면 오히려 중기를 더 상하게 합니다.'},
+    {q:'다음 중 보중익기탕보다 사군자탕이 더 맞는 경우는?',o:['오래 서 있으면 아랫배가 빠지는 느낌','만성 설사와 내장하수','밥맛이 없고 맥이 약하며 얼굴이 노란 경우','치질이 아래로 빠져나오는 경우'],a:2,e:'하수 증후 없이 기운만 부족한 경우는 사군자탕이 기본입니다.'}
+  ],
+  klin:'오후만 되면 몸이 무겁고 눈이 스르르 감깁니다. 밥을 조금만 먹어도 배가 부글거리고 무른 변을 보고, 오래 서 있으면 아랫배가 빠지는 느낌이 듭니다.',
+  kwhy:'중기가 아래로 처진 전형적인 모습입니다. 채우는 것보다 올리는 것이 핵심입니다.'
+},
+{
+  id:'rx-daehwajungeum', no:2, axis:'energy', name:'대화중음', hanja:'大和中飮',
+  tag:'식체 · 적취', treats:['과식 후 더부룩함','명치 막힘','트림·가스','입맛 저하','고기 체함'],
+  principle:[
+    '먹은 것이 위에 머물러 내려가지 못하면 기가 아래로 통하지 못하고, 명치가 막히고 트림이 나며 입맛이 떨어집니다. 이때 필요한 것은 두 가지입니다. 쌓인 음식을 삭이는 일과, 막힌 기를 아래로 내리는 일입니다.',
+    '산사는 고기와 기름진 음식을, 맥아는 곡식과 전분을 삭입니다. 여기에 진피·후박·지실이 그득함을 내리고, 사인·택사가 속을 편하게 하며 고인 물기를 빼 줍니다. 급성 식체에 쓰는 ‘밀어내는’ 처방입니다.'
+  ],
+  points:[
+    '먹고 나서 바로 얹히고, 명치를 누르면 막힌 느낌이 있다.',
+    '트림이 나고 가스가 차며, 신 음식 냄새가 올라온다.',
+    '혀의 이끼가 두껍고 입맛이 뚝 떨어진다. 오래된 체기에는 내소산을 생각한다.'
+  ],
+  herbs:[
+    {n:'산사육',h:'山査肉',r:'군',a:'고기·기름진 음식을 삭이고 적취를 풀어 준다.'},
+    {n:'맥아',h:'麥芽',r:'신',a:'곡식·전분 음식을 삭이고 위를 편하게 한다.'},
+    {n:'진피',h:'陳皮',r:'신',a:'기를 돌리고 담을 삭인다.'},
+    {n:'후박',h:'厚朴',r:'좌',a:'기를 내려 그득함과 트림을 풀어 준다.'},
+    {n:'지실',h:'枳實',r:'좌',a:'막힌 기를 아래로 밀어낸다.'},
+    {n:'사인',h:'砂仁',r:'사',a:'속을 편하게 하고 방향성으로 습을 흩는다.'},
+    {n:'택사',h:'澤瀉',r:'사',a:'속에 고인 물기를 소변으로 빼 준다.'}
+  ],
+  compare:{with:'rx-pyeongwi', title:'대화중음 vs 평위산',
+    rows:[['하는 일','쌓인 음식을 삭여 내림','속의 습한 기운을 말려 편하게 함'],
+          ['이런 모습','먹고 나서 얹히고 명치가 막힘','늘 더부룩하고 배가 묵직함'],
+          ['으뜸 약재','산사육·맥아','창출·후박'],
+          ['한 줄','먹은 것이 얹혔다','늘 더부룩하다']],
+    summary:'급성 식체는 대화중음, 만성적인 습체는 평위산입니다. 체기를 오래 두어 단단하게 뭉치면 내소산 계열로 더 밀어내야 합니다.'},
+  quiz:[
+    {q:'대화중음에서 고기·기름진 음식을 삭이는 군약은?',o:['맥아','산사육','지실','사인'],a:1,e:'산사육이 고기와 기름진 음식의 적취를 풀어 줍니다. 맥아는 곡식 담당입니다.'},
+    {q:'대화중음과 평위산을 가르는 감별 포인트로 가장 알맞은 것은?',o:['열이 있는가','먹은 것이 얹혔는가, 늘 더부룩한가','소변이 잦은가','손발이 찬가'],a:1,e:'급성 식체는 대화중음, 습으로 늘 묵직한 상태는 평위산으로 봅니다.'},
+    {q:'대화중음에서 막힌 기를 아래로 밀어내는 약재가 아닌 것은?',o:['후박','지실','진피','택사'],a:3,e:'택사는 고인 물기를 빼는 약재입니다. 나머지 셋은 기를 내리고 돌리는 역할입니다.'}
+  ],
+  klin:'회식 다음 날부터 명치가 막히고 트림이 잦습니다. 입맛이 없고 배에서 가스가 찹니다. 누르면 걸리는 느낌이 있습니다.',
+  kwhy:'먹은 것이 위에 머문 급성 식체입니다. 삭이는 약과 내리는 약이 함께 필요합니다.'
+},
+{
+  id:'rx-pyeongwi', no:3, axis:'energy', name:'평위산', hanja:'平胃散',
+  tag:'습체 · 비위습滞', treats:['상복부 묵직함','식욕부진','무른 변','구역','혀 이끼'],
+  principle:[
+    '습(濕)이 비위에 머물면 속이 묵직하고 입맛이 떨어지며 변이 무르고 몸이 처집니다. 물을 많이 마셔도 오히려 더부룩한 것은 습을 운반할 힘이 없기 때문입니다.',
+    '창출은 습을 말리면서 비를 튼튼히 하는 약입니다. 여기에 후박이 기를 내리고 진피가 기를 돌려, ‘말리고·내리고·돌리는’ 세 방향으로 습체를 풉니다. 만성적으로 늘 더부룩한 사람의 기본 처방입니다.'
+  ],
+  points:[
+    '늘 배가 묵직하고, 물을 마시면 더부룩해진다.',
+    '변이 무르고 본 것이 물에 풀리듯 흐리다.',
+    '혀에 흰 이끼가 끼고 입 안이 끈적하다. 속이 찬 경우 향사평위산을 더한다.'
+  ],
+  herbs:[
+    {n:'창출',h:'蒼朮',r:'군',a:'습을 말리고 비를 튼튼히 한다.'},
+    {n:'후박',h:'厚朴',r:'신',a:'기를 내려 그득함을 풀고 습을 흩는다.'},
+    {n:'진피',h:'陳皮',r:'신',a:'기를 돌리고 담을 삭인다.'},
+    {n:'감초',h:'甘草',r:'좌',a:'중초를 보하고 약을 조화시킨다.'},
+    {n:'생강',h:'生薑',r:'사',a:'속을 따뜻하게 해 습을 흩는다.'},
+    {n:'대추',h:'大棗',r:'사',a:'비위를 보하고 약성을 부드럽게 한다.'}
+  ],
+  compare:{with:'rx-daehwajungeum', title:'평위산 vs 대화중음',
+    rows:[['병리','습이 비위에 머묾(만성)','음식이 위에 쌓임(급성)'],
+          ['주증','늘 묵직, 무른 변, 혀 이끼','먹은 뒤 얹힘, 트림, 명치 막힘'],
+          ['구성','창출·후박·진피·감초','산사·맥아·진피·후박·지실·사인·택사'],
+          ['한 줄','습을 말린다','음식을 삭인다']],
+    summary:'습체가 바탕에 깔려 있으면 평위산, 그 위에 급성 식체가 겹치면 대화중음을 봅니다. 두 처방을 합쳐 쓰는 경우도 많습니다.'},
+  quiz:[
+    {q:'평위산의 군약은?',o:['후박','창출','진피','감초'],a:1,e:'창출이 습을 말리고 비를 튼튼히 하는 중심 약재입니다.'},
+    {q:'평위산이 맞는 증상은?',o:['먹은 직후 명치가 막히고 트림','늘 배가 묵직하고 변이 무르며 혀에 흰 이끼','고열과 갈증','허리가 시큰하고 야간 도한'],a:1,e:'만성적인 습체의 모습입니다. 급성 식체는 대화중음이 맞습니다.'},
+    {q:'평위산에 창출·후박과 함께 ‘기를 돌리는’ 역할로 들어가는 약재는?',o:['진피','산사육','맥아','택사'],a:0,e:'진피가 기를 돌리고 담을 삭여 습체가 풀리도록 돕습니다.'}
+  ],
+  klin:'평소 배가 묵직하고 물을 마시면 더부룩해집니다. 변이 무르고 혀에 흰 이끼가 끼어 있습니다. 술과 기름진 음식을 줄이라고 하면 힘들어합니다.',
+  kwhy:'습이 비위에 머문 만성 상태입니다. 말리고 내리는 평위산 계열이 기본입니다.'
+},
+{
+  id:'rx-soseunggi', no:4, axis:'energy', name:'소승기탕', hanja:'小承氣湯',
+  tag:'장실 · 조결', treats:['변비','복만','누르면 아픔','트림','열감'],
+  principle:[
+    '장 안에 열과 조(燥)가 뭉치면 대변이 굳고 배가 그득하며 누르면 아픕니다. 기가 아래로 통하지 못하니 위로는 트림과 열감이 올라옵니다.',
+    '대황이 장의 열과 실체를 내리고, 지실·후박이 막힌 기를 밀어냅니다. 망초(芒硝)를 더한 대승기탕보다 부드러워, 배가 그득하고 아프지만 단단하게 굳지는 않은 단계에 씁니다.'
+  ],
+  points:[
+    '며칠째 대변이 없고 배가 빵빵하며 누르면 아프다.',
+    '트림이 나고 입이 마르며 열감이 있다.',
+    '단단한 덩어리가 만져지고 심하게 아프면 대승기탕 쪽으로 본다.'
+  ],
+  herbs:[
+    {n:'대황',h:'大黃',r:'군',a:'장의 열과 실체를 아래로 내린다.'},
+    {n:'지실',h:'枳實',r:'신',a:'막힌 기를 밀어내 복만을 푼다.'},
+    {n:'후박',h:'厚朴',r:'좌',a:'기를 내려 그득함을 풀어 준다.'}
+  ],
+  compare:{with:'rx-daehwajungeum', title:'소승기탕 vs 대화중음',
+    rows:[['병리','장에 열과 조가 뭉침','위에 음식이 쌓임'],
+          ['주증','변비, 복만, 누르면 아픔','트림, 명치 막힘, 입맛 저하'],
+          ['구성','대황·지실·후박','산사·맥아·진피·후박·지실·사인·택사'],
+          ['주의','실증에만 짧게','급성 식체에']],
+    summary:'같은 ‘배가 그득함’이라도 소승기탕은 변비와 압통이 핵심입니다. 허약한 사람에게는 오래 쓰지 않습니다.'},
+  quiz:[
+    {q:'소승기탕에서 장의 열과 실체를 내리는 군약은?',o:['지실','후박','대황','감초'],a:2,e:'대황이 장의 열과 실체를 아래로 내리는 중심 약재입니다.'},
+    {q:'소승기탕이 대승기탕보다 부드러운 이유는?',o:['인삼이 들어 있어서','망초(芒硝)가 빠져 있어서','계지가 들어 있어서','감초로 독을 줄여서'],a:1,e:'대승기탕에는 망초가 더해져 조결을 단단히 풀어냅니다.'},
+    {q:'소승기탕을 쓰기 가장 알맞은 상태는?',o:['변이 무르고 배가 차가움','며칠 변비에 배가 그득하고 누르면 아픔','허리만 시큰함','입안이 헐고 열감'],a:1,e:'장실증의 전형입니다. 허한 설사에는 금기입니다.'}
+  ],
+  klin:'사흘째 대변이 없습니다. 배가 빵빵하고 누르면 아프며, 트림이 나고 입이 마릅니다. 열이 약간 오릅니다.',
+  kwhy:'장에 열과 조가 뭉친 실증입니다. 기를 밀어내며 실체를 내려야 합니다.'
+},
+{
+  id:'rx-gyeji', no:5, axis:'heat', name:'계지탕', hanja:'桂枝湯',
+  tag:'태양중풍 · 영위불화', treats:['저절로 나는 땀','오풍','목덜미 뻣뻣','미열','코막힘'],
+  principle:[
+    '풍한이 표를 치면 영위(營衛)의 조화가 깨져 땀이 저절로 나고 바람만 쐬어도 오싹합니다. 땀이 이미 나고 있으니 마황처럼 강하게 땀을 내면 안 되고, 영위를 다시 맞춰 주어야 합니다.',
+    '계지로 위기(衛氣)를 조화시키고 백작약으로 영(營)을 수렴해 땀을 멈춥니다. 생강·대추가 진액을 돕고, 약을 먹은 뒤 죽을 마시고 이불을 덮는 것이 처방의 일부입니다.'
+  ],
+  points:[
+    '땀이 축축하게 나 있고, 바람을 쐬면 싫어한다(오풍).',
+    '목덜미와 등이 뻣뻣하고 미열이 있다.',
+    '맥이 부(浮)하면서 완(緩)하다. 땀이 없는 표실에는 쓰지 않는다.'
+  ],
+  herbs:[
+    {n:'계지',h:'桂枝',r:'군',a:'위기를 조화시켜 표의 풍한을 흩는다.'},
+    {n:'백작약',h:'白芍藥',r:'신',a:'영을 수렴해 진액을 지키고 땀을 다스린다.'},
+    {n:'생강',h:'生薑',r:'좌',a:'표를 흩고 위를 따뜻하게 한다.'},
+    {n:'대추',h:'大棗',r:'좌',a:'진액을 보충하고 비위를 돕는다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약들을 조화시켜 영위를 맞춘다.'}
+  ],
+  compare:{with:'rx-mahwang', title:'계지탕 vs 마황탕',
+    rows:[['땀','저절로 난다','나지 않는다'],
+          ['오한','바람을 싫어하는 정도','심하고 몸살이 있다'],
+          ['맥','부완(浮緩)','부긴(浮緊)'],
+          ['한 줄','영위를 맞춘다','표를 열어 땀을 낸다']],
+    summary:'땀이 있으면 계지탕, 땀이 없으면 마황탕이 기본입니다. 이 한 가지로 대부분 갈립니다.'},
+  quiz:[
+    {q:'계지탕과 마황탕을 가르는 가장 중요한 기준은?',o:['열의 높이','땀이 있는가 없는가','변비의 유무','갈증의 정도'],a:1,e:'땀이 저절로 나면 계지탕, 땀이 없으면 마황탕입니다.'},
+    {q:'계지탕에서 땀을 수렴하는 약재는?',o:['계지','백작약','생강','대추'],a:1,e:'백작약이 영을 수렴해 진액을 지킵니다. 계지는 위기를 조화시키는 군약입니다.'},
+    {q:'계지탕 복용 뒤 함께 해야 하는 것은?',o:['찬물을 많이 마신다','죽을 마시고 이불을 덮어 땀을 살짝 낸다','찬 바람을 쐰다','바로 운동한다'],a:1,e:'죽으로 진액을 돕고 이불로 땀을 살짝 내는 것이 처방의 일부입니다.'}
+  ],
+  klin:'어제부터 땀이 축축합니다. 바람만 쐬어도 오싹하고 목덜미가 뻣뻣합니다. 열은 37.8도 정도로 높지 않습니다.',
+  kwhy:'땀이 있는 태양중풍입니다. 땀을 더 내는 약이 아니라 영위를 맞추는 약이 필요합니다.'
+},
+{
+  id:'rx-bujaijung', no:6, axis:'heat', name:'부자이중탕', hanja:'附子理中湯',
+  tag:'비위한 · 중초허한', treats:['찬 데서 오는 복통','설사','손발 냉','구역','소화불량'],
+  principle:[
+    '비위가 한(寒)에 상하면 속이 차고 배가 아프며 설사가 납니다. 찬 음료를 마시면 바로 탈이 나고, 배를 만지면 차갑고 손발도 찹니다. 열로 인한 것이 아니므로 찬 약은 오히려 해롭습니다.',
+    '부자와 건강이 중초를 덥히고, 인삼·백출이 기를 채워 비위를 세웁니다. 이중탕에 부자를 더한 처방으로, ‘덥히는 힘’이 한 단계 강합니다.'
+  ],
+  points:[
+    '찬 음식·찬 바람에 증상이 심해지고 따뜻하게 하면 편해진다.',
+    '변이 물 같고 소화되지 않은 음식이 섞여 나온다.',
+    '손발이 차고 얼굴이 창백하며 맥이 침지(沉遲)하다.'
+  ],
+  herbs:[
+    {n:'부자',h:'附子',r:'군',a:'회양구역(回陽救逆)해 몸을 덥히고 한을 몰아낸다.'},
+    {n:'건강',h:'乾薑',r:'신',a:'중초를 따뜻하게 해 한성 복통·설사를 다스린다.'},
+    {n:'인삼',h:'人蔘',r:'좌',a:'비위의 기를 채운다.'},
+    {n:'백출',h:'白朮',r:'좌',a:'비를 튼튼히 하고 습을 말린다.'},
+    {n:'감초',h:'甘草',r:'사',a:'중초를 보하고 약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-gyeji', title:'부자이중탕 vs 계지탕',
+    rows:[['병의 자리','속(비위)의 한','겉(표)의 풍한'],
+          ['주증','찬 데서 오는 복통·설사','땀·오풍·목덜미 뻣뻣'],
+          ['더위의 방향','중초를 덥힘','표를 흩어 땀을 냄'],
+          ['한 줄','속이 차서 탈이 난다','겉이 차서 감기가 온다']],
+    summary:'같은 ‘한’이라도 안이 차면 부자이중탕, 겉이 차면 계지탕입니다. 손발이 차고 배가 아프면 안쪽을 먼저 봅니다.'},
+  quiz:[
+    {q:'부자이중탕에서 중초를 덥히는 약재 짝은?',o:['부자·건강','인삼·백출','계지·작약','황기·당귀'],a:0,e:'부자와 건강이 한을 몰아내고 속을 덥힙니다.'},
+    {q:'부자이중탕이 맞는 설사의 특징은?',o:['누런 변에 열감','찬 음식 뒤 물 같은 변과 복통','스트레스 뒤 설사','새벽 설사만 있음'],a:1,e:'한성 설사입니다. 찬 것에 심해지고 따뜻이 하면 편해집니다.'},
+    {q:'부자이중탕에 대한 설명으로 틀린 것은?',o:['이중탕에 부자를 더한 처방이다','중초허한에 쓴다','열이 성한 사람에게도 기본 처방이다','손발이 찬 사람에게 맞는다'],a:2,e:'실열이나 음허화왕에는 쓰지 않습니다.'}
+  ],
+  klin:'아침에 찬 주스를 마시면 바로 배가 아프고 물 같은 설사를 합니다. 배를 만지면 차갑고 손발이 찹니다.',
+  kwhy:'중초가 한에 상한 상태입니다. 덥히고 채우는 처방이 필요합니다.'
+},
+{
+  id:'rx-baekho', no:7, axis:'heat', name:'백호탕', hanja:'白虎湯',
+  tag:'양명기분 · 대열', treats:['고열','대한','심한 갈증','맥 홍대','번조'],
+  principle:[
+    '열이 양명 기분에 성하면 몸속이 활활 타듯 열이 오르고 땀이 많이 나며 목이 마릅니다. 이때는 열이 ‘표’가 아니라 ‘속’에 있으므로 땀을 내는 약이 아니라 열을 직접 식혀야 합니다.',
+    '석고가 열을 내리고 번조를 가라앉히며, 지모가 열을 내리면서 진액을 지킵니다. 갱미와 감초가 위기를 보호해, 찬 약에 속이 상하지 않도록 받쳐 줍니다.'
+  ],
+  points:[
+    '열이 높고 땀이 흥건하며, 물을 크게 마시고도 목마르다.',
+    '얼굴이 붉고 맥이 홍대(洪大)하다.',
+    '설사나 오한이 뚜렷하면 쓰지 않는다. 표증이 남아 있으면 먼저 표를 봐야 한다.'
+  ],
+  herbs:[
+    {n:'석고',h:'石膏',r:'군',a:'청열사화(淸熱瀉火)해 기분의 대열을 내린다.'},
+    {n:'지모',h:'知母',r:'신',a:'열을 내리면서 진액을 보존한다.'},
+    {n:'감초',h:'甘草',r:'좌',a:'중초를 보하고 약을 조화시킨다.'},
+    {n:'갱미',h:'粳米',r:'사',a:'위기를 보호해 찬 약의 자극을 막는다.'}
+  ],
+  compare:{with:'rx-hwangryeon', title:'백호탕 vs 황련해독탕',
+    rows:[['열의 성질','기분의 대열(속이 확 타오름)','열이 독으로 뭉침(염증·발적)'],
+          ['주증','고열·대한·대갈','구창, 잇몸 붓기, 피부 발적, 출혈'],
+          ['구성','석고·지모로 열을 식힘','삼황·치자로 화를 내림'],
+          ['한 줄','열을 식힌다','화독을 푼다']],
+    summary:'열이 세지만 독의 징후(헐고 붓고 곪음)가 없으면 백호탕, 국소 염증과 발적이 두드러지면 황련해독탕입니다.'},
+  quiz:[
+    {q:'백호탕의 군약으로, 기분의 대열을 내리는 약재는?',o:['지모','석고','감초','갱미'],a:1,e:'석고가 열을 내리고 번조를 가라앉히는 중심 약재입니다.'},
+    {q:'백호탕의 전형적인 네 가지 징후가 아닌 것은?',o:['고열','대한(많은 땀)','심한 갈증','오한과 몸살'],a:3,e:'오한과 몸살은 표한의 징후입니다. 백호탕은 속의 대열에 씁니다.'},
+    {q:'백호탕에 갱미가 들어가는 이유는?',o:['열을 더 내리기 위해','위기를 보호하기 위해','땀을 내기 위해','변비를 풀기 위해'],a:1,e:'갱미와 감초가 위기를 받쳐 찬 약에 속이 상하지 않게 합니다.'}
+  ],
+  klin:'열이 39도까지 오르고 땀이 흥건합니다. 물을 계속 마셔도 목이 마르고 얼굴이 붉습니다. 맥이 크고 힘있게 뛰고 있습니다.',
+  kwhy:'양명 기분의 대열입니다. 표를 흩는 것이 아니라 열을 직접 식혀야 합니다.'
+},
+{
+  id:'rx-hwangryeon', no:8, axis:'heat', name:'황련해독탕', hanja:'黃連解毒湯',
+  tag:'화독 · 삼초실화', treats:['구내염','잇몸 붓기','피부 발적','불면','출혈'],
+  principle:[
+    '열이 오래 쌓여 ‘독’이 되면 국소가 붓고 헐고 붉어집니다. 입안이 허는 것, 잇몸이 붓는 것, 피부에 붉은 발진이 오르는 것이 모두 같은 뿌리입니다.',
+    '황련은 심·위, 황금은 폐·담, 황백은 하초의 화를 내리고, 치자가 삼초의 열을 소변으로 빼 줍니다. 몸 전체의 화를 위·중·아래 세 방향에서 동시에 내리는 구성입니다.'
+  ],
+  points:[
+    '얼굴이 붉고 열감이 있으며 잠을 얕게 잔다.',
+    '입안이 자주 헐고 잇몸에서 피가 나며 목이 붓는다.',
+    '속이 찬 사람에게는 오래 쓰지 않는다. 설사가 나면 줄인다.'
+  ],
+  herbs:[
+    {n:'황련',h:'黃連',r:'군',a:'심·위의 화를 내리고 조습한다.'},
+    {n:'황금',h:'黃芩',r:'신',a:'폐·담의 열을 내린다.'},
+    {n:'황백',h:'黃柏',r:'신',a:'하초의 습열을 내린다.'},
+    {n:'치자',h:'梔子',r:'좌',a:'삼초의 열을 소변으로 내보낸다.'}
+  ],
+  compare:{with:'rx-baekho', title:'황련해독탕 vs 백호탕',
+    rows:[['열의 모양','독으로 뭉쳐 헐고 붓고 붉음','속이 확 타오르는 대열'],
+          ['주증','구내염, 잇몸, 발진, 불면','고열, 많은 땀, 심한 갈증'],
+          ['구성','삼황 + 치자','석고 + 지모'],
+          ['한 줄','국소의 화독을 푼다','전신의 대열을 식힌다']],
+    summary:'열의 크기보다 ‘헐고 붓고 붉은’ 국소 징후가 있으면 황련해독탕을 먼저 봅니다.'},
+  quiz:[
+    {q:'황련해독탕에서 하초의 습열을 내리는 약재는?',o:['황련','황금','황백','치자'],a:2,e:'황백이 하초의 습열을 내립니다.'},
+    {q:'황련해독탕의 적응증으로 가장 알맞은 것은?',o:['찬 데서 오는 설사','입안이 자주 헐고 잇몸이 붓고 열감이 있음','허리 시큰함','기운이 없고 처짐'],a:1,e:'화독이 위로 오른 전형입니다.'},
+    {q:'황련해독탕에 대한 주의로 옳은 것은?',o:['속이 찬 사람에게 장기 복용해도 좋다','설사가 나면 줄이거나 멈춘다','임신 중에도 안심하고 쓴다','열이 없어도 기본으로 쓴다'],a:1,e:'찬 약이라 비위가 약한 사람에게는 주의가 필요합니다.'}
+  ],
+  klin:'요즘 입안이 자꾸 헐고 잇몸이 붓습니다. 얼굴에 열감이 있고 밤에 잠을 얕게 잡니다. 변은 약간 굳은 편입니다.',
+  kwhy:'열이 독으로 뭉쳐 위로 오른 상태입니다. 삼초의 화를 내리는 처방이 맞습니다.'
+},
+{
+  id:'rx-sosihotang', no:9, axis:'heat', name:'소시호탕', hanja:'小柴胡湯',
+  tag:'소양 · 반표반리', treats:['오한과 열의 교대','옆구리 결림','입 씀씀이','구역','인통'],
+  principle:[
+    '사기가 반쯤은 표에, 반쯤은 속에 머물면 오한과 열이 번갈아 오고, 옆구리가 결리고 입이 쓰며 속이 울렁입니다. 표를 흩어도 안 되고 속을 내려도 안 되는, 경계에 걸린 상태입니다.',
+    '시호가 소양의 사기를 풀어 밖으로 내보내고, 황금이 담열을 내립니다. 인삼·감초·생강·대추가 정기를 도와 사기가 저절로 물러가게 합니다. 이것이 ‘화해(和解)’입니다.'
+  ],
+  points:[
+    '오한과 열이 번갈아 오르고, 몸이 쑤시며 아픈 부위가 옮겨 다닌다.',
+    '옆구리(흉협)가 결리고 누르면 불편하며, 입이 쓰고 목이 마르다.',
+    '구역·현훈·인통이 동반되고 맥이 현(弦)하다.'
+  ],
+  herbs:[
+    {n:'시호',h:'柴胡',r:'군',a:'소양의 사기를 풀어 반표반리를 화해시킨다.'},
+    {n:'황금',h:'黃芩',r:'신',a:'담·소양의 열을 내린다.'},
+    {n:'인삼',h:'人蔘',r:'좌',a:'정기를 도와 사기를 밀어낼 힘을 준다.'},
+    {n:'반하',h:'半夏',r:'좌',a:'담을 내리고 구역을 멈춘다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 중초를 보한다.'},
+    {n:'생강',h:'生薑',r:'사',a:'위를 조화시키고 구역을 다스린다.'},
+    {n:'대추',h:'大棗',r:'사',a:'비위를 보한다.'}
+  ],
+  compare:{with:'rx-soseunggi', title:'소시호탕 vs 소승기탕',
+    rows:[['병의 자리','반표반리(경계)','장(속)의 실열'],
+          ['주증','오한열 교대, 옆구리 결림, 입 씀씀이','변비, 복만, 압통'],
+          ['치법','화해(和解)','공하(攻下)'],
+          ['한 줄','싸우지 않고 풀어 준다','밀어내 내린다']],
+    summary:'같은 ‘열’이라도 옆구리가 결리고 오한과 열이 오가면 소시호탕, 배가 그득하고 변비면 소승기탕입니다.'},
+  quiz:[
+    {q:'소시호탕의 치법은?',o:['발한','공하','화해','보익'],a:2,e:'표도 속도 아닌 반표반리를 화해시키는 것이 핵심입니다.'},
+    {q:'소시호탕의 대표 징후가 아닌 것은?',o:['오한과 열의 교대','옆구리 결림','입이 씀씀이','물 같은 설사와 손발 냉'],a:3,e:'물 같은 설사와 손발 냉은 한증입니다. 소시호탕과 반대 방향입니다.'},
+    {q:'소시호탕에서 인삼을 쓰는 이유는?',o:['열을 더 내리기 위해','정기를 도와 사기를 내보내기 위해','땀을 내기 위해','변비를 풀기 위해'],a:1,e:'부정거사(扶正祛邪)의 원리로, 인삼이 사기를 밀어낼 힘을 줍니다.'}
+  ],
+  klin:'감기 기운 뒤로 오한과 열이 번갈아 옵니다. 옆구리가 결리고 입이 씁니다. 속이 울렁거리고 밥맛이 없습니다.',
+  kwhy:'반표반리의 소양증입니다. 표를 흩거나 속을 내리지 않고 화해시키는 것이 답입니다.'
+}
+];
+
+/* ===== 3권 · 30처방 심화 해설 : 데이터 2/3 (체액 · 순환) ===== */
+window.RX_PART2 = [
+{
+  id:'rx-samultang', no:10, axis:'fluid', name:'사물탕', hanja:'四物湯',
+  tag:'혈허 · 혈액 부족', treats:['얼굴 창백','현훈','생리불순','손발 저림','건조'],
+  principle:[
+    '혈은 몸을 적시고 채우는 체액 축의 중심입니다. 혈이 부족하면 얼굴이 창백하고 어지러우며 손발이 저리고 피부와 눈이 건조해집니다. 여성의 생리량 감소·불순도 같은 뿌리입니다.',
+    '숙지황으로 혈과 정을 채우고, 당귀가 혈을 보하면서 돌리고, 백작약이 혈을 수렴해 흩어지지 않게 하며, 천궁이 혈 속의 기를 돌립니다. 채우기만 하면 머무르므로 ‘채우면서 돌리는’ 구성이 특징입니다.'
+  ],
+  points:[
+    '얼굴·입술·손톱이 창백하고 어지러움이 있다.',
+    '피부가 건조하고 손발이 저리며 잠이 얕다.',
+    '기운 없음(기허)이 두드러지면 사군자탕과 합쳐 팔물탕으로 간다.'
+  ],
+  herbs:[
+    {n:'숙지황',h:'熟地黃',r:'군',a:'혈과 정을 채우고 진액을 보한다.'},
+    {n:'당귀',h:'當歸',r:'신',a:'혈을 보하고 활혈해 돌게 한다.'},
+    {n:'백작약',h:'白芍藥',r:'좌',a:'혈을 수렴하고 근육의 긴장을 푼다.'},
+    {n:'천궁',h:'川芎',r:'사',a:'혈 속의 기를 돌려 혈이 머물지 않게 한다.'}
+  ],
+  compare:{with:'rx-sagunja', title:'사물탕 vs 사군자탕',
+    rows:[['채우는 것','혈(血)','기(氣)'],
+          ['주증','창백, 현훈, 생리불순, 건조','밥맛 없음, 피곤, 무른 변'],
+          ['구성','숙지황·당귀·백작약·천궁','인삼·백출·복령·감초'],
+          ['한 줄','피를 채운다','기를 채운다']],
+    summary:'혈허의 징후(창백·건조·생리)가 있으면 사물탕, 기허의 징후(식욕·무력·무른 변)가 있으면 사군자탕입니다. 둘을 합치면 팔물탕이 됩니다.'},
+  quiz:[
+    {q:'사물탕의 군약은?',o:['당귀','숙지황','백작약','천궁'],a:1,e:'숙지황이 혈과 정을 채우는 중심 약재입니다.'},
+    {q:'사물탕에서 혈이 머물지 않게 돌리는 약재는?',o:['천궁','숙지황','백작약','감초'],a:0,e:'천궁이 혈 속의 기를 돌려 보혈약이 정체되지 않게 합니다.'},
+    {q:'사물탕이 사군자탕보다 맞는 경우는?',o:['밥맛이 없고 변이 무름','얼굴이 창백하고 생리량이 줄며 손발이 저림','찬 데서 오는 복통','변비와 복만'],a:1,e:'혈허의 전형입니다. 기허에는 사군자탕을 씁니다.'}
+  ],
+  klin:'요즘 얼굴이 창백하고 어지럽습니다. 생리량이 줄었고 손발이 자주 저립니다. 피부가 건조합니다.',
+  kwhy:'혈이 부족한 상태입니다. 채우면서 돌리는 사물탕이 기본입니다.'
+},
+{
+  id:'rx-oryeong', no:11, axis:'fluid', name:'오령산', hanja:'五苓散',
+  tag:'수습 · 기화부진', treats:['부종','소변 감소','갈증','물 마시면 토함','어지럼'],
+  principle:[
+    '수습이 머물면 소변이 줄고 얼굴·다리가 붓습니다. 흥미로운 점은 목이 마르면서도 물을 마시면 속이 불편하거나 토하는 것입니다. 진액이 부족한 것이 아니라, 수습이 진액의 통로를 막아 위로 올라가지 못하기 때문입니다.',
+    '택사·저령·복령이 수습을 소변으로 빼고, 백출이 비를 튼튼히 해 다시 고이지 않게 합니다. 계지는 기화(氣化)를 도와 물이 제 길로 돌게 하는 역할입니다.'
+  ],
+  points:[
+    '부종이 있고 소변이 적으며, 물을 마셔도 목이 마르다.',
+    '머리가 무겁고 어지러우며, 물을 마시면 토하는 경우가 있다.',
+    '맥이 부(浮)하고 혀에 물기가 많다.'
+  ],
+  herbs:[
+    {n:'택사',h:'澤瀉',r:'군',a:'수습을 소변으로 빼고 열을 내린다.'},
+    {n:'저령',h:'猪苓',r:'신',a:'방광의 습열을 빼 준다.'},
+    {n:'복령',h:'茯苓',r:'신',a:'수습을 빼고 비를 편하게 한다.'},
+    {n:'백출',h:'白朮',r:'좌',a:'비를 튼튼히 해 수습이 다시 고이지 않게 한다.'},
+    {n:'계지',h:'桂枝',r:'사',a:'기화를 도와 물의 운행을 회복시킨다.'}
+  ],
+  compare:{with:'rx-ijin', title:'오령산 vs 이진탕',
+    rows:[['고인 것','수습(물)','담음(끈적한 물+담)'],
+          ['주증','부종, 소변 감소, 갈증','가래, 기침, 속 울렁, 현훈'],
+          ['구성','택사·저령·복령·백출·계지','반하·진피·복령·감초'],
+          ['한 줄','물을 빼낸다','담을 삭인다']],
+    summary:'물이 고여 붓고 소변이 줄면 오령산, 담이 되어 가래와 울렁거림이 있으면 이진탕입니다.'},
+  quiz:[
+    {q:'오령산에서 기화를 도와 물의 운행을 회복시키는 약재는?',o:['택사','계지','복령','백출'],a:1,e:'계지가 기화를 도와 수습이 제 길로 돌게 합니다.'},
+    {q:'오령산의 특징적인 갈증의 성질은?',o:['물을 마시면 바로 편해짐','목마르지만 물을 마시면 토하거나 불편함','갈증이 전혀 없음','찬물만 찾음'],a:1,e:'수습이 통로를 막아 진액이 위로 오르지 못하는 갈증입니다.'},
+    {q:'오령산의 군약은?',o:['저령','택사','복령','백출'],a:1,e:'택사가 수습을 빼는 중심 약재입니다.'}
+  ],
+  klin:'아침에 얼굴이 붓고 발목이 부어 있습니다. 소변이 적고 목이 마르는데, 물을 마시면 속이 불편합니다.',
+  kwhy:'수습이 머물러 진액의 통로가 막힌 상태입니다. 물을 빼면서 기화를 도와야 합니다.'
+},
+{
+  id:'rx-ijin', no:12, axis:'fluid', name:'이진탕', hanja:'二陳湯',
+  tag:'담음 · 비위담습', treats:['가래','기침','속 울렁','현훈','머리 무거움'],
+  principle:[
+    '담음은 물이 끈적하게 뭉친 것입니다. 폐에 머물면 가래와 기침, 위에 머물면 속이 울렁이고 밥맛이 없으며, 머리로 오르면 어지럽고 무겁습니다. ‘담음’ 하나로 여러 부위의 증상이 설명되는 이유입니다.',
+    '반하가 담을 내리고 구역을 멈추며, 진피가 기를 돌려 담이 생기지 않게 합니다. 복령이 수습을 빼고 감초·생강이 위를 조화시킵니다. 담음 처방의 기본이 되는 구성입니다.'
+  ],
+  points:[
+    '아침에 가래가 많고 기침이 나며, 누우면 심해진다.',
+    '속이 울렁거리고 머리가 무겁다. 혀에 이끼가 두껍고 끈적하다.',
+    '열이 겹치면 황금·황련을 더하고, 찬 담이면 건강·세신을 더한다.'
+  ],
+  herbs:[
+    {n:'반하',h:'半夏',r:'군',a:'담을 삭이고 구역을 멈춘다.'},
+    {n:'진피',h:'陳皮',r:'신',a:'기를 돌리고 담을 삭인다.'},
+    {n:'복령',h:'茯苓',r:'좌',a:'수습을 빼 비를 편하게 한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 중초를 보한다.'},
+    {n:'생강',h:'生薑',r:'사',a:'반하의 독을 풀고 담을 흩는다.'}
+  ],
+  compare:{with:'rx-oryeong', title:'이진탕 vs 오령산',
+    rows:[['고인 것','담음(끈적한 담)','수습(맑은 물)'],
+          ['주증','가래, 기침, 울렁, 현훈','부종, 소변 감소, 갈증'],
+          ['구성','반하·진피·복령·감초','택사·저령·복령·백출·계지'],
+          ['한 줄','담을 삭인다','물을 빼낸다']],
+    summary:'가래와 울렁거림이 중심이면 이진탕, 붓기와 소변 감소가 중심이면 오령산입니다.'},
+  quiz:[
+    {q:'이진탕의 군약은?',o:['진피','반하','복령','감초'],a:1,e:'반하가 담을 내리고 구역을 멈추는 중심 약재입니다.'},
+    {q:'이진탕이 맞는 증상이 아닌 것은?',o:['아침에 가래가 많음','속이 울렁이고 머리가 무거움','소변이 줄고 얼굴이 붓는 부종','혀 이끼가 두껍고 끈적함'],a:2,e:'부종과 소변 감소는 수습증으로 오령산 쪽입니다.'},
+    {q:'이진탕에서 기를 돌려 담이 생기지 않게 하는 약재는?',o:['진피','반하','복령','생강'],a:0,e:'진피가 기를 돌려 담의 생성을 막습니다.'}
+  ],
+  klin:'아침마다 가래가 많고 기침을 합니다. 누우면 더 심하고 속이 울렁거립니다. 머리가 무겁고 혀 이끼가 두껍습니다.',
+  kwhy:'담음이 폐와 위에 머문 상태입니다. 담을 삭이고 기를 돌려야 합니다.'
+},
+{
+  id:'rx-cheonga', no:13, axis:'fluid', name:'청아환', hanja:'靑娥丸',
+  tag:'신허요통 · 정혈부족', treats:['허리 시큰','다리 무력','야간뇨','오래된 요통','정력 저하'],
+  principle:[
+    '신(腎)은 허리와 다리의 근골을 받칩니다. 신의 정혈이 허해지면 허리가 은근히 아프고 다리에 힘이 없으며, 밤에 소변이 잦고 추위를 탑니다. 나이가 들거나 무리한 뒤에 흔히 옵니다.',
+    '두충이 신을 보하고 근골을 강하게 하며, 파고지가 명문의 화를 보해 허리와 무릎을 덥힙니다. 호두육이 신과 폐를 윤택하게 하고, 생강즙이 소화를 도와 보약이 얹히지 않게 합니다. 세 약으로 이루어진 단순하고 힘 있는 구성입니다.'
+  ],
+  points:[
+    '허리가 시큰하고 누우면 조금 편해지며, 피로하면 심해진다.',
+    '다리에 힘이 없고 밤에 소변이 잦으며 아랫배가 차다.',
+    '급성 염좌(삐끗함)나 타박에는 맞지 않는다. 그때는 당귀수산 쪽이다.'
+  ],
+  herbs:[
+    {n:'두충',h:'杜仲',r:'군',a:'신을 보하고 근골을 강하게 해 허리를 받친다.'},
+    {n:'파고지',h:'破故紙',r:'신',a:'명문의 화를 보해 허리·무릎을 덥힌다.'},
+    {n:'호도육',h:'胡桃肉',r:'좌',a:'신을 보하고 폐를 윤택하게 한다.'},
+    {n:'생강즙',h:'生薑汁',r:'사',a:'소화를 돕고 약성을 조화시킨다.'}
+  ],
+  compare:{with:'rx-yukmi', title:'청아환 vs 육미지황원',
+    rows:[['병리','신양·정혈 허, 허리 중심','신음 부족, 전신 허약'],
+          ['주증','허리 시큰, 다리 무력, 야간뇨','허리·무릎 시큰, 도한, 이명, 입 마름'],
+          ['구성','두충·파고지·호두육','숙지황·산약·산수유·택사·복령·목단피'],
+          ['한 줄','허리를 덥혀 받친다','신음을 채워 윤택하게']],
+    summary:'허리 통증이 중심이고 춥다면 청아환, 입이 마르고 땀이 나는 음허 징후가 있으면 육미지황원입니다.'},
+  quiz:[
+    {q:'청아환의 군약은?',o:['파고지','두충','호도육','생강'],a:1,e:'두충이 신을 보하고 근골을 강하게 하는 중심 약재입니다.'},
+    {q:'청아환이 맞는 요통은?',o:['넘어져 멍든 뒤 콕콕 쑤심','허리가 은근히 아프고 다리 힘이 없으며 밤에 소변이 잦음','열이 나며 허리가 아픔','찬 바람 맞은 뒤 목이 뻣뻣'],a:1,e:'신허요통의 전형입니다. 타박에는 당귀수산을 씁니다.'},
+    {q:'청아환 구성이 아닌 약재는?',o:['두충','파고지','호도육','숙지황'],a:3,e:'숙지황은 육미지황원의 군약입니다.'}
+  ],
+  klin:'허리가 은근히 아프고 다리에 힘이 없습니다. 밤에 소변이 잦고 아랫배가 찹니다. 누우면 조금 편해집니다.',
+  kwhy:'신의 정혈이 허해 허리를 받치지 못하는 상태입니다.'
+},
+{
+  id:'rx-gwibi', no:14, axis:'circ', name:'귀비탕', hanja:'歸脾湯',
+  tag:'심비양허 · 기혈부족', treats:['심계','불면','건망','식욕부진','과로 후 피로'],
+  principle:[
+    '생각이 많고 걱정이 길면 심혈을 쓰게 되고, 심이 상하면 비도 함께 상합니다. 비가 약해지면 혈을 만들지 못해 다시 심이 허해지는 고리가 생깁니다. 그래서 가슴이 두근거리고 잠이 얕으며 건망이 오고, 밥맛이 없습니다.',
+    '인삼·황기·백출로 비를 보해 혈을 만들고, 당귀·용안육·산조인으로 심혈을 기릅니다. 원지가 심신을 안정시키고, 목향이 기를 돌려 보약이 얹히지 않게 합니다. ‘비를 보해 심을 기른다’는 구성입니다.'
+  ],
+  points:[
+    '가슴이 두근거리고 잠이 얕으며 꿈이 많다.',
+    '밥맛이 없고 쉽게 피로하며 건망이 있다.',
+    '얼굴이 창백하고 맥이 세약(細弱)하다. 생각이 많은 사람에게 흔하다.'
+  ],
+  herbs:[
+    {n:'인삼',h:'人蔘',r:'군',a:'비위의 기를 보해 혈을 만들 힘을 준다.'},
+    {n:'황기',h:'黃芪',r:'군',a:'기를 보하고 표를 굳힌다.'},
+    {n:'백출',h:'白朮',r:'신',a:'비를 튼튼히 한다.'},
+    {n:'복신',h:'茯神',r:'신',a:'심을 편하게 하고 정신을 안정시킨다.'},
+    {n:'당귀',h:'當歸',r:'좌',a:'혈을 보한다.'},
+    {n:'용안육',h:'龍眼肉',r:'좌',a:'심혈을 기르고 정신을 안정시킨다.'},
+    {n:'산조인',h:'酸棗仁',r:'좌',a:'심을 기르고 잠을 돕는다.'},
+    {n:'원지',h:'遠志',r:'사',a:'심신을 안정시키고 기억을 돕는다.'},
+    {n:'목향',h:'木香',r:'사',a:'기를 돌려 보약이 얹히지 않게 한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 중초를 보한다.'},
+    {n:'생강',h:'生薑',r:'사',a:'위를 조화시킨다.'},
+    {n:'대추',h:'大棗',r:'사',a:'비위를 보한다.'}
+  ],
+  compare:{with:'rx-gwigi', title:'귀비탕 vs 귀기탕',
+    rows:[['병리','심비양허로 기혈을 못 만듦','혈허에 기가 따르지 못함'],
+          ['주증','심계, 불면, 건망, 식욕부진','창백, 피로, 상처가 잘 낫지 않음'],
+          ['구성','12味的 복합 처방','황기·당귀 단 두 약'],
+          ['한 줄','비를 보해 심을 기른다','기를 보해 혈을 살린다']],
+    summary:'불면·심계·건망이 중심이면 귀비탕, 피로와 창백·상처 회복이 중심이면 귀기탕입니다.'},
+  quiz:[
+    {q:'귀비탕의 기본 치법은?',o:['청열','보비양심(補脾養心)','발한','공하'],a:1,e:'비를 보해 심혈을 기르는 처방입니다.'},
+    {q:'귀비탕에서 보약이 얹히지 않게 기를 돌리는 약재는?',o:['목향','원지','산조인','용안육'],a:0,e:'목향이 기를 돌려 보약의 정체를 막습니다.'},
+    {q:'귀비탕이 맞는 증상 조합은?',o:['고열과 갈증','심계·불면·건망과 식욕부진','부종과 소변 감소','변비와 복만'],a:1,e:'심비양허의 전형적인 조합입니다.'}
+  ],
+  klin:'과로 후부터 가슴이 두근거리고 잠이 얕습니다. 자꾸 깜빡하고 밥맛이 없습니다. 걱정이 많은 편입니다.',
+  kwhy:'심비양허로 기혈을 만들지 못하는 상태입니다. 비를 보해 심을 길러야 합니다.'
+},
+{
+  id:'rx-gwigi', no:15, axis:'circ', name:'귀기탕', hanja:'歸耆湯',
+  tag:'혈허 · 기혈불화', treats:['창백','피로','상처 회복 지연','피부 건조','기운 없음'],
+  principle:[
+    '혈이 허한데 기가 그 혈을 밀고 나가지 못하면 피부와 상처가 영양을 받지 못합니다. 상처가 잘 아물지 않고 살이 차지 않으며, 피부가 건조하고 기운이 없습니다.',
+    '황기로 기를 크게 보하고 당귀가 혈을 보합니다. 황기를 당귀보다 넉넉히 쓰는 것이 포인트로, 기가 혈을 끌고 가게 하는 배치입니다. 단 두 약이지만 배합의 뜻이 분명합니다.'
+  ],
+  points:[
+    '상처·궤양이 오래 아물지 않고 새살이 더디다.',
+    '얼굴이 창백하고 피부가 건조하며 쉽게 지친다.',
+    '열이 있거나 곪는 단계에는 그대로 쓰지 않는다. 탁리소독음 쪽을 본다.'
+  ],
+  herbs:[
+    {n:'황기',h:'黃芪',r:'군',a:'기를 보하고 새살이 돋게 한다.'},
+    {n:'당귀',h:'當歸',r:'신',a:'혈을 보해 피부와 상처에 영양을 준다.'}
+  ],
+  compare:{with:'rx-samultang', title:'귀기탕 vs 사물탕',
+    rows:[['중심','기를 보해 혈을 살림','혈 자체를 채움'],
+          ['주증','상처 회복 지연, 피부 건조, 피로','창백, 현훈, 생리불순'],
+          ['구성','황기·당귀 두 약','숙지황·당귀·백작약·천궁'],
+          ['한 줄','기로 혈을 끌고 간다','혈을 직접 채운다']],
+    summary:'혈을 채웠는데도 피부와 상처가 회복되지 않으면 기의 힘을 빌리는 귀기탕을 생각합니다.'},
+  quiz:[
+    {q:'귀기탕에서 황기를 당귀보다 많이 쓰는 이유는?',o:['맛을 좋게 하려고','기를 보해 혈을 끌고 가게 하려고','열을 내리려고','소변을 늘리려고'],a:1,e:'기를 넉넉히 보해 혈을 밀고 나가게 하는 배합입니다.'},
+    {q:'귀기탕의 구성 약재는?',o:['황기·당귀','인삼·백출','숙지황·천궁','황기·인삼'],a:0,e:'황기와 당귀 두 약으로 이루어진 처방입니다.'},
+    {q:'귀기탕이 맞는 경우는?',o:['상처가 곪고 열이 남','상처가 오래 아물지 않고 기운이 없음','변비와 복만','고열과 갈증'],a:1,e:'허한 상태의 회복 지연에 씁니다. 곪는 단계는 다른 처방입니다.'}
+  ],
+  klin:'작은 상처가 두 달째 아물지 않습니다. 피부가 건조하고 쉽게 지칩니다. 얼굴이 창백합니다.',
+  kwhy:'혈허에 기가 따르지 못해 회복이 더딘 상태입니다. 기를 보해 혈을 살립니다.'
+},
+{
+  id:'rx-seogak', no:16, axis:'circ', name:'서각지황탕', hanja:'犀角地黃湯',
+  tag:'혈열 · 열입혈분', treats:['코피','피부 자색 반점','피를 토함','입 마름','불안'],
+  principle:[
+    '열이 기분을 지나 혈분까지 들어가면 피가 맑지 못해져 출혈이 생기고, 피부에 자주색 반점이 오르며, 입이 마르고 가슴이 답답합니다. 열이 피 속에 있으니 피를 식히고 맑게 해야 합니다.',
+    '서각(현재는 수각으로 대체)이 혈분의 열을 식히고, 생지황이 혈을 식히며 진액을 보합니다. 백작약이 혈을 수렴해 흩어지지 않게 하고, 목단피가 혈열과 어혈을 함께 풉니다. 출혈이 있으면서 열이 높은 상황에 씁니다.'
+  ],
+  points:[
+    '코피·잇몸 출혈이 잦고 피부에 자색 반점이 생긴다.',
+    '입이 마르고 가슴이 답답하며 밤에 열이 오른다.',
+    '피가 맑지 않고 진하며, 혀가 붉다.'
+  ],
+  herbs:[
+    {n:'수각',h:'水角(犀角代)',r:'군',a:'혈분의 열을 식혀 출혈을 멈춘다.'},
+    {n:'생지황',h:'生地黃',r:'신',a:'혈을 식히고 진액을 보한다.'},
+    {n:'백작약',h:'白芍藥',r:'좌',a:'혈을 수렴해 흩어지지 않게 한다.'},
+    {n:'목단피',h:'牧丹皮',r:'사',a:'혈열을 내리고 어혈을 푼다.'}
+  ],
+  compare:{with:'rx-hwangryeon', title:'서각지황탕 vs 황련해독탕',
+    rows:[['열의 자리','혈분(피 속)','기분·삼초(국소 화독)'],
+          ['주증','출혈, 자색 반점, 입 마름','구내염, 잇몸 붓기, 발적'],
+          ['구성','수각·생지황·백작약·목단피','황련·황금·황백·치자'],
+          ['한 줄','피를 식힌다','화를 내린다']],
+    summary:'출혈과 자색 반점이 있으면 혈분의 열로 보고 서각지황탕, 헐고 붓는 염증이 중심이면 황련해독탕입니다.'},
+  quiz:[
+    {q:'서각지황탕이 다스리는 열의 자리는?',o:['기분','혈분','표','중초의 한'],a:1,e:'열이 혈분에 들어간 상태를 다스립니다.'},
+    {q:'서각지황탕의 대표 징후는?',o:['코피와 자색 반점','물 같은 설사','부종과 소변 감소','허리 시큰'],a:0,e:'혈열로 인한 출혈과 반점이 특징입니다.'},
+    {q:'서각지황탕에서 혈열과 어혈을 함께 푸는 약재는?',o:['목단피','생지황','백작약','수각'],a:0,e:'목단피가 혈열을 내리면서 어혈을 풉니다.'}
+  ],
+  klin:'요즘 코피를 자주 흘리고 피부에 자주색 반점이 생깁니다. 입이 마르고 밤에 열이 오릅니다.',
+  kwhy:'열이 혈분에 들어가 피가 맑지 못한 상태입니다. 피를 식혀야 합니다.'
+},
+{
+  id:'rx-yongseok', no:17, axis:'circ', name:'용석산', hanja:'龍石散',
+  tag:'심화상염 · 구설생창', treats:['입안 허는 병변','혀 통증','목 붓기','구내염 반복'],
+  principle:[
+    '심의 화가 위로 오르면 입과 혀가 헐고 목이 붓습니다. 이때는 온몸의 열을 내리는 것보다, 열이 올라와 실제로 헐어 있는 자리를 직접 식히는 것이 빠를 때가 많습니다.',
+    '한수석이 열을 내리고 화를 삭이며, 주사가 심열을 내리고 정신을 안정시킵니다. 용뇌(片腦)가 막힌 것을 열고 통증을 줄입니다. 가루로 만들어 아픈 곳에 뿌리는 국소 처방입니다.'
+  ],
+  points:[
+    '입안·혀에 하얗게 헌 병변이 자주 생기고 따갑다.',
+    '목이 붓고 삼키기 불편하다.',
+    '속의 열이 성한 경우에는 안에서 다스리는 약과 함께 봐야 한다.'
+  ],
+  herbs:[
+    {n:'한수석',h:'寒水石',r:'군',a:'열을 내리고 화를 삭여 국소의 열감을 식힌다.'},
+    {n:'주사',h:'朱砂',r:'신',a:'심열을 내리고 정신을 안정시킨다(소량).'},
+    {n:'용뇌',h:'龍腦',r:'좌',a:'막힌 것을 열고 통증을 줄인다.'}
+  ],
+  compare:{with:'rx-hwangryeon', title:'용석산 vs 황련해독탕',
+    rows:[['쓰는 법','가루를 아픈 곳에 뿌림(국소)','달여 먹음(전신)'],
+          ['강점','헐고 아픈 자리를 바로 식힘','몸속 화독의 뿌리를 내림'],
+          ['주증','구설생창, 인후종통','구내염+얼굴 열감+불면'],
+          ['한 줄','바로 바른다','안에서 내린다']],
+    summary:'급하게 아픈 자리를 달래려면 용석산, 반복되고 전신 열징후가 있으면 황련해독탕을 함께 봅니다.'},
+  quiz:[
+    {q:'용석산은 어떤 형태로 쓰는 처방인가?',o:['달여 먹는 탕약','가루를 아픈 곳에 뿌리는 산제','환으로 먹는 것','붙이는 고약'],a:1,e:'가루로 만들어 입·혀·목에 뿌리는 국소 처방입니다.'},
+    {q:'용석산의 군약은?',o:['한수석','주사','용뇌','감초'],a:0,e:'한수석이 열을 내리고 화를 삭이는 중심 약재입니다.'},
+    {q:'용석산의 주된 적응증은?',o:['허리 통증','구설생창과 인후종통','부종','변비'],a:1,e:'입과 혀가 헐고 목이 붓는 국소 열증에 씁니다.'}
+  ],
+  klin:'입안과 혀에 하얀 병변이 자주 생겨 따갑습니다. 목도 약간 붓고 삼키기 불편합니다.',
+  kwhy:'심화가 위로 올라 국소에 열이 머문 상태입니다. 바르는 처방이 빠릅니다.'
+},
+{
+  id:'rx-sawi', no:18, axis:'circ', name:'사위탕', hanja:'瀉胃湯',
+  tag:'위열 · 치통·구취', treats:['잇몸 붓기','치통','양치 시 출혈','구취','입안 열감'],
+  principle:[
+    '잇몸으로 위의 경락이 지나갑니다. 위에 열이 쌓이면 잇몸이 붓고 이가 욱신거리며 입 냄새가 납니다. 여기에 혈이 허하면 잇몸이 들떠 피가 잘 나고 잘 낫지 않습니다.',
+    '당귀·천궁·적작약·생지황이 사물탕의 결로 혈을 돌리고 식히며, 황련·치자·목단피가 위의 열을 내립니다. 형개·박하·방풍이 위로 오른 열을 흩어 붓기를 내립니다. ‘혈을 돌리며 위열을 내리는’ 구성입니다.'
+  ],
+  points:[
+    '잇몸이 붓고 이가 욱신거리며, 양치하면 피가 묻어난다.',
+    '입이 마르고 입 냄새가 나며, 입안이 자주 헌다.',
+    '찬 것·뜨거운 것에 시큰하고, 피곤하면 잇몸이 들뜬다.'
+  ],
+  herbs:[
+    {n:'당귀',h:'當歸',r:'군',a:'혈을 돌려 잇몸에 영양을 보낸다.'},
+    {n:'천궁',h:'川芎',r:'신',a:'혈 속의 기를 돌려 울체를 푼다.'},
+    {n:'적작약',h:'赤芍藥',r:'신',a:'혈열을 내리고 어혈을 푼다.'},
+    {n:'생지황',h:'生地黃',r:'좌',a:'혈을 식히고 진액을 보한다.'},
+    {n:'황련',h:'黃連',r:'좌',a:'위의 화를 내린다.'},
+    {n:'치자',h:'梔子',r:'좌',a:'삼초의 열을 소변으로 내보낸다.'},
+    {n:'목단피',h:'牧丹皮',r:'좌',a:'혈열을 내리고 어혈을 푼다.'},
+    {n:'형개',h:'荊芥',r:'사',a:'위로 오른 열과 풍을 흩는다.'},
+    {n:'박하',h:'薄荷',r:'사',a:'머리와 입의 열을 식히고 흩는다.'},
+    {n:'방풍',h:'防風',r:'사',a:'풍열을 흩어 붓기를 내린다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 해독한다.'}
+  ],
+  compare:{with:'rx-hwangryeon', title:'사위탕 vs 황련해독탕',
+    rows:[['중심','위열 + 혈허(잇몸)','삼초의 화독(전신)'],
+          ['주증','잇몸 붓기, 치통, 구취, 출혈','구내염, 얼굴 열감, 불면'],
+          ['구성','사물탕 결 + 황련·치자·목단피 + 형개·박하',
+                '황련·황금·황백·치자'],
+          ['한 줄','잇몸의 열과 혈을 함께','화를 전신에서 내림']],
+    summary:'잇몸·치아 증상이 중심이면 사위탕, 입안과 얼굴 전반의 열감이 중심이면 황련해독탕입니다.'},
+  quiz:[
+    {q:'사위탕에서 혈을 돌리는 약재 묶음은?',o:['당귀·천궁·적작약·생지황','황련·치자·목단피','형개·박하·방풍','인삼·백출·복령'],a:0,e:'사물탕의 결을 이루는 네 약이 혈을 돌리고 식힙니다.'},
+    {q:'사위탕이 맞는 증상은?',o:['잇몸이 붓고 양치하면 피가 나며 입 냄새가 남','물 같은 설사','허리 시큰','부종과 소변 감소'],a:0,e:'위열이 잇몸으로 오른 전형입니다.'},
+    {q:'사위탕에서 위로 오른 열을 흩는 약재가 아닌 것은?',o:['형개','박하','방풍','황련'],a:3,e:'황련은 위의 화를 직접 내리는 약재입니다.'}
+  ],
+  klin:'잇몸이 자주 붓고 양치할 때 피가 묻어납니다. 입 냄새가 나고 찬 것에 이가 시큰합니다.',
+  kwhy:'위의 열이 잇몸으로 오르고 혈이 허한 상태입니다. 혈을 돌리며 위열을 내립니다.'
+},
+{
+  id:'rx-sopung', no:19, axis:'circ', name:'소풍탕', hanja:'疎風湯',
+  tag:'중부 · 풍사저체', treats:['한쪽 팔·다리 저림','마비감','말 어눌','근육 뻣뻣','어지럼'],
+  principle:[
+    '풍사가 몸의 속(부)에 들어가면 기혈이 통하지 못해 한쪽 팔·다리가 저리고 힘이 빠지며 말이 어눌해집니다. 이때는 풍을 흩으면서 기혈을 함께 돌려야 합니다.',
+    '강활·방풍·백지·세신이 풍을 흩고, 당귀·천궁이 혈을 돌립니다. 진피·반하·복령이 담을 삭이고, 오약·향부자가 기를 돌리며, 계지가 혈관을 통하게 합니다. 풍을 몰아내는 약과 기혈을 돌리는 약이 절반씩 섞인 구성입니다.'
+  ],
+  points:[
+    '한쪽 팔·다리가 저리고 마비감이 있으며 힘이 빠진다.',
+    '말이 어눌하거나 얼굴이 당긴다.',
+    '초기에는 표를 풀고, 이후에는 기혈을 돌리는 쪽으로 넘어간다.'
+  ],
+  herbs:[
+    {n:'강활',h:'羌活',r:'군',a:'상체의 풍한습을 흩는다.'},
+    {n:'방풍',h:'防風',r:'군',a:'전신의 풍을 흩는다.'},
+    {n:'당귀',h:'當歸',r:'신',a:'혈을 보하고 돌린다.'},
+    {n:'천궁',h:'川芎',r:'신',a:'혈 속의 기를 돌린다.'},
+    {n:'적복령',h:'赤茯苓',r:'좌',a:'수습을 빼고 담을 다스린다.'},
+    {n:'진피',h:'陳皮',r:'좌',a:'기를 돌리고 담을 삭인다.'},
+    {n:'반하',h:'半夏',r:'좌',a:'담을 내린다.'},
+    {n:'오약',h:'烏藥',r:'좌',a:'기를 돌려 통증과 저림을 푼다.'},
+    {n:'백지',h:'白芷',r:'사',a:'풍을 흩고 머리·얼굴을 통하게 한다.'},
+    {n:'향부자',h:'香附子',r:'사',a:'기를 풀어 울체를 없앤다.'},
+    {n:'계지',h:'桂枝',r:'사',a:'혈관을 통하게 하고 표를 흩는다.'},
+    {n:'세신',h:'細辛',r:'사',a:'풍한을 흩고 통증을 줄인다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-insampadok', title:'소풍탕 vs 인삼패독산',
+    rows:[['병리','풍사가 속에 들어 기혈이 막힘','기허에 풍한 사기가 겹침(감기)'],
+          ['주증','한쪽 저림·마비, 말 어눌','오한·몸살·콧물이 오래'],
+          ['구성','풍약 + 기혈약 + 담약','인삼 + 패독산 계열'],
+          ['한 줄','막힌 곳을 뚫는다','정기를 도와 사기를 내보낸다']],
+    summary:'몸의 한쪽이 저리고 마비되면 소풍탕, 기운 없는 사람의 감기가 오래가면 인삼패독산입니다.'},
+  quiz:[
+    {q:'소풍탕의 기본 치료 방향은?',o:['풍을 흩으며 기혈을 돌림','열을 내림','기를 보함','수를 빼냄'],a:0,e:'풍약과 기혈약을 함께 써서 막힌 곳을 통하게 합니다.'},
+    {q:'소풍탕에서 상체의 풍한습을 흩는 군약은?',o:['강활','당귀','반하','계지'],a:0,e:'강활과 방풍이 풍을 흩는 중심 약재입니다.'},
+    {q:'소풍탕의 적응증으로 가장 알맞은 것은?',o:['한쪽 팔·다리 저림과 마비감','잇몸 붓기','고열과 갈증','부종과 소변 감소'],a:0,e:'풍사가 기혈을 막아 생긴 저림·마비에 씁니다.'}
+  ],
+  klin:'한쪽 팔과 다리가 저리고 힘이 빠집니다. 말이 약간 어눌하고 얼굴이 당깁니다. 최근 과로했습니다.',
+  kwhy:'풍사가 속에 들어 기혈이 막힌 상태입니다. 풍을 흩으며 기혈을 돌려야 합니다.'
+}
+];
+
+/* ===== 3권 · 30처방 심화 해설 : 데이터 3/3 (형체1 · 형체2·3) ===== */
+window.RX_PART3 = [
+{
+  id:'rx-sogeonjung', no:20, axis:'form', name:'소건중탕', hanja:'小建中湯',
+  tag:'허로 · 복중급통', treats:['배가 은근히 아픔','누르면 편해짐','피로','손발 냉','식욕부진'],
+  principle:[
+    '중초가 허하고 한기가 남아 있으면 배가 은근히 아프고, 손으로 누르거나 따뜻하게 하면 편해집니다. 통증이 심하게 쑤시는 것이 아니라 ‘뻐근하고 시큰한’ 결입니다.',
+    '교이(엿)로 중초를 세우고, 계지·백작약으로 긴장을 풀며, 생강·대추·감초가 속을 따뜻하게 합니다. 백작약을 넉넉히 써서 근육의 긴장을 풀어 주는 것이 ‘건중(建中)’의 핵심입니다.'
+  ],
+  points:[
+    '배가 은근히 아프고 누르면 편해진다(허통).',
+    '피로하고 손발이 차며, 단 음식이 당긴다.',
+    '바로 누르면 아프고 단단하면 실증이므로 이 처방이 아니다.'
+  ],
+  herbs:[
+    {n:'교이',h:'膠飴',r:'군',a:'중초를 세우고 긴장을 풀어 통증을 다스린다.'},
+    {n:'계지',h:'桂枝',r:'신',a:'온통(溫通)해 속을 따뜻하게 한다.'},
+    {n:'백작약',h:'白芍藥',r:'신',a:'근육의 긴장을 풀고 통증을 완화한다.'},
+    {n:'생강',h:'生薑',r:'좌',a:'속을 따뜻하게 한다.'},
+    {n:'대추',h:'大棗',r:'좌',a:'비위를 보한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 긴장을 푼다.'}
+  ],
+  compare:{with:'rx-gyeji', title:'소건중탕 vs 계지탕',
+    rows:[['병의 자리','중초(속)의 허와 한','표의 풍한'],
+          ['주증','배가 은근히 아프고 누르면 편함','땀, 오풍, 목덜미 뻣뻣'],
+          ['구성','계지탕 + 교이, 백작약 증량','계지·작약·생강·대추·감초'],
+          ['한 줄','속을 세운다','표를 맞춘다']],
+    summary:'계지탕과 약이 거의 같지만 교이를 넣고 작약을 늘려 ‘속을 세우는’ 방향으로 바뀐 처방입니다.'},
+  quiz:[
+    {q:'소건중탕에서 중초를 세우는 군약은?',o:['계지','교이(엿)','생강','감초'],a:1,e:'교이가 중초를 세우고 긴장을 풀어 통증을 다스립니다.'},
+    {q:'소건중탕이 맞는 복통의 성질은?',o:['누르면 아프고 단단함','은근히 아프고 누르면 편해짐','찌르듯 심하고 열이 남','식후 바로 막힘'],a:1,e:'허통의 특징입니다. 실증의 압통과 구별합니다.'},
+    {q:'소건중탕이 계지탕과 다른 점은?',o:['마황이 들어 있다','교이를 넣고 백작약을 늘렸다','인삼이 들어 있다','대황이 들어 있다'],a:1,e:'교이와 백작약 증량이 ‘건중’의 핵심 차이입니다.'}
+  ],
+  klin:'배가 은근히 아프고 손으로 누르면 편해집니다. 피로하고 손발이 차며 단 것이 당깁니다.',
+  kwhy:'중초가 허한 허통입니다. 세우고 풀어 주는 처방이 맞습니다.'
+},
+{
+  id:'rx-hyangso', no:21, axis:'form', name:'향소산', hanja:'香蘇散',
+  tag:'기체 · 긴장성 표증', treats:['스트레스 후 두통','어깨 뻣뻣','오한','가슴 답답','소화 불편'],
+  principle:[
+    '기가 막히면 몸이 긴장되고, 그 틈에 찬 기운이 겉을 치면 오한과 두통이 옵니다. 몸은 으슬으슬한데 속은 답답하고 한숨이 나오는 것이 특징입니다.',
+    '향부자가 막힌 기를 풀고, 자소엽이 표를 흩어 오한을 다스립니다. 진피가 기를 돌리고 감초가 조화시킵니다. 몸을 덥히는 약은 적고 ‘기를 풀어 주는’ 쪽에 무게가 있습니다.'
+  ],
+  points:[
+    '스트레스·화가 있은 뒤 머리가 아프고 어깨가 뻣뻣하다.',
+    '오한이 있으나 열은 높지 않고, 가슴이 답답하며 한숨이 나온다.',
+    '배가 그득하고 소화가 안 되며, 맥이 침(沈)하면서 현(弦)하다.'
+  ],
+  herbs:[
+    {n:'향부자',h:'香附子',r:'군',a:'막힌 기를 풀어 긴장과 통증을 완화한다.'},
+    {n:'자소엽',h:'紫蘇葉',r:'신',a:'표를 흩어 오한을 다스리고 기를 내린다.'},
+    {n:'진피',h:'陳皮',r:'좌',a:'기를 돌리고 담을 삭인다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시킨다.'},
+    {n:'생강',h:'生薑',r:'사',a:'속을 따뜻하게 하고 표를 흩는다.'}
+  ],
+  compare:{with:'rx-pyeongwi', title:'향소산 vs 평위산',
+    rows:[['병리','기가 막혀 긴장, 겉은 찬 기운','습이 비위에 머묾'],
+          ['주증','스트레스 후 두통·어깨 뻣뻣·오한','늘 묵직, 무른 변, 혀 이끼'],
+          ['구성','향부자·자소엽·진피·감초','창출·후박·진피·감초'],
+          ['한 줄','기를 푼다','습을 말린다']],
+    summary:'같은 더부룩함이라도 화와 긴장이 앞서면 향소산, 습이 앞서면 평위산입니다.'},
+  quiz:[
+    {q:'향소산의 군약은?',o:['자소엽','향부자','진피','생강'],a:1,e:'향부자가 막힌 기를 풀어 긴장과 통증을 완화합니다.'},
+    {q:'향소산이 맞는 경우는?',o:['스트레스 후 두통·어깨 뻣뻣·오한','고열과 갈증','부종과 소변 감소','잇몸 붓기'],a:0,e:'기체에 표한이 겹친 전형입니다.'},
+    {q:'향소산에서 표를 흩어 오한을 다스리는 약재는?',o:['자소엽','향부자','진피','감초'],a:0,e:'자소엽이 표를 흩고 기를 내립니다.'}
+  ],
+  klin:'화가 난 뒤부터 머리가 아프고 어깨가 뻣뻣합니다. 으슬으슬하지만 열은 없고 가슴이 답답합니다.',
+  kwhy:'기가 막혀 긴장된 상태에 찬 기운이 겹쳤습니다. 기를 풀어야 합니다.'
+},
+{
+  id:'rx-seungmagalgeun', no:22, axis:'form', name:'승마갈근탕', hanja:'升麻葛根湯',
+  tag:'양명표열 · 발진', treats:['얼굴·몸의 붉은 발진','열','목 아픔','눈 충혈','피부 건조'],
+  principle:[
+    '열이 표에 있으면서 속으로 깊이 들어가지 않으면 피부로 드러나 붉은 발진이 됩니다. 아이들의 홍역 초기나 얼굴·몸의 붉은 발진에 이런 모습이 많습니다.',
+    '승마가 열을 위로 발산시켜 해독하고, 갈근이 근육층의 열과 진액을 다스립니다. 백작약이 음혈을 지키고 감초가 조화시켜, 열을 흩으면서 진액이 마르지 않게 합니다.'
+  ],
+  points:[
+    '얼굴과 몸에 붉은 발진이 오르고 열이 있다.',
+    '목이 아프고 눈이 충혈되며 피부가 건조하다.',
+    '땀이 나면서 열이 오르는 표열증에 맞고, 땀이 없이 오한이 심하면 마황탕 쪽이다.'
+  ],
+  herbs:[
+    {n:'승마',h:'升麻',r:'군',a:'표열을 발산시키고 해독한다.'},
+    {n:'갈근',h:'葛根',r:'신',a:'근육의 열을 풀고 진액을 돕는다.'},
+    {n:'백작약',h:'白芍藥',r:'좌',a:'음혈을 지켜 열에 마르지 않게 한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 해독한다.'}
+  ],
+  compare:{with:'rx-mahwang', title:'승마갈근탕 vs 마황탕',
+    rows:[['열의 성질','표열(땀·발진·목 아픔)','표한(오한·몸살·땀 없음)'],
+          ['주증','붉은 발진, 눈 충혈, 인통','오한, 몸살, 기침'],
+          ['구성','승마·갈근·백작약·감초','마황·계지·행인·감초'],
+          ['한 줄','열을 위로 흩는다','한을 땀으로 내보낸다']],
+    summary:'땀이 나고 발진·인통이 있으면 승마갈근탕, 땀이 없고 오한이 심하면 마황탕입니다.'},
+  quiz:[
+    {q:'승마갈근탕의 군약은?',o:['갈근','승마','백작약','감초'],a:1,e:'승마가 표열을 발산시키고 해독하는 중심 약재입니다.'},
+    {q:'승마갈근탕이 맞는 증상은?',o:['땀이 없고 오한이 심한 몸살','얼굴·몸의 붉은 발진과 열, 목 아픔','물 같은 설사','허리 시큰'],a:1,e:'표열이 피부로 드러난 상태입니다.'},
+    {q:'승마갈근탕에서 진액을 지키는 약재는?',o:['백작약','승마','감초','생강'],a:0,e:'백작약이 음혈을 지켜 열로 마르지 않게 합니다.'}
+  ],
+  klin:'아이 얼굴과 몸에 붉은 발진이 올랐습니다. 열이 나고 목이 아프며 눈이 충혈됩니다.',
+  kwhy:'열이 표에 있어 피부로 드러난 상태입니다. 열을 위로 흩어 발산시킵니다.'
+},
+{
+  id:'rx-insampadok', no:23, axis:'form', name:'인삼패독산', hanja:'人蔘敗毒散',
+  tag:'기허감염 · 부정거사', treats:['오래가는 감기','몸살','콧물','기운 없음','미열'],
+  principle:[
+    '기운이 허한 사람에게 풍한 사기가 겹치면 감기가 깊고 오래갑니다. 사기만 몰아내려 하면 정기가 더 상하고, 정기만 보하면 사기가 남습니다.',
+    '인삼으로 정기를 도와 사기를 밀어낼 힘을 주고, 강활·독활·시호·전호·천궁이 풍한과 사기를 흩으며, 지각·길경이 기를 돌리고 폐를 열어 줍니다. 복령과 감초가 비위를 받칩니다. ‘부정거사(扶正祛邪)’의 대표 처방입니다.'
+  ],
+  points:[
+    '평소 기운이 없던 사람이 감기로 오한·몸살·콧물이 오래간다.',
+    '열은 높지 않은데 몸이 무겁고 코가 막힌다.',
+    '실열이 뚜렷하거나 열이 높으면 인삼을 빼고 봐야 한다.'
+  ],
+  herbs:[
+    {n:'인삼',h:'人蔘',r:'군',a:'정기를 도와 사기를 내보낼 힘을 준다.'},
+    {n:'강활',h:'羌活',r:'신',a:'상체의 풍한습을 흩는다.'},
+    {n:'독활',h:'獨活',r:'신',a:'하체·관절의 풍한습을 흩는다.'},
+    {n:'시호',h:'柴胡',r:'좌',a:'소양의 사기를 풀어 열을 내린다.'},
+    {n:'전호',h:'前胡',r:'좌',a:'폐기를 내리고 담을 삭인다.'},
+    {n:'천궁',h:'川芎',r:'좌',a:'혈 속의 기를 돌려 두통을 푼다.'},
+    {n:'지각',h:'枳殼',r:'좌',a:'기를 내려 가슴의 답답함을 푼다.'},
+    {n:'복령',h:'茯苓',r:'좌',a:'수습을 빼고 비를 편하게 한다.'},
+    {n:'길경',h:'桔梗',r:'좌',a:'폐를 열어 기침과 담을 다스린다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 중초를 보한다.'},
+    {n:'생강',h:'生薑',r:'사',a:'표를 흩고 위를 조화시킨다.'},
+    {n:'박하',h:'薄荷',r:'사',a:'머리와 목의 풍열을 흩는다.'}
+  ],
+  compare:{with:'rx-mahwang', title:'인삼패독산 vs 마황탕',
+    rows:[['체력','기허(허한 사람)','기운이 있는 실증'],
+          ['감기의 결','깊고 오래감','초기 표실, 땀 없음'],
+          ['구성','인삼 + 패독산 계열','마황·계지·행인·감초'],
+          ['한 줄','정기를 도와 내보낸다','표를 열어 땀을 낸다']],
+    summary:'기운이 허한 사람의 감기는 인삼패독산, 건강한 사람의 초기 감기는 마황탕 계열이 기본입니다.'},
+  quiz:[
+    {q:'인삼패독산에서 인삼을 쓰는 이유는?',o:['열을 내리기 위해','정기를 도와 사기를 내보내기 위해','땀을 내기 위해','변을 무르게 하기 위해'],a:1,e:'부정거사의 원리입니다.'},
+    {q:'인삼패독산이 맞는 경우는?',o:['평소 기운 없던 사람의 오래가는 감기','고열과 갈증','잇몸 붓기','변비와 복만'],a:0,e:'기허에 사기가 겹친 상황입니다.'},
+    {q:'인삼패독산에 들어가는 약재가 아닌 것은?',o:['강활','독활','전호','석고'],a:3,e:'석고는 백호탕의 군약으로, 이 처방에는 들어가지 않습니다.'}
+  ],
+  klin:'평소 기운이 없던 분입니다. 감기가 3주째 낫지 않고 오한과 몸살, 콧물이 계속됩니다. 열은 높지 않습니다.',
+  kwhy:'기허에 풍한 사기가 겹쳐 오래가는 감기입니다. 정기를 도와야 내보낼 수 있습니다.'
+},
+{
+  id:'rx-mahwang', no:24, axis:'form', name:'마황탕', hanja:'麻黃湯',
+  tag:'태양상한 · 표실', treats:['땀이 없는 오한','몸살','기침','콧물','두통'],
+  principle:[
+    '풍한이 표를 단단히 막으면 땀이 나지 않고 오한이 심하며 몸살과 기침이 옵니다. 땀이 막혀 있으니 표를 열어 땀을 내야 합니다.',
+    '마황이 표를 열어 땀을 내고 폐기를 펴며, 계지가 마황을 도와 온통시킵니다. 행인이 폐를 펴 기침을 다스리고 감초가 조화시킵니다. 땀이 나고 기운이 허한 사람에게는 쓰지 않습니다.'
+  ],
+  points:[
+    '땀이 없고 오한이 심하며, 이불을 덮고 싶어 한다.',
+    '몸살과 두통, 기침·콧물이 있다. 맥이 부긴(浮緊)하다.',
+    '땀이 많거나 허약한 사람, 심장이 약한 사람에게는 주의한다.'
+  ],
+  herbs:[
+    {n:'마황',h:'麻黃',r:'군',a:'표를 열어 땀을 내고 폐기를 편다.'},
+    {n:'계지',h:'桂枝',r:'신',a:'마황을 도와 표를 온통시킨다.'},
+    {n:'행인',h:'杏仁',r:'좌',a:'폐기를 내려 기침과 천식을 다스린다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-gyeji', title:'마황탕 vs 계지탕',
+    rows:[['땀','없다','저절로 난다'],
+          ['오한','심하고 몸살이 있다','바람을 싫어하는 정도'],
+          ['구성','마황·계지·행인·감초','계지·백작약·생강·대추·감초'],
+          ['한 줄','표를 열어 땀을 낸다','영위를 맞춘다']],
+    summary:'땀이 없으면 마황탕, 땀이 있으면 계지탕. 이 한 가지로 먼저 갈라 봅니다.'},
+  quiz:[
+    {q:'마황탕의 군약은?',o:['계지','마황','행인','감초'],a:1,e:'마황이 표를 열어 땀을 내는 중심 약재입니다.'},
+    {q:'마황탕을 쓰면 안 되는 경우는?',o:['땀이 없고 오한이 심함','땀이 많고 기운이 허함','몸살과 기침','맥이 부긴함'],a:1,e:'땀이 많은 허약자에게는 마황이 지나칩니다.'},
+    {q:'마황탕에서 기침을 다스리는 약재는?',o:['행인','계지','감초','생강'],a:0,e:'행인이 폐기를 내려 기침을 다스립니다.'}
+  ],
+  klin:'어젯밤부터 오한이 심해 이불을 덮고 있어도 춥습니다. 땀은 없고 몸살과 기침이 있습니다.',
+  kwhy:'표가 막혀 땀이 나지 않는 표실증입니다. 표를 열어 땀을 내야 합니다.'
+},
+{
+  id:'rx-sagunja', no:25, axis:'form2', name:'사군자탕', hanja:'四君子湯',
+  tag:'기허 · 비위허약', treats:['식욕부진','피로','무른 변','얼굴 노랑','맥 약함'],
+  principle:[
+    '비위의 기가 약하면 밥을 먹어도 기운으로 바뀌지 못합니다. 그래서 밥맛이 없고, 조금만 움직여도 피곤하며, 변이 무르고 얼굴이 노랗게 됩니다.',
+    '인삼이 원기를 채우고, 백출이 비를 튼튼히 하며, 복령이 습을 빼고, 감초가 중초를 보합니다. 네 약이 모두 기를 보하는 데 뜻을 두고 있어 ‘사군자’라 부릅니다. 기허 처방의 기본입니다.'
+  ],
+  points:[
+    '밥맛이 없고 먹으면 더부룩하며 변이 무르다.',
+    '쉽게 피곤하고 말하기 싫어하며 얼굴이 노랗다.',
+    '속이 차서 아프면 이중탕, 처지고 설사가 심하면 보중익기탕으로 확장한다.'
+  ],
+  herbs:[
+    {n:'인삼',h:'人蔘',r:'군',a:'비위의 원기를 채운다.'},
+    {n:'백출',h:'白朮',r:'신',a:'비를 튼튼히 하고 습을 말린다.'},
+    {n:'복령',h:'茯苓',r:'좌',a:'수습을 빼고 비를 편하게 한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'중초를 보하고 약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-samultang', title:'사군자탕 vs 사물탕',
+    rows:[['채우는 것','기','혈'],
+          ['주증','식욕부진, 피로, 무른 변','창백, 현훈, 생리불순'],
+          ['구성','인삼·백출·복령·감초','숙지황·당귀·백작약·천궁'],
+          ['한 줄','기를 채운다','혈을 채운다']],
+    summary:'기허와 혈허를 갈라 보고, 둘 다 있으면 팔물탕으로 합쳐 씁니다.'},
+  quiz:[
+    {q:'사군자탕의 구성이 아닌 약재는?',o:['인삼','백출','복령','숙지황'],a:3,e:'숙지황은 사물탕의 군약입니다.'},
+    {q:'사군자탕의 군약은?',o:['인삼','백출','복령','감초'],a:0,e:'인삼이 원기를 채우는 중심 약재입니다.'},
+    {q:'사군자탕이 맞는 증상은?',o:['밥맛 없고 피곤하며 변이 무름','잇몸 붓기','고열과 갈증','허리 시큰'],a:0,e:'비위 기허의 전형입니다.'}
+  ],
+  klin:'밥맛이 없고 조금만 움직여도 피곤합니다. 변이 무르고 얼굴이 노랗습니다.',
+  kwhy:'비위의 기가 허한 기본 상태입니다. 채우는 처방이 맞습니다.'
+},
+{
+  id:'rx-yukmi', no:26, axis:'form2', name:'육미지황원', hanja:'六味地黃元',
+  tag:'신음허 · 음허화동', treats:['허리·무릎 시큰','야간 도한','이명','입 마름','어지럼'],
+  principle:[
+    '신의 음(정혈)이 부족하면 허리와 무릎이 시큰하고, 밤에 식은땀이 나며, 귀가 울리고 입이 마릅니다. 몸이 마르고 열이 위로 뜨는 느낌이 동반됩니다.',
+    '숙지황·산약·산수유가 신·간·비를 보하는 ‘삼보’이고, 택사·복령·목단피가 습과 열을 빼는 ‘삼사(三瀉)’입니다. 채우기만 하면 체할 수 있어, 보하면서 빼는 구조를 갖춘 것이 이 처방의 특징입니다.'
+  ],
+  points:[
+    '허리와 무릎이 시큰하고 어지럽다.',
+    '밤에 식은땀이 나고 입이 마르며 귀가 울린다.',
+    '손발이 차고 소변이 맑은 신양허라면 청아환 쪽을 본다.'
+  ],
+  herbs:[
+    {n:'숙지황',h:'熟地黃',r:'군',a:'신의 정혈을 채운다.'},
+    {n:'산약',h:'山藥',r:'신',a:'비와 신을 보한다.'},
+    {n:'산수유',h:'山茱萸',r:'좌',a:'간·신을 수렴해 보한다.'},
+    {n:'택사',h:'澤瀉',r:'좌',a:'신의 사수(邪水)를 빼 준다.'},
+    {n:'복령',h:'茯苓',r:'사',a:'수습을 빼고 비를 편하게 한다.'},
+    {n:'목단피',h:'牧丹皮',r:'사',a:'간의 허열을 내린다.'}
+  ],
+  compare:{with:'rx-cheonga', title:'육미지황원 vs 청아환',
+    rows:[['병리','신음 부족(마르고 열이 뜸)','신양·정혈 허(차고 무력)'],
+          ['주증','허리 시큰, 도한, 이명, 입 마름','허리 시큰, 다리 무력, 야간뇨'],
+          ['구성','육미(삼보+삼사)','두충·파고지·호두육'],
+          ['한 줄','채우고 윤택하게','덥히고 받친다']],
+    summary:'입이 마르고 식은땀이 나면 육미지황원, 손발이 차고 소변이 맑으면 청아환입니다.'},
+  quiz:[
+    {q:'육미지황원의 군약은?',o:['산약','숙지황','산수유','목단피'],a:1,e:'숙지황이 신의 정혈을 채우는 중심 약재입니다.'},
+    {q:'육미지황원의 ‘삼사(三瀉)’에 해당하지 않는 약재는?',o:['택사','복령','목단피','산수유'],a:3,e:'산수유는 보하는 쪽(삼보)에 속합니다.'},
+    {q:'육미지황원이 맞는 경우는?',o:['허리 시큰, 야간 도한, 입 마름','찬 데서 오는 설사','잇몸 붓기','변비와 복만'],a:0,e:'신음허의 전형입니다.'}
+  ],
+  klin:'허리와 무릎이 시큰하고 어지럽습니다. 밤에 식은땀이 나고 입이 마르며 귀가 울립니다.',
+  kwhy:'신의 음이 부족한 상태입니다. 채우면서 빼는 육미의 구조가 맞습니다.'
+},
+{
+  id:'rx-yukhwa', no:27, axis:'form2', name:'육화탕', hanja:'六和湯',
+  tag:'서습 · 토사곽란', treats:['여름 배탈','토하고 설사','다리에 쥐','속 울렁','어지럼'],
+  principle:[
+    '여름 더위와 찬 음식·냉방이 겹치면 비위가 상해 토하고 설사합니다. 수분이 급히 빠지면 다리에 쥐가 나고 어지럽습니다.',
+    '향유·곽향·백편두가 더위와 습을 풀고, 후박·사인·반하가 뒤집힌 속을 가라앉힙니다. 적복령·행인이 물기를 빼고, 모과가 쥐나는 다리를 풀며, 인삼·감초가 빠진 기운을 받칩니다.'
+  ],
+  points:[
+    '여름철에 토하고 설사하며 속이 울렁거린다.',
+    '다리에 쥐가 나고 어지럽고 기운이 빠진다.',
+    '겨울이라도 찬 음식·냉방으로 같은 모습이면 쓸 수 있다.'
+  ],
+  herbs:[
+    {n:'향유',h:'香薷',r:'군',a:'여름 더위를 풀고 표를 흩는다.'},
+    {n:'곽향',h:'藿香',r:'신',a:'더위에 상한 속을 달래고 습을 흩는다.'},
+    {n:'백편두',h:'白扁豆',r:'신',a:'비를 보하고 여름 습을 다스린다.'},
+    {n:'후박',h:'厚朴',r:'좌',a:'기를 내려 그득함을 푼다.'},
+    {n:'사인',h:'砂仁',r:'좌',a:'속을 편하게 하고 습을 흩는다.'},
+    {n:'반하',h:'半夏',r:'좌',a:'담을 내리고 구역을 멈춘다.'},
+    {n:'적복령',h:'赤茯苓',r:'좌',a:'수습을 빼고 설사를 돕는다.'},
+    {n:'행인',h:'杏仁',r:'좌',a:'폐기를 내려 기침과 답답함을 푼다.'},
+    {n:'모과',h:'木瓜',r:'사',a:'근육의 경련과 쥐나는 것을 푼다.'},
+    {n:'인삼',h:'人蔘',r:'사',a:'토사로 빠진 기운을 받친다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-taeeum', title:'육화탕 vs 태음조위탕',
+    rows:[['병리','서습으로 비위가 상함','태음인의 위 기운이 약해 쌓임'],
+          ['주증','여름 토사, 다리 쥐, 울렁','조금 먹어도 그득, 붓기, 변비·설사 교대'],
+          ['구성','향유·곽향·편두·후박·사인·반하 등','의이인·건율·나복자·마황 등'],
+          ['한 줄','더위와 습을 다스린다','태음인의 위를 받친다']],
+    summary:'계절성 토사는 육화탕, 평소 체질적으로 쌓이는 태음인의 소화불량은 태음조위탕입니다.'},
+  quiz:[
+    {q:'육화탕의 군약은?',o:['곽향','향유','인삼','모과'],a:1,e:'향유가 여름 더위를 풀어 표를 흩는 중심 약재입니다.'},
+    {q:'육화탕에서 다리에 쥐나는 것을 푸는 약재는?',o:['모과','후박','사인','행인'],a:0,e:'모과가 근육의 경련과 쥐를 풉니다.'},
+    {q:'육화탕이 맞는 경우는?',o:['여름철 토사와 다리 쥐','겨울 오한과 몸살','허리 시큰','잇몸 붓기'],a:0,e:'서습으로 비위가 상한 전형입니다.'}
+  ],
+  klin:'여름 휴가 중 토하고 설사를 반복합니다. 다리에 쥐가 나고 어지럽습니다. 찬 음료를 많이 마셨습니다.',
+  kwhy:'서습과 찬 음식으로 비위가 상한 상태입니다. 더위를 풀고 속을 가라앉힙니다.'
+},
+{
+  id:'rx-taeeum', no:28, axis:'form2', name:'태음조위탕', hanja:'太陰調胃湯',
+  tag:'태음인 · 위완수한', treats:['먹어도 그득함','붓기','변비·설사 교대','무거운 몸','기침'],
+  principle:[
+    '태음인은 받아들이고 모으는 힘은 강한데 위로 올려 보내는 힘이 약합니다. 그래서 조금만 먹어도 배가 그득하고, 몸이 무겁고 붓기가 잘 생깁니다.',
+    '의이인과 건율이 약한 위를 받쳐 기운이 오르게 하고, 나복자가 쌓인 것을 내립니다. 오미자·맥문동·석창포·길경이 막힌 흐름을 위로 틔우고, 마황이 적은 양으로 겉을 흩어 개운하게 합니다. 사상의학의 태음인 기본 처방입니다.'
+  ],
+  points:[
+    '체격이 큰 편이고, 먹어도 먹어도 그득하며 몸이 무겁다.',
+    '붓기가 잘 생기고 변비와 설사가 번갈아 온다.',
+    '열이 많은 소양인·소음인에게는 쓰지 않는다.'
+  ],
+  herbs:[
+    {n:'의이인',h:'薏苡仁',r:'군',a:'폐·위의 열을 없애고 습을 빼며 위를 받친다.'},
+    {n:'건율',h:'乾栗',r:'군',a:'위장을 튼튼히 하고 신기를 보한다.'},
+    {n:'나복자',h:'蘿蔔子',r:'신',a:'쌓인 것을 내려 그득함을 푼다.'},
+    {n:'오미자',h:'五味子',r:'좌',a:'폐를 수렴하고 진액을 지킨다.'},
+    {n:'맥문동',h:'麥門冬',r:'좌',a:'진액을 기르고 폐를 윤택하게 한다.'},
+    {n:'석창포',h:'石菖蒲',r:'좌',a:'막힌 것을 열어 흐름을 틔운다.'},
+    {n:'길경',h:'桔梗',r:'좌',a:'폐기를 열어 위로 틔운다.'},
+    {n:'마황',h:'麻黃',r:'사',a:'겉을 흩어 기운이 돌게 한다(소량).'}
+  ],
+  compare:{with:'rx-daehwajungeum', title:'태음조위탕 vs 대화중음',
+    rows:[['병리','태음인 위 기운의 약화로 쌓임','누구에게나 급성 식체'],
+          ['주증','조금 먹어도 그득, 붓기, 무거움','먹은 뒤 얹힘, 트림, 명치 막힘'],
+          ['구성','의이인·건율·나복자·마황 등','산사·맥아·지실·후박 등'],
+          ['한 줄','체질의 바탕을 받친다','쌓인 음식을 삭인다']],
+    summary:'급성 체기는 대화중음으로 잠깐 풀고, 반복되는 태음인의 그득함은 태음조위탕으로 바탕을 봅니다.'},
+  quiz:[
+    {q:'태음조위탕의 군약 짝은?',o:['의이인·건율','산사·맥아','황기·인삼','숙지황·산약'],a:0,e:'의이인과 건율이 약한 위를 받치는 중심 약재입니다.'},
+    {q:'태음조위탕이 맞는 체질은?',o:['소양인','태음인','소음인','구분 없음'],a:1,e:'사상의학의 태음인 처방입니다.'},
+    {q:'태음조위탕에서 쌓인 것을 내리는 약재는?',o:['나복자','오미자','맥문동','길경'],a:0,e:'나복자가 쌓인 것을 내려 그득함을 풉니다.'}
+  ],
+  klin:'체격이 큰 편인데 조금만 먹어도 배가 그득합니다. 몸이 무겁고 붓기가 있으며 변비와 설사가 번갈아 옵니다.',
+  kwhy:'태음인의 위 기운이 약해 쌓이는 상태입니다. 체질에 맞춰 받쳐 주는 처방입니다.'
+},
+{
+  id:'rx-takri', no:29, axis:'form2', name:'탁리소독음', hanja:'托裏消毒飮',
+  tag:'정허독성 · 창양', treats:['반복되는 종기','여드름','잘 아물지 않는 상처','기운 없음','대상포진'],
+  principle:[
+    '기혈이 허한데 독이 성하면 곪고 붓지만 몸이 밀어내지 못해 잘 아물지 않습니다. 열을 내리는 약만 쓰면 기운이 더 빠지고, 보약만 쓰면 독이 남습니다.',
+    '인삼·황기·백출·복령으로 기를 채우고 당귀·백작약으로 혈을 채웁니다. 금은화·연교가 독을 삭이고 백지가 고름을 내보내며, 진피가 기를 돌려 보약이 얹히지 않게 합니다. ‘안에서 받쳐 밀어낸다(托裏)’는 이름 그대로입니다.'
+  ],
+  points:[
+    '종기·여드름이 반복되고 잘 아물지 않으며 흉터가 남는다.',
+    '얼굴이 창백하고 쉽게 피로하다.',
+    '열이 높고 곪는 것이 급하면 청열해독 위주로 먼저 보고, 회복기·반복성에 이 처방을 쓴다.'
+  ],
+  herbs:[
+    {n:'인삼',h:'人蔘',r:'군',a:'정기를 보해 스스로 밀어낼 힘을 준다.'},
+    {n:'황기',h:'黃芪',r:'군',a:'기를 보하고 새살이 돋게 한다.'},
+    {n:'백출',h:'白朮',r:'신',a:'비를 튼튼히 한다.'},
+    {n:'백복령',h:'白茯苓',r:'신',a:'수습을 빼 부종을 덜어 준다.'},
+    {n:'당귀',h:'當歸',r:'좌',a:'혈을 보해 조직 회복을 돕는다.'},
+    {n:'백작약',h:'白芍藥',r:'좌',a:'혈을 수렴하고 통증을 완화한다.'},
+    {n:'금은화',h:'金銀花',r:'좌',a:'열독을 삭여 염증을 가라앉힌다.'},
+    {n:'연교',h:'連翹',r:'좌',a:'열독을 풀고 종기를 삭인다.'},
+    {n:'백지',h:'白芷',r:'사',a:'고름을 내보내고 얼굴의 풍을 흩는다.'},
+    {n:'진피',h:'陳皮',r:'사',a:'기를 돌려 보약이 얹히지 않게 한다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시키고 해독한다.'}
+  ],
+  compare:{with:'rx-hwangryeon', title:'탁리소독음 vs 황련해독탕',
+    rows:[['체력','허함(정허독성)','실함(화독성)'],
+          ['주증','반복되는 종기, 잘 아물지 않음','급성 구내염·발적·발열'],
+          ['구성','보기보혈 + 청열해독','삼황·치자'],
+          ['한 줄','받쳐서 밀어낸다','화를 내린다']],
+    summary:'같은 염증이라도 기운이 허해 반복되면 탁리소독음, 열이 성하고 급하면 황련해독탕입니다.'},
+  quiz:[
+    {q:'탁리소독음의 ‘탁리(托裏)’의 뜻은?',o:['속을 비움','안에서 받쳐 밀어냄','겉을 덮음','열을 내림'],a:1,e:'정기를 보해 몸이 스스로 독을 밀어내게 합니다.'},
+    {q:'탁리소독음에서 독을 삭이는 약재 짝은?',o:['인삼·황기','금은화·연교','당귀·백작약','진피·감초'],a:1,e:'금은화와 연교가 열독을 삭입니다.'},
+    {q:'탁리소독음이 맞는 경우는?',o:['여드름이 반복되고 잘 아물지 않으며 기운이 없음','고열과 갈증','여름 토사','허리 시큰'],a:0,e:'정허독성의 전형입니다.'}
+  ],
+  klin:'여드름과 종기가 반복됩니다. 상처가 잘 아물지 않고 흉터가 남습니다. 평소 쉽게 피곤합니다.',
+  kwhy:'기혈이 허한데 독이 성해 회복이 더딘 상태입니다. 받쳐서 밀어내야 합니다.'
+},
+{
+  id:'rx-danggwisoo', no:30, axis:'form2', name:'당귀수산', hanja:'當歸鬚散',
+  tag:'어혈 · 타박손상', treats:['멍든 뒤 통증','옆구리 결림','가슴·배 압통','부종','움직임 제한'],
+  principle:[
+    '넘어지거나 부딪히면 피가 맺혀(어혈) 통로가 막힙니다. 그 자리가 눌러서 아프고, 가슴·배·옆구리가 결리며, 멍이 들고 움직이기 힘듭니다.',
+    '당귀미·적작약·소목·홍화·도인이 어혈을 풀고, 오약·향부자·육계가 기를 돌려 통증을 완화합니다. 어혈을 푸는 약과 기를 돌리는 약을 반씩 배치해, 막힌 곳을 통하게 하는 처방입니다.'
+  ],
+  points:[
+    '다친 뒤 그 자리가 눌러서 아프고 멍이 들었다.',
+    '옆구리나 배가 결리고, 숨을 크게 쉬면 아프다.',
+    '허약한 사람·임신 중에는 활혈약이 강하므로 주의한다.'
+  ],
+  herbs:[
+    {n:'당귀미',h:'當歸尾',r:'군',a:'혈을 돌려 어혈을 푼다.'},
+    {n:'적작약',h:'赤芍藥',r:'신',a:'혈열을 내리고 어혈을 푼다.'},
+    {n:'소목',h:'蘇木',r:'신',a:'어혈을 풀고 부종과 통증을 다스린다.'},
+    {n:'도인',h:'桃仁',r:'좌',a:'어혈을 풀고 장을 통하게 한다.'},
+    {n:'홍화',h:'紅花',r:'좌',a:'활혈해 막힌 혈을 통하게 한다.'},
+    {n:'오약',h:'烏藥',r:'좌',a:'기를 돌려 통증을 완화한다.'},
+    {n:'향부자',h:'香附子',r:'좌',a:'기를 풀어 결림을 푼다.'},
+    {n:'육계',h:'肉桂',r:'사',a:'온통해 혈의 운행을 돕는다.'},
+    {n:'감초',h:'甘草',r:'사',a:'약을 조화시킨다.'}
+  ],
+  compare:{with:'rx-samultang', title:'당귀수산 vs 사물탕',
+    rows:[['하는 일','어혈을 풀어 통하게','혈을 채워 보함'],
+          ['주증','타박 뒤 멍·압통·결림','창백, 현훈, 생리불순'],
+          ['구성','당귀미·소목·도인·홍화 등 활혈','숙지황·당귀·백작약·천궁'],
+          ['한 줄','막힌 피를 푼다','부족한 피를 채운다']],
+    summary:'다친 뒤 통증은 풀어야 하고, 만성적인 혈허는 채워야 합니다. 둘을 함께 볼 때도 있습니다.'},
+  quiz:[
+    {q:'당귀수산의 군약은?',o:['당귀미','소목','홍화','오약'],a:0,e:'당귀미가 어혈을 푸는 중심 약재입니다.'},
+    {q:'당귀수산이 맞는 경우는?',o:['넘어진 뒤 멍들고 옆구리가 결림','만성 피로와 창백','고열과 갈증','부종과 소변 감소'],a:0,e:'타박으로 생긴 어혈의 전형입니다.'},
+    {q:'당귀수산에서 기를 돌려 통증을 완화하는 약재 묶음은?',o:['오약·향부자','도인·홍화','당귀미·적작약','감초·육계'],a:0,e:'오약과 향부자가 기를 돌려 결림을 풉니다.'}
+  ],
+  klin:'계단에서 넘어져 옆구리를 부딪혔습니다. 멍이 들고 숨을 크게 쉬면 결립니다. 누르면 아픕니다.',
+  kwhy:'타박으로 어혈이 생긴 상태입니다. 풀어서 통하게 해야 합니다.'
+}
+];
+
+/* ===== 1권 · 한약의 경험 / 2권 · 기초 한방병리 : 단원 데이터 ===== */
+window.LESSONS = [
+/* ---------- Module 1 : 한약의 경험 ---------- */
+{
+  id:'m1-1', mod:1, no:1, title:'복통 사례: 한약으로 접근하기', sub:'부위와 성질로 복통을 읽는다',
+  principle:[
+    '복통을 볼 때 가장 먼저 하는 일은 ‘어디가 아픈가’와 ‘어떤 성질로 아픈가’를 가르는 것입니다. 명치 쪽이면 위, 배꼽 주위면 장, 아랫배면 하복부의 기혈로 봅니다. 여기에 찬 것에 심해지는지, 손으로 누르면 편해지는지, 누르면 오히려 아픈지를 겹쳐 보면 허증과 실증이 갈립니다.',
+    '누르면 편해지고 은근한 통증은 허(虛), 누르면 아프고 단단하면 실(實)입니다. 찬 음식·바람에 심해지면 한(寒), 타는 듯하고 열감이 있으면 열(熱)입니다. 이 네 갈래만 잡아도 처방의 절반이 정해집니다.'
+  ],
+  points:[
+    '허한 복통 → 소건중탕, 부자이중탕. 은근하고 눌러 주면 편해진다.',
+    '식체로 인한 그득함 → 대화중음. 먹은 뒤 얹히고 트림이 난다.',
+    '실열로 인한 복만·변비 → 소승기탕. 누르면 아프고 변이 없다.'
+  ],
+  reps:[{name:'소건중탕',rx:'rx-sogeonjung'},{name:'부자이중탕',rx:'rx-bujaijung'},{name:'대화중음',rx:'rx-daehwajungeum'},{name:'소승기탕',rx:'rx-soseunggi'}],
+  compare:{title:'허통 vs 실통 — 손으로 갈라 보기',
+    rows:[['누르면','편해진다','더 아프다'],
+          ['통증의 결','은근하고 시큰','뻐근하고 단단'],
+          ['동반','피로, 손발 냉, 무른 변','변비, 열감, 트림'],
+          ['처방의 방향','덥히고 세운다','밀어내고 내린다']],
+    summary:'복통에서 허와 실을 가르는 가장 빠른 방법은 손입니다. 눌러서 편해지면 보하는 쪽, 눌러서 아프면 내리는 쪽으로 방향을 잡습니다.'},
+  quiz:[
+    {q:'배가 은근히 아프고 손으로 누르면 편해지는 통증은?',o:['실열 복통','허한 복통','어혈 복통','담음 복통'],a:1,e:'허통의 특징입니다. 소건중탕 계열을 봅니다.'},
+    {q:'먹은 뒤 얹히고 트림이 나는 복통에 가장 먼저 생각할 처방은?',o:['소승기탕','대화중음','부자이중탕','당귀수산'],a:1,e:'급성 식체에는 삭이고 내리는 대화중음이 기본입니다.'},
+    {q:'복통 변증에서 ‘누르면 더 아프고 단단하다’가 뜻하는 것은?',o:['허증','실증','한증','음허'],a:1,e:'압통이 뚜렷하고 단단하면 실증으로 봅니다.'}
+  ]
+},
+{
+  id:'m1-2', mod:1, no:2, title:'설사 사례: 변증과 처방의 포인트', sub:'변의 성상과 유발 요인으로 가른다',
+  principle:[
+    '설사는 변의 생김새와 언제 심해지는지로 크게 갈립니다. 찬 음식·새벽에 물 같은 변이면 한(寒), 기름진 음식 뒤 누런 변에 열감이 있으면 습열, 스트레스 뒤 복통과 함께 나오면 간의 기체로 봅니다.',
+    '오래된 설사는 기허로 봅니다. 밥맛이 없고 피곤하며 변이 무르고 먹은 것이 소화되지 않으면 비위의 기가 약한 것입니다. 이때는 멈추는 약보다 세우는 약이 필요합니다.'
+  ],
+  points:[
+    '찬 것에 심해지고 물 같은 변 → 부자이중탕(중초허한).',
+    '오래되고 무르며 피곤 → 사군자탕, 보중익기탕(기허·중기하함).',
+    '여름철 토사와 쥐 → 육화탕(서습).'
+  ],
+  reps:[{name:'부자이중탕',rx:'rx-bujaijung'},{name:'사군자탕',rx:'rx-sagunja'},{name:'보중익기탕',rx:'rx-bojungikgi'},{name:'육화탕',rx:'rx-yukhwa'}],
+  compare:{title:'한성 설사 vs 기허 설사',
+    rows:[['유발','찬 음식·찬 바람','과로·식사 불규칙'],
+          ['변','물 같고 소화 안 된 음식','무르고 흐리며 조금씩 자주'],
+          ['동반','손발 냉, 배 만지면 차가움','피곤, 식욕부진, 처짐'],
+          ['처방','부자이중탕','사군자탕·보중익기탕']],
+    summary:'찬 것에 심해지면 덥히는 쪽, 피곤하면 세우는 쪽입니다. 급성 탈수나 혈변이 있으면 먼저 병원 진료가 필요합니다.'},
+  quiz:[
+    {q:'찬 음식 뒤 물 같은 설사와 손발 냉이 있을 때의 처방은?',o:['백호탕','부자이중탕','황련해독탕','마황탕'],a:1,e:'중초허한의 한성 설사입니다.'},
+    {q:'오래된 설사에 피곤과 식욕부진이 동반될 때 보는 것은?',o:['기허','실열','어혈','담음'],a:0,e:'비위의 기허로 보고 세우는 처방을 씁니다.'},
+    {q:'여름철 토사와 다리에 쥐가 날 때 알맞은 처방은?',o:['육화탕','소시호탕','청아환','향소산'],a:0,e:'서습으로 비위가 상한 경우입니다.'}
+  ]
+},
+{
+  id:'m1-3', mod:1, no:3, title:'통증 사례: 다양한 통증의 한방 치료', sub:'통증의 자리와 결로 처방을 고른다',
+  principle:[
+    '통증은 ‘막혀서 아픈 것’과 ‘적어서 아픈 것’으로 나뉩니다. 막힌 통증은 찌르고 위치가 분명하며 누르면 아프고, 적은 통증은 은근하고 쉬면 낫습니다. 막힘에는 풀고 통하게 하는 약, 적음에는 채우고 덥히는 약을 씁니다.',
+    '부위도 중요합니다. 허리와 무릎은 신을, 옆구리와 배의 결림은 어혈을, 한쪽 저림은 풍사를, 어깨와 목의 뻣뻣함은 기체를 먼저 봅니다.'
+  ],
+  points:[
+    '허리 시큰·다리 무력 → 청아환, 육미지황원(신허).',
+    '타박 후 멍·압통 → 당귀수산(어혈).',
+    '한쪽 저림·마비 → 소풍탕(풍사), 어깨 뻣뻣·두통 → 향소산(기체).'
+  ],
+  reps:[{name:'청아환',rx:'rx-cheonga'},{name:'당귀수산',rx:'rx-danggwisoo'},{name:'소풍탕',rx:'rx-sopung'},{name:'향소산',rx:'rx-hyangso'}],
+  compare:{title:'어혈통 vs 신허통',
+    rows:[['계기','다치고 부딪힘','과로·노화'],
+          ['통증','찌르고 위치가 분명, 누르면 아픔','은근하고 쉬면 나음'],
+          ['동반','멍, 부종, 움직임 제한','다리 무력, 야간뇨'],
+          ['처방','당귀수산','청아환']],
+    summary:'다친 기억이 있으면 어혈을 먼저 보고, 서서히 시작된 은근한 통증은 허를 봅니다.'},
+  quiz:[
+    {q:'넘어져 멍들고 옆구리가 결릴 때의 처방은?',o:['당귀수산','청아환','소건중탕','백호탕'],a:0,e:'타박으로 생긴 어혈에는 활혈거어가 필요합니다.'},
+    {q:'허리 시큰과 야간뇨가 함께 올 때 보는 처방은?',o:['향소산','청아환','마황탕','사위탕'],a:1,e:'신허요통으로 봅니다.'},
+    {q:'한쪽 팔·다리 저림과 마비에 쓰는 처방은?',o:['소풍탕','이진탕','오령산','대화중음'],a:0,e:'풍사가 기혈을 막은 상태로 봅니다.'}
+  ]
+},
+{
+  id:'m1-4', mod:1, no:4, title:'치매 사례: 인지 기능 저하의 한방 접근', sub:'노화·담음·어혈, 세 갈래로 읽는다',
+  principle:[
+    '인지 기능이 떨어지는 모습은 한 가지 원인이 아닙니다. 나이가 들며 신의 정혈이 줄어 머리를 채우지 못하는 경우, 담음이 머리를 가려 멍한 경우, 어혈이 막아 기억이 끊기는 경우가 대표적입니다.',
+    '신허는 허리·무릎 시큰, 이명, 야간뇨가 동반됩니다. 담음은 머리가 무겁고 가래가 많으며, 어혈은 아픈 곳이 정해져 있고 밤에 더 심합니다. 원인을 가르면 처방이 달라집니다.'
+  ],
+  points:[
+    '신정 부족 → 육미지황원, 청아환 계열로 신을 채운다.',
+    '담음이 막음 → 이진탕 계열로 담을 삭인다.',
+    '어혈이 막음 → 당귀수산 계열로 혈을 통하게 한다.'
+  ],
+  reps:[{name:'육미지황원',rx:'rx-yukmi'},{name:'이진탕',rx:'rx-ijin'},{name:'당귀수산',rx:'rx-danggwisoo'}],
+  compare:{title:'건망의 세 가지 얼굴',
+    rows:[['원인','신정 부족','담음','어혈'],
+          ['동반','허리 시큰, 이명, 야간뇨','머리 무거움, 가래, 울렁','정해진 곳 통증, 밤에 심함'],
+          ['처방','육미지황원','이진탕','당귀수산']],
+    summary:'치매는 원인을 가르는 것이 먼저입니다. 급격한 인지 저하나 방향 감각 상실은 반드시 병원 검사가 필요합니다.'},
+  quiz:[
+    {q:'인지 저하에서 신정 부족을 시사하는 징후는?',o:['가래가 많고 머리가 무거움','허리 시큰과 이명, 야간뇨','멍든 곳이 아픔','고열과 갈증'],a:1,e:'신허의 징후입니다.'},
+    {q:'담음이 머리를 가려 멍한 경우 기본 처방은?',o:['이진탕','사물탕','마황탕','소시호탕'],a:0,e:'담을 삭이는 이진탕 계열을 봅니다.'},
+    {q:'급격한 인지 저하에서 가장 먼저 할 일은?',o:['한약부터 시작','병원 검사','운동만','수면제'],a:1,e:'한방 접근과 별개로 급성 변화는 검사가 우선입니다.'}
+  ]
+},
+{
+  id:'m1-5', mod:1, no:5, title:'사례 통합 분석: 패턴 정리와 적용', sub:'다섯 축으로 한 장에 정리하기',
+  principle:[
+    '사례를 읽을 때 에너지·체열·체액·순환·형체 다섯 축을 하나씩 확인하면 빠뜨림이 줄어듭니다. 기운이 처지는가, 속이 찬가 더운가, 물과 피가 도는가, 막힌 곳이 있는가, 형태가 긴장했는가를 봅니다.',
+    '한 사람에게 두 축이 겹치는 일이 흔합니다. 예를 들어 기허(에너지) 위에 담음(체액)이 겹치면 사군자탕과 이진탕을 합쳐 봅니다. 축을 나눠 두면 합방(合方)의 근거가 분명해집니다.'
+  ],
+  points:[
+    '주증 → 축 → 처방 → 가감 순서로 정리한다.',
+    '겹친 축은 합방으로 해결한다(예: 사군자탕 + 이진탕).',
+    '축이 애매하면 허와 실, 한과 열부터 가른다.'
+  ],
+  reps:[{name:'사군자탕',rx:'rx-sagunja'},{name:'이진탕',rx:'rx-ijin'},{name:'보중익기탕',rx:'rx-bojungikgi'},{name:'사물탕',rx:'rx-samultang'}],
+  compare:{title:'축이 겹칠 때 — 합방의 예',
+    rows:[['겹침','기허 + 담음','기허 + 혈허'],
+          ['모습','피곤하며 가래와 울렁','피곤하며 창백·현훈'],
+          ['합방','사군자탕 + 이진탕','사군자탕 + 사물탕(팔물탕)']],
+    summary:'축을 나눠 보면 왜 두 처방을 합치는지 설명이 됩니다. 합방은 약을 늘리는 것이 아니라 근거를 세우는 일입니다.'},
+  quiz:[
+    {q:'기허에 담음이 겹칠 때 합방으로 알맞은 것은?',o:['사군자탕 + 이진탕','백호탕 + 마황탕','사위탕 + 용석산','청아환 + 육미지황원'],a:0,e:'기를 보하며 담을 삭이는 조합입니다.'},
+    {q:'사례를 정리하는 순서로 알맞은 것은?',o:['처방 → 주증 → 축','주증 → 축 → 처방 → 가감','가감 → 처방 → 축','축 → 가감 → 주증'],a:1,e:'주증에서 축을 세우고 처방을 고른 뒤 가감합니다.'},
+    {q:'사군자탕과 사물탕을 합친 처방은?',o:['팔물탕','이중탕','향사육군자탕','십전대보탕'],a:0,e:'기와 혈을 함께 보하는 팔물탕이 됩니다.'}
+  ]
+},
+{
+  id:'m1-6', mod:1, no:6, title:'실전 적용: 임상에서의 판단 연습', sub:'진찰실의 순서를 그대로 따라가기',
+  principle:[
+    '진찰실에서는 이론보다 순서가 중요합니다. ① 주증을 정확히 듣고 ② 언제 심해지는지 확인하고 ③ 허·실과 한·열을 가르고 ④ 축을 정해 처방을 고르고 ⑤ 복용 뒤 반응으로 가감합니다.',
+    '처음부터 완벽한 처방을 고르려 하면 막힙니다. 기본 처방 하나를 정하고, 겹친 축을 하나씩 더하는 방식이 안전합니다. 반응이 없으면 처방이 틀린 것인지 용량이 부족한 것인지부터 나눠 봅니다.'
+  ],
+  points:[
+    '주증이 두 개 이상이면 ‘가장 괴로운 것’을 기준으로 축을 정한다.',
+    '기본 처방 + 겹친 축 하나부터 시작한다.',
+    '3~5일 반응을 보고 가감한다. 급성 변화는 즉시 진료로 돌린다.'
+  ],
+  reps:[{name:'대화중음',rx:'rx-daehwajungeum'},{name:'평위산',rx:'rx-pyeongwi'},{name:'계지탕',rx:'rx-gyeji'},{name:'인삼패독산',rx:'rx-insampadok'}],
+  compare:{title:'반응이 없을 때 체크리스트',
+    rows:[['처방이 맞는가','축을 다시 확인','허·실 구분이 뒤집혔는지'],
+          ['용량이 맞는가','급성은 약간 세게, 만성은 부드럽게','나이·체중·소화력'],
+          ['복용이 맞는가','식전·식후, 온복·냉복','다른 약과의 간격']],
+    summary:'반응이 없을 때 바로 처방을 바꾸기보다, 축·용량·복용법을 차례로 점검합니다.'},
+  quiz:[
+    {q:'주증이 여러 개일 때 축을 정하는 기준은?',o:['가장 최근 증상','가장 괴로운 증상','가장 가벼운 증상','검사 수치'],a:1,e:'가장 괴로운 증상이 치료의 중심이 됩니다.'},
+    {q:'처음 처방을 고를 때 안전한 방식은?',o:['여러 처방을 한 번에 합방','기본 처방 하나 + 겹친 축 하나','가장 센 약부터','증상마다 약을 하나씩'],a:1,e:'기본 처방에서 시작해 하나씩 더하는 것이 안전합니다.'},
+    {q:'복용 뒤 반응이 없을 때 먼저 볼 것은?',o:['처방을 바로 바꾼다','축·용량·복용법을 점검한다','약을 두 배로 늘린다','복용을 중단한다'],a:1,e:'바꾸기 전에 점검할 것이 있습니다.'}
+  ]
+},
+/* ---------- Module 2 : 기초 한방병리 ---------- */
+{
+  id:'m2-1', mod:2, no:1, title:'에너지: 정기(精氣)의 생성과 소모', sub:'채우는 곳과 쓰는 곳',
+  principle:[
+    '정기(精氣)는 비위가 음식을 바꾸어 만들고, 신에 저장됩니다. 태어날 때 받은 정(先天之精)과 먹고 마시며 얻는 기(後天之精)가 합쳐져 몸을 움직입니다.',
+    '소모는 과로·사려·수면 부족·만성 질환으로 옵니다. 부족하면 무기력·식욕부진·무른 변이 오고, 처지면 설사·탈항이 옵니다. 막히면(기체) 그득함·트림이 옵니다. 부족·처짐·막힘을 가르는 것이 에너지 축의 핵심입니다.'
+  ],
+  points:[
+    '부족(기허) → 사군자탕. 채우면 회복된다.',
+    '처짐(중기하함) → 보중익기탕. 채우고 올린다.',
+    '막힘(기체·식체) → 대화중음, 소승기탕. 삭이고 내린다.'
+  ],
+  reps:[{name:'사군자탕',rx:'rx-sagunja'},{name:'보중익기탕',rx:'rx-bojungikgi'},{name:'대화중음',rx:'rx-daehwajungeum'},{name:'소승기탕',rx:'rx-soseunggi'}],
+  compare:{title:'기허 · 기함 · 기체',
+    rows:[['상태','적다','처진다','막힌다'],
+          ['모습','피곤, 식욕부진','설사, 탈항, 무거움','그득, 트림, 답답'],
+          ['치법','보한다','올린다','내리고 삭인다']],
+    summary:'같은 ‘기운 없음’이라도 적은 것인지 처진 것인지 막힌 것인지에 따라 처방이 완전히 달라집니다.'},
+  quiz:[
+    {q:'중기가 아래로 처진 상태를 다스리는 처방은?',o:['사군자탕','보중익기탕','소승기탕','평위산'],a:1,e:'승마·시호로 올리는 보중익기탕입니다.'},
+    {q:'정기를 만드는 중심 장부는?',o:['비위','폐','간','심'],a:0,e:'비위가 음식을 바꾸어 정기를 만듭니다.'},
+    {q:'기가 막힌 상태의 특징은?',o:['피곤하고 무름','그득하고 트림이 남','손발이 찬다','창백하고 건조'],a:1,e:'기체는 통하지 못해 그득하고 답답합니다.'}
+  ]
+},
+{
+  id:'m2-2', mod:2, no:2, title:'체열: 한열(寒熱)의 원리와 판별', sub:'같은 증상도 한과 열로 갈린다',
+  principle:[
+    '한(寒)과 열(熱)은 몸이 만드는 열의 양과 분포를 봅니다. 한증은 열이 모자라 손발이 차고 얼굴이 창백하며 변이 무릅니다. 열증은 열이 넘쳐 얼굴이 붉고 갈증이 있으며 변이 굳습니다.',
+    '중요한 것은 ‘증상의 이름’이 아니라 ‘성질’입니다. 같은 설사라도 찬 것에 심하면 한, 누렇고 타는 듯하면 열입니다. 한열을 잘못 잡으면 처방이 정반대로 갑니다.'
+  ],
+  points:[
+    '한증: 손발 냉, 창백, 무른 변, 맑은 소변, 맥 침지.',
+    '열증: 얼굴 붉음, 갈증, 굳은 변, 진한 소변, 맥 삭.',
+    '허열: 열이 나지만 기운이 없고 찬 약에 속이 불편하다 → 보중익기탕 쪽.'
+  ],
+  reps:[{name:'계지탕',rx:'rx-gyeji'},{name:'부자이중탕',rx:'rx-bujaijung'},{name:'백호탕',rx:'rx-baekho'},{name:'황련해독탕',rx:'rx-hwangryeon'}],
+  compare:{title:'한증 vs 열증 판별표',
+    rows:[['손발','차다','따뜻하거나 뜨겁다'],
+          ['갈증','없거나 따뜻한 물','심하고 찬물'],
+          ['대변','무르고 물 같음','굳고 열감'],
+          ['맥','침지(沉遲)','삭(數)']],
+    summary:'판별이 애매하면 손발·갈증·대변 세 가지를 먼저 봅니다. 한열이 뒤섞인 경우도 흔합니다.'},
+  quiz:[
+    {q:'한증의 전형적인 맥은?',o:['홍대','부완','침지','삭'],a:2,e:'한증은 맥이 가라앉고 느립니다.'},
+    {q:'양명 기분의 대열에 쓰는 처방은?',o:['계지탕','백호탕','부자이중탕','소건중탕'],a:1,e:'석고·지모로 열을 식히는 백호탕입니다.'},
+    {q:'찬 약을 쓰면 속이 불편한 미약한 열은?',o:['실열','허열','습열','열독'],a:1,e:'기허에서 생긴 허열로, 보해 주어야 물러갑니다.'}
+  ]
+},
+{
+  id:'m2-3', mod:2, no:3, title:'체액: 진액(津液)의 대사와 병리', sub:'물이 마르거나 고이거나',
+  principle:[
+    '진액은 먹은 물과 음식에서 나와 온몸을 적시고, 땀·소변·호흡으로 나갑니다. 부족하면 입이 마르고 피부가 건조하며 변이 굳습니다. 넘치거나 돌지 못하면 붓고 무거우며 가래가 됩니다.',
+    '혈도 넓게는 체액 축에 속합니다. 피가 부족하면 창백하고 어지럽고 손발이 저립니다. 그러므로 체액 축은 ‘마름(음허·혈허)’, ‘고임(수습·담음)’, ‘막힘(기화 부진)’으로 나누어 봅니다.'
+  ],
+  points:[
+    '마름 → 사물탕(혈허), 육미지황원(음허).',
+    '고임 → 오령산(수습), 이진탕(담음).',
+    '막힘(기화 부진) → 오령산의 계지처럼 기화를 돕는다.'
+  ],
+  reps:[{name:'사물탕',rx:'rx-samultang'},{name:'오령산',rx:'rx-oryeong'},{name:'이진탕',rx:'rx-ijin'},{name:'육미지황원',rx:'rx-yukmi'}],
+  compare:{title:'수습 vs 담음',
+    rows:[['모양','맑은 물','끈적하게 뭉침'],
+          ['증상','부종, 소변 감소','가래, 울렁, 현훈'],
+          ['처방','오령산','이진탕']],
+    summary:'물이 맑게 고이면 빼내고, 끈적하게 뭉치면 삭입니다. 같은 물이라도 처리가 다릅니다.'},
+  quiz:[
+    {q:'혈이 부족해 창백·현훈·생리불순이 있을 때의 처방은?',o:['사물탕','오령산','이진탕','평위산'],a:0,e:'혈허에는 사물탕이 기본입니다.'},
+    {q:'오령산에서 기화를 도와 물이 돌게 하는 약재는?',o:['택사','계지','복령','백출'],a:1,e:'계지가 기화를 돕습니다.'},
+    {q:'담음의 특징은?',o:['맑은 물이 고여 붓기만','끈적하게 뭉쳐 가래·울렁','피가 부족해 창백','열이 독으로 뭉침'],a:1,e:'담음은 끈적하게 뭉친 물입니다.'}
+  ]
+},
+{
+  id:'m2-4', mod:2, no:4, title:'순환: 기혈(氣血)의 운행과 장애', sub:'돌지 못하면 막히고, 막히면 아프다',
+  principle:[
+    '기가 혈을 밀고, 혈이 기를 실어 나릅니다. 순환이 막히면 통증·저림·부종·출혈이 생깁니다. 막는 것은 기체·어혈·담음 세 가지가 대표적입니다.',
+    '순환이 약해지면 손발이 차고 저리며, 혈이 열을 받으면 출혈과 반점이 생깁니다. 순환 축은 ‘막힘(어혈·기체)’, ‘약함(기혈 부족)’, ‘열(혈열)’로 나누어 봅니다.'
+  ],
+  points:[
+    '막힘(어혈) → 당귀수산. 찌르는 통증, 멍, 압통.',
+    '약함(기혈 부족) → 귀비탕, 귀기탕. 저림, 창백, 회복 지연.',
+    '열(혈열) → 서각지황탕. 출혈, 자색 반점.'
+  ],
+  reps:[{name:'귀비탕',rx:'rx-gwibi'},{name:'귀기탕',rx:'rx-gwigi'},{name:'서각지황탕',rx:'rx-seogak'},{name:'당귀수산',rx:'rx-danggwisoo'}],
+  compare:{title:'어혈 vs 혈허',
+    rows:[['양','막혀 넘침','모자람'],
+          ['통증','찌르고 위치 분명','저리고 은근'],
+          ['피부','멍, 자색','창백, 건조'],
+          ['처방','당귀수산','사물탕·귀기탕']],
+    summary:'막힌 것과 모자란 것은 정반대입니다. 피를 풀어야 할 때 보하면 더 막힙니다.'},
+  quiz:[
+    {q:'혈열로 인한 출혈과 자색 반점에 쓰는 처방은?',o:['서각지황탕','귀비탕','당귀수산','오령산'],a:0,e:'혈분의 열을 식히는 서각지황탕입니다.'},
+    {q:'순환 장애를 일으키는 대표 원인이 아닌 것은?',o:['기체','어혈','담음','정기 과잉'],a:3,e:'막는 것은 기체·어혈·담음입니다.'},
+    {q:'어혈과 혈허를 가르는 포인트는?',o:['통증의 성질과 피부색','소변량','식욕','수면 시간'],a:0,e:'찌르고 멍들면 어혈, 창백하고 저리면 혈허입니다.'}
+  ]
+},
+{
+  id:'m2-5', mod:2, no:5, title:'형체: 장부·경락·조직의 구조와 변증', sub:'긴장과 이완, 그리고 형태의 병',
+  principle:[
+    '형체(形體)는 장부·경락·근육·뼈의 구조를 말합니다. 구조는 긴장하거나 이완합니다. 긴장하면 뻣뻣하고 경련이 오며, 이완하면 힘이 빠지고 처집니다.',
+    '형체 축은 ‘긴장(경련·결림)’과 ‘이완(무력·하수)’, 그리고 ‘손상(타박·골절)’으로 나눕니다. 긴장에는 풀어 주는 약(작약·감초), 이완에는 세우는 약(인삼·백출), 손상에는 어혈을 푸는 약을 씁니다.'
+  ],
+  points:[
+    '긴장 → 소건중탕(복중 긴장), 향소산(기체로 굳음).',
+    '이완 → 사군자탕, 육미지황원(근골 무력).',
+    '손상 → 당귀수산. 멍·부종·압통.'
+  ],
+  reps:[{name:'소건중탕',rx:'rx-sogeonjung'},{name:'향소산',rx:'rx-hyangso'},{name:'사군자탕',rx:'rx-sagunja'},{name:'육미지황원',rx:'rx-yukmi'}],
+  compare:{title:'긴장 vs 이완',
+    rows:[['느낌','뻣뻣하고 당김','축 처지고 힘없음'],
+          ['누르면','아프고 굳음','편해짐'],
+          ['치법','풀어 준다(작약·감초)','세운다(인삼·백출)']],
+    summary:'형체의 병은 ‘풀 것인가 세울 것인가’로 먼저 갈라 봅니다. 긴장에 보약만 쓰면 더 굳습니다.'},
+  quiz:[
+    {q:'형체의 긴장을 풀어 주는 약재 짝은?',o:['작약·감초','인삼·백출','마황·계지','황련·치자'],a:0,e:'작약과 감초가 근육의 긴장을 풉니다.'},
+    {q:'형체가 이완된 상태의 예는?',o:['배가 뻣뻣하게 당김','근골이 무력하고 처짐','멍들고 부음','열이 오름'],a:1,e:'이완은 힘이 빠지고 처지는 상태입니다.'},
+    {q:'타박으로 생긴 손상에 쓰는 처방은?',o:['소건중탕','당귀수산','향소산','사군자탕'],a:1,e:'어혈을 푸는 당귀수산입니다.'}
+  ]
+}
+];
+
+/* ===== 상태의학 렌즈 + 백처방 판정 ===== */
+/* 백처방 근거: 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」
+   [별표2] 한약처방의 종류 및 조제방법(제4조 제2항 관련) 100종
+   (고시 제2022-315호 별표2, 2025-241호 일부개정 → 2026.1.1 시행, 100종 목록 변경 없음) */
+window.EXTRA = {
+  rx:{
+    'rx-bojungikgi':{isBaek:true, no:35,
+      lens:'에너지 축의 ‘하함(下陷)’. 황기 단방의 보기승양에 인삼·백출·감초의 보중을 겹쳐 복방을 만들고, 승마·시호로 승강의 고리를 되살립니다.',
+      expand:'기허+담음 → 육군자탕, 기허+혈허 → 팔물탕·십전대보탕, 설사가 심하면 이중탕 계열과 합방.'},
+    'rx-daehwajungeum':{isBaek:false,
+      lens:'에너지 축의 ‘막힘(식적)’. 산사·맥아의 소식(消食) 단방을 축으로 후박·지실의 행기, 택사의 이수를 겹친 복방입니다.',
+      expand:'오래된 적취 → 내소산, 습체가 바탕이면 평위산과 합방(향사평위산 계열).'},
+    'rx-pyeongwi':{isBaek:true, no:96,
+      lens:'에너지 축의 ‘습체’. 창출 단방의 조습(燥濕)에 후박·진피의 행기를 더한 최소 복방으로, 습체 치료의 기본 골격입니다.',
+      expand:'속이 찬 습체 → 향사평위산, 식체 겹침 → 대화중음·보화환, 설사 겹침 → 위령탕.'},
+    'rx-soseunggi':{isBaek:false,
+      lens:'에너지 축의 ‘실체(조결)’. 대황의 공하(攻下)에 지실·후박의 파기(破氣)를 겹친 복방입니다.',
+      expand:'조(燥)가 심하고 단단하면 망초를 더해 대승기탕, 열독이 겹치면 조위승기탕.'},
+    'rx-gyeji':{isBaek:false,
+      lens:'체열 축의 ‘영위불화’. 계지 단방의 조영(調營)에 작약의 수렴, 생강·대추·감초의 중초 보를 겹친 복방입니다.',
+      expand:'땀이 많고 기운이 허하면 계지가부자탕·계지가용골모려탕, 목덜미가 굳으면 계지가갈근탕.'},
+    'rx-bujaijung':{isBaek:false,
+      lens:'체열 축의 ‘중초허한’. 부자·건강의 온중(溫中)에 인삼·백출·감초의 보기를 겹친 복방입니다.',
+      expand:'설사가 심하면 사역탕, 수습이 겹치면 진무탕, 표한이 겹치면 마황부자세신탕.'},
+    'rx-baekho':{isBaek:false,
+      lens:'체열 축의 ‘기분대열’. 석고 단방의 청열에 지모의 자음, 갱미·감초의 위기 보호를 겹친 복방입니다.',
+      expand:'기음이 상하면 백호가인삼탕, 습열이 겹치면 청서익기탕 계열, 열독이 뭉치면 황련해독탕과 구분.'},
+    'rx-hwangryeon':{isBaek:true, no:100,
+      lens:'체열 축의 ‘화독’. 황련 단방의 사심화에 황금·황백의 삼초 청열과 치자의 소변 배출을 겹친 복방입니다.',
+      expand:'혈분까지 열이 들면 서각지황탕, 국소 구설창은 용석산, 습열이 겹치면 삼황사심탕 계열.'},
+    'rx-sosihotang':{isBaek:true, no:47,
+      lens:'체열 축의 ‘반표반리’. 시호 단방의 화해에 황금의 청담, 인삼·감초·생강·대추의 부정(扶正)을 겹친 복방입니다.',
+      expand:'속이 실해 변비가 겹치면 대시호탕, 표증이 겹치면 시호계지탕, 담열이 겹치면 시함탕.'},
+    'rx-samultang':{isBaek:true, no:39,
+      lens:'체액 축의 ‘혈허’. 숙지황 단방의 보혈에 당귀(활혈)·작약(수렴)·천궁(행기)을 겹친 복방 — 채우면서 돌리는 구조입니다.',
+      expand:'기허 겹침 → 팔물탕·십전대보탕, 어혈 겹침 → 당귀수산, 출혈 겹침 → 궁귀교애탕.'},
+    'rx-oryeong':{isBaek:false,
+      lens:'체액 축의 ‘수습·기화부진’. 택사 단방의 이수에 저령·복령(방광·비), 백출(건비), 계지(기화)를 겹친 복방입니다.',
+      expand:'열이 겹치면 인진오령산, 습열하주 → 팔정산, 비허가 바탕이면 위령탕.'},
+    'rx-ijin':{isBaek:true, no:79,
+      lens:'체액 축의 ‘담음’. 반하 단방의 조담에 진피(행기)·복령(이수)·감초를 겹친 복방으로, 담음 처방의 기본 골격입니다.',
+      expand:'열담 → 온담탕, 풍담·현훈 → 반하백출천마탕, 기허 겹침 → 육군자탕.'},
+    'rx-cheonga':{isBaek:false,
+      lens:'체액 축의 ‘신정부족’. 두충 단방의 강근골에 파고지(명문화)·호두육(윤택)을 겹친 소복방입니다.',
+      expand:'음허 겹침 → 육미지황환, 양허가 심하면 우귀환, 습이 겹치면 독활기생탕.'},
+    'rx-gwibi':{isBaek:true, no:10,
+      lens:'순환 축의 ‘심비양허’. 인삼·황기의 보기에 당귀·용안육·산조인의 양심, 목향의 행기를 겹친 복방입니다.',
+      expand:'불면이 심하면 산조인탕, 담열이 겹치면 온담탕, 혈허가 중심이면 사물탕 계열.'},
+    'rx-gwigi':{isBaek:false,
+      lens:'순환 축의 ‘기혈불화’. 황기 단방의 보기에 당귀를 1:5로 배합한 최소 복방 — 기가 혈을 끌고 갑니다.',
+      expand:'혈허가 중심이면 사물탕, 곪고 열이 있으면 탁리소독음, 피부 건조엔 생혈윤부탕.'},
+    'rx-seogak':{isBaek:false,
+      lens:'순환 축의 ‘혈열’. 서각(수각)의 청혈에 생지황(양혈), 작약(수렴), 목단피(활혈)를 겹친 복방입니다.',
+      expand:'열독이 성하면 황련해독탕·청영탕, 어혈이 겹치면 도핵승기탕, 출혈이 심하면 십회산 계열.'},
+    'rx-yongseok':{isBaek:false,
+      lens:'순환 축의 ‘심화상염’ 국소 처방. 한수석 단방의 청열에 주사(안심)·용뇌(개규)를 겹친 산제입니다.',
+      expand:'전신 열이 성하면 황련해독탕, 구설창이 반복되면 도적산·청위산과 비교.'},
+    'rx-sawi':{isBaek:false,
+      lens:'순환 축의 ‘위열·혈허’. 사물탕의 결(혈을 돌림)에 황련·치자·목단피의 위열 청하, 형개·박하·방풍의 상초 열 흩음을 겹친 복방입니다.',
+      expand:'잇몸 출혈이 중심이면 청위산, 화독이 성하면 황련해독탕, 치통엔 옥지산.'},
+    'rx-sopung':{isBaek:false,
+      lens:'순환 축의 ‘풍사·기혈울체’. 강활·방풍의 거풍에 당귀·천궁(활혈), 반하·진피(화담), 오약·향부자(행기)를 겹친 복방입니다.',
+      expand:'기허 겹침 → 인삼패독산, 혈허 겹침 → 가미대보탕, 중풍 후유증 → 소속명탕·강활유풍탕.'},
+    'rx-sogeonjung':{isBaek:true, no:46,
+      lens:'형체(1) 축의 ‘긴장·허한’. 작약감초탕의 완급(緩急)에 계지·생강·대추의 온통, 교이의 건중을 겹친 복방입니다.',
+      expand:'기허 겹침 → 황기건중탕, 한이 심하면 대건중탕, 복통이 실증이면 당귀수산 쪽으로.'},
+    'rx-hyangso':{isBaek:false,
+      lens:'형체(1) 축의 ‘기체로 굳음’. 향부자 단방의 소간해울에 자소엽(표산)·진피(행기)를 겹친 소복방입니다.',
+      expand:'습체 겹침 → 평위산, 담울 → 온담탕, 월경통엔 칠제향부환.'},
+    'rx-seungmagalgeun':{isBaek:true, no:55,
+      lens:'형체(1) 축의 ‘표열·발진’. 승마 단방의 발산해독에 갈근(근육의 열), 작약·감초(음혈 보호)를 겹친 복방입니다.',
+      expand:'풍열이 성하면 은교산·형개연교탕, 표한이 겹치면 갈근탕, 인통엔 감길탕.'},
+    'rx-insampadok':{isBaek:true, no:82,
+      lens:'형체(1) 축의 ‘기허감염’. 인삼 단방의 부정(扶正)에 패독산 계열의 거사(祛邪)를 겹친 복방입니다.',
+      expand:'기허+담음 → 삼소음, 풍열 → 형방패독산·은교산, 피부 화농엔 탁리소독음.'},
+    'rx-mahwang':{isBaek:false,
+      lens:'형체(1) 축의 ‘표실’. 마황 단방의 발한에 계지(온통)·행인(선폐)을 겹친 최소 복방입니다.',
+      expand:'목덜미 굳음 → 갈근탕, 한음 겹침 → 소청룡탕, 표한+속열 → 대청룡탕.'},
+    'rx-sagunja':{isBaek:true, no:38,
+      lens:'형체(2) 축의 ‘이완(기허)’. 인삼 단방의 보기에 백출(건비)·복령(이수)·감초(조화)를 겹친 복방 — 보기의 기본입니다.',
+      expand:'담음 겹침 → 육군자탕, 기체 겹침 → 향사육군자탕, 기혈 겹침 → 팔물탕.'},
+    'rx-yukmi':{isBaek:true, no:75, note:'별표2에는 육미지황환(丸)으로 수재 — 같은 처방입니다.',
+      lens:'형체(2) 축의 ‘신음허’. 숙지황 단방의 보음에 산약·산수유(삼보), 택사·복령·목단피(삼사)를 겹친 복방입니다.',
+      expand:'양허 겹침 → 팔미지황환·우귀환, 기허 겹침 → 제천전, 허리 통증 중심이면 청아환.'},
+    'rx-yukhwa':{isBaek:false,
+      lens:'형체(2) 축의 ‘서습으로 이완’. 향유·곽향의 해서(解暑)에 후박·사인·반하(화습), 인삼·감초(보기)를 겹친 복방입니다.',
+      expand:'표한이 겹치면 곽향정기산, 기음 손상 → 청서익기탕, 곽란 전근엔 모과·편두 강화.'},
+    'rx-taeeum':{isBaek:false,
+      lens:'형체(2) 축의 ‘태음인의 위완수한’. 의이인·건율 단방의 보위(補胃)에 나복자(하기), 마황(산표)을 겹친 사상방입니다.',
+      expand:'설사 겹침 → 고기조위탕, 해수·천식 → 마황소위탕, 음탈엔 화석조위탕.'},
+    'rx-takri':{isBaek:false,
+      lens:'형체(3) 축의 ‘정허독성’. 인삼·황기의 보기에 금은화·연교의 해독, 백지의 배농을 겹친 복방입니다.',
+      expand:'열독이 급하면 황련해독탕·소독음, 피부 소양엔 소풍산, 만성 궤양엔 내탁산 계열.'},
+    'rx-danggwisoo':{isBaek:true, no:15,
+      lens:'형체(3) 축의 ‘손상·어혈’. 당귀미 단방의 활혈에 도인·홍화(거어), 오약·향부자(행기)를 겹친 복방입니다.',
+      expand:'어혈+기허 → 보양환오탕, 흉중 어혈 → 혈부축어탕, 하초 어혈 → 계지복령환.'}
+  },
+  lessons:{
+    'm1-5':{lens:'상태의학의 변증도표는 사례를 다섯 축에 놓고 ‘어느 축이 주인공인가’를 정하는 도구입니다. 축이 정해지면 처방이 정해지고, 겹친 축은 합방으로 풉니다.'},
+    'm1-6':{lens:'진찰의 순서도 축의 순서와 같습니다. 주증 → 축 → 처방 → 가감. 이 순서를 지키면 합방과 가감의 근거가 흔들리지 않습니다.'},
+    'm2-1':{lens:'상태의학의 에너지 축은 정기의 ‘생성(비위)·저장(신)·소모(과로)·처짐·막힘’을 한 줄로 봅니다. 단방(황기·인삼)에서 복방(사군자탕)으로, 다시 승양(보중익기탕)과 합방(육군자탕)으로 확장하는 것이 이 축의 사고 순서입니다.'},
+    'm2-2':{lens:'체열 축은 한열을 손발·갈증·대소변·맥으로 판별합니다. 단방(석고·부자)에서 복방(백호탕·부자이중탕)으로, 표와 리가 겹치면 마황탕·대청룡탕으로 확장합니다.'},
+    'm2-3':{lens:'체액 축은 ‘마름·고임·막힘’ 세 갈래입니다. 단방(택사·반하·숙지황)이 복방(오령산·이진탕·사물탕)으로, 다시 기화를 겹친 위령탕과 합방으로 확장됩니다.'},
+    'm2-4':{lens:'순환 축은 ‘막힘(어혈·기체)·약함(기혈부족)·열(혈열)’입니다. 단방(당귀·황기)에서 복방(사물탕·귀비탕)으로, 손상·감염이 겹치면 당귀수산·탁리소독음으로 확장합니다.'},
+    'm2-5':{lens:'형체 축은 ‘긴장(경련)·이완(무력)·손상’입니다. 단방(작약·감초)에서 복방(소건중탕)으로, 이완에는 사군자탕·육미지황원, 손상에는 당귀수산으로 확장합니다.'}
+  }
+};
+
+</script>
+<script>
+/* ===== 한약 공부방 · app ===== */
+(function(){
+'use strict';
+
+/* ---------- data ---------- */
+var RX = (window.RX_PART1||[]).concat(window.RX_PART2||[], window.RX_PART3||[]);
+var LES = window.LESSONS || [];
+var EXTRA = window.EXTRA || {rx:{}, lessons:{}};
+RX.forEach(function(r){
+  var e = EXTRA.rx[r.id];
+  r.isBaek = !!(e && e.isBaek);
+  if (e){ r.lens = e.lens; r.expand = e.expand; r.baekNo = e.no; r.baekNote = e.note; }
+});
+LES.forEach(function(l){ var e = EXTRA.lessons[l.id]; if (e) l.lens = e.lens; });
+var AXES = [
+  {k:'energy', label:'에너지', short:'에너지', sub:'精氣', desc:'기운의 생성·소모·처짐'},
+  {k:'heat',   label:'체열',   short:'체열',   sub:'寒熱', desc:'찬 것과 더운 것의 균형'},
+  {k:'fluid',  label:'체액',   short:'체액',   sub:'津液', desc:'진액·혈의 마름과 고임'},
+  {k:'circ',   label:'순환',   short:'순환',   sub:'氣血', desc:'기혈이 도는 길'},
+  {k:'form',   label:'형체(1)', short:'형체1',  sub:'緊張', desc:'형태의 긴장과 결림'},
+  {k:'form2',  label:'형체(2)·(3)', short:'형체2·3', sub:'弛緩·損傷', desc:'이완·감염·손상'}
+];
+var AX = {};
+AXES.forEach(function(a){ AX[a.k] = a; });
+var BOOK = {title:'30처방으로 보는 한방병리', author:'이종대', sub:'전 3권 41강 커리큘럼'};
+var STORE_KEY = 'herb_study_room_v1';
+var SB = {
+  url:'https://oagkbgwttywmkyiilxnw.supabase.co',
+  key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im9hZ2tiZ3d0dHl3bWt5aWlseG53Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYwMTM5MTcsImV4cCI6MjExMTU4OTkxN30.74OAsbSCyph46bdusZUBACrJseNLm9NGWYdiBmooydI',
+  table:'herb_study_rooms',
+  room:'한약공부방'
+};
+
+/* ---------- catalog ---------- */
+var CAT = [];
+LES.forEach(function(l){ CAT.push({id:l.id, kind:'case', mod:l.mod, no:l.no, title:l.title, sub:l.sub, axis:null, data:l}); });
+RX.forEach(function(r){ CAT.push({id:r.id, kind:'rx', mod:3, no:r.no, title:r.name, sub:r.tag, axis:r.axis, data:r}); });
+var CATMAP = {};
+CAT.forEach(function(c){ CATMAP[c.id] = c; });
+var MODS = {
+  1:{no:1, title:'1권 · 한약의 경험', sub:'복통 · 설사 · 통증 · 치매 사례', unit:'강'},
+  2:{no:2, title:'2권 · 기초 한방병리', sub:'에너지 · 체열 · 체액 · 순환 · 형체', unit:'강'},
+  3:{no:3, title:'3권 · 30처방 심화 해설', sub:'본초 효능 · 처방 비교 · 가감 응용', unit:'처방'}
+};
+
+/* ---------- utils ---------- */
+function $(s, r){ return (r||document).querySelector(s); }
+function $$(s, r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pad(n){ return (n<10?'0':'') + n; }
+function iso(d){ return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()); }
+function todayISO(){ return iso(new Date()); }
+function addDays(isoStr, n){ var p = isoStr.split('-'); var d = new Date(+p[0], +p[1]-1, +p[2]); d.setDate(d.getDate()+n); return iso(d); }
+function fmtShort(isoStr){ var p = isoStr.split('-'); return (+p[1]) + '/' + (+p[2]); }
+function fmtKo(isoStr){ var p = isoStr.split('-'); return (+p[1]) + '월 ' + (+p[2]) + '일'; }
+function fmtLong(isoStr){
+  var p = isoStr.split('-'); var d = new Date(+p[0], +p[1]-1, +p[2]);
+  var w = ['일','월','화','수','목','금','토'][d.getDay()];
+  return d.getFullYear() + '.' + pad(+p[1]) + '.' + pad(+p[2]) + ' (' + w + ')';
+}
+function uid(p){ return (p||'id') + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function clamp(n, a, b){ return Math.max(a, Math.min(b, n)); }
+function daysBetween(a, b){ var pa=a.split('-'), pb=b.split('-'); return Math.round((new Date(+pb[0],+pb[1]-1,+pb[2]) - new Date(+pa[0],+pa[1]-1,+pa[2]))/86400000); }
+function pctOf(n, d){ return d ? Math.round(n/d*100) : 0; }
+function shuffle(a){ var r = a.slice(); for (var i=r.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function sameSet(a,b){ if(a.length!==b.length) return false; var x=a.slice().sort(), y=b.slice().sort(); for(var i=0;i<x.length;i++){ if(x[i]!==y[i]) return false; } return true; }
+
+/* ---------- icons ---------- */
+function ic(name, size){
+  var s = size || 20;
+  var P = {
+    back:'M15 18l-6-6 6-6',
+    menu:'M3 6h18M3 12h18M3 18h18',
+    bell:'M18 8a6 6 0 10-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
+    home:'M3 10.5L12 3l9 7.5V21H3z M9 21v-7h6v7',
+    book:'M4 4.5A2.5 2.5 0 016.5 2H20v18H6.5A2.5 2.5 0 004 22z M8 7h8M8 11h6',
+    calendar:'M8 2v4M16 2v4M3 9h18M5 5h14a2 2 0 012 2v13H3V7a2 2 0 012-2z M8 14l2 2 4-4',
+    clock:'M12 21a9 9 0 100-18 9 9 0 000 18z M12 7v5l4 2',
+    link:'M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1 M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1',
+    plus:'M12 5v14M5 12h14',
+    chev:'M9 6l6 6-6 6',
+    down:'M6 9l6 6 6-6',
+    check:'M4 12.5l5 5L20 6.5',
+    checkc:'M21 11.5A8.5 8.5 0 1112 3 M8 12l3 3 8-8',
+    search:'M21 21l-4.3-4.3 M11 19a8 8 0 100-16 8 8 0 000 16z',
+    scale:'M12 3v18M7 21h10M5 7h14M8 7l-4 8h8zM16 7l-4 8h8z',
+    leaf:'M5 20c0-8 5-14 14-15 0 9-6 14-14 15z M5 20c2-5 5-8 9-10',
+    pen:'M4 20h4L20 8l-4-4L4 16v4z',
+    star:'M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z',
+    sync:'M21 12a9 9 0 01-9 9 9 9 0 01-7.5-4M3 12a9 9 0 019-9 9 9 0 017.5 4 M21 4v5h-5 M3 20v-5h5',
+    x:'M6 6l12 12M18 6L6 18',
+    up:'M12 16V4M7 9l5-5 5 5M4 20h16',
+    brain:'M9.5 3A3.5 3.5 0 006 6.5 3.5 3.5 0 004 10a3.5 3.5 0 001.5 3A3.5 3.5 0 009 17v4 M14.5 3A3.5 3.5 0 0118 6.5 3.5 3.5 0 0120 10a3.5 3.5 0 01-1.5 3A3.5 3.5 0 0115 17v4 M12 3v18',
+    alert:'M12 8v5M12 17h.01 M10.3 3.5L2.5 17a1.7 1.7 0 001.5 2.5h16a1.7 1.7 0 001.5-2.5L13.7 3.5a2 2 0 00-3.4 0z',
+    trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+    edit:'M4 20h4L20 8l-4-4L4 16v4z M14 6l4 4',
+    play:'M8 5l12 7-12 7z',
+    flask:'M9 3h6M10 3v6L4 20h16L14 9V3M7 15h10',
+    grid:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+    flame:'M12 22c4 0 6-2.7 6-6 0-4-4-6-4-11-3 2-5 5-5 8 0 1 .4 2 1 2.5C8 15 7 16 7 17c0 3 2 5 5 5z',
+    drop:'M12 3s6 6.5 6 11a6 6 0 11-12 0c0-4.5 6-11 6-11z'
+  };
+  var d = P[name] || P.check;
+  return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+}
+
+/* ---------- state ---------- */
+function defaultState(){
+  return {
+    version:1,
+    pace:'relaxed',
+    startDate: todayISO(),
+    lessons:{},
+    builder:{},
+    wrong:[],
+    caseWrong:[],
+    channels:[
+      {id:'ch-youtube', name:'유튜브 한약 강의', platform:'YouTube', url:'https://www.youtube.com', color:'#ef4444', short:'YT', desc:'참고 영상 모아 보기'},
+      {id:'ch-instagram', name:'인스타그램', platform:'Instagram', url:'https://www.instagram.com', color:'#d946ef', short:'IG', desc:'짧은 처방 카드'},
+      {id:'ch-threads', name:'스레드', platform:'Threads', url:'https://www.threads.net', color:'#0f172a', short:'TH', desc:'임상 메모와 생각'},
+      {id:'ch-blog', name:'네이버 블로그', platform:'네이버 블로그', url:'https://blog.naver.com', color:'#03c75a', short:'NB', desc:'증례로 읽는 한약'},
+      {id:'ch-aikmp', name:'대한임상방제학회', platform:'aikmp.or.kr', url:'https://aikmp.or.kr', color:'#1d4ed8', short:'방제', desc:'상태의학 · 변증도표 · 30처방 강의'}
+    ],
+    seeded:2,
+    items:{},
+    books:[],
+    sync:{auto:true, room:SB.room, verified:false},
+    updatedAt: new Date().toISOString()
+  };
+}
+function migrate(s){
+  var d = defaultState();
+  if(!s || typeof s !== 'object') return d;
+  for (var k in d) if (s[k] === undefined) s[k] = d[k];
+  if (!s.lessons) s.lessons = {};
+  if (!Array.isArray(s.wrong)) s.wrong = [];
+  if (!Array.isArray(s.caseWrong)) s.caseWrong = [];
+  if (!s.items) s.items = {};
+  if (!Array.isArray(s.channels) || !s.channels.length) s.channels = d.channels;
+  if (!Array.isArray(s.books)) s.books = [];
+  if (!s.sync) s.sync = d.sync;
+  if (!s.seeded || s.seeded < 2){
+    if (!s.channels.some(function(c){ return c.id === 'ch-aikmp'; })){
+      s.channels.push({id:'ch-aikmp', name:'대한임상방제학회', platform:'aikmp.or.kr', url:'https://aikmp.or.kr', color:'#1d4ed8', short:'방제', desc:'상태의학 · 변증도표 · 30처방 강의'});
+    }
+    s.seeded = 2;
+  }
+  return s;
+}
+var S = (function(){
+  try {
+    var raw = localStorage.getItem(STORE_KEY);
+    if (raw) return migrate(JSON.parse(raw));
+  } catch(e){}
+  return defaultState();
+})();
+
+var ui = {
+  steps:{}, quiz:{}, buildQ:'', quizOpen:false, sheet:null,
+  caseIdx:0, caseAxis:null, caseRx:null, caseAnswered:false, caseScore:{ok:0,n:0},
+  cmpA:'rx-bojungikgi', cmpB:'rx-sagunja',
+  herbQ:'', chAdd:null, tagSel:[], pendingImg:null,
+  daily:null, reviewPreview:0, tab:{}
+};
+
+var saveTimer = null;
+function save(){
+  S.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(S)); }
+  catch(e){ toast('저장 공간이 부족해요. 캡처 이미지를 줄여 주세요.'); }
+  if (S.sync && S.sync.auto && S.sync.verified){ clearTimeout(saveTimer); saveTimer = setTimeout(function(){ sbPush(true); }, 1800); }
+  updateBell();
+}
+
+/* ---------- lesson helpers ---------- */
+function getLesson(id){
+  if (CATMAP[id]) return CATMAP[id];
+  if (id.indexOf('bk-') === 0){
+    var rest = id.slice(3), i = rest.lastIndexOf('-');
+    var bid = rest.slice(0, i), idx = +rest.slice(i+1);
+    var b = S.books.filter(function(x){ return x.id === bid; })[0];
+    if (!b) return null;
+    var ch = (b.chapters||[])[idx];
+    if (!ch) return null;
+    return {id:id, kind:'book', mod:'b', no:idx+1, title:ch.title, sub:b.title, data:{id:id, title:ch.title, principle:[b.memo||'이 교재에 직접 적어 둔 메모입니다.'], points:[], reps:[], compare:null, quiz:[], book:b}};
+  }
+  return null;
+}
+function allLessons(){
+  var out = CAT.slice();
+  S.books.forEach(function(b){
+    (b.chapters||[]).forEach(function(c, i){
+      out.push({id:'bk-'+b.id+'-'+i, kind:'book', mod:'b', no:i+1, title:c.title, sub:b.title, data:{id:'bk-'+b.id+'-'+i, title:c.title, principle:[b.memo||''], points:[], reps:[], compare:null, quiz:[], book:b}});
+    });
+  });
+  return out;
+}
+function LS(id){ return S.lessons[id] || (S.lessons[id] = {m:'none', reviews:[], notes:[]}); }
+function mastery(id){ return (S.lessons[id] && S.lessons[id].m) || 'none'; }
+function doneCount(){ var n=0; CAT.forEach(function(c){ if (mastery(c.id)==='done') n++; }); return n; }
+function lessonsOf(mod){ return CAT.filter(function(c){ return c.mod === mod; }); }
+function modDone(mod){ return lessonsOf(mod).filter(function(c){ return mastery(c.id)==='done'; }).length; }
+function targetPerDay(){ return S.pace === 'intensive' ? 2 : 1; }
+function remainingCount(){ return Math.max(0, CAT.length - doneCount()); }
+function completeDate(){ var n = remainingCount(); if (!n) return todayISO(); return addDays(todayISO(), Math.ceil(n / targetPerDay())); }
+function todayTargets(){
+  var n = targetPerDay(), out = [];
+  for (var i=0;i<CAT.length && out.length<n;i++){ if (mastery(CAT[i].id) !== 'done') out.push(CAT[i]); }
+  return out;
+}
+function dueReviews(){
+  var t = todayISO(), out = [];
+  Object.keys(S.lessons).forEach(function(id){
+    var l = S.lessons[id];
+    (l.reviews||[]).forEach(function(r){
+      if (!r.done && r.date <= t) out.push({id:id, date:r.date, stage:r.stage});
+    });
+  });
+  return out.sort(function(a,b){ return a.date < b.date ? -1 : 1; });
+}
+function previewReviews(days){
+  var t = addDays(todayISO(), days), out = [];
+  Object.keys(S.lessons).forEach(function(id){
+    var l = S.lessons[id];
+    (l.reviews||[]).forEach(function(r){ if (!r.done && r.date <= t) out.push({id:id, date:r.date, stage:r.stage}); });
+  });
+  return out;
+}
+function setMastery(id, m){
+  var l = LS(id);
+  l.m = m;
+  if (m === 'done'){
+    var t = todayISO();
+    var keep = {};
+    (l.reviews||[]).forEach(function(r){ if (r.done) keep[r.stage] = r; });
+    l.reviews = [
+      keep[3] || {date: addDays(t,3), stage:3, done:false},
+      keep[7] || {date: addDays(t,7), stage:7, done:false}
+    ];
+  } else if (m === 'none'){
+    l.reviews = [];
+  }
+  if (m === 'need' && !(l.reviews||[]).some(function(r){ return r.stage === 0; })){
+    l.reviews = l.reviews || [];
+    l.reviews.push({date: todayISO(), stage:0, done:false});
+  }
+  l.updatedAt = new Date().toISOString();
+  save();
+}
+function isReviewDue(id){
+  var l = S.lessons[id];
+  return !!(l && (l.reviews||[]).some(function(r){ return !r.done && r.date <= todayISO(); }));
+}
+function tagMatch(item, lesson){
+  if (!item.tags || !item.tags.length) return false;
+  var names = [lesson.title];
+  if (lesson.data && lesson.data.hanja) names.push(lesson.data.name);
+  if (lesson.axis) { names.push(AX[lesson.axis].label); names.push(AX[lesson.axis].short); }
+  if (lesson.mod === 1 || lesson.mod === 2) { names.push(lesson.data.title); }
+  return item.tags.some(function(t){ return names.indexOf(t) >= 0; });
+}
+function itemsForLesson(lesson){
+  var out = [];
+  Object.keys(S.items).forEach(function(ch){
+    (S.items[ch]||[]).forEach(function(it){ if (tagMatch(it, lesson)) out.push(Object.assign({ch:ch}, it)); });
+  });
+  return out.sort(function(a,b){ return a.createdAt < b.createdAt ? 1 : -1; });
+}
+
+/* ---------- sync ---------- */
+var syncState = {status:'local', msg:'로컬 저장', last:null};
+function updateBell(){
+  var n = dueReviews().length;
+  var b = $('#bellDot');
+  if (b) b.style.display = n ? 'block' : 'none';
+}
+function setSync(st, msg){
+  syncState.status = st; syncState.msg = msg || '';
+  var el = $('#syncLine');
+  if (el) el.innerHTML = syncLabel();
+}
+function syncLabel(){
+  var m = {local:['#94a3b8','로컬 저장'], ok:['#0d9488','동기화됨'], busy:['#f59e0b','동기화 중'], err:['#f97316','로컬 저장(서버 미연결)']};
+  var x = m[syncState.status] || m.local;
+  return '<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:7px;height:7px;border-radius:50%;background:'+x[0]+';display:inline-block"></i>'+esc(syncState.msg||x[1])+'</span>';
+}
+function sbHeaders(extra){
+  var h = {'apikey':SB.key, 'Authorization':'Bearer '+SB.key};
+  if (extra) for (var k in extra) h[k] = extra[k];
+  return h;
+}
+function sbPull(){
+  var room = (S.sync && S.sync.room) || SB.room;
+  return fetch(SB.url + '/rest/v1/' + SB.table + '?room_code=eq.' + encodeURIComponent(room) + '&select=state,updated_at', {headers: sbHeaders()})
+    .then(function(r){
+      if (r.status === 404) { var e = new Error('table_missing'); e.code = 404; throw e; }
+      if (!r.ok) throw new Error('pull_' + r.status);
+      return r.json();
+    });
+}
+function sbPush(silent){
+  var room = (S.sync && S.sync.room) || SB.room;
+  if (!silent) setSync('busy','동기화 중…');
+  return fetch(SB.url + '/rest/v1/' + SB.table, {
+    method:'POST',
+    headers: sbHeaders({'Content-Type':'application/json','Prefer':'resolution=merge-duplicates,return=minimal'}),
+    body: JSON.stringify([{room_code:room, state:S, updated_at:new Date().toISOString()}])
+  }).then(function(r){
+    if (r.status === 404) throw new Error('table_missing');
+    if (!r.ok) throw new Error('push_' + r.status);
+    syncState.last = new Date();
+    S.sync.verified = true;
+    setSync('ok','동기화됨 · ' + fmtShort(todayISO()));
+    if (!silent) toast('서버에 저장했어요');
+    return true;
+  }).catch(function(err){
+    setSync('err', err.message === 'table_missing' ? '로컬 저장 · 서버 테이블 준비 필요' : '로컬 저장 · 연결 실패');
+    if (!silent) toast('로컬에 저장했어요. 서버 동기화는 설정에서 확인해 주세요.');
+  });
+}
+function sbBoot(){
+  if (!S.sync || !S.sync.auto || !S.sync.verified) { setSync('local','로컬 저장 (이 기기)'); return; }
+  setSync('busy','서버 확인 중…');
+  sbPull().then(function(rows){
+    if (rows && rows[0] && rows[0].state){
+      var remote = rows[0].state;
+      if ((remote.updatedAt || '') > (S.updatedAt || '')){
+        S = migrate(remote); save(); toast('서버의 최신 기록을 불러왔어요');
+        route(true);
+      }
+      S.sync.verified = true;
+      setSync('ok','동기화됨');
+    } else {
+      sbPush(true);
+    }
+  }).catch(function(err){
+    setSync('err', err.message === 'table_missing' ? '로컬 저장 · 서버 테이블 준비 필요' : '로컬 저장 · 서버 미연결');
+  });
+}
+
+/* ---------- toast ---------- */
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast');
+  if (!t){ t = document.createElement('div'); t.id='toast'; t.className='toast'; document.body.appendChild(t); }
+  t.textContent = msg; t.style.display = 'block';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.style.display = 'none'; }, 2400);
+}
+
+/* ---------- router ---------- */
+function parseHash(){
+  var h = location.hash.replace(/^#\/?/, '');
+  return h.split('/').filter(Boolean);
+}
+function go(path){ location.hash = '#/' + path; }
+
+function route(force){
+  var p = parseHash();
+  var view = p[0] || 'home';
+  var sub = p[1] || '';
+  ui.back = ['lesson','channel','case','compare','herbs','quiz','book'].indexOf(view) >= 0;
+  var html = '', title = '한약 공부방', nav = view;
+  if (view === 'home'){ html = viewHome(); }
+  else if (view === 'curriculum'){ html = viewCurriculum(); title = '전체 커리큘럼'; }
+  else if (view === 'lesson'){ var L = getLesson(sub); if (!L){ go('curriculum'); return; } html = viewLesson(L); title = L.kind==='rx' ? BOOK.title : (L.sub||'단원'); }
+  else if (view === 'review'){ html = viewReview(); title = '오늘의 복습'; }
+  else if (view === 'channels'){ html = viewChannels(); title = '참고 채널 · 사이트'; }
+  else if (view === 'channel'){ var ch = S.channels.filter(function(c){ return c.id === sub; })[0]; if (!ch){ go('channels'); return; } html = viewChannelRoom(ch); title = ch.name; }
+  else if (view === 'tools'){ html = viewTools(); title = '공부 도구'; }
+  else if (view === 'case'){ html = viewCase(); title = '증상 감별 연습'; }
+  else if (view === 'compare'){ html = viewCompare(); title = '처방 1:1 비교'; }
+  else if (view === 'herbs'){ html = viewHerbs(); title = '본초 색인'; }
+  else if (view === 'quiz'){ html = viewDailyQuiz(); title = '오늘의 기억 확인'; }
+  else if (view === 'book'){ var b = S.books.filter(function(x){ return x.id === sub; })[0]; if (!b){ go('home'); return; } html = viewBook(b); title = b.title; }
+  else { html = viewHome(); nav = 'home'; }
+
+  $('#view').innerHTML = html;
+  var tb = $('#tbTitle'); if (tb) tb.textContent = title;
+  renderNav(nav, view, sub);
+  if (!force) window.scrollTo({top:0, behavior:'instant' in window ? 'auto' : 'auto'});
+  updateBell();
+  if (ui.sheet) closeSheet();
+}
+
+function renderNav(nav, view, sub){
+  var cur = nav;
+  if (view === 'channel' || view === 'channels') cur = 'channels';
+  if (view === 'lesson' || view === 'curriculum' || view === 'book') cur = (view==='lesson' && CATMAP[sub] && CATMAP[sub].kind==='rx') ? 'curriculum' : (view==='book' ? 'home' : 'curriculum');
+  var it = [
+    {k:'home', t:'홈', i:'home', h:'home'},
+    {k:'curriculum', t:'전체 커리큘럼', i:'book', h:'curriculum'},
+    {k:'review', t:'오늘의 복습', i:'calendar', h:'review'},
+    {k:'channels', t:'참고 채널', i:'link', h:'channels'}
+  ];
+  $('#nav').innerHTML = it.map(function(x){
+    return '<a href="#/'+x.h+'" class="'+(cur===x.k?'on':'')+'"><span class="nicon">'+ic(x.i,22)+'</span><span>'+x.t+'</span></a>';
+  }).join('');
+}
+
+/* ---------- header bits ---------- */
+function topbar(){
+  return '<div class="topbar"><div class="topbar-in">'+
+    (ui.back ? '<button class="iconbtn" data-act="back" aria-label="뒤로">'+ic('back',22)+'</button>' : '<button class="iconbtn" data-act="menu" aria-label="메뉴">'+ic('menu',22)+'</button>')+
+    '<div class="tb-title" id="tbTitle">한약 공부방</div>'+
+    '<button class="iconbtn" data-act="go" data-to="review" aria-label="복습 알림">'+ic('bell',21)+'<i class="dot" id="bellDot" style="display:none"></i></button>'+
+    '</div></div>';
+}
+
+/* ---------- HOME ---------- */
+function viewHome(){
+  var done = doneCount(), total = CAT.length, p = pctOf(done,total);
+  var due = dueReviews().length;
+  var tg = todayTargets();
+  var comp = completeDate();
+  var dday = daysBetween(todayISO(), comp);
+  var paceLabel = S.pace === 'intensive' ? '집중 코스' : '여유 코스';
+  var booksHtml = S.books.length ? (
+    '<div class="section-t"><h2>내가 더한 교재</h2><span class="tiny muted">'+S.books.length+'권</span></div>'+
+    S.books.map(function(b){
+      var t = (b.chapters||[]).length, d = (b.chapters||[]).filter(function(c,i){ return mastery('bk-'+b.id+'-'+i)==='done'; }).length;
+      return '<button class="card pad" data-act="go" data-to="book/'+b.id+'" style="width:100%;text-align:left;margin-bottom:9px;display:flex;gap:12px;align-items:center">'+
+        '<span class="ch-ico" style="background:#0f766e">'+ic('book',20)+'</span>'+
+        '<span style="flex:1;min-width:0"><span class="ch-t" style="display:block">'+esc(b.title)+'</span>'+
+        '<span class="ch-s" style="display:block">'+esc(b.author||'직접 추가')+' · '+d+'/'+t+'강</span></span>'+
+        '<span class="chev" style="color:#94a3b8">'+ic('chev',18)+'</span></button>';
+    }).join('')
+  ) : '';
+
+  return topbar()+'<div class="main"><div class="home-grid"><div class="col">'+
+    '<div class="hero"><div class="h1">한약 공부방<small>오늘도 꾸준히, 한 걸음씩.</small></div></div>'+
+
+    /* pace */
+    '<div class="card pad" style="margin-bottom:12px">'+
+      '<div class="row-between"><div style="font-weight:850;font-size:13.5px;letter-spacing:-.4px">학습 페이스</div><span class="badge gray">'+paceLabel+'</span></div>'+
+      '<div class="pace">'+
+        paceOpt('relaxed','여유 코스','하루 1개 · 41일')+
+        paceOpt('intensive','집중 코스','하루 2개 · 21일')+
+      '</div>'+
+      '<div class="today-line"><span>오늘 목표 <b>'+tg.length+'강</b></span><span class="dot-sep">·</span><span>완료 예상 <b>'+fmtKo(comp)+'</b> ('+(dday>0?'D-'+dday:'오늘')+')</span></div>'+
+      (tg.length ? '<div class="chips" style="margin-top:9px">'+tg.map(function(c){ return '<button class="chip" data-act="go" data-to="lesson/'+c.id+'"><span style="color:#0f766e;font-weight:900">'+c.no+'</span> '+esc(c.title.length>14?c.title.slice(0,14)+'…':c.title)+'</button>'; }).join('')+'</div>' : '<div class="tiny muted" style="margin-top:8px">오늘 목표를 모두 마쳤어요. 복습으로 이어가 볼까요?</div>')+
+    '</div>'+
+
+    /* main book */
+    '<div class="card bookcard">'+
+      '<div class="book-head">'+
+        '<div class="book-ico">'+ic('leaf',36)+'</div>'+
+        '<div style="min-width:0"><span class="badge">메인 채널</span>'+
+          '<div class="book-t">'+BOOK.title+'</div>'+
+          '<div class="book-s">'+BOOK.author+' · '+BOOK.sub+'</div>'+
+        '</div>'+
+      '</div>'+
+      '<div class="book-mid">'+
+        '<div class="row-between" style="margin-bottom:7px"><span class="small" style="font-weight:700">전체 진행률</span><span class="pct">'+p+'%</span></div>'+
+        '<div class="progress"><i style="width:'+p+'%"></i></div>'+
+        '<div class="tiny muted" style="margin-top:6px">'+done+' / '+total+' 완료</div>'+
+        '<div class="review-strip">'+
+          '<span style="width:36px;height:36px;border-radius:50%;background:'+(due?'#0d9488':'#e2e8f0')+';color:#fff;display:flex;align-items:center;justify-content:center;flex:none">'+ic('check',19)+'</span>'+
+          '<div style="flex:1"><div class="k">오늘의 복습</div><div class="v">'+due+'건</div></div>'+
+          '<button class="btn btn-out btn-sm" data-act="go" data-to="curriculum">커리큘럼 보기 '+ic('chev',15)+'</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+
+    '<div class="tiles">'+
+      '<button class="tile" data-act="go" data-to="channels">'+
+        '<span class="t-ico">'+ic('link',25)+'</span>'+
+        '<span class="t-t">참고 채널 · 사이트</span>'+
+        '<span class="t-s">유튜브 · 인스타 · 블로그 · 학회</span>'+
+        '<span class="chev">'+ic('chev',18)+'</span>'+
+      '</button>'+
+      '<button class="tile" data-act="addBook">'+
+        '<span class="t-ico">'+ic('book',25)+'</span>'+
+        '<span class="t-t">새 책 추가하기</span>'+
+        '<span class="t-s">+ 다음 교재</span>'+
+        '<span class="chev">'+ic('chev',18)+'</span>'+
+      '</button>'+
+    '</div>'+
+  '</div><div class="col">'+
+    '<div class="quizstrip">'+
+      '<span class="q-ico">'+ic('brain',24)+'</span>'+
+      '<div style="min-width:0"><div class="q-t">오늘의 기억 확인 퀴즈</div><div class="q-s">배운 내용을 퀴즈로 확인해 보세요.</div></div>'+
+      '<button class="btn btn-sm" data-act="go" data-to="quiz">퀴즈 시작 '+ic('chev',15)+'</button>'+
+    '</div>'+
+
+    '<div class="section-t"><h2>공부 도구</h2><button class="link" data-act="go" data-to="tools">전체 보기 '+ic('chev',14)+'</button></div>'+
+    toolGrid()+
+
+    booksHtml+
+    '<div class="section-t"><h2>동기화</h2></div>'+
+    '<button class="card pad" data-act="syncSheet" style="width:100%;text-align:left">'+
+      '<div class="small" style="font-weight:800">기록 보관 상태</div>'+
+      '<div class="tiny muted" id="syncLine" style="margin-top:4px">'+syncLabel()+'</div>'+
+      '<div class="tiny" style="color:#0f766e;margin-top:8px;font-weight:700">설정 열기 '+ic('chev',13)+'</div>'+
+    '</button>'+
+    '<div style="height:10px"></div>'+
+  '</div></div></div>';
+}
+function paceOpt(k, t, s){
+  return '<button class="pace-opt '+(S.pace===k?'on':'')+'" data-act="pace" data-k="'+k+'">'+
+    '<span class="p-t">'+(S.pace===k?ic('checkc',14):'<span style="width:14px;height:14px;border-radius:50%;border:1.5px solid #cbd5e1;display:inline-block"></span>')+' '+t+'</span>'+
+    '<span class="p-s">'+s+'</span></button>';
+}
+function toolGrid(){
+  var tools = [
+    {k:'case', t:'증상 감별 연습', s:'"이럴 땐 어떤 처방?"', i:'search', h:'case'},
+    {k:'compare', t:'처방 1:1 비교', s:'두 처방을 나란히', i:'scale', h:'compare'},
+    {k:'herbs', t:'본초 색인', s:'약재로 처방 역추적', i:'flask', h:'herbs'},
+    {k:'review', t:'간격 복습', s:'+3일 · +7일 자동', i:'clock', h:'review'}
+  ];
+  return '<div class="tool-grid">'+tools.map(function(t){
+    return '<button class="tool" data-act="go" data-to="'+t.h+'"><span class="ti">'+ic(t.i,18)+'</span><span class="tt">'+t.t+'</span><span class="ts">'+t.s+'</span></button>';
+  }).join('')+'</div>';
+}
+
+/* ---------- CURRICULUM ---------- */
+function viewCurriculum(){
+  var out = topbar()+'<div class="main">'+
+    '<div class="h1" style="font-size:20px;margin:2px 0 4px">'+BOOK.title+'<small>'+BOOK.author+' · 전 3권 · '+CAT.length+'강</small></div>'+
+    '<div class="progress" style="margin:12px 0 4px"><i style="width:'+pctOf(doneCount(),CAT.length)+'%"></i></div>'+
+    '<div class="row-between tiny muted"><span>'+doneCount()+' / '+CAT.length+' 완료</span><span>'+pctOf(doneCount(),CAT.length)+'%</span></div>';
+
+  out += frameworkCard();
+  out += modCard(1) + modCard(2) + mod3Card();
+  out += '<div style="height:8px"></div></div>';
+  return out;
+}
+function frameworkCard(){
+  return '<div class="card pad" style="margin-top:12px">'+
+    '<div style="display:flex;align-items:center;gap:7px"><span class="badge">상태의학</span><span style="font-weight:850;font-size:13.5px;letter-spacing:-.3px">5대 축으로 읽기</span></div>'+
+    '<div class="tiny muted" style="margin-top:7px;line-height:1.7">대한통합방제한의학회(현 대한임상방제학회)의 상태의학은 병을 <b>에너지·체열·체액·순환·형체</b> 다섯 축에 놓고 변증도표로 읽습니다. 처방은 단방(單方)에서 복방(複方)으로, 겹친 축은 합방(合方)으로 확장합니다. 각 단원의 ‘상태의학 렌즈’와 ‘확장 포인트’가 그 지점을 짚어 줍니다.</div>'+
+    '<div class="chips" style="margin-top:9px">'+AXES.map(function(a){
+      var n = CAT.filter(function(c){ return c.mod===3 && c.axis===a.k; }).length;
+      return '<button class="chip" data-act="axisJump" data-a="'+a.k+'">'+a.short+' <span class="tiny muted">'+n+'</span></button>';
+    }).join('')+'</div>'+
+    '<a class="tiny" href="https://aikmp.or.kr" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:4px;margin-top:10px;font-weight:700">'+ic('link',13)+' aikmp.or.kr · 학회 강의 보기</a>'+
+  '</div>';
+}
+function modCard(mod){
+  var m = MODS[mod], ls = lessonsOf(mod), d = modDone(mod);
+  var open = ui.tab['mod'+mod] !== false;
+  return '<div class="card" style="margin-top:12px;overflow:hidden">'+
+    '<button class="mod-head" style="width:100%;padding:14px;text-align:left" data-act="toggleMod" data-m="'+mod+'">'+
+      '<span class="mod-no"><span>Module</span><b>'+m.no+'</b></span>'+
+      '<span style="flex:1;min-width:0"><span style="display:block;font-weight:850;font-size:14.5px;letter-spacing:-.4px">'+m.title+'</span>'+
+      '<span style="display:block;font-size:11.5px;color:#64748b;margin-top:2px">'+m.sub+'</span></span>'+
+      '<span class="iconbtn" style="color:#0f766e">'+ic('checkc',22)+'</span>'+
+    '</button>'+
+    '<div style="padding:0 14px 12px">'+
+      '<div class="row-between" style="margin:2px 0 6px"><span class="tiny" style="font-weight:800;color:#0f766e">'+d+' / '+ls.length+m.unit+'</span><span class="tiny muted">'+pctOf(d,ls.length)+'%</span></div>'+
+      '<div class="progress thin"><i style="width:'+pctOf(d,ls.length)+'%"></i></div>'+
+    '</div>'+
+    (open ? '<div style="padding:0 10px 8px" class="list">'+ls.map(function(c){
+      var mt = mastery(c.id);
+      return '<button class="li" data-act="go" data-to="lesson/'+c.id+'" style="width:100%;text-align:left;padding:10px 6px">'+
+        '<span class="num '+(mt==='done'?'done':(mt==='need'?'need':''))+'">'+(mt==='done'?ic('check',13):c.no)+'</span>'+
+        '<span class="txt"><span class="tt">'+esc(c.title)+'</span><span class="ss">'+esc(c.sub||'')+'</span></span>'+
+        (mt==='none' ? '' : '<span class="badge '+(mt==='done'?'':'amber')+'" style="font-size:10px;padding:3px 7px">'+(mt==='done'?'이해함':'복습 필요')+'</span>')+
+        '<span class="chev">'+ic('chev',16)+'</span></button>';
+    }).join('')+'</div>' : '')+
+    '<div class="row-between" style="padding:10px 14px;border-top:1px solid #f1f5f9">'+
+      '<button class="link" data-act="go" data-to="review" style="font-size:12px;font-weight:700;color:#334155;display:flex;align-items:center;gap:5px">'+ic('calendar',15)+' 오늘의 복습</button>'+
+      '<span class="tiny muted">'+m.unit+' 단위 학습</span>'+
+    '</div>'+
+  '</div>';
+}
+function mod3Card(){
+  var all = lessonsOf(3), d = modDone(3);
+  var bf = ui.baekFilter || 'all';
+  var baekCount = all.filter(function(c){ return c.data.isBaek; }).length;
+  var ls = all.filter(function(c){ return bf==='all' || (bf==='baek' ? c.data.isBaek : !c.data.isBaek); });
+  var fav = all.filter(function(c){ return (S.lessons[c.id]||{}).fav; }).length;
+  var open = ui.tab.mod3 !== false;
+  var groups = AXES.map(function(a){
+    var items = ls.filter(function(c){ return c.axis === a.k; });
+    if (!items.length) return '';
+    var on = ui.tab['ax'+a.k] !== false;
+    return '<div style="margin-top:6px">'+
+      '<button class="row-between" style="width:100%;padding:8px 4px" data-act="toggleAxis" data-a="'+a.k+'">'+
+        '<span style="display:flex;align-items:center;gap:7px"><span class="badge '+(a.k==='energy'?'':(a.k==='heat'?'amber':(a.k==='fluid'?'blue':'gray')))+'">'+a.label+'</span>'+
+        '<span class="tiny muted">'+items.filter(function(c){ return mastery(c.id)==='done'; }).length+'/'+items.length+'</span></span>'+
+        '<span class="caret" style="transform:rotate('+(on?'90':'0')+'deg)">'+ic('chev',15)+'</span></button>'+
+      (on ? '<div class="list">'+items.map(function(c){
+        var mt = mastery(c.id);
+        return '<button class="li" data-act="go" data-to="lesson/'+c.id+'" style="width:100%;text-align:left;padding:9px 6px">'+
+          '<span class="num '+(mt==='done'?'done':(mt==='need'?'need':''))+'">'+(mt==='done'?ic('check',13):c.no)+'</span>'+
+          '<span class="txt"><span class="tt">'+esc(c.title)+' <span class="tiny muted" style="font-weight:600">'+esc(c.data.hanja)+'</span></span>'+
+          '<span class="ss">'+esc(c.sub)+' · '+(c.data.isBaek?'<b style="color:#0f766e">백처방</b>':'백처방 외')+'</span></span>'+
+          '<span class="chev">'+ic('chev',16)+'</span></button>';
+      }).join('')+'</div>' : '')+
+    '</div>';
+  }).join('');
+
+  return '<div class="card" style="margin-top:12px;overflow:hidden">'+
+    '<button class="mod-head" style="width:100%;padding:14px;text-align:left" data-act="toggleMod" data-m="3">'+
+      '<span class="mod-no"><span>Module</span><b>3</b></span>'+
+      '<span style="flex:1;min-width:0"><span style="display:block;font-weight:850;font-size:14.5px;letter-spacing:-.4px">'+MODS[3].title+'</span>'+
+      '<span style="display:block;font-size:11.5px;color:#64748b;margin-top:2px">'+MODS[3].sub+'</span></span>'+
+      '<span class="iconbtn" style="color:#0f766e">'+ic('checkc',22)+'</span>'+
+    '</button>'+
+    '<div style="padding:0 14px 12px">'+
+      '<div class="row-between" style="margin:2px 0 6px"><span class="tiny" style="font-weight:800;color:#0f766e">'+d+' / '+all.length+'처방 · 백처방 '+baekCount+'</span><span class="tiny muted">'+pctOf(d,all.length)+'%</span></div>'+
+      '<div class="progress thin"><i style="width:'+pctOf(d,all.length)+'%"></i></div>'+
+      '<div class="chips" style="margin-top:10px">'+[['all','전체 '+all.length],['baek','백처방만 '+baekCount],['out','백처방 외 '+(all.length-baekCount)]].map(function(x){ return '<button class="chip '+(bf===x[0]?'on':'')+'" data-act="baekFilter" data-f="'+x[0]+'">'+x[1]+'</button>'; }).join('')+'<button class="chip" data-act="baekInfo">ⓘ 백처방이란?</button></div>'+
+      '<div class="tool-grid" style="grid-template-columns:1fr 1fr;margin-top:10px">'+
+        '<button class="tool" style="min-height:0;padding:10px" data-act="go" data-to="herbs"><span class="ti" style="width:28px;height:28px">'+ic('flask',16)+'</span><span class="tt">30처방 약재</span><span class="ts">전체 보기</span></button>'+
+        '<button class="tool" style="min-height:0;padding:10px" data-act="go" data-to="compare"><span class="ti" style="width:28px;height:28px">'+ic('scale',16)+'</span><span class="tt">처방 비교</span><span class="ts">한눈에 보기</span></button>'+
+        '<button class="tool" style="min-height:0;padding:10px" data-act="go" data-to="case"><span class="ti" style="width:28px;height:28px">'+ic('search',16)+'</span><span class="tt">가감 응용</span><span class="ts">사례 보기</span></button>'+
+        '<button class="tool" style="min-height:0;padding:10px" data-act="go" data-to="curriculum"><span class="ti" style="width:28px;height:28px">'+ic('star',16)+'</span><span class="tt">즐겨찾기</span><span class="ts">'+fav+'개</span></button>'+
+      '</div>'+
+    '</div>'+
+    (open ? '<div style="padding:0 12px 10px">'+groups+'</div>' : '')+
+    '<div class="row-between" style="padding:10px 14px;border-top:1px solid #f1f5f9">'+
+      '<button class="link" data-act="toggleAllAxes" style="font-size:12px;font-weight:700;color:#334155;display:flex;align-items:center;gap:5px">'+ic('grid',15)+' 30처방 전체 목록</button>'+
+      '<button class="link" data-act="go" data-to="review" style="font-size:12px;font-weight:700;color:#334155;display:flex;align-items:center;gap:5px">'+ic('book',15)+' 오늘의 복습</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* ---------- LESSON ---------- */
+function viewLesson(L){
+  var d = L.data;
+  if (L.kind === 'book') return viewBookLesson(L);
+  var isRx = L.kind === 'rx';
+  var ls = LS(L.id);
+  var mt = ls.m || 'none';
+  var steps = renderSteps(L, d);
+  var linked = itemsForLesson(L);
+  var prev = null, next = null;
+  var pool = isRx ? CAT.filter(function(c){ return c.mod===3; }) : CAT.filter(function(c){ return c.mod===L.mod; });
+  var i = pool.findIndex(function(c){ return c.id===L.id; });
+  prev = pool[i-1]; next = pool[i+1];
+
+  var crumb = isRx ? (AX[d.axis]?AX[d.axis].label:'') + ' · ' + d.tag : (L.mod===1?'Module 1 · 한약의 경험':'Module 2 · 기초 한방병리') + ' · ' + L.no + '강';
+  var numLabel = isRx ? pad(L.no) + ' / 30' : (L.mod ? '0'+L.mod : '') + ' / ' + (L.mod===1?6:5);
+
+  var axisTabs = '';
+  if (isRx){
+    axisTabs = '<div class="axistabs">'+AXES.map(function(a){
+      var on = a.k === d.axis;
+      return '<button class="axistab '+(on?'on':'')+'" data-act="axisJump" data-a="'+a.k+'">'+a.short+'</button>';
+    }).join('')+'</div>';
+  }
+
+  var quizBlock = renderQuizBlock(L);
+
+  return topbar()+'<div class="main">'+
+    (isRx ? axisTabs : '<div style="height:4px"></div>')+
+    '<div class="card lesson-head">'+
+      '<div class="row-between" style="align-items:flex-start">'+
+        '<div><span class="badge">'+(isRx?esc(AX[d.axis].label):'단원')+' · '+esc(d.tag||'')+'</span>'+
+        ' <span class="tiny muted" style="font-weight:700">'+numLabel+'</span>'+
+        (isRx ? '<div style="margin-top:8px"><button class="badge '+(d.isBaek?'':'gray')+'" data-act="baekInfo" data-id="'+L.id+'" title="백처방 여부 보기">'+(d.isBaek?'✓ 백처방':'백처방 외')+' · ⓘ</button></div>' : '')+
+        '</div>'+
+        '<button class="iconbtn" data-act="fav" data-id="'+L.id+'" aria-label="즐겨찾기" style="color:'+(ls.fav?'#0d9488':'#94a3b8')+'">'+ic('star',19)+'</button>'+
+      '</div>'+
+      '<div class="lesson-t" style="margin-top:8px">'+esc(d.name||d.title)+(d.hanja?'<span class="han">'+esc(d.hanja)+'</span>':'')+'</div>'+
+      (isRx ? '<div class="lesson-sub">'+esc(AX[d.axis].desc)+' · '+d.herbs.length+'味</div>' : '<div class="lesson-sub">'+esc(d.sub||'')+'</div>')+
+      (isRx ? '<div class="treats">'+d.treats.map(function(t){ return '<span class="chip chip-static" style="font-size:11px;padding:5px 9px">'+esc(t)+'</span>'; }).join('')+'</div>' : '')+
+      (d.klin ? '<div class="prompt"><b style="color:#0f766e">이런 분께</b><br>'+esc(d.klin)+'</div>' : '')+
+    '</div>'+
+
+    '<div class="section-t"><h2>'+(isRx?'선생님 강의 · 핵심 3단계':'이 단원의 3단계')+'</h2><span class="tiny muted">눌러서 펼치기</span></div>'+
+    steps+
+
+    (isRx ? renderBuilder(L) : '')+
+
+    quizBlock+
+
+    renderNotes(L, linked)+
+
+    '<div class="row-between" style="margin:16px 0 4px;gap:8px">'+
+      (prev ? '<button class="btn btn-ghost btn-sm" data-act="go" data-to="lesson/'+prev.id+'" style="flex:1;min-width:0">← '+esc(prev.title.length>10?prev.title.slice(0,10)+'…':prev.title)+'</button>' : '<span style="flex:1"></span>')+
+      (next ? '<button class="btn btn-ghost btn-sm" data-act="go" data-to="lesson/'+next.id+'" style="flex:1;min-width:0">'+esc(next.title.length>10?next.title.slice(0,10)+'…':next.title)+' →</button>' : '<span style="flex:1"></span>')+
+    '</div>'+
+    '<div style="height:10px"></div>'+
+  '</div>';
+}
+
+function renderSteps(L, d){
+  var open = ui.steps[L.id] || {};
+  function step(n, t, s, body){
+    var on = open[n] !== false;
+    return '<div class="step '+(on?'open':'')+'">'+
+      '<button class="step-head" data-act="toggleStep" data-id="'+L.id+'" data-n="'+n+'">'+
+        '<span class="step-no">'+n+'</span>'+
+        '<span style="flex:1;min-width:0"><span class="step-t" style="display:block">'+t+'</span><span class="step-s" style="display:block">'+s+'</span></span>'+
+        '<span class="caret">'+ic('chev',16)+'</span></button>'+
+      (on ? '<div class="step-body">'+body+'</div>' : '')+
+    '</div>';
+  }
+  var s1 = (d.principle||[]).map(function(p){ return '<p>'+esc(p)+'</p>'; }).join('');
+  if (d.lens) s1 += '<div class="prompt" style="background:#f8fafc;border-color:#e2e8f0;margin-top:12px"><b style="color:#0f766e">상태의학 렌즈</b><br>'+esc(d.lens)+'</div>';
+  var s2;
+  if (L.kind === 'rx'){
+    s2 = '<div class="tiny muted" style="margin-bottom:4px">군(君)은 중심, 신(臣)은 돕는 약, 좌(佐)는 거들고 견제하는 약, 사(使)는 길을 열고 조화시키는 약입니다.</div>'+
+      '<div class="ht">'+d.herbs.map(function(h){
+        return '<div class="ht-row"><span class="role '+h.r+'">'+h.r+'</span><div style="min-width:0"><span class="ht-n">'+esc(h.n)+'</span><span class="ht-h">'+esc(h.h)+'</span><div class="ht-a">'+esc(h.a)+'</div></div></div>';
+      }).join('')+'</div>'+
+      '<div class="tiny muted" style="margin-top:8px">총 '+d.herbs.length+'味 구성</div>';
+  } else {
+    s2 = '<ul class="klist">'+(d.points||[]).map(function(p){ return '<li>'+esc(p)+'</li>'; }).join('')+'</ul>'+
+      ((d.reps&&d.reps.length) ? '<div class="tiny muted" style="margin-top:12px;margin-bottom:6px;font-weight:800">이 단원에서 이어지는 처방</div><div class="chips">'+d.reps.map(function(r){
+        return r.rx ? '<button class="chip" data-act="go" data-to="lesson/'+r.rx+'">'+ic('leaf',13)+' '+esc(r.name)+'</button>' : '<span class="chip chip-static">'+esc(r.name)+'</span>';
+      }).join('')+'</div>' : '');
+  }
+  var s3;
+  if (d.compare){
+    s3 = '<div style="font-weight:800;font-size:13px;color:#0f172a">'+esc(d.compare.title)+'</div>'+
+      '<table class="tbl"><thead><tr>'+(d.compare.rows[0]||[]).map(function(h,i){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr></thead><tbody>'+
+      d.compare.rows.slice(1).map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+
+      '</tbody></table>'+
+      '<div class="exp" style="margin-top:10px">'+esc(d.compare.summary)+'</div>'+
+      (d.expand ? '<div class="prompt" style="margin-top:10px"><b style="color:#0f766e">단방 → 복방 → 합방 확장</b><br>'+esc(d.expand)+'</div>' : '')+
+      (d.compare.with ? '<button class="btn btn-soft btn-sm" style="margin-top:10px" data-act="compareOpen" data-a="'+L.id+'" data-b="'+d.compare.with+'">'+ic('scale',14)+' 비교표로 크게 보기</button>' : '');
+  } else { s3 = '<div class="tiny muted">이 단원은 비교표 대신 사례 안에서 차이를 확인합니다.</div>'; }
+  return '<div class="stepbox">'+
+    step(1,'병리 원리', L.kind==='rx'?'왜 이 처방이 필요한가':'무엇을 보고 판단하는가', s1)+
+    step(2, L.kind==='rx'?'왜 이 약재를 쓸까':'왜 이 처방을 쓸까', L.kind==='rx'?'약재의 성미·귀경·효능과 처방 내 역할':'핵심 진단 포인트와 대표 처방', s2)+
+    step(3,'헷갈리는 처방 비교','유사 처방과 병리 포인트 비교', s3)+
+  '</div>';
+}
+
+function renderBuilder(L){
+  var correct = L.data.herbs.map(function(h){ return h.n; });
+  var sel = S.builder[L.id] || [];
+  var res = ui['res_'+L.id] || null;
+  var pool = herbPool();
+  var q = ui.buildQ.trim();
+  var filtered = q ? pool.filter(function(h){ return h.indexOf(q) >= 0; }) : pool;
+  return '<div class="builder" id="builder">'+
+    '<div class="builder-h">'+ic('leaf',18)+' 약재 구성 직접 만들기'+
+      '<button class="reset" data-act="builderReset" data-id="'+L.id+'">'+ic('sync',13)+' 초기화</button></div>'+
+    '<div class="tiny muted" style="margin:4px 0 9px">약재를 골라 이 처방을 완성해 보세요.('+correct.length+'味)</div>'+
+    '<div class="chips" id="selChips">'+ (sel.length ? sel.map(function(n){ return '<button class="chip x" data-act="builderToggle" data-id="'+L.id+'" data-n="'+esc(n)+'">'+esc(n)+' <span class="rm">×</span></button>'; }).join('') : '<span class="tiny muted">아직 고른 약재가 없어요.</span>')+'</div>'+
+    '<div style="display:flex;gap:8px;margin-top:10px;align-items:center">'+
+      '<div class="search" style="height:36px">'+ic('search',15)+'<input id="buildQ" placeholder="약재 찾기 (예: 황기)" value="'+esc(q)+'" autocomplete="off"></div>'+
+    '</div>'+
+    '<div class="chips" id="poolChips" style="margin-top:9px;max-height:186px;overflow:auto;padding-right:2px">'+
+      filtered.map(function(n){
+        var on = sel.indexOf(n) >= 0;
+        return '<button class="chip '+(on?'on':'')+'" data-act="builderToggle" data-id="'+L.id+'" data-n="'+esc(n)+'">'+esc(n)+'</button>';
+      }).join('')+
+    '</div>'+
+    '<button class="btn btn-pri btn-block btn-sm" style="margin-top:11px" data-act="builderCheck" data-id="'+L.id+'">'+ic('checkc',15)+' 구성 확인하기</button>'+
+    '<div id="buildResult">'+(res ? res : '')+'</div>'+
+  '</div>';
+}
+function herbPool(){
+  if (herbPool._c) return herbPool._c;
+  var m = {}, order = [];
+  RX.forEach(function(r){ r.herbs.forEach(function(h){ if (!m[h.n]){ m[h.n] = 1; order.push(h.n); } else m[h.n]++; }); });
+  herbPool._c = order.sort(function(a,b){ return (m[b]-m[a]) || a.localeCompare(b,'ko'); });
+  return herbPool._c;
+}
+
+function renderQuizBlock(L){
+  var ls = LS(L.id);
+  var mt = ls.m || 'none';
+  var q = ui.quiz[L.id];
+  var html = '<div class="card pad" style="margin-top:12px">'+
+    '<div style="display:flex;align-items:center;gap:7px;font-weight:850;font-size:14px;letter-spacing:-.4px">'+ic('checkc',18)+' 이해·기억 확인</div>'+
+    '<div class="tiny muted" style="margin:9px 0 6px;font-weight:700">나의 이해도</div>'+
+    '<div class="seg">'+
+      '<button class="'+(mt==='none'?'on':'')+'" data-act="mastery" data-id="'+L.id+'" data-m="none"><span class="o"></span>미학습</button>'+
+      '<button class="'+(mt==='done'?'on':'')+'" data-act="mastery" data-id="'+L.id+'" data-m="done"><span class="o"></span>이해함</button>'+
+      '<button class="need '+(mt==='need'?'on':'')+'" data-act="mastery" data-id="'+L.id+'" data-m="need"><span class="o"></span>복습 필요</button>'+
+    '</div>'+
+    (mt==='done' ? '<div class="tiny" style="margin-top:8px;color:#0f766e;font-weight:700">'+ic('clock',13)+' 3일 뒤 · 7일 뒤 복습이 자동으로 잡혔어요.</div>' : '')+
+    (ls.quizBest ? '<div class="tiny muted" style="margin-top:6px">최근 퀴즈 '+ls.quizBest.score+' / '+ls.quizBest.total+'</div>' : '')+
+    (L.data.quiz && L.data.quiz.length ? (
+      (q ? renderInlineQuiz(L) : '<button class="btn btn-pri btn-block" style="margin-top:11px" data-act="quizStart" data-id="'+L.id+'">'+ic('pen',16)+' '+L.data.quiz.length+'문제 빠른 확인하기 '+ic('chev',15)+'</button>')
+    ) : '<div class="tiny muted" style="margin-top:8px">이 교재는 퀴즈 대신 직접 적은 메모로 복습합니다.</div>')+
+  '</div>';
+  return html;
+}
+function renderInlineQuiz(L){
+  var q = ui.quiz[L.id];
+  var qs = L.data.quiz;
+  if (q.done){
+    var pct = Math.round(q.score/qs.length*100);
+    return '<div class="qcard softbox" style="border-radius:12px">'+
+      '<div class="qn">결과</div><div class="qtext">'+q.score+' / '+qs.length+' 정답 ('+pct+'%)</div>'+
+      '<div class="tiny muted" style="margin-top:6px">'+(q.score===qs.length?'완벽해요. 이해함으로 표시해 두면 3일 뒤 복습이 잡힙니다.':'틀린 문제는 오답 노트에 담겼어요. 복습에서 다시 만나요.')+'</div>'+
+      '<div class="qfoot"><button class="btn btn-pri btn-sm" data-act="quizStart" data-id="'+L.id+'">다시 풀기</button>'+
+      (q.score>=Math.ceil(qs.length*0.67) && LS(L.id).m!=='done' ? '<button class="btn btn-out btn-sm" data-act="mastery" data-id="'+L.id+'" data-m="done">이해함으로 표시</button>' : '')+
+      '</div></div>';
+  }
+  var item = qs[q.i];
+  return '<div class="qcard softbox" style="border-radius:12px">'+
+    '<div class="qn">문제 '+(q.i+1)+' / '+qs.length+'</div>'+
+    '<div class="qtext">'+esc(item.q)+'</div>'+
+    '<div class="opts">'+item.o.map(function(o, oi){
+      var cls = '';
+      if (q.sel !== null && q.sel !== undefined){
+        if (oi === item.a) cls = 'right';
+        else if (oi === q.sel) cls = 'wrong';
+      }
+      return '<button class="opt '+cls+'" data-act="quizAnswer" data-id="'+L.id+'" data-i="'+oi+'"><span class="ol">'+String.fromCharCode(65+oi)+'</span><span>'+esc(o)+'</span></button>';
+    }).join('')+'</div>'+
+    (q.sel !== null && q.sel !== undefined ? '<div class="exp">'+esc(item.e)+'</div><div class="qfoot"><button class="btn btn-pri btn-sm" data-act="quizNext" data-id="'+L.id+'">'+(q.i+1<qs.length?'다음 문제':'결과 보기')+'</button></div>' : '')+
+  '</div>';
+}
+
+function renderNotes(L, linked){
+  var ls = LS(L.id);
+  var notes = (ls.notes||[]);
+  var items = linked||[];
+  return '<div class="card pad" style="margin-top:12px">'+
+    '<div class="row-between"><div style="display:flex;align-items:center;gap:7px;font-weight:850;font-size:13.5px">'+ic('pen',17)+' 내 필기 · 캡처</div>'+
+      '<span class="tiny muted">'+(notes.length+items.length)+'개</span></div>'+
+    '<div class="tiny muted" style="margin-top:6px">강의 중 필요한 내용과 캡처를 이 단원에 모아 둘 수 있어요.</div>'+
+    (notes.length ? '<div style="margin-top:10px">'+notes.map(function(n){
+      return '<div class="itemcard"><div class="im-memo" style="font-size:12.5px">'+esc(n.text)+'</div>'+
+        (n.img?'<img src="'+n.img+'" alt="첨부 캡처" style="margin-top:8px">':'')+
+        '<div class="im-meta"><span class="tiny muted">'+esc(fmtShort(n.createdAt.slice(0,10)))+'</span>'+
+        '<button class="tiny" style="margin-left:auto;color:#b91c1c;font-weight:700" data-act="delNote" data-id="'+L.id+'" data-n="'+n.id+'">삭제</button></div></div>';
+    }).join('')+'</div>' : '')+
+    (items.length ? '<div class="tiny muted" style="margin-top:10px;font-weight:800">채널에서 태그로 모인 자료</div><div style="margin-top:6px">'+items.map(function(it){
+      var ch = S.channels.filter(function(c){ return c.id===it.ch; })[0];
+      return '<div class="itemcard">'+(it.img?'<img src="'+it.img+'" alt="채널 캡처">':'')+
+        (it.memo?'<div class="im-memo" style="font-size:12px">'+esc(it.memo)+'</div>':'')+
+        (it.url?'<a class="im-link" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+ic('link',12)+' '+esc(it.url.length>42?it.url.slice(0,42)+'…':it.url)+'</a>':'')+
+        '<div class="im-meta"><span class="badge gray" style="font-size:10px;padding:2px 7px">'+esc(ch?ch.name:'채널')+'</span>'+
+        (it.tags||[]).slice(0,3).map(function(t){ return '<span class="tiny muted">#'+esc(t)+'</span>'; }).join('')+'</div></div>';
+    }).join('')+'</div>' : '')+
+    '<div class="row-between" style="margin-top:10px;gap:8px">'+
+      '<button class="btn btn-ghost btn-sm" style="flex:1" data-act="addNote" data-id="'+L.id+'">'+ic('plus',14)+' 필기 추가</button>'+
+      '<button class="btn btn-ghost btn-sm" style="flex:1" data-act="addNoteImg" data-id="'+L.id+'">'+ic('up',14)+' 캡처 추가</button>'+
+    '</div>'+
+  '</div>';
+}
+
+function viewBookLesson(L){
+  var ls = LS(L.id);
+  var linked = itemsForLesson(L);
+  return topbar()+'<div class="main">'+
+    '<div class="crumb"><span>'+esc(L.sub)+'</span></div>'+
+    '<div class="card lesson-head"><span class="badge">내 교재</span>'+
+      '<div class="lesson-t" style="margin-top:8px">'+esc(L.title)+'</div>'+
+      '<div class="lesson-sub">'+esc(L.sub)+' · '+L.no+'번째 단원</div>'+
+      (L.data.book && L.data.book.memo ? '<div class="prompt">'+esc(L.data.book.memo)+'</div>' : '')+
+    '</div>'+
+    renderQuizBlock(L)+renderNotes(L, linked)+
+    '<div style="height:10px"></div></div>';
+}
+
+/* ---------- REVIEW ---------- */
+function viewReview(){
+  var due = ui.reviewPreview ? previewReviews(ui.reviewPreview) : dueReviews();
+  var wrong = S.wrong.slice().sort(function(a,b){ return a.at < b.at ? 1 : -1; });
+  var need = Object.keys(S.lessons).filter(function(id){ return S.lessons[id].m === 'need'; });
+  var previewLabel = ui.reviewPreview ? '시뮬레이션: '+ui.reviewPreview+'일 후' : '오늘';
+  var html = topbar()+'<div class="main">'+
+    '<div class="review-banner">'+
+      '<span style="width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;flex:none">'+ic('calendar',24)+'</span>'+
+      '<div style="flex:1"><div class="rb-s">'+previewLabel+' 복습할 단원</div><div class="rb-n">'+due.length+'<span style="font-size:13px;font-weight:700"> 건</span></div></div>'+
+      '<button class="btn btn-sm" style="background:rgba(255,255,255,.16);color:#fff" data-act="go" data-to="quiz">퀴즈로 확인</button>'+
+    '</div>'+
+    '<div class="tabs" style="margin-top:12px">'+
+      '<button class="tab '+(!ui.reviewPreview?'on':'')+'" data-act="preview" data-d="0">오늘</button>'+
+      '<button class="tab '+(ui.reviewPreview===3?'on':'')+'" data-act="preview" data-d="3">3일 후</button>'+
+      '<button class="tab '+(ui.reviewPreview===7?'on':'')+'" data-act="preview" data-d="7">7일 후</button>'+
+    '</div>'+
+    '<div class="tiny muted" style="margin-top:8px;line-height:1.6">이해함으로 표시하면 3일 뒤·7일 뒤 복습이 자동으로 잡힙니다. 시뮬레이션은 기록을 바꾸지 않고 미리 보여 주기만 합니다.</div>';
+
+  /* due list */
+  html += '<div class="section-t"><h2>'+(ui.reviewPreview?'미리보기':'오늘의 복습')+'</h2><span class="tiny muted">'+due.length+'건</span></div>';
+  if (!due.length){
+    html += '<div class="card pad empty"><div class="e-ico">'+ic('checkc',22)+'</div>'+(ui.reviewPreview?'이 시점에는 복습할 단원이 없어요.':'오늘 복습할 단원이 없어요. 단원을 이해함으로 표시하면 자동으로 잡힙니다.')+'</div>';
+  } else {
+    html += '<div class="card pad">'+due.map(function(r){
+      var L = getLesson(r.id); if (!L) return '';
+      return '<div class="li" style="padding:10px 0">'+
+        '<span class="num" style="background:#ecfdf5;color:#115e59;font-size:10px">'+(r.stage?r.stage+'일':'오늘')+'</span>'+
+        '<button class="txt" data-act="go" data-to="lesson/'+r.id+'" style="text-align:left;background:none">'+
+        '<span class="tt" style="display:block">'+esc(L.title)+'</span><span class="ss" style="display:block">'+esc(L.sub||'')+' · 예정 '+fmtShort(r.date)+'</span></button>'+
+        (ui.reviewPreview ? '' : '<button class="btn btn-soft btn-sm" data-act="reviewDone" data-id="'+r.id+'" data-stage="'+r.stage+'">복습 완료</button>')+
+      '</div>';
+    }).join('')+'</div>';
+  }
+
+  /* wrong notes */
+  html += '<div class="section-t"><h2>오답 노트</h2><span class="tiny muted">'+wrong.length+'건</span></div>';
+  if (!wrong.length){ html += '<div class="card pad empty"><div class="e-ico">'+ic('pen',20)+'</div>퀴즈·사례에서 틀린 문제가 여기에 모입니다.</div>'; }
+  else {
+    html += '<div class="card pad">'+wrong.slice(0,12).map(function(w){
+      var L = getLesson(w.lessonId);
+      var item = L && L.data.quiz ? L.data.quiz[w.qIndex] : null;
+      return '<div class="li" style="padding:10px 0;align-items:flex-start">'+
+        '<span class="num need" style="font-size:10px">!</span>'+
+        '<button class="txt" data-act="go" data-to="lesson/'+w.lessonId+'" style="text-align:left;background:none">'+
+        '<span class="tt" style="display:block">'+esc(L?L.title:'단원')+'</span>'+
+        '<span class="ss" style="display:block;white-space:normal">'+esc(item?item.q:(w.kind==='case'?'사례 감별에서 틀린 문제':'퀴즈 오답'))+'</span></button>'+
+      '</div>';
+    }).join('')+'</div>';
+  }
+
+  /* need */
+  html += '<div class="section-t"><h2>복습 필요로 표시한 단원</h2><span class="tiny muted">'+need.length+'건</span></div>';
+  if (!need.length){ html += '<div class="card pad empty"><div class="e-ico">'+ic('flame',20)+'</div>단원에서 ‘복습 필요’를 누르면 여기에 모입니다.</div>'; }
+  else {
+    html += '<div class="card pad">'+need.map(function(id){
+      var L = getLesson(id); if (!L) return '';
+      return '<div class="li" style="padding:10px 0"><span class="num need">!</span>'+
+        '<button class="txt" data-act="go" data-to="lesson/'+id+'" style="text-align:left;background:none"><span class="tt" style="display:block">'+esc(L.title)+'</span><span class="ss" style="display:block">'+esc(L.sub||'')+'</span></button>'+
+        '<button class="btn btn-soft btn-sm" data-act="mastery" data-id="'+id+'" data-m="done">이해함</button></div>';
+    }).join('')+'</div>';
+  }
+  html += '<div style="height:10px"></div></div>';
+  return html;
+}
+
+/* ---------- CHANNELS ---------- */
+function viewChannels(){
+  var html = topbar()+'<div class="main">'+
+    '<div class="h1" style="font-size:20px">참고 채널 · 사이트<small>영상·게시물·캡처를 처방 이름으로 태그해 두면 그 단원에 모입니다.</small></div>'+
+    '<div class="row-between" style="margin:14px 0 8px"><span class="small" style="font-weight:800">내 채널 '+S.channels.length+'개</span>'+
+    '<button class="btn btn-soft btn-sm" data-act="addChannel">'+ic('plus',14)+' 새 채널 추가</button></div>';
+  html += S.channels.map(function(ch){
+    var n = (S.items[ch.id]||[]).length;
+    return '<div class="card chcard">'+
+      '<button class="ch-ico" style="background:'+ch.color+'" data-act="go" data-to="channel/'+ch.id+'">'+esc(ch.short||ch.platform.slice(0,2))+'</button>'+
+      '<button style="flex:1;min-width:0;text-align:left" data-act="go" data-to="channel/'+ch.id+'">'+
+        '<span class="ch-t" style="display:block">'+esc(ch.name)+'</span>'+
+        '<span class="ch-s" style="display:block">'+esc(ch.platform)+(n?' · 자료 '+n+'개':' · 아직 자료 없음')+'</span></button>'+
+      '<a class="iconbtn" href="'+esc(ch.url)+'" target="_blank" rel="noopener" title="사이트 바로가기" aria-label="사이트 바로가기">'+ic('link',18)+'</a>'+
+      '<button class="chev" style="color:#cbd5e1" data-act="go" data-to="channel/'+ch.id+'">'+ic('chev',16)+'</button>'+
+    '</div>';
+  }).join('');
+  html += '<div class="notice" style="margin-top:6px">채널 카드의 <b>링크 아이콘</b>은 사이트로 바로 열리고, <b>카드</b>를 누르면 채널 방으로 들어가 캡처·링크·메모를 쌓을 수 있어요.</div>';
+  html += '<div style="height:10px"></div></div>';
+  return html;
+}
+function viewChannelRoom(ch){
+  var items = (S.items[ch.id]||[]).slice().sort(function(a,b){ return a.createdAt < b.createdAt ? 1 : -1; });
+  var html = topbar()+'<div class="main">'+
+    '<div class="card pad" style="margin-top:2px">'+
+      '<div style="display:flex;align-items:center;gap:12px">'+
+        '<span class="ch-ico" style="background:'+ch.color+';width:48px;height:48px">'+esc(ch.short||'CH')+'</span>'+
+        '<div style="flex:1;min-width:0"><div class="ch-t">'+esc(ch.name)+'</div><div class="ch-s">'+esc(ch.platform)+'</div></div>'+
+        '<a class="btn btn-out btn-sm" href="'+esc(ch.url)+'" target="_blank" rel="noopener">사이트 바로가기 '+ic('chev',13)+'</a>'+
+      '</div>'+
+      (ch.desc?'<div class="tiny muted" style="margin-top:8px">'+esc(ch.desc)+'</div>':'')+
+    '</div>'+
+    '<div class="section-t"><h2>채널 방 · 모아 둔 자료</h2><span class="tiny muted">'+items.length+'개</span></div>';
+
+  if (!items.length){
+    html += '<div class="card pad empty"><div class="e-ico">'+ic('plus',20)+'</div>캡처 이미지, 영상·글 링크, 메모를 저장해 보세요.<br>처방 이름으로 태그하면 그 단원에도 나타납니다.</div>';
+  } else {
+    html += items.map(function(it){
+      return '<div class="itemcard">'+
+        (it.img?'<img src="'+it.img+'" alt="캡처 이미지">':'')+
+        (it.memo?'<div class="im-memo">'+esc(it.memo)+'</div>':'')+
+        (it.url?'<a class="im-link" href="'+esc(it.url)+'" target="_blank" rel="noopener">'+ic('link',12)+' '+esc(it.url)+'</a>':'')+
+        '<div class="im-meta">'+(it.tags||[]).map(function(t){ return '<span class="badge" style="font-size:10px;padding:2px 7px">#'+esc(t)+'</span>'; }).join('')+
+        '<span class="im-date">'+esc(fmtShort(it.createdAt.slice(0,10)))+'</span>'+
+        '<button class="tiny" style="color:#b91c1c;font-weight:700" data-act="delItem" data-ch="'+ch.id+'" data-n="'+it.id+'">삭제</button></div>'+
+      '</div>';
+    }).join('');
+  }
+
+  html += '<div class="card pad" style="margin-top:12px">'+
+    '<div style="font-weight:850;font-size:13.5px">+ 자료 추가하기</div>'+
+    '<div class="field" style="margin-top:10px"><label>메모</label><textarea class="inp" id="itMemo" placeholder="영상에서 본 핵심, 처방의 느낌 등"></textarea></div>'+
+    '<div class="field"><label>링크 (영상·글)</label><input class="inp" id="itUrl" inputmode="url" placeholder="https://..."></div>'+
+    '<div class="field"><label>캡처 이미지</label>'+
+      '<label class="filebtn">'+ic('up',15)+' 이미지 선택<input type="file" id="itFile" accept="image/*"></label>'+
+      '<div id="imgPrev" style="margin-top:8px"></div>'+
+    '</div>'+
+    '<div class="field"><label>처방·단원 태그</label>'+
+      '<div class="tiny muted" style="margin-bottom:6px">태그한 처방의 단원 화면에 이 자료가 함께 보입니다.</div>'+
+      '<div class="chips" id="tagChips">'+tagChipHtml()+'</div>'+
+    '</div>'+
+    '<button class="btn btn-pri btn-block" data-act="saveItem" data-ch="'+ch.id+'">'+ic('plus',16)+' 채널 방에 저장</button>'+
+  '</div><div style="height:10px"></div></div>';
+  return html;
+}
+function tagChipHtml(){
+  var opts = ['에너지','체열','체액','순환','형체'].concat(RX.map(function(r){ return r.name; }));
+  return opts.map(function(t){
+    var on = ui.tagSel.indexOf(t) >= 0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="tagToggle" data-t="'+esc(t)+'">'+esc(t)+'</button>';
+  }).join('');
+}
+
+/* ---------- TOOLS ---------- */
+function viewTools(){
+  var html = topbar()+'<div class="main">'+
+    '<div class="h1" style="font-size:20px">공부 도구<small>읽은 것을 꺼내 쓰는 연습.</small></div>';
+  var tools = [
+    {h:'case', i:'search', t:'1) 증상 감별 연습', s:'사례를 읽고 병리 축과 처방을 고른다. 틀린 사례는 오답 노트로.'},
+    {h:'compare', i:'scale', t:'2) 헷갈리는 처방 1:1 비교', s:'두 처방의 약재·축·주증·차이를 나란히 본다.'},
+    {h:'herbs', i:'flask', t:'3) 약재로 처방 역추적', s:'약재를 누르면 그 약이 든 처방과 역할이 나온다.'},
+    {h:'review', i:'clock', t:'4) 간격 복습', s:'+3일·+7일 복습과 오답·복습 필요 단원을 모아 본다.'}
+  ];
+  html += tools.map(function(t){
+    return '<button class="card pad" data-act="go" data-to="'+t.h+'" style="width:100%;text-align:left;margin-top:10px;display:flex;gap:12px;align-items:flex-start">'+
+      '<span class="ti" style="width:38px;height:38px;border-radius:11px;background:#ecfdf5;color:#0f766e;display:flex;align-items:center;justify-content:center;flex:none">'+ic(t.i,20)+'</span>'+
+      '<span style="flex:1"><span style="display:block;font-weight:850;font-size:14px;letter-spacing:-.3px">'+t.t+'</span>'+
+      '<span style="display:block;font-size:11.5px;color:#64748b;margin-top:3px;line-height:1.5">'+t.s+'</span></span>'+
+      '<span class="chev" style="color:#cbd5e1">'+ic('chev',16)+'</span></button>';
+  }).join('');
+  html += '<div style="height:10px"></div></div>';
+  return html;
+}
+
+function viewCase(){
+  var cases = RX;
+  if (ui.caseIdx >= cases.length) ui.caseIdx = 0;
+  var r = cases[ui.caseIdx];
+  var axisOpts = AXES.map(function(a){ return a; });
+  var correctAxis = (r.axis==='form'||r.axis==='form2') ? 'form' : r.axis;
+  var others = shuffle(RX.filter(function(x){ return x.id !== r.id; })).slice(0,3);
+  var opts = shuffle([r].concat(others));
+  var answeredAxis = ui.caseAxis;
+  var answeredRx = ui.caseRx;
+  var html = topbar()+'<div class="main">'+
+    '<div class="row-between" style="margin:2px 0 8px"><span class="badge blue">사례 '+(ui.caseIdx+1)+' / '+cases.length+'</span>'+
+      '<span class="tiny muted">맞힌 사례 '+ui.caseScore.ok+' · 푼 사례 '+ui.caseScore.n+'</span></div>'+
+    '<div class="card pad">'+
+      '<div style="font-weight:850;font-size:13px;color:#0f766e">이럴 땐 어떤 처방?</div>'+
+      '<div style="font-size:14px;line-height:1.7;margin-top:8px">'+esc(r.klin)+'</div>'+
+      '<div class="tiny muted" style="margin-top:10px">단서: '+esc(r.tag)+'</div>'+
+    '</div>'+
+    '<div class="section-t"><h2>1. 어느 병리 축일까요?</h2></div>'+
+    '<div class="chips">'+axisOpts.map(function(a){
+      var key = a.k;
+      var cls = '';
+      if (answeredAxis){ if (key===correctAxis) cls='good'; else if (key===answeredAxis) cls='bad'; }
+      return '<button class="chip '+cls+'" data-act="caseAxis" data-k="'+key+'" '+(answeredAxis?'disabled':'')+'>'+a.short+'</button>';
+    }).join('')+'</div>'+
+    (answeredAxis ? '<div class="exp" style="margin-top:10px">'+(answeredAxis===correctAxis?'정확해요. ':'다시 볼 부분이에요. ')+'이 사례는 <b>'+esc(AX[r.axis].label)+'</b> 축입니다. '+esc(r.kwhy)+'</div>' : '')+
+    (answeredAxis ? '<div class="section-t"><h2>2. 처방을 고르면?</h2></div><div class="chips" style="flex-direction:column">'+opts.map(function(o){
+      var cls = '';
+      if (answeredRx){ if (o.id===r.id) cls='good'; else if (o.id===answeredRx) cls='bad'; }
+      return '<button class="chip '+cls+'" style="justify-content:flex-start;width:100%;padding:10px 12px" data-act="caseRx" data-id="'+o.id+'" '+(answeredRx?'disabled':'')+'>'+esc(o.name)+' <span class="tiny" style="color:#94a3b8;margin-left:auto">'+esc(o.tag)+'</span></button>';
+    }).join('')+'</div>' : '')+
+    (answeredRx ? '<div class="card pad" style="margin-top:12px">'+
+      '<div style="font-weight:850;font-size:13.5px">'+(answeredRx===r.id?'정답이에요':'아쉬워요 — 정답은 '+esc(r.name))+'</div>'+
+      '<div class="tiny muted" style="margin-top:5px;line-height:1.6">'+esc(r.kwhy)+'</div>'+
+      '<div class="chips" style="margin-top:10px"><button class="chip" data-act="go" data-to="lesson/'+r.id+'">'+ic('book',13)+' '+esc(r.name)+' 단원 열기</button></div>'+
+      '<button class="btn btn-pri btn-block" style="margin-top:11px" data-act="caseNext">다음 사례 '+ic('chev',15)+'</button>'+
+    '</div>' : '')+
+    '<div class="tiny muted" style="margin-top:12px;line-height:1.6">사례는 각 처방의 실제 적용 장면을 옮긴 연습용입니다. 진단은 실제 진찰로 확인해야 합니다.</div>'+
+    '<div style="height:10px"></div></div>';
+  return html;
+}
+
+function viewCompare(){
+  var a = RX.filter(function(r){ return r.id===ui.cmpA; })[0] || RX[0];
+  var b = RX.filter(function(r){ return r.id===ui.cmpB; })[0] || RX[1];
+  var presets = [
+    ['rx-bojungikgi','rx-sagunja','보중익기탕 vs 사군자탕'],
+    ['rx-oryeong','rx-ijin','오령산 vs 이진탕'],
+    ['rx-gyeji','rx-mahwang','계지탕 vs 마황탕'],
+    ['rx-sosihotang','rx-hwangryeon','소시호탕 vs 황련해독탕']
+  ];
+  function sel(id){
+    return '<select class="inp" data-act="cmpSel" data-slot="'+id+'">'+RX.map(function(r){
+      var cur = id==='a' ? ui.cmpA : ui.cmpB;
+      return '<option value="'+r.id+'" '+(r.id===cur?'selected':'')+'>'+esc(r.no+'. '+r.name)+'</option>';
+    }).join('')+'</select>';
+  }
+  var common = a.herbs.map(function(h){ return h.n; }).filter(function(n){ return b.herbs.some(function(x){ return x.n===n; }); });
+  var html = topbar()+'<div class="main">'+
+    '<div class="card pad">'+
+      '<div style="font-weight:850;font-size:14px;letter-spacing:-.3px">두 처방을 나란히</div>'+
+      '<div class="field" style="margin-top:10px"><label>처방 A</label>'+sel('a')+'</div>'+
+      '<div class="field"><label>처방 B</label>'+sel('b')+'</div>'+
+      '<div class="chips">'+presets.map(function(p){
+        return '<button class="chip" data-act="cmpPreset" data-a="'+p[0]+'" data-b="'+p[1]+'">'+p[2]+'</button>';
+      }).join('')+'</div>'+
+    '</div>'+
+    '<div class="card pad" style="margin-top:10px">'+
+      '<div class="row-between"><span class="badge">'+esc(AX[a.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(a.name)+'</span><span class="badge '+(a.isBaek?'':'gray')+'" style="font-size:9.5px;padding:2px 6px">'+(a.isBaek?'백처방':'백처방 외')+'</span></span></div>'+
+      '<div class="tiny muted" style="margin-top:6px">'+esc(a.tag)+'</div>'+
+      '<table class="tbl"><tbody>'+
+        '<tr><td>주증</td><td>'+esc(a.treats.join(' · '))+'</td></tr>'+
+        '<tr><td>구성</td><td>'+a.herbs.map(function(h){ return esc(h.n)+'<span class="tiny muted">('+h.r+')</span>'; }).join(' · ')+'</td></tr>'+
+        '<tr><td>병리</td><td>'+esc(a.principle[0].split('.')[0])+'.</td></tr>'+
+      '</tbody></table>'+
+    '</div>'+
+    '<div class="card pad" style="margin-top:10px">'+
+      '<div class="row-between"><span class="badge">'+esc(AX[b.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(b.name)+'</span><span class="badge '+(b.isBaek?'':'gray')+'" style="font-size:9.5px;padding:2px 6px">'+(b.isBaek?'백처방':'백처방 외')+'</span></span></div>'+
+      '<div class="tiny muted" style="margin-top:6px">'+esc(b.tag)+'</div>'+
+      '<table class="tbl"><tbody>'+
+        '<tr><td>주증</td><td>'+esc(b.treats.join(' · '))+'</td></tr>'+
+        '<tr><td>구성</td><td>'+b.herbs.map(function(h){ return esc(h.n)+'<span class="tiny muted">('+h.r+')</span>'; }).join(' · ')+'</td></tr>'+
+        '<tr><td>병리</td><td>'+esc(b.principle[0].split('.')[0])+'.</td></tr>'+
+      '</tbody></table>'+
+    '</div>'+
+    '<div class="card pad" style="margin-top:10px">'+
+      '<div style="font-weight:850;font-size:13.5px">차이 한 줄 정리</div>'+
+      '<div class="exp" style="margin-top:8px">'+(a.compare && a.compare.with===b.id ? esc(a.compare.summary) : (b.compare && b.compare.with===a.id ? esc(b.compare.summary) : esc(a.name)+'은 '+esc(a.tag)+', '+esc(b.name)+'은 '+esc(b.tag)+'입니다. 주증과 약재 구성을 비교해 보세요.'))+'</div>'+
+      '<div class="tiny muted" style="margin-top:10px">공통 약재 '+common.length+'개'+(common.length?' · '+common.map(esc).join(', '):'')+'</div>'+
+      (a.compare && a.compare.with===b.id ? '<div style="margin-top:10px">'+'<table class="tbl"><thead><tr>'+a.compare.rows[0].map(function(h){ return '<th>'+esc(h)+'</th>'; }).join('')+'</tr></thead><tbody>'+a.compare.rows.slice(1).map(function(r){ return '<tr>'+r.map(function(c){ return '<td>'+esc(c)+'</td>'; }).join('')+'</tr>'; }).join('')+'</tbody></table></div>' : '')+
+    '</div>'+
+    '<div style="height:10px"></div></div>';
+  return html;
+}
+
+function viewHerbs(){
+  var pool = herbPool();
+  var q = ui.herbQ.trim();
+  var list = q ? pool.filter(function(n){ return n.indexOf(q)>=0; }) : pool;
+  var active = ui.herbSel || null;
+  var html = topbar()+'<div class="main">'+
+    '<div class="h1" style="font-size:20px">본초 색인<small>약재로 30처방을 거꾸로 찾아봅니다.</small></div>'+
+    '<div class="search" style="margin-top:12px">'+ic('search',16)+'<input id="herbQ" placeholder="약재 이름 (예: 황기, 반하)" value="'+esc(q)+'" autocomplete="off"></div>'+
+    '<div class="tiny muted" style="margin:10px 2px 6px">전체 약재 '+pool.length+'종 · '+list.length+'종 표시</div>'+
+    '<div class="chips">'+list.map(function(n){
+      return '<button class="chip '+(active===n?'on':'')+'" data-act="herbSel" data-n="'+esc(n)+'">'+esc(n)+' <span class="tiny muted">'+countHerb(n)+'</span></button>';
+    }).join('')+'</div>';
+  if (active){
+    var rows = [];
+    RX.forEach(function(r){
+      r.herbs.forEach(function(h){ if (h.n===active) rows.push({r:r, h:h}); });
+    });
+    html += '<div class="card pad" style="margin-top:14px">'+
+      '<div class="row-between"><div style="font-weight:900;font-size:18px;letter-spacing:-.6px">'+esc(active)+'</div><span class="badge">'+rows.length+'개 처방</span></div>'+
+      rows.map(function(x){
+        return '<div class="ht-row" style="padding:10px 0">'+
+          '<span class="role '+x.h.r+'">'+x.h.r+'</span>'+
+          '<div style="flex:1;min-width:0"><button style="display:block;font-weight:800;font-size:13px;text-align:left" data-act="go" data-to="lesson/'+x.r.id+'">'+esc(x.r.name)+' <span class="ht-h">'+esc(x.r.hanja)+'</span></button>'+
+          '<div class="ht-a">'+esc(x.h.a)+'</div></div></div>';
+      }).join('')+
+      '<div class="notice" style="margin-top:10px">같은 약재라도 처방 안에서 맡는 역할(군·신·좌·사)이 다릅니다. 그 차이가 처방의 성격을 만듭니다.</div>'+
+    '</div>';
+  } else {
+    html += '<div class="card pad empty" style="margin-top:14px"><div class="e-ico">'+ic('flask',20)+'</div>약재를 눌러 어떤 처방에, 어떤 역할로 들어가는지 확인해 보세요.</div>';
+  }
+  html += '<div style="height:10px"></div></div>';
+  return html;
+}
+function countHerb(n){
+  var c = 0; RX.forEach(function(r){ if (r.herbs.some(function(h){ return h.n===n; })) c++; }); return c;
+}
+
+/* ---------- DAILY QUIZ ---------- */
+function buildDaily(){
+  var pool = [];
+  var studied = CAT.filter(function(c){ return mastery(c.id)==='done' && c.data.quiz && c.data.quiz.length; });
+  if (!studied.length) studied = CAT.filter(function(c){ return c.data.quiz && c.data.quiz.length; });
+  studied.forEach(function(c){ c.data.quiz.forEach(function(q, i){ pool.push({lesson:c, q:q, i:i}); }); });
+  return shuffle(pool).slice(0, 5);
+}
+function viewDailyQuiz(){
+  if (!ui.daily) ui.daily = {list:buildDaily(), i:0, sel:null, score:0, done:false};
+  var d = ui.daily;
+  if (!d.list.length) return topbar()+'<div class="main"><div class="card pad empty">퀴즈를 만들 문제가 없어요.</div></div>';
+  if (d.done){
+    return topbar()+'<div class="main">'+
+      '<div class="card pad" style="text-align:center;padding:26px 16px">'+
+        '<div style="width:56px;height:56px;border-radius:50%;background:#ecfdf5;color:#0f766e;display:flex;align-items:center;justify-content:center;margin:0 auto 10px">'+ic('checkc',28)+'</div>'+
+        '<div style="font-weight:900;font-size:20px;letter-spacing:-.6px">'+d.score+' / '+d.list.length+'</div>'+
+        '<div class="tiny muted" style="margin-top:6px">'+(d.score===d.list.length?'오늘 기억은 완벽해요.':'틀린 문제는 오답 노트에 담겼어요.')+'</div>'+
+        '<div class="chips" style="justify-content:center;margin-top:14px">'+
+          '<button class="chip" data-act="dailyRestart">'+ic('sync',13)+' 새 문제</button>'+
+          '<button class="chip" data-act="go" data-to="review">'+ic('calendar',13)+' 오늘의 복습</button>'+
+        '</div>'+
+      '</div>'+
+    '</div>';
+  }
+  var item = d.list[d.i];
+  return topbar()+'<div class="main">'+
+    '<div class="row-between" style="margin:2px 0 8px"><span class="badge blue">문제 '+(d.i+1)+' / '+d.list.length+'</span><span class="tiny muted">'+esc(item.lesson.title)+'</span></div>'+
+    '<div class="progress thin"><i style="width:'+Math.round(d.i/d.list.length*100)+'%"></i></div>'+
+    '<div class="card qcard">'+
+      '<div class="qtext">'+esc(item.q.q)+'</div>'+
+      '<div class="opts">'+item.q.o.map(function(o, oi){
+        var cls = '';
+        if (d.sel !== null){ if (oi===item.q.a) cls='right'; else if (oi===d.sel) cls='wrong'; }
+        return '<button class="opt '+cls+'" data-act="dailyAnswer" data-i="'+oi+'" '+(d.sel!==null?'disabled':'')+'><span class="ol">'+String.fromCharCode(65+oi)+'</span><span>'+esc(o)+'</span></button>';
+      }).join('')+'</div>'+
+      (d.sel !== null ? '<div class="exp">'+esc(item.q.e)+'</div><div class="qfoot"><button class="btn btn-pri btn-sm" data-act="dailyNext">'+(d.i+1<d.list.length?'다음 문제':'결과 보기')+'</button>'+
+        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="lesson/'+item.lesson.id+'">단원 보기</button></div>' : '')+
+    '</div>'+
+    '<div class="tiny muted" style="margin-top:10px">배운 단원을 우선으로 5문제를 골랐어요.</div>'+
+  '</div>';
+}
+
+/* ---------- BOOK ---------- */
+function viewBook(b){
+  var ls = b.chapters||[];
+  var done = ls.filter(function(c,i){ return mastery('bk-'+b.id+'-'+i)==='done'; }).length;
+  var html = topbar()+'<div class="main">'+
+    '<div class="card pad" style="margin-top:2px">'+
+      '<div style="display:flex;gap:12px;align-items:center">'+
+        '<span class="book-ico" style="width:56px;height:56px;border-radius:16px">'+ic('book',26)+'</span>'+
+        '<div style="flex:1;min-width:0"><div class="book-t" style="font-size:17px">'+esc(b.title)+'</div>'+
+        '<div class="book-s">'+esc(b.author||'직접 추가한 교재')+' · '+ls.length+'단원</div></div>'+
+      '</div>'+
+      '<div class="row-between" style="margin-top:12px"><span class="tiny" style="font-weight:800;color:#0f766e">'+done+' / '+ls.length+'</span><span class="tiny muted">'+pctOf(done,ls.length)+'%</span></div>'+
+      '<div class="progress thin" style="margin-top:5px"><i style="width:'+pctOf(done,ls.length)+'%"></i></div>'+
+      (b.memo?'<div class="notice" style="margin-top:10px">'+esc(b.memo)+'</div>':'')+
+    '</div>'+
+    '<div class="section-t"><h2>목차</h2><button class="link" data-act="delBook" data-id="'+b.id+'">교재 삭제</button></div>'+
+    '<div class="card pad">'+ls.map(function(c,i){
+      var id = 'bk-'+b.id+'-'+i, mt = mastery(id);
+      return '<div class="li"><span class="num '+(mt==='done'?'done':'')+'">'+(mt==='done'?ic('check',13):i+1)+'</span>'+
+        '<button class="txt" data-act="go" data-to="lesson/'+id+'" style="text-align:left"><span class="tt" style="display:block">'+esc(c.title)+'</span></button>'+
+        '<span class="chev">'+ic('chev',16)+'</span></div>';
+    }).join('')+'</div>'+
+    '<div style="height:10px"></div></div>';
+  return html;
+}
+
+/* ---------- sheets ---------- */
+function closeSheet(){ var m=$('#mask'); if (m) m.remove(); ui.sheet=null; ui.pendingImg=null; }
+function openSheet(html, center){
+  closeSheet();
+  var wrap = document.createElement('div');
+  wrap.id='mask'; wrap.className='mask'+(center?' center':'');
+  wrap.innerHTML = '<div class="sheet" role="dialog" aria-modal="true">'+(center?'':'<div class="sheet-handle"></div>')+html+'</div>';
+  document.body.appendChild(wrap);
+  ui.sheet = true;
+}
+function sheetHead(t){
+  return '<div class="sheet-h"><div class="st">'+esc(t)+'</div><button class="iconbtn" data-act="closeSheet">'+ic('x',20)+'</button></div>';
+}
+function addBookSheet(){
+  openSheet(sheetHead('새 책 추가하기')+
+    '<div class="field"><label>책 제목</label><input class="inp" id="bkTitle" placeholder="예: 향약집성방 읽기"></div>'+
+    '<div class="field"><label>저자 (선택)</label><input class="inp" id="bkAuthor" placeholder="저자 이름"></div>'+
+    '<div class="field"><label>목차 · 단원 (한 줄에 하나씩)</label><textarea class="inp" id="bkChapters" placeholder="1. 총론: 한약의 성미&#10;2. 본초 각론&#10;3. 처방 구성의 원리"></textarea></div>'+
+    '<div class="field"><label>교재 메모 (선택)</label><textarea class="inp" id="bkMemo" placeholder="이 책으로 무엇을 공부할지"></textarea></div>'+
+    '<button class="btn btn-pri btn-block" data-act="saveBook">교재 추가</button>');
+}
+function addChannelSheet(){
+  openSheet(sheetHead('새 채널 추가')+
+    '<div class="field"><label>채널 이름</label><input class="inp" id="chName" placeholder="예: ○○한의원 유튜브"></div>'+
+    '<div class="field"><label>플랫폼</label><select class="inp" id="chPlatform"><option>YouTube</option><option>Instagram</option><option>Threads</option><option>네이버 블로그</option><option>기타</option></select></div>'+
+    '<div class="field"><label>주소 (URL)</label><input class="inp" id="chUrl" inputmode="url" placeholder="https://..."></div>'+
+    '<div class="field"><label>한 줄 설명 (선택)</label><input class="inp" id="chDesc" placeholder="무엇을 참고하는 채널인지"></div>'+
+    '<button class="btn btn-pri btn-block" data-act="saveChannel">채널 추가</button>');
+}
+function baekInfoSheet(rxId){
+  var r = rxId ? RX.filter(function(x){ return x.id === rxId; })[0] : null;
+  var baek = RX.filter(function(x){ return x.isBaek; });
+  var out = RX.filter(function(x){ return !x.isBaek; });
+  openSheet(sheetHead('백처방이란?')+
+    (r ? '<div class="notice" style="margin-bottom:12px"><b>'+esc(r.name)+'</b> — '+(r.isBaek?'<span style="color:#0f766e;font-weight:800">백처방 수재</span>':'<span style="color:#92400e;font-weight:800">백처방 100종에 없음</span>')+
+      (r.baekNo?'<br>별표2 연번 '+r.baekNo:'')+(r.baekNote?'<br>'+esc(r.baekNote):'')+'</div>' : '')+
+    '<div class="tiny" style="line-height:1.8;color:#334155">백처방(100처방)은 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」 별표2에 실린 100종입니다. 한약사·한약조제 자격이 있는 약사가 <b>한의사 처방 없이</b> 조제할 수 있는 범위를 정한 행정 기준이며, 임상 가치나 학습 순서의 우열과는 다른 개념입니다.</div>'+
+    '<div class="tiny muted" style="margin-top:8px;line-height:1.65">근거: 고시 제2022-315호 별표2(제2025-241호 일부개정, 2026.1.1 시행) 100종. 처방명 기준이고, 육미지황원은 육미지황환(丸)으로 수재되어 있습니다.</div>'+
+    '<div class="hr"></div>'+
+    '<div class="tiny" style="font-weight:800;margin-bottom:6px">이 교재 30처방 · 백처방 '+baek.length+'개</div>'+
+    '<div class="chips">'+baek.map(function(x){ return '<button class="chip on" data-act="go" data-to="lesson/'+x.id+'">'+esc(x.name)+'</button>'; }).join('')+'</div>'+
+    '<div class="tiny" style="font-weight:800;margin:14px 0 6px">백처방 외 '+out.length+'개</div>'+
+    '<div class="chips">'+out.map(function(x){ return '<button class="chip" data-act="go" data-to="lesson/'+x.id+'">'+esc(x.name)+'</button>'; }).join('')+'</div>');
+}
+function syncSheet(){
+  var rows = syncState.status==='ok' ? '서버와 연결되어 있어요.' : '아직 서버 테이블이 없어 이 기기에만 저장하고 있어요. 아래 SQL을 Supabase SQL Editor에서 한 번 실행하면 켜집니다.';
+  openSheet(sheetHead('동기화 설정')+
+    '<div class="notice" id="syncLine" style="margin-bottom:12px">'+syncLabel()+'</div>'+
+    '<div class="field"><label>방 코드</label><input class="inp" id="sbRoom" value="'+esc((S.sync&&S.sync.room)||SB.room)+'"></div>'+
+    '<div class="row-between" style="margin:6px 0 12px"><span class="small" style="font-weight:700">자동 동기화</span>'+
+      '<button class="btn btn-sm '+((S.sync&&S.sync.auto)?'btn-soft':'btn-ghost')+'" data-act="toggleAutoSync">'+((S.sync&&S.sync.auto)?'켜짐':'꺼짐')+'</button></div>'+
+    '<div class="tiny muted" style="line-height:1.65;margin-bottom:12px">'+esc(rows)+'</div>'+
+    '<div style="display:flex;gap:8px"><button class="btn btn-pri btn-sm" style="flex:1" data-act="syncNow">'+ic('sync',14)+' 지금 올리기</button>'+
+      '<button class="btn btn-out btn-sm" style="flex:1" data-act="syncPull">서버에서 가져오기</button></div>'+
+    '<div class="hr"></div>'+
+    '<div class="tiny muted" style="line-height:1.65">테이블: <b>'+SB.table+'</b><br>프로젝트: '+esc(SB.url.replace('https://',''))+'</div>'+
+    '<div class="hr"></div>'+
+    '<button class="btn btn-ghost btn-sm btn-block" data-act="clearData" style="color:#b91c1c">이 기기의 학습 기록 지우기</button>');
+}
+function menuSheet(){
+  var n = dueReviews().length;
+  openSheet(sheetHead('메뉴')+
+    '<div class="tiny muted" style="margin:-4px 0 10px">'+syncLabel()+'</div>'+
+    '<div class="list">'+
+      menuItem('home','홈','학습 페이스와 메인 채널')+
+      menuItem('curriculum','전체 커리큘럼','41강 · 30처방')+
+      menuItem('review','오늘의 복습',n? n+'건 대기 중':'대기 없음')+
+      menuItem('channels','참고 채널 · 사이트',S.channels.length+'개 채널')+
+      menuItem('tools','공부 도구','감별 · 비교 · 색인 · 복습')+
+    '</div>'+
+    '<div class="hr"></div>'+
+    '<div style="display:flex;gap:8px"><button class="btn btn-soft btn-sm" style="flex:1" data-act="addBook">'+ic('plus',14)+' 새 책 추가</button>'+
+    '<button class="btn btn-ghost btn-sm" style="flex:1" data-act="syncSheet">'+ic('sync',14)+' 동기화 설정</button></div>');
+}
+function menuItem(h, t, s){
+  return '<button class="li" data-act="go" data-to="'+h+'" style="width:100%;text-align:left"><span class="num">'+ic('chev',12)+'</span>'+
+    '<span class="txt"><span class="tt" style="display:block">'+t+'</span><span class="ss" style="display:block">'+esc(s)+'</span></span></button>';
+}
+
+/* note sheet */
+function noteSheet(lessonId, withImage){
+  ui.pendingImg = null;
+  openSheet(sheetHead(withImage?'캡처 추가':'필기 추가')+
+    '<div class="field"><label>내용</label><textarea class="inp" id="noteText" placeholder="기억하고 싶은 포인트"></textarea></div>'+
+    '<div class="field"><label>캡처 이미지 '+(withImage?'':'')+'</label>'+
+      '<label class="filebtn">'+ic('up',15)+' 이미지 선택<input type="file" id="noteFile" accept="image/*"></label>'+
+      '<div id="noteImgPrev" style="margin-top:8px"></div>'+
+    '</div>'+
+    '<button class="btn btn-pri btn-block" data-act="saveNote" data-id="'+lessonId+'">저장</button>');
+}
+
+/* ---------- image ---------- */
+function compressImage(file, max, quality){
+  max = max || 900; quality = quality || .72;
+  return new Promise(function(resolve, reject){
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        var s = Math.min(1, max/Math.max(w,h));
+        var c = document.createElement('canvas');
+        c.width = Math.max(1, Math.round(w*s)); c.height = Math.max(1, Math.round(h*s));
+        var ctx = c.getContext('2d');
+        ctx.fillStyle = '#fff'; ctx.fillRect(0,0,c.width,c.height);
+        ctx.drawImage(img, 0, 0, c.width, c.height);
+        try { resolve(c.toDataURL('image/jpeg', quality)); } catch(e){ reject(e); }
+      };
+      img.onerror = reject;
+      img.src = fr.result;
+    };
+    fr.onerror = reject;
+    fr.readAsDataURL(file);
+  });
+}
+
+/* ---------- actions ---------- */
+var ACT = {
+  go: function(el){ go(el.dataset.to); },
+  back: function(){ if (history.length > 1) history.back(); else go('home'); },
+  menu: function(){ menuSheet(); },
+  closeSheet: function(){ closeSheet(); },
+  pace: function(el){ S.pace = el.dataset.k; save(); route(); toast(S.pace==='intensive'?'집중 코스로 바꿨어요. 하루 2개.':'여유 코스로 바꿨어요. 하루 1개.'); },
+  toggleMod: function(el){ var m='mod'+el.dataset.m; ui.tab[m] = ui.tab[m]===false; route(); },  toggleAxis: function(el){ var k='ax'+el.dataset.a; ui.tab[k] = ui.tab[k]===false; route(); },
+  toggleAllAxes: function(){ AXES.forEach(function(a){ ui.tab['ax'+a.k] = true; }); route(); },
+  toggleStep: function(el){ var id=el.dataset.id; var n=+el.dataset.n; ui.steps[id]=ui.steps[id]||{}; ui.steps[id][n] = ui.steps[id][n]===false; route(); },
+  mastery: function(el){
+    var id=el.dataset.id, m=el.dataset.m;
+    setMastery(id, m);
+    route();
+    toast(m==='done'?'이해함으로 표시했어요. 3일·7일 뒤 복습이 잡혔습니다.':(m==='need'?'복습 필요로 담았어요.':'미학습으로 되돌렸어요.'));
+  },
+  fav: function(el){ var l=LS(el.dataset.id); l.fav=!l.fav; save(); route(); toast(l.fav?'즐겨찾기에 담았어요':'즐겨찾기에서 뺐어요'); },
+  quizStart: function(el){ var id=el.dataset.id; ui.quiz[id]={i:0,sel:null,score:0,done:false}; route(); },
+  quizAnswer: function(el){
+    var id=el.dataset.id, oi=+el.dataset.i, q=ui.quiz[id]; if(!q||q.sel!==null) return;
+    var item=getLesson(id).data.quiz[q.i];
+    q.sel=oi;
+    if (oi===item.a) q.score++;
+    else addWrong(id, q.i);
+    route();
+  },
+  quizNext: function(el){
+    var id=el.dataset.id, q=ui.quiz[id]; var total=getLesson(id).data.quiz.length;
+    if (q.i+1>=total){
+      q.done=true; var l=LS(id); l.quizBest={score:q.score,total:total,at:new Date().toISOString()}; save();
+    } else { q.i++; q.sel=null; }
+    route();
+  },
+  builderToggle: function(el){
+    var id=el.dataset.id, n=el.dataset.n;
+    var arr=S.builder[id]||(S.builder[id]=[]);
+    var i=arr.indexOf(n);
+    if(i>=0) arr.splice(i,1); else arr.push(n);
+    delete ui['res_'+id];
+    save();
+    updateBuilder(el);
+  },
+  builderReset: function(el){ var id=el.dataset.id; S.builder[id]=[]; delete ui['res_'+id]; save(); updateBuilder(el); },
+  builderCheck: function(el){
+    var id=el.dataset.id, L=getLesson(id);
+    var correct=L.data.herbs.map(function(h){ return h.n; });
+    var sel=(S.builder[id]||[]);
+    var ok=sel.filter(function(n){ return correct.indexOf(n)>=0; });
+    var missing=correct.filter(function(n){ return sel.indexOf(n)<0; });
+    var extra=sel.filter(function(n){ return correct.indexOf(n)<0; });
+    var perfect=sameSet(sel,correct);
+    var out='<div class="build-result '+(perfect?'ok':'no')+'">'+
+      '<b>'+(perfect?'완성! '+correct.length+'味를 정확히 맞췄어요.':'아직 '+(correct.length-ok.length)+'味가 빠졌어요.')+'</b><br>'+
+      '맞춘 약재 '+ok.length+' / '+correct.length+(extra.length?' · 처방에 없는 약재 '+extra.length+'개':'')+
+      (missing.length?'<br><span style="color:#92400e">빠진 약재: '+missing.map(esc).join(', ')+'</span>':'')+
+      (extra.length?'<br><span style="color:#991b1b">넘는 약재: '+extra.map(esc).join(', ')+'</span>':'')+
+      '</div>';
+    ui['res_'+id]=out;
+    var box=$('#buildResult'); if(box) box.innerHTML=out;
+    if (perfect){ if(LS(id).m!=='done'){ setMastery(id,'done'); } toast('구성 완성! 이해함으로 표시했어요.'); }
+  },
+  axisJump: function(el){
+    var k=el.dataset.a;
+    var first=CAT.filter(function(c){ return c.mod===3 && c.axis===k; })[0];
+    if (first) go('lesson/'+first.id);
+  },
+  compareOpen: function(el){ ui.cmpA=el.dataset.a; ui.cmpB=el.dataset.b; go('compare'); },
+  cmpSel: function(el){ if(el.dataset.slot==='a') ui.cmpA=el.value; else ui.cmpB=el.value; route(); },
+  cmpPreset: function(el){ ui.cmpA=el.dataset.a; ui.cmpB=el.dataset.b; route(); },
+  herbSel: function(el){ ui.herbSel = ui.herbSel===el.dataset.n ? null : el.dataset.n; route(); },
+  preview: function(el){ ui.reviewPreview = +el.dataset.d; route(); },
+  reviewDone: function(el){
+    var id=el.dataset.id, stage=+el.dataset.stage, l=LS(id);
+    (l.reviews||[]).forEach(function(r){ if(r.stage===stage) r.done=true; });
+    save(); route(); toast('복습 완료로 표시했어요.');
+  },
+  caseAxis: function(el){
+    var r=RX[ui.caseIdx]; ui.caseAxis=el.dataset.k;
+    if (!ui.caseRx){ ui.caseScore.n++; if (el.dataset.k===(r.axis==='form2'?'form':r.axis)) ui.caseScore.ok++; }
+    route();
+  },
+  caseRx: function(el){
+    var r=RX[ui.caseIdx]; ui.caseRx=el.dataset.id;
+    if (ui.caseRx===r.id) ui.caseScore.ok++;
+    else { S.caseWrong.push({rx:r.id, picked:ui.caseRx, at:new Date().toISOString()});
+      S.wrong = S.wrong.filter(function(w){ return !(w.lessonId===r.id && w.kind==='case'); });
+      S.wrong.push({lessonId:r.id, qIndex:-1, kind:'case', at:new Date().toISOString()}); save(); }
+    route();
+  },
+  caseNext: function(){ ui.caseIdx=(ui.caseIdx+1)%RX.length; ui.caseAxis=null; ui.caseRx=null; route(); },
+  dailyAnswer: function(el){ var d=ui.daily; if(d.sel!==null) return; d.sel=+el.dataset.i; if(d.sel===d.list[d.i].q.a) d.score++; else { var it=d.list[d.i]; addWrong(it.lesson.id, it.i); } route(); },
+  dailyNext: function(){ var d=ui.daily; if(d.i+1>=d.list.length){ d.done=true; } else { d.i++; d.sel=null; } route(); },
+  dailyRestart: function(){ ui.daily={list:buildDaily(), i:0, sel:null, score:0, done:false}; route(); },
+  addNote: function(el){ noteSheet(el.dataset.id, false); },
+  addNoteImg: function(el){ noteSheet(el.dataset.id, true); },
+  saveNote: function(el){
+    var id=el.dataset.id, txt=$('#noteText').value.trim();
+    var img=ui.pendingImg;
+    if(!txt && !img){ toast('내용이나 캡처를 넣어 주세요.'); return; }
+    var l=LS(id); l.notes=l.notes||[];
+    l.notes.unshift({id:uid('nt'), text:txt, img:img||null, createdAt:new Date().toISOString()});
+    save(); closeSheet(); route(); toast('저장했어요.');
+  },
+  delNote: function(el){
+    var id=el.dataset.id, n=el.dataset.n, l=LS(id);
+    l.notes=(l.notes||[]).filter(function(x){ return x.id!==n; });
+    save(); route();
+  },
+  addBook: function(){ addBookSheet(); },
+  saveBook: function(){
+    var t=$('#bkTitle').value.trim();
+    if(!t){ toast('책 제목을 넣어 주세요.'); return; }
+    var chs=$('#bkChapters').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean);
+    if(!chs.length) chs=[t];
+    chs = chs.map(function(s){ return s.replace(/^[0-9]+[.)]\s*/,''); });
+    var b={id:uid('bk'), title:t, author:$('#bkAuthor').value.trim(), memo:$('#bkMemo').value.trim(), chapters:chs.map(function(c){ return {title:c}; }), createdAt:new Date().toISOString()};
+    S.books.push(b); save(); closeSheet(); route(); toast('교재를 추가했어요. 홈에서 확인하세요.');
+  },
+  delBook: function(el){
+    if(!confirm('이 교재와 목차를 지울까요?')) return;
+    S.books = S.books.filter(function(b){ return b.id!==el.dataset.id; });
+    save(); go('home');
+  },
+  addChannel: function(){ addChannelSheet(); },
+  saveChannel: function(){
+    var n=$('#chName').value.trim(); var u=$('#chUrl').value.trim();
+    if(!n){ toast('채널 이름을 넣어 주세요.'); return; }
+    if(!u){ toast('주소를 넣어 주세요.'); return; }
+    if(!/^https?:\/\//i.test(u)) u='https://'+u;
+    var pl=$('#chPlatform').value;
+    S.channels.push({id:uid('ch'), name:n, platform:pl, url:u, color:'#0f766e', short:pl.slice(0,2).toUpperCase(), desc:$('#chDesc').value.trim()});
+    save(); closeSheet(); route(); toast('채널을 추가했어요.');
+  },
+  tagToggle: function(el){
+    var t=el.dataset.t, i=ui.tagSel.indexOf(t);
+    if(i>=0) ui.tagSel.splice(i,1); else ui.tagSel.push(t);
+    var box=$('#tagChips'); if(box) box.innerHTML=tagChipHtml();
+  },
+  saveItem: function(el){
+    var ch=el.dataset.ch;
+    var memo=$('#itMemo').value.trim(), url=$('#itUrl').value.trim();
+    if(url && !/^https?:\/\//i.test(url)) url='https://'+url;
+    if(!memo && !url && !ui.pendingImg){ toast('메모·링크·캡처 중 하나를 넣어 주세요.'); return; }
+    (S.items[ch]=S.items[ch]||[]).unshift({id:uid('it'), memo:memo, url:url, img:ui.pendingImg||null, tags:ui.tagSel.slice(), createdAt:new Date().toISOString()});
+    ui.tagSel=[]; save(); closeSheet(); route(); toast('채널 방에 저장했어요.');
+  },
+  delItem: function(el){
+    var ch=el.dataset.ch, n=el.dataset.n;
+    S.items[ch]=(S.items[ch]||[]).filter(function(x){ return x.id!==n; });
+    save(); route();
+  },
+  baekInfo: function(el){ baekInfoSheet(el.dataset.id); },
+  baekFilter: function(el){ ui.baekFilter = el.dataset.f; route(); },
+  syncSheet: function(){ syncSheet(); },
+  toggleAutoSync: function(){ S.sync.auto=!S.sync.auto; save(); syncSheet(); toast(S.sync.auto?'자동 동기화를 켰어요':'자동 동기화를 껐어요'); },
+  syncNow: function(){
+    var room=$('#sbRoom'); if(room && room.value.trim()){ S.sync.room=room.value.trim(); }
+    closeSheet(); sbPush(false);
+  },
+  syncPull: function(){
+    setSync('busy','서버에서 가져오는 중…');
+    sbPull().then(function(rows){
+      if (rows && rows[0] && rows[0].state){
+        S = migrate(rows[0].state); save(); route(true); toast('서버 기록을 불러왔어요');
+        S.sync.verified = true;
+        setSync('ok','동기화됨');
+      } else { toast('서버에 저장된 기록이 없어요'); setSync('local','로컬 저장'); }
+    }).catch(function(){ toast('서버에 연결하지 못했어요'); setSync('err','로컬 저장 · 서버 미연결'); });
+  },
+  clearData: function(){
+    if(!confirm('이 기기의 학습 기록을 모두 지울까요? (서버 기록은 그대로)')) return;
+    localStorage.removeItem(STORE_KEY); S=defaultState(); save(); closeSheet(); go('home'); toast('기기 기록을 지웠어요');
+  }
+};
+
+/* ---------- wrong note ---------- */
+function addWrong(lessonId, qIndex){
+  S.wrong = S.wrong.filter(function(w){ return !(w.lessonId===lessonId && w.qIndex===qIndex); });
+  S.wrong.unshift({lessonId:lessonId, qIndex:qIndex, kind:'quiz', at:new Date().toISOString()});
+  S.wrong = S.wrong.slice(0,60);
+  var l = LS(lessonId);
+  l.m = l.m==='done' ? 'need' : l.m;
+  save();
+}
+
+/* ---------- builder partial re-render ---------- */
+function updateBuilder(el){
+  var id = el.dataset.id || (el.closest('[data-id]') && el.closest('[data-id]').dataset.id);
+  var L = getLesson(id); if(!L) return;
+  var sel = S.builder[id]||[];
+  var correct = L.data.herbs.map(function(h){ return h.n; });
+  var selBox = $('#selChips');
+  if (selBox) selBox.innerHTML = sel.length ? sel.map(function(n){
+    return '<button class="chip x" data-act="builderToggle" data-id="'+id+'" data-n="'+esc(n)+'">'+esc(n)+' <span class="rm">×</span></button>';
+  }).join('') : '<span class="tiny muted">아직 고른 약재가 없어요.</span>';
+  var pool = herbPool(), q = ui.buildQ.trim();
+  var filtered = q ? pool.filter(function(n){ return n.indexOf(q)>=0; }) : pool;
+  var poolBox = $('#poolChips');
+  if (poolBox) poolBox.innerHTML = filtered.map(function(n){
+    var on = sel.indexOf(n)>=0;
+    return '<button class="chip '+(on?'on':'')+'" data-act="builderToggle" data-id="'+id+'" data-n="'+esc(n)+'">'+esc(n)+'</button>';
+  }).join('');
+  var res = $('#buildResult'); if (res && !ui['res_'+id]) res.innerHTML='';
+}
+
+/* ---------- global events ---------- */
+document.addEventListener('click', function(e){
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  if (el.tagName === 'A' && el.getAttribute('href')) return;
+  var act = el.dataset.act;
+  if (ACT[act]){ e.preventDefault(); try { ACT[act](el); } catch(err){ console.error(err); toast('처리 중 문제가 생겼어요.'); } }
+});
+document.addEventListener('input', function(e){
+  if (e.target.id === 'buildQ'){ ui.buildQ = e.target.value; var id = $('#builder') ? (document.querySelector('[data-act="builderCheck"]')||{}).dataset.id : null; if(id) updateBuilder({dataset:{id:id}}); }
+  if (e.target.id === 'herbQ'){ ui.herbQ = e.target.value; clearTimeout(window.__hq); window.__hq = setTimeout(function(){ var v=ui.herbQ; route(); var inp=$('#herbQ'); if(inp){ inp.focus(); inp.setSelectionRange(v.length,v.length);} }, 180); }
+});
+document.addEventListener('change', function(e){
+  if (e.target.id === 'itFile' || e.target.id === 'noteFile'){
+    var f = e.target.files && e.target.files[0];
+    if (!f) return;
+    compressImage(f, 900, .72).then(function(dataUrl){
+      ui.pendingImg = dataUrl;
+      var box = $(e.target.id==='itFile' ? '#imgPrev' : '#noteImgPrev');
+      if (box) box.innerHTML = '<img src="'+dataUrl+'" alt="첨부 미리보기" style="border-radius:10px;border:1px solid #e2e8f0">';
+      toast('이미지를 첨부했어요');
+    }).catch(function(){ toast('이미지를 읽지 못했어요'); });
+  }
+  var cmp = e.target.closest('[data-act="cmpSel"]');
+  if (cmp) ACT.cmpSel(cmp);
+});
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeSheet(); });
+window.addEventListener('hashchange', function(){ route(); });
+
+/* ---------- boot ---------- */
+function boot(){
+  if (!location.hash) location.hash = '#/home';
+  route(true);
+  $('#nav').addEventListener('click', function(){ setTimeout(function(){ route(); }, 0); });
+  updateBell();
+  setTimeout(function(){ sbBoot(); }, 700);
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
+})();
+
+</script>
+</body>
+</html>

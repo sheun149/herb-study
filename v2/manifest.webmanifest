@@ -1,0 +1,21 @@
+{
+  "name": "한약 공부방",
+  "short_name": "한약 공부방",
+  "start_url": "/herb-study/v2/",
+  "scope": "/herb-study/v2/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
