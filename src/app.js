@@ -166,6 +166,29 @@ let toastT; function toast(msg){
   clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200);
 }
 
+/* ── 스크롤 지키기 — 선택·다음 동작에서 맨 위로 튀지 않게 ── */
+function topbarBottom(){ const el = document.querySelector(".topbar"); return el ? el.getBoundingClientRect().bottom : 0; }
+function restoreScroll(y){ if(Math.abs(window.scrollY - y) > 1) window.scrollTo({top: Math.max(0, y)}); }
+function renderKeepingScroll(renderFn){ const y = window.scrollY; renderFn(); restoreScroll(y); }
+function alignCardTop(prevTop){
+  const card = document.querySelector(".qcard") || document.querySelector(".qdone");
+  if(!card) return;
+  const target = Math.max(prevTop == null ? 0 : prevTop, topbarBottom() + 10);
+  const now = card.getBoundingClientRect().top;
+  if(Math.abs(now - target) > 1) window.scrollTo({top: Math.max(0, window.scrollY + (now - target))});
+}
+function revealQuizAnswer(){
+  const card = document.querySelector(".qcard");
+  const foot = card && card.querySelector(".qfoot");
+  if(!card || !foot) return;
+  const gap = foot.getBoundingClientRect().bottom - (window.innerHeight - 18);
+  if(gap <= 0) return;
+  /* 해설·다음 문제가 화면 아래로 넘칠 때만, 문제 머리는 헤더 아래에 남기는 만큼만 올린다 */
+  const keepCardTop = Math.max(0, card.getBoundingClientRect().top - (topbarBottom() + 8));
+  const by = Math.min(gap, keepCardTop);
+  if(by > 0) window.scrollBy({top: by, behavior: "smooth"});
+}
+
 /* ══════════ 오늘 ══════════ */
 function renderToday(){
   const due = dueList(), st = streak(), pg = totalProgress();
@@ -544,6 +567,7 @@ function renderQuiz(){
   const q = queue[ui.qPos];
   const cs = q.caseId ? CASES.find(c => c.id === q.caseId) : null;
   const picked = ui.qPicked;
+  const isLast = ui.qPos >= queue.length - 1;
   const answered = picked != null;
   view.innerHTML = `
     <div class="list-head" style="padding-top:6px"><h3>${cs?`케이스 ${cs.no}`:"문제"}</h3><span>${ui.qPos+1} / ${queue.length}</span></div>
@@ -562,14 +586,38 @@ function renderQuiz(){
             <span class="opt-mark">${i===q.ans?I.check:I.x}</span></button>`;
         }).join("")}
       </div>
-      ${answered ? `<div class="explain"><div class="explain-head">${picked===q.ans?I.check:I.warn} ${picked===q.ans?"정답":"오답"} · 해설</div>
-        <p>${esc(q.why)}</p>
-        ${q.ref && FB[q.ref] ? `<button class="btn-link" type="button" data-act="formula" data-id="${q.ref}">${esc(FB[q.ref].name)} 노트 열기 ${I.arrow}</button>` : ""}
-      </div>
-      <div class="qfoot"><button class="btn btn-primary" type="button" data-act="qnext">${ui.qPos>=queue.length-1?"결과 보기":"다음 문제"} ${I.arrow}</button></div>` : ""}
+      ${answered ? quizAnswerHtml(q, picked, isLast) : ""}
     </section>
     <button class="btn btn-ghost btn-block" type="button" data-act="back" style="margin-top:10px">훈련 목록</button>
   `;
+}
+function quizAnswerHtml(q, picked, isLast){
+  const ok = picked === q.ans;
+  return `<div class="explain"><div class="explain-head">${ok?I.check:I.warn} ${ok?"정답":"오답"} · 해설</div>
+      <p>${esc(q.why)}</p>
+      ${q.ref && FB[q.ref] ? `<button class="btn-link" type="button" data-act="formula" data-id="${q.ref}">${esc(FB[q.ref].name)} 노트 열기 ${I.arrow}</button>` : ""}
+    </div>
+    <div class="qfoot"><button class="btn btn-primary" type="button" data-act="qnext">${isLast?"결과 보기":"다음 문제"} ${I.arrow}</button></div>`;
+}
+/* 답을 고르면 화면을 다시 그리지 않고 그 자리에서 채점·해설만 붙인다 (스크롤 유지) */
+function applyQuizAnswer(q, picked, isLast){
+  const card = document.querySelector(".qcard");
+  if(!card){ renderKeepingScroll(renderQuiz); return; }
+  const y = window.scrollY;
+  const opts = card.querySelector(".opts");
+  if(opts){
+    opts.classList.add("locked");
+    Array.prototype.forEach.call(opts.querySelectorAll(".opt"), (b, i) => {
+      b.disabled = true;
+      if(i === q.ans) b.classList.add("is-correct");
+      else if(i === picked) b.classList.add("is-wrong");
+    });
+  }
+  const tpl = document.createElement("div");
+  tpl.innerHTML = quizAnswerHtml(q, picked, isLast);
+  while(tpl.firstChild) card.appendChild(tpl.firstChild);
+  restoreScroll(y);
+  revealQuizAnswer();
 }
 function renderWrong(){
   const ids = wrongIds(); const qs = QUIZ.filter(q => ids.includes(q.id));
@@ -906,17 +954,17 @@ document.addEventListener("click", e => {
   if(act === "bookmark"){ toggleBookmark(id); openFormula(id); return; }
   if(act === "addrev"){ enqueue(id); toast("복습 큐에 넣었어요 · 내일부터 다시 만나요"); return; }
   if(act === "rev"){ tab = "review"; ui.revShown = false; renderReview(); return; }
-  if(act === "revshow"){ ui.revShown = true; renderReview(); return; }
-  if(act === "revyes" || act === "revno"){ const k = dueList()[0]; if(k) reviewDone(k, act==="revyes"); ui.revShown = false; renderReview(); return; }
+  if(act === "revshow"){ ui.revShown = true; renderKeepingScroll(renderReview); return; }
+  if(act === "revyes" || act === "revno"){ const k = dueList()[0]; if(k) reviewDone(k, act==="revyes"); ui.revShown = false; renderKeepingScroll(renderReview); return; }
   if(act === "revback"){ tab = "today"; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("is-active", x.dataset.tab==="today")); renderToday(); window.scrollTo({top:0}); return; }
   if(act === "lessondone"){ S.lessons[id] = Object.assign({}, S.lessons[id], { done:!(S.lessons[id]&&S.lessons[id].done) }); markStudy(); save(); closeSheet(); renderStudy(); toast(S.lessons[id].done?"읽음으로 표시했어요":"표시를 해제했어요"); return; }
   if(act === "tmode"){ ui.train = id; ui.sx = new Set(); ui.rIdx = 0; ui.rPicked = null; ui.dIdx = 0; ui.flipped = false; ui.qPos = 0; ui.qPicked = null; ui.qQueue = null; ui.qFilter = id==="wrong"?"wrong":"all"; window.scrollTo({top:0}); renderTrain(); return; }
   if(act === "syt"){ if(ui.sx.has(id)) ui.sx.delete(id); else ui.sx.add(id); renderSX(); return; }
   if(act === "sxreset"){ ui.sx = new Set(); renderSX(); return; }
   if(act === "react"){ const r = REACTIONS[ui.rIdx % REACTIONS.length]; ui.rPicked = id; S.reactions[r.id] = { pick:id, ok:id===r.answer, at:today() };
-    if(id !== r.answer) enqueue("f:"+r.fid); save(); renderReaction(); return; }
-  if(act === "rnext"){ ui.rIdx = (ui.rIdx+1) % REACTIONS.length; ui.rPicked = null; window.scrollTo({top:0}); renderReaction(); return; }
-  if(act === "flip"){ ui.flipped = !ui.flipped; renderCards(); return; }
+    if(id !== r.answer) enqueue("f:"+r.fid); save(); renderKeepingScroll(renderReaction); return; }
+  if(act === "rnext"){ const y = window.scrollY; ui.rIdx = (ui.rIdx+1) % REACTIONS.length; ui.rPicked = null; renderReaction(); restoreScroll(y); return; }
+  if(act === "flip"){ ui.flipped = !ui.flipped; renderKeepingScroll(renderCards); return; }
   if(act === "shuffle"){ ui.deck = CARDS.slice().sort(()=>Math.random()-0.5); ui.dIdx = 0; ui.flipped = false; renderCards(); return; }
   if(act === "card"){ const c = ui.deck[ui.dIdx];
     S.cards[c.id] = { ok:id==="yes", at:today() };
@@ -924,15 +972,19 @@ document.addEventListener("click", e => {
     else enqueue("c:"+c.id);
     save(); ui.dIdx++; ui.flipped = false;
     if(ui.dIdx >= ui.deck.length){ toast("한 바퀴 다 봤어요"); ui.dIdx = 0; }
-    renderCards(); return; }
-  if(act === "qopt"){ const q = quizQueue()[ui.qPos]; ui.qPicked = Number(id);
+    renderKeepingScroll(renderCards); return; }
+  if(act === "qopt"){ const queue = quizQueue(); const q = queue[ui.qPos]; if(!q) return;
+    if(ui.qPicked != null) return; /* 이미 채점된 문제는 한 번만 */
+    ui.qPicked = Number(id);
     S.quiz[q.id] = { pick:Number(id), ok:Number(id)===q.ans, at:today() };
     if(Number(id)!==q.ans) enqueue("q:"+q.id);
-    markStudy(); save(); renderQuiz(); return; }
-  if(act === "qnext"){ ui.qPos++; ui.qPicked = null; window.scrollTo({top:0}); renderQuiz(); return; }
-  if(act === "qrestart"){ ui.qQueue = null; ui.qFilter = "all"; ui.qPos = 0; ui.qPicked = null; renderQuiz(); return; }
-  if(act === "qwrong"){ ui.qQueue = null; ui.qFilter = "wrong"; ui.qPos = 0; ui.qPicked = null; renderQuiz(); return; }
-  if(act === "retry"){ ui.qQueue = QUIZ.filter(q=>q.id===id); ui.qPos = 0; ui.qPicked = null; renderQuiz(); return; }
+    markStudy(); save(); applyQuizAnswer(q, ui.qPicked, ui.qPos >= queue.length-1); return; }
+  if(act === "qnext"){ const card = document.querySelector(".qcard") || document.querySelector(".qdone");
+    const prevTop = card ? card.getBoundingClientRect().top : null;
+    ui.qPos++; ui.qPicked = null; renderQuiz(); alignCardTop(prevTop); return; }
+  if(act === "qrestart"){ ui.qQueue = null; ui.qFilter = "all"; ui.qPos = 0; ui.qPicked = null; renderQuiz(); alignCardTop(null); return; }
+  if(act === "qwrong"){ ui.qQueue = null; ui.qFilter = "wrong"; ui.qPos = 0; ui.qPicked = null; renderQuiz(); alignCardTop(null); return; }
+  if(act === "retry"){ ui.qQueue = QUIZ.filter(q=>q.id===id); ui.qPos = 0; ui.qPicked = null; renderQuiz(); alignCardTop(null); return; }
   if(act === "io"){ handleIO(id); return; }
   if(act === "reset"){ if(confirm("학습 기록을 모두 지울까요? 되돌릴 수 없어요.")){ S = DEFAULT_STATE(); save(); closeSheet(); tab="today"; render(); toast("기록을 초기화했어요"); } return; }
 });
