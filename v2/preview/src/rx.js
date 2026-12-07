@@ -126,7 +126,7 @@ function viewFormulas(){
   return topbar('방제', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">방제 · 처방 색인</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
-      '<p class="hint" style="margin-top:6px">30처방 '+F.length+' · 5축 · 백처방/OTC 표시. 100처방+OTC 방제 사전으로 넓힐 자리입니다.</p></div>'+
+      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 백처방/OTC 표시. 100처방+OTC 방제 사전으로 넓힐 자리입니다.</p></div>'+
     viewFormulaList(true)+'</div>';
 }
 

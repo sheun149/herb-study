@@ -128,8 +128,8 @@ function viewChannels(){
   const answered=Object.keys(S.quiz).length;
   const ok=QUIZ.filter(q=>S.quiz[q.id]&&S.quiz[q.id].ok).length;
   const rxPct=Math.round((rxSeen()+lessonsDone())/(F.length+LECTURES.length)*100);
-  return topbar('채널 · 기록', false)+'<div class="main">'+
-    '<div class="greet"><p class="eyebrow">내 기록</p><h1 class="h1" style="font-size:21px">여기까지 온 만큼<small>두 기둥을 한 화면에서 봅니다</small></h1></div>'+
+  return topbar('참고', false)+'<div class="main">'+
+    '<div class="greet"><p class="eyebrow">참고 · 내 기록</p><h1 class="h1" style="font-size:21px">여기까지 온 만큼<small>두 기둥을 한 화면에서 봅니다</small></h1></div>'+
     '<div class="rec-grid"><div class="rec-cell"><b>'+rxPct+'%</b><span>30처방 진도</span></div>'+
       '<div class="rec-cell"><b>'+pctOf(pr.done,pr.total)+'%</b><span>한의학강의 진도</span></div>'+
       '<div class="rec-cell"><b>'+streak()+'일</b><span>연속 학습</span></div></div>'+
