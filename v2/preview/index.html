@@ -4140,6 +4140,7 @@ function viewFormula(id){
   const f=FB[id];
   if(!f) return topbar('30처방', true)+'<div class="main"><div class="empty">처방을 찾을 수 없어요</div></div>';
   S.visited[f.id]=todayISO(); markStudy(); save();
+  if(!S.review['f:'+f.id]) enqueue('f:'+f.id);   /* 공부한 처방은 1일 차 되살이기로 등록 */
   const memo=S.memos[f.id]||'';
   const safes=Object.keys(COND).filter(c=>f.safety&&f.safety[c]);
   const rec=S.review['f:'+f.id];
@@ -4193,6 +4194,7 @@ function viewHerb(name){
   if(!h) return topbar('약징', true)+'<div class="main"><div class="empty">본초를 찾을 수 없어요</div></div>';
   const links=herbFormulas(name);
   const rec=S.review['h:'+name];
+  if(!rec) enqueue('h:'+name);   /* 본 약징도 망각 주기로 다시 */
   return topbar(h.name, true)+'<div class="main">'+
     '<div class="f-hero">'+
       '<div><span class="f-nm">'+esc(h.name)+'</span><span class="f-hj">'+esc(h.hanja)+'</span></div>'+
