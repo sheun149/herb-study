@@ -232,8 +232,8 @@ function renderPvBar(){
   const v=(S.ui&&S.ui.variant)||1;
   return '<div class="pvbar">'+
     '<span class="pv-k">시안</span>'+
-    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 듀얼</button>'+
-    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 다크</button>'+
+    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 웜크림</button>'+
+    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 글래스</button>'+
     '<button class="pv-demo" data-act="demotoggle">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
   '</div>';
 }
@@ -245,6 +245,12 @@ function topbar(title, back){
     '<div class="tb-title">'+esc(title)+'</div>'+
     '<button class="iconbtn" data-act="go" data-to="review" aria-label="오늘의 복습">'+ic('bell',21)+(due?'<i class="dot"></i>':'')+'</button>'+
   '</div></div>';
+}
+/* 기둥 안쪽 상단 3탭 — 오늘 공부 / 커리큘럼 / 실전훈련 */
+function subTabs(pillar, cur){
+  const items=[['','오늘 공부'],['cur','커리큘럼'],['train','실전훈련']];
+  return '<div class="tabs '+(pillar||'rx')+'">'+items.map(([k,t])=>
+    '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="'+pillar+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
 }
 const NAVS = [
   {k:'home', t:'공부', i:'home', h:'home'},
@@ -260,6 +266,7 @@ function renderNav(cur){
 
 function route(){
   closeSheet();
+  document.documentElement.className='theme-'+varnt();
   const p=parseHash(); const v=p[0]||'home'; const sub=p[1]?decodeURIComponent(p[1]):'';
   let html='', nav='home', title='한약 공부방', back=false;
   if(v==='home'){ html=viewHome(); nav='home'; ui.revPillar=null; }

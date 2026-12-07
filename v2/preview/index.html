@@ -768,6 +768,408 @@ img{max-width:100%;display:block}
 .tool.wide .tw{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .trackn{margin-left:auto;font-size:10.5px;font-weight:850;color:var(--teal);flex:none;font-variant-numeric:tabular-nums;margin-right:2px}
 
+/* =========================================================
+   홈 · 1안 웜 크림 에디토리얼
+   ========================================================= */
+.hw-main{background:transparent;padding:18px 18px 24px}
+.hw-head{padding:2px 0 0}
+.hw-top{display:flex;align-items:center;gap:8px}
+.hw-date{font-size:10px;font-weight:750;letter-spacing:.16em;color:#A29A89;text-transform:uppercase}
+.hw-streak{margin-left:auto;font-size:10px;font-weight:750;color:#A85F3D;display:inline-flex;align-items:center;gap:3px;letter-spacing:.06em}
+.hw-row{display:flex;align-items:flex-end;gap:10px;margin-top:9px}
+.hw-title-lg{font-size:25px;font-weight:800;letter-spacing:-1px;line-height:1.1;color:#1A1916}
+.hw-count{margin-left:auto;font-family:'Times New Roman',Georgia,serif;font-size:23px;line-height:1;color:#2F5D50;font-variant-numeric:tabular-nums}
+.hw-count b{font-weight:400}
+.hw-count i{font-style:normal;font-size:15px;color:#A29A89}
+.hw-rule{height:2px;background:#E3DCCD;margin-top:15px}
+.hw-rule i{display:block;height:2px;background:#2F5D50;transition:width .4s ease}
+.hw-cap{margin-top:10px;font-size:11px;font-weight:650;color:#7B7365;letter-spacing:.02em}
+.hw-cap b{color:#2F5D50;font-weight:800}
+.hw-list{display:flex;flex-direction:column;gap:12px;margin-top:20px}
+.hw-card{position:relative;display:block;width:100%;text-align:left;background:#FFFDF7;border:1px solid #E3DCCD;border-radius:10px;padding:15px 16px 14px;overflow:hidden;transition:border-color .18s ease,background .18s ease}
+.hw-card:active{border-color:#CFC6B3;background:#FCFAF3}
+.hw-card.done{background:#FBFCF7}
+.hw-h{display:flex;align-items:center;gap:8px}
+.hw-no{font-family:'Times New Roman',Georgia,serif;font-size:11px;color:#A29A89;letter-spacing:.08em;flex:none}
+.hw-k{font-size:10px;font-weight:800;letter-spacing:.14em;color:#A85F3D;flex:none}
+.hw-card.rx .hw-k{color:#2F5D50}
+.hw-state{margin-left:auto;display:inline-flex;align-items:center;gap:3px;font-size:9.5px;font-weight:750;letter-spacing:.04em;color:#8B8375;flex:none;white-space:nowrap}
+.hw-state.on{color:#2F5D50}
+.hw-mid{display:flex;align-items:center;gap:14px;margin-top:12px}
+.hw-titles{flex:1;min-width:0}
+.hw-title{font-size:17px;font-weight:800;letter-spacing:-.65px;line-height:1.32;color:#1A1916}
+.hw-nums{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px;font-size:10.5px;font-weight:600;color:#8B8375;font-variant-numeric:tabular-nums}
+.hw-nums b{font-weight:800;color:#3C382F}
+.hw-nums i{font-style:normal;color:#CFC6B3}
+.hw-ring{width:54px;height:54px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(#2F5D50 calc(var(--p) * 1%), #E7E0D2 0)}
+.hw-card.yt .hw-ring{background:conic-gradient(#A85F3D calc(var(--p) * 1%), #EDE1D8 0)}
+.hw-ring > i{width:44px;height:44px;border-radius:50%;background:#FFFDF7;display:flex;align-items:baseline;justify-content:center;padding-top:13px;font-family:'Times New Roman',Georgia,serif;font-size:14px;color:#1A1916;font-style:normal;box-sizing:border-box}
+.hw-card.done .hw-ring > i{background:#FBFCF7}
+.hw-ring em{font-style:normal;font-size:8.5px;color:#A29A89;margin-left:1px}
+.hw-today{display:flex;align-items:baseline;gap:8px;margin-top:14px;padding-top:11px;border-top:1px solid #EFE9DD}
+.hw-lab{font-size:9px;font-weight:800;letter-spacing:.14em;color:#A85F3D;flex:none}
+.hw-card.rx .hw-lab{color:#2F5D50}
+.hw-tx{font-size:11.5px;font-weight:650;color:#3C382F;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hw-foot{display:flex;align-items:center;gap:8px;margin-top:10px}
+.hw-min{font-size:9.5px;font-weight:650;color:#A29A89;letter-spacing:.04em;flex:none}
+.hw-go{margin-left:auto;display:inline-flex;align-items:center;gap:2px;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#2F5D50;flex:none}
+.hw-card.yt .hw-go{color:#A85F3D}
+.hw-note{font-size:10.5px;color:#A29A89;margin-top:16px;text-align:center;letter-spacing:.02em}
+.hw-note b{font-weight:750;color:#7B7365}
+.hw-legal{max-width:480px;margin:16px auto 0;padding:0 20px;font-size:10px;line-height:1.6;color:#A29A89;text-align:center;letter-spacing:.02em}
+
+/* =========================================================
+   홈 · 2안 모던 네이티브 글래스
+   ========================================================= */
+.hg-main{background:transparent;padding:18px 16px 24px}
+.hg-head{padding:2px 4px 0}
+.hg-top{display:flex;align-items:center;gap:8px}
+.hg-date{font-size:12px;font-weight:700;color:#64748B}
+.hg-streak{margin-left:auto;font-size:11px;font-weight:800;color:#F97316;display:inline-flex;align-items:center;gap:3px}
+.hg-row{display:flex;align-items:center;gap:10px;margin-top:6px}
+.hg-title{font-size:23px;font-weight:850;letter-spacing:-.9px;color:#0F172A}
+.hg-count{margin-left:auto;font-size:15px;font-weight:850;color:#94A3B8;font-variant-numeric:tabular-nums}
+.hg-count i{font-style:normal;font-size:11px}
+.hg-count.on{color:#0D9488}
+.hg-track{height:8px;border-radius:99px;background:#E3E9F1;margin-top:12px;overflow:hidden}
+.hg-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0D9488,#2DD4BF);transition:width .4s ease}
+.hg-chips{display:flex;align-items:center;gap:6px;margin-top:10px;flex-wrap:wrap}
+.hg-pill{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#64748B;background:#fff;border-radius:99px;padding:5px 9px;box-shadow:0 1px 4px -1px rgba(15,23,42,.16)}
+.hg-pill.on{color:#0D9488;background:#ECFDF5}
+.hg-left{margin-left:auto;font-size:10.5px;font-weight:800;color:#94A3B8}
+.hg-card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:24px;padding:16px;margin-top:14px;box-shadow:0 16px 36px -26px rgba(15,23,42,.55), 0 2px 6px -4px rgba(15,23,42,.1)}
+.hg-card:active{transform:scale(.995)}
+.hg-h{display:flex;align-items:center;gap:10px}
+.hg-ico{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#0D9488,#2DD4BF);color:#fff;flex:none;box-shadow:0 8px 16px -10px rgba(13,148,136,.95)}
+.hg-card.yt .hg-ico{background:linear-gradient(135deg,#E11D48,#FB7185);box-shadow:0 8px 16px -10px rgba(225,29,72,.95)}
+.hg-t{flex:1;min-width:0}
+.hg-t b{display:block;font-size:14px;font-weight:850;letter-spacing:-.4px;color:#0F172A}
+.hg-t span{display:block;font-size:10.5px;font-weight:650;color:#94A3B8;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-pct{font-size:19px;font-weight:900;letter-spacing:-.8px;color:#0D9488;flex:none;font-variant-numeric:tabular-nums}
+.hg-card.yt .hg-pct{color:#E11D48}
+.hg-pct em{font-style:normal;font-size:11px;font-weight:800;color:#94A3B8;margin-left:1px}
+.hg-seg{display:flex;gap:3px;margin-top:13px}
+.hg-seg i{flex:1;height:7px;border-radius:99px;background:#E9EEF5}
+.hg-seg i.on{background:linear-gradient(90deg,#0D9488,#2DD4BF)}
+.hg-card.yt .hg-seg i.on{background:linear-gradient(90deg,#E11D48,#FB7185)}
+.hg-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:13px}
+.hg-stats > div{background:#F6F8FB;border-radius:14px;padding:9px 6px;text-align:center;min-width:0}
+.hg-stats b{display:block;font-size:13px;font-weight:850;letter-spacing:-.3px;color:#0F172A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.hg-stats span{display:block;font-size:9.5px;font-weight:700;color:#94A3B8;margin-top:2px}
+.hg-today{display:flex;align-items:center;gap:6px;margin-top:12px;font-size:11.5px;font-weight:750;color:#334155;min-width:0}
+.hg-chip{flex:none;font-size:9px;font-weight:850;color:#fff;background:#0F172A;border-radius:99px;padding:3px 7px}
+.hg-tx{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hg-cta{display:flex;align-items:center;justify-content:center;gap:3px;height:44px;border-radius:999px;margin-top:14px;background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;font-size:13px;font-weight:850;box-shadow:0 10px 24px -16px rgba(13,148,136,.95)}
+.hg-card.yt .hg-cta{background:linear-gradient(135deg,#E11D48,#F43F5E);box-shadow:0 10px 24px -16px rgba(225,29,72,.95)}
+.hg-cta.on, .hg-card.yt .hg-cta.on{background:#0F172A;box-shadow:none}
+.hg-note{font-size:10.5px;color:#94A3B8;text-align:center;margin-top:16px}
+
+/* =========================================================
+   기둥 안쪽 · 3탭 / 오늘 공부 카드 / 커리큘럼 / 실전훈련 (공통)
+   ========================================================= */
+.tabbar{position:sticky;top:94px;z-index:35;padding:9px 16px 8px;background:#fff;backdrop-filter:saturate(1.2) blur(8px)}
+.tabs{display:flex;gap:3px;background:#F1F5F9;border-radius:12px;padding:3px}
+.tabs button{flex:1;height:34px;border-radius:9px;font-size:12.5px;font-weight:800;color:#64748B;letter-spacing:-.3px;white-space:nowrap;transition:background .16s ease,color .16s ease,box-shadow .16s ease;display:flex;align-items:center;justify-content:center;text-align:center}
+.tabs button.on{background:#fff;color:#0F172A;box-shadow:0 1px 3px rgba(15,23,42,.14), 0 0 0 .5px rgba(15,23,42,.04)}
+.tabs.yt button.on{color:#B91C1C}
+
+.tcd{position:relative;border-radius:18px;padding:14px 15px 13px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.tcd-h{display:flex;align-items:center;gap:7px}
+.tcd-ico{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);flex:none}
+.tcd.yt .tcd-ico{background:#FEF2F2;color:#B91C1C}
+.tcd-k{font-size:11px;font-weight:850;color:var(--teal-ink);letter-spacing:-.2px;flex:none}
+.tcd.yt .tcd-k{color:#B91C1C}
+.tcd-sp{margin-left:auto;font-size:10px;font-weight:750;color:var(--muted2);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tcd-check{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--line2);color:transparent;display:grid;place-items:center;flex:none;margin-left:7px}
+.tcd-check.on{background:var(--teal2);border-color:var(--teal2);color:#fff}
+.tcd-name{font-size:21px;font-weight:900;letter-spacing:-.8px;margin-top:10px;line-height:1.25}
+.tcd-name .han{font-size:11px;font-weight:700;color:var(--muted2);margin-left:6px;letter-spacing:0}
+.tcd-sub{font-size:11.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.tcd-link{display:flex;align-items:center;gap:6px;width:100%;text-align:left;margin-top:11px;background:var(--soft);border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:11.5px;font-weight:800;color:var(--ink2)}
+.tcd-link span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcd-link svg{color:var(--muted2);flex:none}
+.tcd-foot{display:flex;align-items:center;gap:8px;margin-top:11px}
+.tcd-min{font-size:10.5px;font-weight:800;color:var(--muted2);display:inline-flex;align-items:center;gap:4px;flex:none;font-variant-numeric:tabular-nums}
+.tcd-go{margin-left:auto;display:inline-flex;align-items:center;gap:3px;height:36px;padding:0 14px;border-radius:11px;background:var(--teal2);color:#fff;font-size:12.5px;font-weight:850;flex:none}
+.tcd-go.yt{background:#B91C1C}
+
+/* 커리큘럼 · 축 지도 */
+.curcard{padding:2px 13px}
+.axlist{display:flex;flex-direction:column}
+.axrow{display:grid;grid-template-columns:8px 1fr auto;grid-template-rows:auto auto;gap:7px 9px;align-items:center;width:100%;text-align:left;padding:12px 0;border-bottom:1px solid var(--soft2)}
+.axrow:last-child{border-bottom:0}
+.axrow-d{width:8px;height:8px;border-radius:50%;background:var(--axc,#0D9488);flex:none}
+.axrow.axr-energy{--axc:#0D9488}
+.axrow.axr-heat{--axc:#D97706}
+.axrow.axr-fluid{--axc:#2563EB}
+.axrow.axr-circ{--axc:#7C3AED}
+.axrow.axr-form{--axc:#64748B}
+.axrow-b{min-width:0}
+.axrow-t{display:block;font-size:13.5px;font-weight:850;letter-spacing:-.35px}
+.axrow-t i{font-style:normal;font-size:10px;font-weight:700;color:var(--muted2);margin-left:5px}
+.axrow-s{display:block;font-size:10.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.axrow-n{font-size:12.5px;font-weight:850;color:var(--axc,#0D9488);font-variant-numeric:tabular-nums;flex:none}
+.axrow-n i{font-style:normal;font-size:10.5px;color:var(--muted2);font-weight:700}
+.axrow-bar{grid-column:2 / -1;height:3px;border-radius:99px;background:var(--soft2);overflow:hidden}
+.axrow-bar > i{display:block;height:3px;border-radius:99px;background:var(--axc,#0D9488);transition:width .4s ease}
+
+/* 커리큘럼 · 큰 블록 */
+.cblk{display:flex;align-items:center;gap:11px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;box-shadow:var(--shadow)}
+.cblk-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);flex:none}
+.cblk-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.cblk-b b{font-size:13.5px;font-weight:850;letter-spacing:-.3px}
+.cblk-b span{font-size:10.5px;color:var(--muted);line-height:1.45}
+.cblk-n{font-size:11px;font-weight:850;color:var(--teal);flex:none;font-variant-numeric:tabular-nums;margin-right:2px}
+.cblk > svg{color:var(--muted2);flex:none}
+
+/* 실전훈련 · 추천 / 카드 / 오답 */
+.recb{display:block;width:100%;text-align:left;border-radius:16px;padding:14px 15px;color:#fff;background:linear-gradient(135deg,#0F766E,#0D9488);box-shadow:0 14px 30px -22px rgba(13,148,136,.95);margin-bottom:8px}
+.recb.yt{background:linear-gradient(135deg,#7F1D1D,#B91C1C);box-shadow:0 14px 30px -22px rgba(185,28,28,.95)}
+.recb-k{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:850;letter-spacing:.04em;opacity:.9}
+.recb-t{display:block;font-size:16px;font-weight:900;letter-spacing:-.5px;margin-top:6px}
+.recb-d{display:block;font-size:11px;font-weight:650;opacity:.86;margin-top:3px;line-height:1.45}
+.recb-go{display:inline-flex;align-items:center;gap:2px;margin-top:10px;font-size:11px;font-weight:850;background:rgba(255,255,255,.18);border-radius:99px;padding:6px 11px}
+.trg-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.trg{display:flex;flex-direction:column;gap:5px;align-items:flex-start;text-align:left;background:#fff;border:1px solid var(--line);border-radius:15px;padding:12px;box-shadow:var(--shadow);min-height:104px;min-width:0}
+.trg-i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal);flex:none}
+.trg.yt .trg-i{background:#FEF2F2;color:#B91C1C}
+.trg-b{display:flex;flex-direction:column;gap:2px;min-width:0;width:100%}
+.trg-b b{font-size:12.5px;font-weight:850;letter-spacing:-.25px;line-height:1.35}
+.trg-b span{font-size:10px;color:var(--muted);line-height:1.45}
+.trg-n{margin-top:auto;font-size:10px;font-weight:850;color:var(--teal);font-variant-numeric:tabular-nums}
+.trg.yt .trg-n{color:#B91C1C}
+.trg.wide{grid-column:1 / -1;flex-direction:row;align-items:center;gap:11px;min-height:0}
+.trg.wide .trg-b{flex:1}
+.trg.wide .trg-n{margin-top:0;flex:none}
+.trg-note{display:flex;align-items:center;gap:8px;width:100%;text-align:left;margin-top:8px;padding:11px 13px;border-radius:13px;background:var(--soft);border:1px solid var(--line);font-size:11.5px;font-weight:800;color:var(--ink2)}
+.trg-note span{flex:1}
+.trg-note b{font-weight:850;color:var(--rose);font-size:11px;flex:none}
+.trg-note.off{color:var(--muted)}
+.trg-note.off b{color:var(--muted2)}
+.trg-note > svg{flex:none;color:var(--muted2)}
+.trg-note[data-act] > svg{color:var(--rose)}
+.trg-note[data-act] > svg:last-child{color:var(--muted2)}
+.curch{display:flex;align-items:center;gap:11px;margin-top:10px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);color:inherit}
+.curch-ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:#FEF2F2;color:#B91C1C;flex:none}
+.curch-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.curch-b b{font-size:13px;font-weight:850;letter-spacing:-.3px}
+.curch-b span{font-size:10.5px;color:var(--muted)}
+.curch > svg{color:var(--muted2);flex:none}
+.saferow.soft{background:var(--teal-soft2);border-color:var(--line);color:var(--teal-ink)}
+
+/* =========================================================
+   THEME 1 · 웜 크림 에디토리얼 (안쪽 화면)
+   ========================================================= */
+html.theme-1{
+  --bg:#F7F5F0; --soft:#FAF7F1; --soft2:#F1ECE2; --line:#E3DCCD; --line2:#CFC6B3;
+  --ink:#1A1916; --ink2:#3C382F; --muted:#7B7365; --muted2:#A29A89;
+  --teal:#2F5D50; --teal2:#2F5D50; --teal3:#5E8B79; --teal-ink:#254A40;
+  --teal-soft:#EAF0E9; --teal-soft2:#F2F5EF; --r:10px;
+  --shadow:none;
+  --amber:#8A5A2B; --rose:#9B3B2E; --blue:#3A5C7A;
+}
+html.theme-1 body{background:#F7F5F0;color:#1A1916}
+html.theme-1 .app{background:#F7F5F0;box-shadow:none}
+html.theme-1 .pvbar{background:#1A1916}
+html.theme-1 .pv-opt.on{background:#A85F3D;border-color:#A85F3D;color:#fff}
+html.theme-1 .topbar{background:rgba(247,245,240,.97);border-bottom:1px solid #E3DCCD;backdrop-filter:saturate(1.1) blur(8px)}
+html.theme-1 .tb-title{font-size:14.5px;font-weight:700;letter-spacing:.02em}
+html.theme-1 .iconbtn{color:#3C382F}
+html.theme-1 .tabbar{background:#F7F5F0;border-bottom:1px solid #E3DCCD;backdrop-filter:none}
+html.theme-1 .tabs{background:none;padding:0;gap:0;border-radius:0}
+html.theme-1 .tabs button{position:relative;height:44px;border-radius:0;font-size:12px;font-weight:600;letter-spacing:.02em;color:#8B8375;border:0;box-shadow:none}
+html.theme-1 .tabs button.on{background:none;box-shadow:none;color:#1A1916;font-weight:800}
+html.theme-1 .tabs button.on:after{content:'';position:absolute;left:0;right:0;bottom:0;height:2px;background:#A85F3D}
+html.theme-1 .tabs.yt button.on:after{background:#2F5D50}
+html.theme-1 .main{padding:16px 18px 10px}
+html.theme-1 .pillarhead{padding:4px 0 14px;border-bottom:1px solid #E3DCCD;margin-bottom:16px}
+html.theme-1 .pillarhead .eyebrow{font-size:9.5px;letter-spacing:.16em;color:#A29A89;font-weight:800;text-transform:uppercase}
+html.theme-1 .pillarhead .h1{font-size:20px !important;font-weight:800;letter-spacing:-.6px;margin-top:7px !important}
+html.theme-1 .pillarhead .hint{font-size:10.5px;color:#8B8375;letter-spacing:.01em}
+html.theme-1 .ph-meter{margin-top:12px}
+html.theme-1 .pc-bar{height:2px;border-radius:0;background:#E3DCCD}
+html.theme-1 .pc-bar > i{background:#2F5D50;border-radius:0}
+html.theme-1 .pc-bar.yt > i{background:#A85F3D}
+html.theme-1 .pc-pct{font-family:'Times New Roman',Georgia,serif;font-size:16px;font-weight:400;letter-spacing:0}
+html.theme-1 .section-t{margin:24px 0 11px;padding-bottom:8px;border-bottom:1px solid #E3DCCD}
+html.theme-1 .section-t h2{font-size:12.5px;font-weight:800;letter-spacing:.02em}
+html.theme-1 .section-t span{font-size:10px;font-weight:700;color:#A29A89;letter-spacing:.03em}
+html.theme-1 .card, html.theme-1 .groupcard, html.theme-1 .tcd, html.theme-1 .revitem,
+html.theme-1 .trg, html.theme-1 .cblk, html.theme-1 .curch, html.theme-1 .progcard,
+html.theme-1 .miniprog, html.theme-1 .st3, html.theme-1 .tool, html.theme-1 .train-card{
+  background:#FFFDF7;border:1px solid #E3DCCD;border-radius:10px;box-shadow:none}
+html.theme-1 .tcd{padding:15px 16px 14px}
+html.theme-1 .tcd-ico{background:#EAF0E9;color:#2F5D50;border-radius:50%}
+html.theme-1 .tcd.yt .tcd-ico{background:#F6EBE3;color:#A85F3D}
+html.theme-1 .tcd-k{font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#2F5D50;font-weight:800}
+html.theme-1 .tcd.yt .tcd-k{color:#A85F3D}
+html.theme-1 .tcd-sp{font-size:9.5px;letter-spacing:.04em;color:#A29A89}
+html.theme-1 .tcd-name{font-size:22px;font-weight:800;letter-spacing:-.8px}
+html.theme-1 .tcd-sub{font-size:11px;color:#7B7365}
+html.theme-1 .tcd-link{background:#FAF7F1;border-color:#E3DCCD;border-radius:6px;font-size:11px;font-weight:700;color:#3C382F}
+html.theme-1 .tcd-go{background:#2F5D50;border-radius:6px;height:34px;font-size:12px;font-weight:750;color:#FBF8F0}
+html.theme-1 .tcd-go.yt{background:#A85F3D}
+html.theme-1 .tcd-foot{border-top:1px solid #F0EAE0;padding-top:11px}
+html.theme-1 .tcd-min{letter-spacing:.03em;color:#A29A89;font-weight:700}
+html.theme-1 .btn{border-radius:6px;font-weight:750;letter-spacing:.01em;height:44px;font-size:13px}
+html.theme-1 .btn-pri{background:#2F5D50;color:#FBF8F0}
+html.theme-1 .btn-ghost{background:#FFFDF7;border-color:#E3DCCD;color:#3C382F}
+html.theme-1 .btn-soft{background:#EAF0E9;color:#254A40}
+html.theme-1 .btn-sm{height:34px;font-size:12px}
+html.theme-1 .revitem{border-radius:8px}
+html.theme-1 .rtag{letter-spacing:.03em;border-radius:4px}
+html.theme-1 .ri-head{padding:13px 12px}
+html.theme-1 .ri-name{font-size:13px;font-weight:750;letter-spacing:-.2px}
+html.theme-1 .ri-kind{background:#F1ECE2;color:#8B8375;border-radius:4px;letter-spacing:.02em}
+html.theme-1 .ri-b{border-radius:6px;font-size:11px;font-weight:750}
+html.theme-1 .ri-b.yes{background:#2F5D50;border-color:#2F5D50;color:#FBF8F0}
+html.theme-1 .revnone{background:#FAF7F1;border:1px dashed #DCD4C4;border-radius:8px;color:#8B8375}
+html.theme-1 .listcount h3{font-size:12.5px;letter-spacing:.02em}
+html.theme-1 .listcount{padding:14px 0 3px}
+html.theme-1 .groupcard{padding:2px 14px}
+html.theme-1 .li{padding:12px 0}
+html.theme-1 .li .tt{font-size:13px;font-weight:750;letter-spacing:-.2px}
+html.theme-1 .li .num{border-radius:4px;background:#F1ECE2;color:#8B8375}
+html.theme-1 .li .num.done{background:#2F5D50}
+html.theme-1 .cblk{border-radius:8px;padding:14px 15px}
+html.theme-1 .cblk-ico{background:#EAF0E9;color:#2F5D50;border-radius:50%}
+html.theme-1 .cblk-n{font-family:'Times New Roman',Georgia,serif;font-size:12px;color:#2F5D50}
+html.theme-1 .curcard{border-radius:8px;padding:2px 15px}
+html.theme-1 .axrow{padding:13px 0}
+html.theme-1 .axrow-t{font-size:13px;font-weight:800;letter-spacing:-.2px}
+html.theme-1 .axrow-s{font-size:10px;color:#8B8375}
+html.theme-1 .axrow-n{font-family:'Times New Roman',Georgia,serif;font-size:13px;font-weight:400}
+html.theme-1 .axrow-bar{height:2px}
+html.theme-1 .axrow-bar > i{height:2px}
+html.theme-1 .recb{border-radius:8px;background:#2F5D50;box-shadow:none;padding:15px 16px}
+html.theme-1 .recb.yt{background:#8C4E32}
+html.theme-1 .recb-t{font-size:16px;font-weight:800;letter-spacing:-.4px}
+html.theme-1 .recb-go{background:none;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:5px 10px;letter-spacing:.03em}
+html.theme-1 .trg{border-radius:8px;padding:13px;min-height:100px}
+html.theme-1 .trg-i{background:#EAF0E9;color:#2F5D50;border-radius:50%}
+html.theme-1 .trg.yt .trg-i{background:#F6EBE3;color:#A85F3D}
+html.theme-1 .trg-b b{font-size:12px;font-weight:800;letter-spacing:-.1px}
+html.theme-1 .trg-b span{font-size:9.5px;color:#8B8375}
+html.theme-1 .trg-n{font-family:'Times New Roman',Georgia,serif;font-size:11.5px;font-weight:400;color:#A85F3D;letter-spacing:.02em}
+html.theme-1 .trg.yt .trg-n{color:#A85F3D}
+html.theme-1 .trg-note{background:#FAF7F1;border-color:#E3DCCD;border-radius:6px;font-size:11px;font-weight:750}
+html.theme-1 .curch{border-radius:8px}
+html.theme-1 .badge{border-radius:4px;letter-spacing:.02em}
+html.theme-1 .chip{background:#FFFDF7;border-color:#E3DCCD;border-radius:999px;font-weight:700;font-size:11.5px}
+html.theme-1 .chip.on{background:#2F5D50;border-color:#2F5D50;color:#FBF8F0}
+html.theme-1 .chip.on b{color:rgba(255,255,255,.72)}
+html.theme-1 .search{background:#FFFDF7;border-color:#E3DCCD;border-radius:6px;box-shadow:none}
+html.theme-1 .opt{background:#FFFDF7;border-color:#E3DCCD}
+html.theme-1 .opt.right{background:#EEF3EC;border-color:#9FBBAF}
+html.theme-1 .gate{background:#FFFDF7;border-color:#E3DCCD;border-radius:8px;box-shadow:none}
+html.theme-1 .saferow{background:#FAF7F1;border-color:#E3DCCD;border-radius:6px;color:#3C382F;font-weight:700}
+html.theme-1 .saferow.soft{background:#FAF7F1;border-color:#E3DCCD;color:#3C382F}
+html.theme-1 .revnone{box-shadow:none}
+html.theme-1 .revnone svg{background:#EAF0E9;color:#2F5D50}
+html.theme-1 .yt-step{padding:11px 0}
+html.theme-1 .yt-thead .tno{background:#EAF0E9;color:#254A40;border-radius:4px;letter-spacing:.04em}
+html.theme-1 .yt-thead b{font-weight:800;letter-spacing:-.2px}
+html.theme-1 .yt-step .tt{font-weight:750;font-size:12.5px;letter-spacing:-.2px}
+html.theme-1 .search input{border-radius:6px}
+html.theme-1 .yt-track .yt-thead b{font-weight:800;letter-spacing:-.3px}
+html.theme-1 .gate{border-radius:8px}
+html.theme-1 .opt{border-radius:8px}
+html.theme-1 .hint{color:#8B8375;letter-spacing:.01em}
+html.theme-1 .nav{background:rgba(247,245,240,.98);border-top:1px solid #E3DCCD;backdrop-filter:blur(8px)}
+html.theme-1 .nav a{color:#8B8375;font-weight:700;letter-spacing:.02em}
+html.theme-1 .nav a.on{color:#2F5D50}
+
+/* =========================================================
+   THEME 2 · 모던 네이티브 글래스 (안쪽 화면)
+   ========================================================= */
+html.theme-2{
+  --bg:#F4F6F9; --soft:#F5F7FA; --soft2:#EEF2F7; --line:#E8EDF4; --line2:#D8DFE9;
+  --ink:#0F172A; --ink2:#334155; --muted:#64748B; --muted2:#94A3B8;
+  --teal:#0F766E; --teal2:#0D9488; --teal3:#14B8A6; --teal-ink:#115E59;
+  --teal-soft:#ECFDF5; --teal-soft2:#F0FDFA; --r:24px;
+  --shadow:0 16px 36px -26px rgba(15,23,42,.55), 0 2px 6px -4px rgba(15,23,42,.1);
+}
+html.theme-2 body{background:#F4F6F9}
+html.theme-2 .app{background:#F4F6F9;box-shadow:none}
+html.theme-2 .topbar{background:rgba(244,246,249,.94);border-bottom:1px solid transparent;backdrop-filter:saturate(1.3) blur(10px)}
+html.theme-2 .tb-title{font-size:17px;font-weight:850;letter-spacing:-.5px}
+html.theme-2 .tabbar{background:#F4F6F9;border-bottom:0;padding:10px 16px 10px}
+html.theme-2 .tabs{background:#E7ECF3;border-radius:999px;padding:4px;gap:2px}
+html.theme-2 .tabs button{height:36px;border-radius:999px;font-size:12.5px;font-weight:850;color:#64748B}
+html.theme-2 .tabs button.on{background:#fff;color:#0F172A;box-shadow:0 3px 10px -3px rgba(15,23,42,.28)}
+html.theme-2 .tabs.yt button.on{color:#BE123C}
+html.theme-2 .main{padding:16px 16px 10px}
+html.theme-2 .pillarhead{padding:2px 2px 4px}
+html.theme-2 .pillarhead .h1{font-size:22px !important;font-weight:900;letter-spacing:-.9px;margin-top:4px !important}
+html.theme-2 .pillarhead .eyebrow{font-size:11px;color:#94A3B8;font-weight:800}
+html.theme-2 .ph-meter{margin-top:11px}
+html.theme-2 .pc-bar{height:8px;border-radius:99px}
+html.theme-2 .pc-bar > i{background:linear-gradient(90deg,#0D9488,#2DD4BF)}
+html.theme-2 .pc-bar.yt > i{background:linear-gradient(90deg,#E11D48,#FB7185)}
+html.theme-2 .pc-pct{font-size:14px;font-weight:900}
+html.theme-2 .section-t{margin:22px 2px 10px}
+html.theme-2 .section-t h2{font-size:15px;font-weight:850;letter-spacing:-.4px}
+html.theme-2 .card, html.theme-2 .groupcard, html.theme-2 .tcd, html.theme-2 .revitem,
+html.theme-2 .trg, html.theme-2 .cblk, html.theme-2 .curch, html.theme-2 .progcard,
+html.theme-2 .miniprog, html.theme-2 .st3, html.theme-2 .tool, html.theme-2 .train-card{
+  background:#fff;border:0;border-radius:24px;box-shadow:var(--shadow)}
+html.theme-2 .groupcard{padding:4px 16px}
+html.theme-2 .tcd{padding:16px 17px 15px}
+html.theme-2 .tcd-ico{width:32px;height:32px;border-radius:11px;background:linear-gradient(135deg,#0D9488,#2DD4BF);color:#fff;box-shadow:0 8px 16px -10px rgba(13,148,136,.95)}
+html.theme-2 .tcd.yt .tcd-ico{background:linear-gradient(135deg,#E11D48,#FB7185);color:#fff;box-shadow:0 8px 16px -10px rgba(225,29,72,.95)}
+html.theme-2 .tcd-k{font-size:11px;color:#115E59;font-weight:850}
+html.theme-2 .tcd.yt .tcd-k{color:#BE123C}
+html.theme-2 .tcd-name{font-size:22px;font-weight:900;letter-spacing:-.9px;margin-top:12px}
+html.theme-2 .tcd-link{background:#F5F8FB;border:0;border-radius:14px;padding:10px 12px;color:#334155}
+html.theme-2 .tcd-go{background:linear-gradient(135deg,#0D9488,#14B8A6);border-radius:999px;height:40px;padding:0 18px;box-shadow:0 10px 22px -14px rgba(13,148,136,.95)}
+html.theme-2 .tcd-go.yt{background:linear-gradient(135deg,#E11D48,#F43F5E);box-shadow:0 10px 22px -14px rgba(225,29,72,.95)}
+html.theme-2 .tcd-check{width:28px;height:28px;border-color:#D8DFE9}
+html.theme-2 .btn{border-radius:999px}
+html.theme-2 .btn-pri{background:linear-gradient(135deg,#0D9488,#14B8A6);box-shadow:0 12px 24px -16px rgba(13,148,136,.95)}
+html.theme-2 .btn-ghost{background:#fff;border-color:transparent;box-shadow:0 8px 20px -16px rgba(15,23,42,.5);color:#334155}
+html.theme-2 .btn-soft{background:#ECFDF5;color:#115E59}
+html.theme-2 .revitem{border-radius:18px}
+html.theme-2 .revitem.open{box-shadow:0 18px 40px -28px rgba(13,148,136,.6)}
+html.theme-2 .ri-b{border-radius:999px;border:0;background:#F1F5F9}
+html.theme-2 .ri-b.yes{background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff}
+html.theme-2 .revnone{background:#fff;border:0;border-radius:20px;box-shadow:var(--shadow)}
+html.theme-2 .ri-kind{background:#F1F5F9;color:#64748B}
+html.theme-2 .cblk{border-radius:22px;padding:14px 16px}
+html.theme-2 .cblk-ico{width:38px;height:38px;border-radius:13px;background:#ECFDF5;color:#0F766E}
+html.theme-2 .cblk-n{background:#F1F5F9;color:#475569;border-radius:99px;padding:4px 9px;font-size:10.5px}
+html.theme-2 .curcard{border-radius:24px;padding:4px 18px}
+html.theme-2 .axrow{border-bottom:0;padding:13px 0}
+html.theme-2 .axrow+.axrow{border-top:1px solid #F1F5F9}
+html.theme-2 .axrow-t{font-size:14px;font-weight:850}
+html.theme-2 .axrow-s{font-size:10.5px;color:#94A3B8}
+html.theme-2 .axrow-n{font-size:13px;font-weight:900}
+html.theme-2 .axrow-bar{height:6px;border-radius:99px;background:#EEF2F7}
+html.theme-2 .axrow-bar > i{height:6px;border-radius:99px}
+html.theme-2 .recb{border-radius:22px;background:linear-gradient(135deg,#0B5F5A,#0D9488);box-shadow:0 18px 40px -26px rgba(13,148,136,.95);padding:16px 17px}
+html.theme-2 .recb.yt{background:linear-gradient(135deg,#881337,#E11D48);box-shadow:0 18px 40px -26px rgba(225,29,72,.9)}
+html.theme-2 .recb-go{border-radius:999px;background:#fff;color:#0F172A;padding:7px 13px}
+html.theme-2 .recb.yt .recb-go{color:#BE123C}
+html.theme-2 .trg{border-radius:22px;padding:13px 13px 14px;min-height:112px}
+html.theme-2 .trg-i{width:36px;height:36px;border-radius:12px;background:#ECFDF5;color:#0F766E}
+html.theme-2 .trg.yt .trg-i{background:#FFF1F2;color:#BE123C}
+html.theme-2 .trg-n{color:#0F766E;font-size:10px;font-weight:850}
+html.theme-2 .trg.yt .trg-n{color:#BE123C}
+html.theme-2 .trg-note{border:0;border-radius:18px;background:#fff;box-shadow:var(--shadow);padding:13px 15px}
+html.theme-2 .curch{border-radius:22px;padding:13px 15px}
+html.theme-2 .search{background:#fff;border:0;border-radius:999px;box-shadow:0 10px 24px -20px rgba(15,23,42,.6);height:46px;padding:0 14px}
+html.theme-2 .chip{background:#fff;border:0;border-radius:999px;box-shadow:0 6px 16px -14px rgba(15,23,42,.55);font-size:11.5px;font-weight:850}
+html.theme-2 .chip.on{background:#0F766E;color:#fff;box-shadow:0 8px 18px -12px rgba(15,118,110,.9)}
+html.theme-2 .chip.on b{color:rgba(255,255,255,.75)}
+html.theme-2 .opt{background:#fff;border:0;border-radius:16px;box-shadow:0 8px 20px -18px rgba(15,23,42,.5)}
+html.theme-2 .opt.right{background:#ECFDF5}
+html.theme-2 .gate{background:#fff;border:0;border-radius:22px;box-shadow:var(--shadow)}
+html.theme-2 .saferow{background:#fff;border:0;border-radius:18px;box-shadow:var(--shadow)}
+html.theme-2 .saferow.soft{background:#fff;color:#115E59}
+html.theme-2 .yt-thead .tno{background:#E7ECF3;color:#475569;border-radius:99px;padding:3px 8px}
+html.theme-2 .groupcard .yt-step, html.theme-2 .yt-step{border-bottom:1px solid #F4F7FA}
+html.theme-2 .curch-ico{border-radius:12px;background:#FFF1F2;color:#BE123C;width:38px;height:38px}
+html.theme-2 .nav{background:rgba(255,255,255,.96);border-top:1px solid transparent;box-shadow:0 -10px 30px -24px rgba(15,23,42,.5)}
+
 </style>
 </head>
 <body>
@@ -4011,8 +4413,8 @@ function renderPvBar(){
   const v=(S.ui&&S.ui.variant)||1;
   return '<div class="pvbar">'+
     '<span class="pv-k">시안</span>'+
-    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 듀얼</button>'+
-    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 다크</button>'+
+    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 웜크림</button>'+
+    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 글래스</button>'+
     '<button class="pv-demo" data-act="demotoggle">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
   '</div>';
 }
@@ -4024,6 +4426,12 @@ function topbar(title, back){
     '<div class="tb-title">'+esc(title)+'</div>'+
     '<button class="iconbtn" data-act="go" data-to="review" aria-label="오늘의 복습">'+ic('bell',21)+(due?'<i class="dot"></i>':'')+'</button>'+
   '</div></div>';
+}
+/* 기둥 안쪽 상단 3탭 — 오늘 공부 / 커리큘럼 / 실전훈련 */
+function subTabs(pillar, cur){
+  const items=[['','오늘 공부'],['cur','커리큘럼'],['train','실전훈련']];
+  return '<div class="tabs '+(pillar||'rx')+'">'+items.map(([k,t])=>
+    '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="'+pillar+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
 }
 const NAVS = [
   {k:'home', t:'공부', i:'home', h:'home'},
@@ -4039,6 +4447,7 @@ function renderNav(cur){
 
 function route(){
   closeSheet();
+  document.documentElement.className='theme-'+varnt();
   const p=parseHash(); const v=p[0]||'home'; const sub=p[1]?decodeURIComponent(p[1]):'';
   let html='', nav='home', title='한약 공부방', back=false;
   if(v==='home'){ html=viewHome(); nav='home'; ui.revPillar=null; }
@@ -4119,70 +4528,123 @@ function rxHead(){
     '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 백처방/OTC</p>'+
   '</div>';
 }
-function rxSubnav(cur){
-  const items=[['', '오늘'],['l','사례 강의'],['t','훈련']];
-  return '<div class="psub">'+items.map(([k,t])=>
-    '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="rx'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
-}
 function viewRx(sub){
-  const tab = (sub==='f'||sub==='l'||sub==='h'||sub==='t')? sub : '';
+  const tab = sub==='train' ? 'train'
+            : (sub==='cur'||sub==='f'||sub==='l'||sub==='h') ? 'cur' : '';
   let body='';
-  if(tab==='f') body=viewFormulaList();
-  else if(tab==='l') body=viewLessonList();
-  else if(tab==='h') body=viewHerbList();
-  else if(tab==='t') body=viewTrainMenu();
+  if(sub==='f') body=viewFormulaList();
+  else if(sub==='l') body=viewLessonList();
+  else if(sub==='h') body=viewHerbList();
+  else if(tab==='cur') body=viewRxCur();
+  else if(tab==='train') body=viewRxTrain();
   else body=viewRxDash();
-  return topbar('30처방', false)+'<div class="main">'+rxHead()+rxSubnav(tab)+body+'</div>';
+  return topbar('30처방', false)+'<div class="tabbar">'+subTabs('rx',tab)+'</div>'+
+    '<div class="main">'+rxHead()+body+'</div>';
 }
 
-/* ---------- 30처방 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
-function toolCard(o){
-  return '<button class="tool'+(o.wide?' wide':'')+(o.cls?' '+o.cls:'')+'" data-act="'+(o.act||'go')+'"'+
-    (o.act? '' : ' data-to="'+o.to+'"')+'>'+
-    '<span class="ti">'+ic(o.i,17)+'</span>'+
-    (o.wide? '<span class="tw"><b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span></span>'
-           : '<b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span>')+
-  '</button>';
+/* ---------- 30처방 기둥 · 오늘 공부 (오늘의 처방 + 오늘 복습만) ---------- */
+function rxTodayCard(it){
+  const f=it.f, l=it.l;
+  return '<section class="tcd rx'+(it.rx.done?' done':'')+'">'+
+    '<div class="tcd-h">'+
+      '<span class="tcd-ico">'+ic('book',16)+'</span>'+
+      '<span class="tcd-k">오늘의 처방</span>'+
+      '<span class="tcd-sp">'+esc(f.sub)+'</span>'+
+      '<button class="tcd-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button>'+
+    '</div>'+
+    '<p class="tcd-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
+    '<p class="tcd-sub">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</p>'+
+    '<button class="tcd-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',12)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',12)+'</button>'+
+    '<div class="tcd-foot">'+
+      '<span class="tcd-min">'+ic('clock',11)+'약 15분</span>'+
+      '<button class="tcd-go" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',12)+'</button>'+
+    '</div>'+
+  '</section>';
 }
 function viewRxDash(){
   const it=planItems();
-  const f=it.f, l=it.l;
   const due=pillarDue('rx');
-  const seen=rxSeen(), ld=lessonsDone();
   return (
-    '<div class="sect-t"><h2>오늘의 30처방 공부</h2><span>약 15분</span></div>'+
-    '<section class="study'+(it.rx.done?' done':'')+'">'+
-      '<div class="st-h"><span class="st-k">오늘의 처방</span>'+
-        '<button class="st-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
-      '<p class="st-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
-      '<p class="st-sub">'+esc(f.sub)+' · '+esc(f.signs[0])+'</p>'+
-      '<button class="st-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',13)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',13)+'</button>'+
-      '<div class="st-foot">'+
-        '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',13)+'</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="l/'+l.id+'">사례 강의</button></div>'+
-    '</section>'+
-
-    '<div class="sect-t"><h2>오늘 복습 · 30처방·약징</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
+    '<div class="sect-t"><h2>오늘 공부</h2><span>30처방 · 약 15분</span></div>'+
+    rxTodayCard(it)+
+    '<div class="sect-t"><h2>오늘 복습</h2><span>'+(due.length? due.length+'건 · 30처방·약징' : '없음')+'</span></div>'+
     revRows('rx')+revGoBtn('rx', due.length)+
-
-    '<div class="sect-t"><h2>30처방 커리큘럼</h2><span>학습 지도</span></div>'+
-    '<div class="stat3">'+
-      '<button class="st3" data-act="go" data-to="formulas"><b>'+F.length+'</b><span>5축 처방</span><i>'+seen+'/'+F.length+' 읽음</i></button>'+
-      '<button class="st3" data-act="go" data-to="rx/l"><b>'+LECTURES.length+'</b><span>사례 강의</span><i>'+ld+'/'+LECTURES.length+' 완료</i></button>'+
-      '<button class="st3" data-act="go" data-to="herbs"><b>'+HERBS.length+'</b><span>본초 약징</span><i>사전 열기</i></button>'+
-    '</div>'+
-    '<p class="hint" style="margin-top:8px">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 사례 강의 11강을 합쳐 41강.</p>'+
-
-    '<div class="sect-t"><h2>30처방 전용 실전</h2><span>읽은 것을 꺼내 쓰기</span></div>'+
-    '<div class="tools">'+
-      toolCard({to:'t/sx', t:'상태의학 문진 역추적', d:'증상 조합으로 축 점수와 후보 처방을 좁힘', i:'talk'})+
-      toolCard({to:'t/reaction', t:'재진 반응 판단', d:'복용 후 반응으로 계속·감량·중단', i:'pulse'})+
-      toolCard({to:'t/quiz', t:'케이스 퀴즈', d:'축 → 처방 → 기간 → 금기 4단계, 오답 노트', i:'clip'})+
-      toolCard({to:'t/hq', t:'약징 퀴즈', d:'약징 설명만 보고 본초 맞히기', i:'brain'})+
-      toolCard({act:'pairs', t:'30처방 감별·케이스 감별', d:'두 처방을 나란히 놓고 표지·문진·함정 비교', i:'scale', wide:true})+
-    '</div>'+
-    '<p class="hint" style="margin:10px 2px 2px">레고 조립·카운터 손님·한 줄 설명은 한의학 강의 기둥의 실전입니다.</p>'
+    '<p class="hint" style="margin:12px 2px 0">오늘 복습에는 30처방 노트·본초 약징·케이스 카드가 1·3·7·21·45일 주기로 다시 나옵니다.</p>'
   );
+}
+
+/* ---------- 30처방 기둥 · 커리큘럼 (5축 30처방 + 사례 11강 + 약징 지도) ---------- */
+function curBlock(o){
+  return '<button class="cblk" data-act="go" data-to="'+o.to+'">'+
+    '<span class="cblk-ico">'+ic(o.i,16)+'</span>'+
+    '<span class="cblk-b"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span>'+
+    '<span class="cblk-n">'+esc(o.n)+'</span>'+ic('chev',14)+
+  '</button>';
+}
+function viewRxCur(){
+  const seen=rxSeen(), ld=lessonsDone();
+  const axes=AXES.map(a=>{
+    const list=FORMULAS_BY_AXIS[a.id]||[];
+    const n=list.filter(f=>S.visited[f.id]).length;
+    return '<button class="axrow axr-'+a.id+'" data-act="axisc" data-id="'+a.id+'">'+
+      '<span class="axrow-d"></span>'+
+      '<span class="axrow-b"><span class="axrow-t">'+esc(a.label)+'<i>'+esc(a.hanja)+'</i></span>'+
+        '<span class="axrow-s">'+esc(a.short)+'</span></span>'+
+      '<span class="axrow-n">'+n+'<i>/'+list.length+'</i></span>'+
+      '<span class="axrow-bar"><i style="width:'+pctOf(n,list.length)+'%"></i></span>'+
+    '</button>';
+  }).join('');
+  return '<div class="sect-t"><h2>5축 30처방</h2><span>'+seen+'/'+F.length+' 읽음</span></div>'+
+    '<div class="groupcard curcard"><div class="axlist">'+axes+'</div></div>'+
+    '<p class="hint" style="margin:8px 2px 0">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 축을 누르면 그 축의 처방만 봅니다.</p>'+
+    '<div class="sect-t"><h2>사례 강의 11강</h2><span>'+ld+'/'+LECTURES.length+' 완료</span></div>'+
+    curBlock({to:'rx/l', i:'book', t:'사례 강의 목록', d:'3권 41강 = 사례 11 + 30처방 30 · 강의마다 확인 문제', n:ld+'/'+LECTURES.length})+
+    '<div class="sect-t"><h2>약징 지도</h2><span>'+HERBS.length+'종</span></div>'+
+    curBlock({to:'rx/h', i:'leaf', t:'본초 약징 사전', d:'약징에서 그 약재가 들어가는 처방과 역할까지', n:HERBS.length+'종'})+
+    '<p class="hint" style="margin:12px 2px 0">읽기 → 사례 → 문진 순서로 쌓입니다. 꺼내 쓰는 연습은 실전훈련 탭에서 합니다.</p>';
+}
+
+/* ---------- 30처방 기둥 · 실전훈련 (30처방 전용만) ---------- */
+const RX_TRAIN=[
+  {to:'t/sx',       i:'talk',   t:'문진 역추적',   d:'증상 조합으로 5축 점수와 후보 처방을 좁힙니다', n:'5축 증상'},
+  {to:'t/reaction', i:'pulse',  t:'재진 반응 판단', d:'복용 뒤 반응으로 계속·감량·중단을 고릅니다',   n:REACTIONS.length+'상황'},
+  {to:'t/quiz',     i:'clip',   t:'케이스 퀴즈',   d:'축 → 처방 → 기간 → 금기 4단계',                 n:QUIZ.length+'문항'},
+  {to:'t/hq',       i:'brain',  t:'약징 퀴즈',     d:'약징 한 줄만 보고 본초 맞히기',                 n:'10문항'},
+  {to:'pairs',      i:'scale',  t:'30처방 감별',   d:'두 처방을 나란히 놓고 표지·문진·함정 비교',     n:PAIRS.length+'쌍', act:'pairs', wide:true},
+  {to:'t/card',     i:'layers', t:'플래시카드',    d:'약재·구성·증상 카드를 뒤집어 외우기',           n:CARDS.length+'장', wide:true}
+];
+const RX_REC=[
+  {to:'t/sx',       t:'문진 역추적',    d:'증상을 2~5개 골라 축과 후보 처방을 좁혀 보세요', mins:5},
+  {to:'t/reaction', t:'재진 반응 판단', d:'복용 뒤 반응 하나로 계속·감량·중단을 정해 보세요', mins:3},
+  {to:'t/hq',       t:'약징 퀴즈',      d:'약징 한 줄만 보고 본초를 맞혀 보세요',            mins:3},
+  {to:'t/quiz',     t:'케이스 퀴즈',    d:'축→처방→기간→금기 네 단계로 풀어 보세요',        mins:4}
+];
+const rxRec = () => RX_REC[daySeed()%RX_REC.length];
+function recBand(o, tone){
+  return '<button class="recb '+tone+'" data-act="go" data-to="'+o.to+'">'+
+    '<span class="recb-k">'+ic('flame',11)+'오늘의 추천</span>'+
+    '<span class="recb-t">'+esc(o.t)+'</span>'+
+    '<span class="recb-d">'+esc(o.d)+'</span>'+
+    '<span class="recb-go">시작 · 약 '+o.mins+'분'+ic('chev',12)+'</span>'+
+  '</button>';
+}
+function trainCard(o, tone){
+  return '<button class="trg '+(tone||'rx')+(o.wide?' wide':'')+'" data-act="'+(o.act||'go')+'"'+
+    (o.act? '' : ' data-to="'+o.to+'">')+
+    '<span class="trg-i">'+ic(o.i,16)+'</span>'+
+    '<span class="trg-b"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span>'+
+    (o.n? '<span class="trg-n">'+esc(o.n)+'</span>':'')+
+  '</button>';
+}
+function viewRxTrain(){
+  const rec=rxRec(), wrong=wrongIds().length;
+  return '<div class="sect-t"><h2>실전훈련</h2><span>30처방 전용</span></div>'+
+    '<p class="hint" style="margin:-2px 2px 11px">30처방 노트와 사례 강의에서 읽은 것을 문제로 꺼내 씁니다.</p>'+
+    recBand(rec, 'rx')+
+    '<div class="trg-grid">'+RX_TRAIN.map(o=>trainCard(o,'rx')).join('')+'</div>'+
+    (wrong? '<button class="trg-note" data-act="go" data-to="t/wrong">'+ic('alert',14)+'<span>오답 노트</span><b>틀린 '+wrong+'문항</b>'+ic('chev',13)+'</button>':
+      '<div class="trg-note off">'+ic('check',14)+'<span>오답 노트</span><b>아직 틀린 문제가 없어요</b></div>')+
+    '<p class="hint" style="margin:12px 2px 0">맞힌 것도 1·3·7·21·45일 주기로 다시 꺼내고, 틀린 것은 오늘 복습으로 올립니다.</p>';
 }
 
 /* ---------- 탭 · 본초 색인 / 방제 색인 ---------- */
@@ -4245,7 +4707,7 @@ function lectureRow(l){
 }
 function viewLessonList(){
   const done=lessonsDone();
-  return '<div class="saferow" style="background:var(--teal-soft2);border-color:#d7f3ec;color:var(--teal-ink)">'+ic('book',15)+
+  return '<div class="saferow soft">'+ic('book',15)+
       '<span>사례 강의 '+done+'/11 · 30처방과 합쳐 41강</span></div>'+
     [1,2].map(m=>{
       const list=LECTURES.filter(l=>l.mod===m);
@@ -4454,42 +4916,10 @@ function cmpHead(title){
 /* ---- train.js ---- */
 /* ===== 한약 공부방 v2 preview · 훈련 · 복습 · 약징 퀴즈 ===== */
 
-function viewTrainMenu(){
-  const wrong=wrongIds().length, due=dueList().length;
-  const weak=Object.keys(S.cards).filter(k=>S.cards[k]&&!S.cards[k].ok).length;
-  const rec=trainRec();
-  return '<div class="listcount"><h3>실전 훈련</h3><span>읽은 것을 꺼내 쓰기</span></div>'+
-    '<button class="train-rec" data-act="go" data-to="'+rec.to+'">'+
-      '<span class="tr-k">'+ic('flame',11)+'오늘의 추천</span>'+
-      '<span class="tr-name">'+esc(rec.name)+'</span>'+
-      '<span class="tr-desc">'+esc(rec.desc)+'</span>'+
-      '<span class="tr-go">시작 · 약 '+rec.mins+'분 '+ic('chev',12)+'</span>'+
-    '</button>'+
-    '<div class="section-t" style="margin-top:16px"><h2>한의학 강의 실전</h2><span class="tiny muted">카운터·조립·설명</span></div>'+
-    '<div class="train-grid">'+
-      '<button class="train-card" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span>손님 호소 → 처방·OTC 선택 + 복약지도 한 줄</span><span class="n">'+COUNTER.length+'상황</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span>기본방에서 빼고 더해 다른 처방으로</span><span class="n">'+LEGO.length+'문제</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span>내 문장으로 쓰면 모범 설명과 비교</span><span class="n">'+EXPLAIN.length+'주제</span></button>'+
-      '<button class="train-card" data-act="go" data-to="yt/cur"><span class="ti">'+ic('play',17)+'</span><b>스텝 3문항 통과</b><span>한의학 강의 스텝 완료 전에 3문항 검증</span><span class="n">34스텝</span></button>'+
-    '</div>'+
-    '<div class="section-t"><h2>30처방 전용 실전</h2><span class="tiny muted">문진·재진·감별·약징</span></div>'+
-    '<div class="train-grid">'+
-      '<button class="train-card" data-act="go" data-to="t/sx"><span class="ti">'+ic('talk',17)+'</span><b>문진 역추적</b><span>증상을 고르면 축과 후보 처방으로 좁혀져요</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/reaction"><span class="ti">'+ic('pulse',17)+'</span><b>재진 반응</b><span>복용 후 반응으로 계속·조정·중단 판단</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/card"><span class="ti">'+ic('layers',17)+'</span><b>플래시카드</b><span>약재·구성·증상 세트 뒤집어 외우기</span>'+(weak?'<span class="n">헷갈림 '+weak+'</span>':'')+'</button>'+
-      '<button class="train-card" data-act="go" data-to="t/hq"><span class="ti">'+ic('brain',17)+'</span><b>약징 퀴즈</b><span>약징 설명만 보고 본초 맞히기</span><span class="n">10문항</span></button>'+
-      '<button class="train-card wide" data-act="go" data-to="t/quiz"><span class="ti">'+ic('clip',17)+'</span><span class="tw"><b>케이스 퀴즈</b><span>축 → 처방 → 기간 → 금기 4단계</span></span><span class="n">'+QUIZ.length+'문항</span></button>'+
-      '<button class="train-card wide" data-act="pairs"><span class="ti">'+ic('scale',17)+'</span><span class="tw"><b>처방 1:1 감별</b><span>두 처방을 나란히 놓고 표지·문진·함정 비교</span></span><span class="n">'+PAIRS.length+'쌍</span></button>'+
-      '<button class="train-card wide" data-act="go" data-to="t/wrong"><span class="ti">'+ic('alert',17)+'</span><span class="tw"><b>오답 노트</b><span>'+(wrong?'틀린 '+wrong+'문항 · 해설 다시 보기':'아직 틀린 문제가 없어요')+'</span></span>'+(wrong?'<span class="n">'+wrong+'</span>':ic('chev',16))+'</button>'+
-      '<button class="train-card wide" data-act="go" data-to="review"><span class="ti">'+ic('calendar',17)+'</span><span class="tw"><b>오늘의 복습</b><span>'+(due?due+'개 대기 — 오답 + 되살이기':'대기 중인 복습이 없어요')+'</span></span>'+(due?'<span class="badge">'+due+'</span>':ic('chev',16))+'</button>'+
-    '</div>'+
-    '<p class="hint" style="margin:11px 2px 2px">맞힌 것도 1·3·7·21·45일 주기로 다시 꺼내고, 틀린 것은 오늘 복습으로 바로 올립니다.</p>';
-}
-
 function viewTrain(sub){
   const modes={sx:'문진 역추적',reaction:'재진 반응',card:'플래시카드',quiz:'케이스 퀴즈',wrong:'오답 노트',hq:'약징 퀴즈',
     counter:'카운터 손님 시뮬',lego:'레고 조립 퍼즐',explain:'한 줄 내 말로 설명'};
-  if(!sub||!modes[sub]) return viewRx('t');
+  if(!sub||!modes[sub]) return viewRx('train');
   let body='';
   if(sub==='sx') body=renderSX();
   else if(sub==='reaction') body=renderReaction();
@@ -4770,66 +5200,70 @@ function ytHead(){
     '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 확인한 영상 '+ytVideos()+'편</p>'+
   '</div>';
 }
-function ytSubnav(cur){
-  const items=[['','오늘'],['cur','커리큘럼']];
-  return '<div class="psub">'+items.map(([k,t])=>'<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="yt'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
-}
 function viewYt(sub){
-  const tab = sub==='cur'?'cur':'';
-  return topbar('한의학강의', false)+'<div class="main">'+ytHead()+ytSubnav(tab)+ (tab? viewYtCur() : viewYtDash()) +'</div>';
+  const tab = sub==='train' ? 'train' : sub==='cur' ? 'cur' : '';
+  const body = tab==='train' ? viewYtTrain() : tab==='cur' ? viewYtCur() : viewYtDash();
+  return topbar('한의학강의', false)+'<div class="tabbar">'+subTabs('yt',tab)+'</div>'+
+    '<div class="main">'+ytHead()+body+'</div>';
 }
 
-/* ---------- 한의학강의 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
-function viewYtDash(){
-  const it=planItems();
+/* ---------- 한의학강의 기둥 · 오늘 공부 (오늘의 강의 + 오늘 복습만) ---------- */
+function ytTodayCard(it){
   const hit=it.hit, st=hit.step, tr=hit.track;
   const gs=gateState(st);
-  const due=pillarDue('yt');
   const no=stepNo(st.title);
-  const pr=ytProgress();
-  return (
-    '<div class="sect-t"><h2>오늘의 한의학 강의</h2><span>약 '+it.yt.mins+'분</span></div>'+
-    '<section class="study yt'+(it.yt.done?' done':'')+'">'+
-      '<div class="st-h"><span class="st-k">다음 스텝</span>'+
-        '<span class="sp">트랙 '+(tr.no+1)+' · '+esc(tr.title)+'</span>'+
-        '<button class="st-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
-      '<p class="st-name">'+esc(stepShort(st.title))+'</p>'+
-      '<p class="st-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
-      '<div class="st-meta">'+
-        (no? '<span class="badge gray">Step '+no+'</span>':'')+
-        '<span class="badge '+(it.yt.done?'':'out')+'">'+(it.yt.done? '오늘 완료' : '오늘 미완료')+'</span>'+
-      '</div>'+
-      '<div class="st-foot">'+
-        '<button class="btn btn-sm" style="flex:1;background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',13)+'</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="yt/cur">커리큘럼</button></div>'+
-    '</section>'+
-
-    '<div class="sect-t"><h2>오늘 복습 · 한의학강의</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
-    revRows('yt')+revGoBtn('yt', due.length)+
-
-    '<div class="sect-t"><h2>커리큘럼</h2><span>6트랙 '+pr.total+'스텝</span></div>'+
-    '<div class="groupcard"><div class="list">'+CURRICULUM.map(t=>{
-      const d=t.steps.filter(x=>S.cur[x.id]&&S.cur[x.id].done).length;
-      return '<button class="li" data-act="go" data-to="yt/cur">'+
-        '<span class="num'+(d===t.steps.length?' done':'')+'">'+(t.no+1)+'</span>'+
-        '<span class="txt"><span class="tt">'+esc(t.title)+'</span>'+
-          '<span class="ss">'+esc(t.sub||t.desc||'')+'</span></span>'+
-        '<span class="trackn">'+d+'/'+t.steps.length+'</span>'+ic('chev',15)+'</button>';
-    }).join('')+'</div></div>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:9px" data-act="go" data-to="yt/cur">'+pr.total+'스텝 전체 보기 · 3문항 통과제'+ic('chev',14)+'</button>'+
-
-    '<div class="sect-t"><h2>한의학강의 전용 실전</h2><span>강의를 꺼내 쓰기</span></div>'+
-    '<div class="tools">'+
-      '<button class="tool yt" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span class="d">엄마 처방에 가감해 변방 만들기</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span class="d">증상 호소 → 백처방·OTC 선택 + 복약지도</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span class="d">강의 핵심을 내 말로 정리해 비교</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="yt/cur"><span class="ti">'+ic('clip',17)+'</span><b>스텝 3문항 통과제</b><span class="d">완료 전 검증 3문항 · '+pr.total+'스텝</span></button>'+
+  return '<section class="tcd yt'+(it.yt.done?' done':'')+'">'+
+    '<div class="tcd-h">'+
+      '<span class="tcd-ico">'+ic('play',15)+'</span>'+
+      '<span class="tcd-k">오늘의 강의</span>'+
+      '<span class="tcd-sp">트랙 '+(tr.no+1)+' · '+esc(tr.title)+'</span>'+
+      '<button class="tcd-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button>'+
     '</div>'+
-    '<a class="chcard card" href="'+YT_CH+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;margin-top:12px">'+
-      '<span class="ch-ico" style="background:#dc2626">'+ic('play',18)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">채널 열기</span><span class="ch-s">한의학 강의 · 방제학·본초학 원리 중심</span></span>'+ic('chev',16)+'</a>'+
-    '<p class="hint" style="margin:10px 2px 2px">문진 역추적·재진 반응·약징 퀴즈는 30처방 기둥의 실전입니다.</p>'
+    '<p class="tcd-name">'+esc(stepShort(st.title))+'</p>'+
+    '<p class="tcd-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
+    '<div class="tcd-foot">'+
+      '<span class="tcd-min">'+(no? 'Step '+no : '다음 스텝')+'</span>'+
+      '<button class="tcd-go yt" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',12)+'</button>'+
+    '</div>'+
+  '</section>';
+}
+function viewYtDash(){
+  const it=planItems();
+  const due=pillarDue('yt');
+  return (
+    '<div class="sect-t"><h2>오늘 공부</h2><span>한의학 강의 · 약 '+it.yt.mins+'분</span></div>'+
+    ytTodayCard(it)+
+    '<div class="sect-t"><h2>오늘 복습</h2><span>'+(due.length? due.length+'건 · 한의학강의' : '없음')+'</span></div>'+
+    revRows('yt')+revGoBtn('yt', due.length)+
+    '<p class="hint" style="margin:12px 2px 0">오늘 복습에는 이 기둥에서 본 스텝이 1·3·7·21·45일 주기로 다시 나옵니다.</p>'
   );
+}
+
+/* ---------- 한의학강의 기둥 · 실전훈련 (한의학강의 전용만) ---------- */
+function ytTrainItems(){
+  return [
+    {to:'t/lego',    i:'layers', t:'레고 조립 퍼즐', d:'기본방에서 빼고 더해 다른 처방으로 조립',  n:LEGO.length+'문제'},
+    {to:'t/counter', i:'talk',   t:'카운터 손님 시뮬', d:'증상 호소 → 처방·OTC 선택 + 복약지도',    n:COUNTER.length+'상황'},
+    {to:'t/explain', i:'pen',    t:'한 줄 내 말로 설명', d:'강의 핵심을 내 문장으로 정리해 비교',   n:EXPLAIN.length+'주제'},
+    {to:'yt/cur',    i:'clip',   t:'스텝 3문항 통과제', d:'스텝을 완료로 넘기기 전에 3문항 검증',  n:ytProgress().total+'스텝'}
+  ];
+}
+const YT_REC=[
+  {to:'t/counter', t:'카운터 손님 시뮬',     d:'손님 호소를 듣고 처방·OTC와 복약지도를 골라 보세요', mins:4},
+  {to:'t/lego',    t:'레고 조립 퍼즐',       d:'기본방에서 약재를 빼고 더해 새 처방을 만들어 보세요', mins:4},
+  {to:'t/explain', t:'한 줄 내 말로 설명',   d:'강의 핵심을 내 문장 한 줄로 정리해 보세요',          mins:3}
+];
+const ytRec = () => YT_REC[daySeed()%YT_REC.length];
+function viewYtTrain(){
+  const pr=ytProgress(), rec=ytRec();
+  return '<div class="sect-t"><h2>실전훈련</h2><span>한의학 강의 전용</span></div>'+
+    '<p class="hint" style="margin:-2px 2px 11px">강의에서 본 원리를 손으로 꺼내 쓰는 연습입니다.</p>'+
+    recBand(rec, 'yt')+
+    '<div class="trg-grid">'+ytTrainItems().map(o=>trainCard(o,'yt')).join('')+'</div>'+
+    '<a class="curch" href="'+YT_CH+'" target="_blank" rel="noopener">'+
+      '<span class="curch-ico">'+ic('play',16)+'</span>'+
+      '<span class="curch-b"><b>채널 열기</b><span>한의학 강의 · @acupunctureclass</span></span>'+ic('chev',14)+'</a>'+
+    '<p class="hint" style="margin:12px 2px 0">3문항을 모두 맞혀야 스텝을 완료로 넘길 수 있습니다.</p>';
 }
 
 /* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 3문항) ---------- */
@@ -4971,6 +5405,7 @@ function ytMins(st){
   });
   return Math.max(1, Math.round(m));
 }
+const varnt = () => ((S.ui&&S.ui.variant)||1);
 
 /* ---------- 오늘의 배정 (하루 고정) ---------- */
 /* 사례 강의를 먼저 고르고, 그 사례가 다루는 처방 중 아직 안 본 것을 오늘의 처방으로 */
@@ -5028,11 +5463,13 @@ function pillars(){
   const it=planItems();
   const seen=rxSeen(), ld=lessonsDone(), yp=ytProgress();
   const rxDue=pillarDue('rx'), ytDue=pillarDue('yt');
-  const rx={ key:'rx', no:1, name:'30처방', title:'30처방으로 보는 한방병리',
+  const rx={ key:'rx', no:'01', name:'30처방', title:'30처방으로 보는 한방병리',
+    sub:'기둥 1 · 메인 교재',
     pct:pctOf(seen+ld, F.length+LECTURES.length), done:it.rx.done, mins:15,
     due:rxDue.length, today:todayLine(it,'rx'),
     nums:[['30처방', seen+'/'+F.length],['사례', ld+'/'+LECTURES.length]] };
-  const yt={ key:'yt', no:2, name:'한의학 강의', title:'한의학 강의 · @acupunctureclass',
+  const yt={ key:'yt', no:'02', name:'한의학 강의', title:'6트랙 영상 강의',
+    sub:'@acupunctureclass · 6트랙 '+yp.total+'스텝',
     pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
     due:ytDue.length, today:todayLine(it,'yt'),
     nums:[['스텝', yp.done+'/'+yp.total],['영상', ytVideos()+'편']] };
@@ -5042,10 +5479,10 @@ function pillars(){
 
 /* ---------- HOME ---------- */
 function viewHome(){
-  const v=(S.ui&&S.ui.variant)||1;
+  const v=varnt();
   return topbar('한약 공부방', false)+
-    (v===2 ? viewHomeBoard() : viewHomeDual())+
-    '<p class="hint" style="margin:14px 4px 2px">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>'+
+    (v===2 ? viewHomeGlass() : viewHomeWarm())+
+    '<p class="hint hw-legal">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>'+
     '<div style="height:6px"></div>';
 }
 
@@ -5083,78 +5520,91 @@ function revGoBtn(pillar, n){
     ic('calendar',15)+(n? '바로 복습 · '+n+'건' : '복습 노트 열기')+ic('chev',14)+'</button>';
 }
 
-/* ===== 1안 · 클린 듀얼 카드 ===== */
-function homeHead(){
+/* =========================================================
+   1안 · 웜 크림 에디토리얼 (한방 노트 감성)
+   ========================================================= */
+function hwRing(pct, done){
+  return '<span class="hw-ring'+(done?' on':'')+'" style="--p:'+pct+'"><i>'+pct+'<em>%</em></i></span>';
+}
+function hwCard(d){
+  return '<article class="hw-card '+d.key+(d.done?' done':'')+'" data-act="go" data-to="'+d.key+'" role="button" tabindex="0">'+
+    '<div class="hw-h">'+
+      '<span class="hw-no">'+d.no+'</span>'+
+      '<span class="hw-k">'+esc(d.name)+'</span>'+
+      '<span class="hw-state'+(d.done?' on':'')+'">'+(d.done? ic('check',9)+'오늘 완료' : d.mins+'분 남음')+'</span>'+
+    '</div>'+
+    '<div class="hw-mid">'+
+      '<div class="hw-titles">'+
+        '<h2 class="hw-title">'+esc(d.title)+'</h2>'+
+        '<p class="hw-nums">'+d.nums.map(x=>'<span><b>'+esc(x[0])+'</b> '+esc(x[1])+'</span>').join('<i>·</i>')+'</p>'+
+      '</div>'+
+      hwRing(d.pct, d.done)+
+    '</div>'+
+    '<div class="hw-today"><span class="hw-lab">오늘</span><span class="hw-tx">'+esc(d.today)+'</span></div>'+
+    '<div class="hw-foot"><span class="hw-min">'+(d.due? '복습 '+d.due+'건':'복습 없음')+' · 약 '+d.mins+'분</span>'+
+      '<span class="hw-go">들어가기'+ic('chev',12)+'</span></div>'+
+  '</article>';
+}
+function viewHomeWarm(){
   const p=pillars();
   const pct=Math.round(p.done/2*100);
   const left=[p.rx,p.yt].filter(x=>!x.done);
   const leftM=left.reduce((a,x)=>a+x.mins,0);
-  return '<div class="dayhead">'+
-    '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
-    '<div class="dh-row"><h1 class="h1">오늘의 두 기둥</h1>'+
-      '<span class="dh-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
-    '<div class="dh-meta"><div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
-      '<p class="dh-cap">'+(p.all? '<b>오늘 몫은 끝냈어요</b>' : '남은 '+left.length+'개 · 약 '+leftM+'분')+'</p></div>'+
-  '</div>';
-}
-function pillarCard(d){
-  const k=d.key;
-  return '<article class="pc '+k+(d.done?' done':'')+'" data-act="go" data-to="'+k+'" role="button" tabindex="0">'+
-    '<div class="pc-top"><span class="pc-no">'+d.no+'</span><span class="pc-kick">'+esc(d.name)+'</span>'+
-      '<span class="pc-state'+(d.done?' on':'')+'">'+(d.done? ic('check',10)+'오늘 완료' : '오늘 미완료 · '+d.mins+'분 남음')+'</span></div>'+
-    '<h2 class="pc-title">'+esc(d.title)+'</h2>'+
-    '<div class="pc-meter"><span class="pc-bar"><i style="width:'+d.pct+'%"></i></span><span class="pc-pct">'+d.pct+'%</span></div>'+
-    '<p class="pc-nums">'+d.nums.map(x=>'<b>'+esc(x[0])+'</b> '+esc(x[1])).join(' · ')+'</p>'+
-    '<div class="pc-today"><span class="lbl">오늘</span><span class="txt">'+esc(d.today)+'</span></div>'+
-    '<div class="pc-foot"><span class="pc-min">'+ic('clock',11)+'약 '+d.mins+'분</span>'+
-      '<span class="pc-go">들어가기 '+ic('chev',13)+'</span></div>'+
-  '</article>';
-}
-function viewHomeDual(){
-  const p=pillars();
-  return '<div class="main">'+homeHead()+
-    '<div class="tpill">'+pillarCard(p.rx)+pillarCard(p.yt)+'</div>'+
-    '<p class="hint" style="margin:12px 4px 0">카드를 누르면 그 기둥의 오늘 분량·복습과 커리큘럼·전용 실전이 열립니다.</p>'+
+  return '<div class="main hw-main">'+
+    '<header class="hw-head">'+
+      '<div class="hw-top"><span class="hw-date">'+fmtDate()+'</span>'+
+        '<span class="hw-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
+      '<div class="hw-row"><h1 class="hw-title-lg">오늘의 두 기둥</h1>'+
+        '<span class="hw-count"><b>'+p.done+'</b><i>/2</i></span></div>'+
+      '<div class="hw-rule"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="hw-cap">'+(p.all? '<b>오늘 몫은 끝냈어요</b>' : '남은 '+left.length+'개 · 약 '+leftM+'분')+'</p>'+
+    '</header>'+
+    '<div class="hw-list">'+hwCard(p.rx)+hwCard(p.yt)+'</div>'+
+    '<p class="hw-note">카드를 누르면 <b>오늘 공부 · 커리큘럼 · 실전훈련</b>이 열립니다.</p>'+
   '</div>';
 }
 
-/* ===== 2안 · 다크 요약 + 듀얼 보드 ===== */
-function ringHtml(done){
-  return '<span class="ring'+(done?'':' off')+'"><i>'+ic(done?'check':'clock',14)+'</i></span>';
-}
-function boardCard(d){
-  return '<article class="bc '+d.key+'" data-act="go" data-to="'+d.key+'" role="button" tabindex="0">'+
-    '<div class="bc-h"><span class="bc-k">기둥 '+d.no+'</span><span class="bc-t">'+esc(d.name)+'</span>'+
-      '<span class="bc-pct">'+d.pct+'%</span></div>'+
-    '<div class="bc-bar"><i style="width:'+d.pct+'%"></i></div>'+
-    '<div class="bc-grid">'+
-      '<div class="bc-cell"><b>'+d.nums[0][1]+'</b><span>'+esc(d.nums[0][0])+'</span></div>'+
-      '<div class="bc-cell"><b>'+d.due+'건</b><span>오늘 복습</span></div>'+
-      '<div class="bc-cell"><b>약 '+d.mins+'분</b><span>예상 시간</span></div>'+
+/* =========================================================
+   2안 · 모던 네이티브 글래스 (토스형)
+   ========================================================= */
+function hgCard(d){
+  const seg=Math.max(0,Math.min(10,Math.round(d.pct/10)));
+  let bars='';
+  for(let i=0;i<10;i++) bars+='<i class="'+(i<seg?'on':'')+'"></i>';
+  return '<article class="hg-card '+d.key+(d.done?' done':'')+'" data-act="go" data-to="'+d.key+'" role="button" tabindex="0">'+
+    '<div class="hg-h">'+
+      '<span class="hg-ico">'+ic(d.key==='rx'?'book':'play',17)+'</span>'+
+      '<div class="hg-t"><b>'+esc(d.name)+'</b><span>'+esc(d.sub)+'</span></div>'+
+      '<span class="hg-pct">'+d.pct+'<em>%</em></span>'+
     '</div>'+
-    '<div class="bc-today"><span class="lbl">오늘</span><span class="txt">'+esc(d.today)+'</span>'+
-      '<span class="bc-done'+(d.done?'':' off')+'">'+(d.done? '완료' : '미완료')+'</span></div>'+
+    '<div class="hg-seg">'+bars+'</div>'+
+    '<div class="hg-stats">'+
+      d.nums.map(x=>'<div><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('')+
+      '<div><b>'+(d.due? d.due+'건':'0건')+'</b><span>오늘 복습</span></div>'+
+    '</div>'+
+    '<div class="hg-today"><span class="hg-chip">오늘</span><span class="hg-tx">'+esc(d.today)+'</span></div>'+
+    '<span class="hg-cta'+(d.done?' on':'')+'">'+(d.done? '오늘 완료 · 다시 보기' : '이어서 공부')+ic('chev',13)+'</span>'+
   '</article>';
 }
-function viewHomeBoard(){
+function viewHomeGlass(){
   const p=pillars();
   const left=[p.rx,p.yt].filter(x=>!x.done);
   const leftM=left.reduce((a,x)=>a+x.mins,0);
-  return '<div class="main">'+
-    '<section class="ph">'+
-      '<div class="ph-top"><span class="ph-date">'+fmtDate()+'</span>'+
-        '<span class="ph-streak">'+ic('flame',11)+'연속 '+streak()+'일</span></div>'+
-      '<p class="ph-title">오늘의 두 기둥</p>'+
-      '<div class="ph-two">'+
-        '<div class="ph-p'+(p.rx.done?' on':'')+'">'+ringHtml(p.rx.done)+
-          '<div><b>30처방</b><span>'+(p.rx.done?'완료':'미완료')+' · '+p.rx.pct+'%</span></div></div>'+
-        '<div class="ph-p'+(p.yt.done?' on':'')+'">'+ringHtml(p.yt.done)+
-          '<div><b>한의학 강의</b><span>'+(p.yt.done?'완료':'미완료')+' · '+p.yt.pct+'%</span></div></div>'+
+  const pct=Math.round(p.done/2*100);
+  return '<div class="main hg-main">'+
+    '<header class="hg-head">'+
+      '<div class="hg-top"><span class="hg-date">'+fmtDate()+'</span>'+
+        '<span class="hg-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
+      '<div class="hg-row"><h1 class="hg-title">오늘의 두 기둥</h1>'+
+        '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
+      '<div class="hg-track"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="hg-chips">'+
+        [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
+        '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+
       '</div>'+
-      '<p class="ph-sum">'+(p.all? '두 기둥 모두 <b>오늘 완료</b>' : '<b>'+p.done+'/2</b> 완료 · 남은 '+left.length+'개 · 약 '+leftM+'분')+'</p>'+
-    '</section>'+
-    boardCard(p.rx)+boardCard(p.yt)+
-    '<p class="hint" style="margin:12px 4px 0">카드를 누르면 그 기둥의 오늘 분량·복습과 커리큘럼·전용 실전이 열립니다.</p>'+
+    '</header>'+
+    hgCard(p.rx)+hgCard(p.yt)+
+    '<p class="hg-note">카드를 누르면 그 기둥의 오늘 공부·커리큘럼·실전훈련이 열립니다.</p>'+
   '</div>';
 }
 
@@ -5511,6 +5961,7 @@ document.addEventListener('click', function(e){
   if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(el2.dataset.nohead==='1'); }
     document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
   if(act==='axis'){ ui.axis=id; go('formulas'); return; }
+  if(act==='axisc'){ ui.axis=id; ui.q=''; go('rx/f'); return; }
   if(act==='only100'){ ui.only100=!ui.only100; route(); return; }
   if(act==='memoonly'){ ui.memoOnly=!ui.memoOnly; route(); return; }
   if(act==='hidebad'){ ui.hideBad=!ui.hideBad; route(); return; }

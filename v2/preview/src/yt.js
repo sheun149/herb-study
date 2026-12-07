@@ -14,66 +14,70 @@ function ytHead(){
     '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 확인한 영상 '+ytVideos()+'편</p>'+
   '</div>';
 }
-function ytSubnav(cur){
-  const items=[['','오늘'],['cur','커리큘럼']];
-  return '<div class="psub">'+items.map(([k,t])=>'<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="yt'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
-}
 function viewYt(sub){
-  const tab = sub==='cur'?'cur':'';
-  return topbar('한의학강의', false)+'<div class="main">'+ytHead()+ytSubnav(tab)+ (tab? viewYtCur() : viewYtDash()) +'</div>';
+  const tab = sub==='train' ? 'train' : sub==='cur' ? 'cur' : '';
+  const body = tab==='train' ? viewYtTrain() : tab==='cur' ? viewYtCur() : viewYtDash();
+  return topbar('한의학강의', false)+'<div class="tabbar">'+subTabs('yt',tab)+'</div>'+
+    '<div class="main">'+ytHead()+body+'</div>';
 }
 
-/* ---------- 한의학강의 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
-function viewYtDash(){
-  const it=planItems();
+/* ---------- 한의학강의 기둥 · 오늘 공부 (오늘의 강의 + 오늘 복습만) ---------- */
+function ytTodayCard(it){
   const hit=it.hit, st=hit.step, tr=hit.track;
   const gs=gateState(st);
-  const due=pillarDue('yt');
   const no=stepNo(st.title);
-  const pr=ytProgress();
-  return (
-    '<div class="sect-t"><h2>오늘의 한의학 강의</h2><span>약 '+it.yt.mins+'분</span></div>'+
-    '<section class="study yt'+(it.yt.done?' done':'')+'">'+
-      '<div class="st-h"><span class="st-k">다음 스텝</span>'+
-        '<span class="sp">트랙 '+(tr.no+1)+' · '+esc(tr.title)+'</span>'+
-        '<button class="st-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
-      '<p class="st-name">'+esc(stepShort(st.title))+'</p>'+
-      '<p class="st-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
-      '<div class="st-meta">'+
-        (no? '<span class="badge gray">Step '+no+'</span>':'')+
-        '<span class="badge '+(it.yt.done?'':'out')+'">'+(it.yt.done? '오늘 완료' : '오늘 미완료')+'</span>'+
-      '</div>'+
-      '<div class="st-foot">'+
-        '<button class="btn btn-sm" style="flex:1;background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',13)+'</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="yt/cur">커리큘럼</button></div>'+
-    '</section>'+
-
-    '<div class="sect-t"><h2>오늘 복습 · 한의학강의</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
-    revRows('yt')+revGoBtn('yt', due.length)+
-
-    '<div class="sect-t"><h2>커리큘럼</h2><span>6트랙 '+pr.total+'스텝</span></div>'+
-    '<div class="groupcard"><div class="list">'+CURRICULUM.map(t=>{
-      const d=t.steps.filter(x=>S.cur[x.id]&&S.cur[x.id].done).length;
-      return '<button class="li" data-act="go" data-to="yt/cur">'+
-        '<span class="num'+(d===t.steps.length?' done':'')+'">'+(t.no+1)+'</span>'+
-        '<span class="txt"><span class="tt">'+esc(t.title)+'</span>'+
-          '<span class="ss">'+esc(t.sub||t.desc||'')+'</span></span>'+
-        '<span class="trackn">'+d+'/'+t.steps.length+'</span>'+ic('chev',15)+'</button>';
-    }).join('')+'</div></div>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:9px" data-act="go" data-to="yt/cur">'+pr.total+'스텝 전체 보기 · 3문항 통과제'+ic('chev',14)+'</button>'+
-
-    '<div class="sect-t"><h2>한의학강의 전용 실전</h2><span>강의를 꺼내 쓰기</span></div>'+
-    '<div class="tools">'+
-      '<button class="tool yt" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span class="d">엄마 처방에 가감해 변방 만들기</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span class="d">증상 호소 → 백처방·OTC 선택 + 복약지도</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span class="d">강의 핵심을 내 말로 정리해 비교</span></button>'+
-      '<button class="tool yt" data-act="go" data-to="yt/cur"><span class="ti">'+ic('clip',17)+'</span><b>스텝 3문항 통과제</b><span class="d">완료 전 검증 3문항 · '+pr.total+'스텝</span></button>'+
+  return '<section class="tcd yt'+(it.yt.done?' done':'')+'">'+
+    '<div class="tcd-h">'+
+      '<span class="tcd-ico">'+ic('play',15)+'</span>'+
+      '<span class="tcd-k">오늘의 강의</span>'+
+      '<span class="tcd-sp">트랙 '+(tr.no+1)+' · '+esc(tr.title)+'</span>'+
+      '<button class="tcd-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button>'+
     '</div>'+
-    '<a class="chcard card" href="'+YT_CH+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;margin-top:12px">'+
-      '<span class="ch-ico" style="background:#dc2626">'+ic('play',18)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">채널 열기</span><span class="ch-s">한의학 강의 · 방제학·본초학 원리 중심</span></span>'+ic('chev',16)+'</a>'+
-    '<p class="hint" style="margin:10px 2px 2px">문진 역추적·재진 반응·약징 퀴즈는 30처방 기둥의 실전입니다.</p>'
+    '<p class="tcd-name">'+esc(stepShort(st.title))+'</p>'+
+    '<p class="tcd-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
+    '<div class="tcd-foot">'+
+      '<span class="tcd-min">'+(no? 'Step '+no : '다음 스텝')+'</span>'+
+      '<button class="tcd-go yt" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',12)+'</button>'+
+    '</div>'+
+  '</section>';
+}
+function viewYtDash(){
+  const it=planItems();
+  const due=pillarDue('yt');
+  return (
+    '<div class="sect-t"><h2>오늘 공부</h2><span>한의학 강의 · 약 '+it.yt.mins+'분</span></div>'+
+    ytTodayCard(it)+
+    '<div class="sect-t"><h2>오늘 복습</h2><span>'+(due.length? due.length+'건 · 한의학강의' : '없음')+'</span></div>'+
+    revRows('yt')+revGoBtn('yt', due.length)+
+    '<p class="hint" style="margin:12px 2px 0">오늘 복습에는 이 기둥에서 본 스텝이 1·3·7·21·45일 주기로 다시 나옵니다.</p>'
   );
+}
+
+/* ---------- 한의학강의 기둥 · 실전훈련 (한의학강의 전용만) ---------- */
+function ytTrainItems(){
+  return [
+    {to:'t/lego',    i:'layers', t:'레고 조립 퍼즐', d:'기본방에서 빼고 더해 다른 처방으로 조립',  n:LEGO.length+'문제'},
+    {to:'t/counter', i:'talk',   t:'카운터 손님 시뮬', d:'증상 호소 → 처방·OTC 선택 + 복약지도',    n:COUNTER.length+'상황'},
+    {to:'t/explain', i:'pen',    t:'한 줄 내 말로 설명', d:'강의 핵심을 내 문장으로 정리해 비교',   n:EXPLAIN.length+'주제'},
+    {to:'yt/cur',    i:'clip',   t:'스텝 3문항 통과제', d:'스텝을 완료로 넘기기 전에 3문항 검증',  n:ytProgress().total+'스텝'}
+  ];
+}
+const YT_REC=[
+  {to:'t/counter', t:'카운터 손님 시뮬',     d:'손님 호소를 듣고 처방·OTC와 복약지도를 골라 보세요', mins:4},
+  {to:'t/lego',    t:'레고 조립 퍼즐',       d:'기본방에서 약재를 빼고 더해 새 처방을 만들어 보세요', mins:4},
+  {to:'t/explain', t:'한 줄 내 말로 설명',   d:'강의 핵심을 내 문장 한 줄로 정리해 보세요',          mins:3}
+];
+const ytRec = () => YT_REC[daySeed()%YT_REC.length];
+function viewYtTrain(){
+  const pr=ytProgress(), rec=ytRec();
+  return '<div class="sect-t"><h2>실전훈련</h2><span>한의학 강의 전용</span></div>'+
+    '<p class="hint" style="margin:-2px 2px 11px">강의에서 본 원리를 손으로 꺼내 쓰는 연습입니다.</p>'+
+    recBand(rec, 'yt')+
+    '<div class="trg-grid">'+ytTrainItems().map(o=>trainCard(o,'yt')).join('')+'</div>'+
+    '<a class="curch" href="'+YT_CH+'" target="_blank" rel="noopener">'+
+      '<span class="curch-ico">'+ic('play',16)+'</span>'+
+      '<span class="curch-b"><b>채널 열기</b><span>한의학 강의 · @acupunctureclass</span></span>'+ic('chev',14)+'</a>'+
+    '<p class="hint" style="margin:12px 2px 0">3문항을 모두 맞혀야 스텝을 완료로 넘길 수 있습니다.</p>';
 }
 
 /* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 3문항) ---------- */

@@ -48,70 +48,123 @@ function rxHead(){
     '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 백처방/OTC</p>'+
   '</div>';
 }
-function rxSubnav(cur){
-  const items=[['', '오늘'],['l','사례 강의'],['t','훈련']];
-  return '<div class="psub">'+items.map(([k,t])=>
-    '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="rx'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
-}
 function viewRx(sub){
-  const tab = (sub==='f'||sub==='l'||sub==='h'||sub==='t')? sub : '';
+  const tab = sub==='train' ? 'train'
+            : (sub==='cur'||sub==='f'||sub==='l'||sub==='h') ? 'cur' : '';
   let body='';
-  if(tab==='f') body=viewFormulaList();
-  else if(tab==='l') body=viewLessonList();
-  else if(tab==='h') body=viewHerbList();
-  else if(tab==='t') body=viewTrainMenu();
+  if(sub==='f') body=viewFormulaList();
+  else if(sub==='l') body=viewLessonList();
+  else if(sub==='h') body=viewHerbList();
+  else if(tab==='cur') body=viewRxCur();
+  else if(tab==='train') body=viewRxTrain();
   else body=viewRxDash();
-  return topbar('30처방', false)+'<div class="main">'+rxHead()+rxSubnav(tab)+body+'</div>';
+  return topbar('30처방', false)+'<div class="tabbar">'+subTabs('rx',tab)+'</div>'+
+    '<div class="main">'+rxHead()+body+'</div>';
 }
 
-/* ---------- 30처방 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
-function toolCard(o){
-  return '<button class="tool'+(o.wide?' wide':'')+(o.cls?' '+o.cls:'')+'" data-act="'+(o.act||'go')+'"'+
-    (o.act? '' : ' data-to="'+o.to+'"')+'>'+
-    '<span class="ti">'+ic(o.i,17)+'</span>'+
-    (o.wide? '<span class="tw"><b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span></span>'
-           : '<b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span>')+
-  '</button>';
+/* ---------- 30처방 기둥 · 오늘 공부 (오늘의 처방 + 오늘 복습만) ---------- */
+function rxTodayCard(it){
+  const f=it.f, l=it.l;
+  return '<section class="tcd rx'+(it.rx.done?' done':'')+'">'+
+    '<div class="tcd-h">'+
+      '<span class="tcd-ico">'+ic('book',16)+'</span>'+
+      '<span class="tcd-k">오늘의 처방</span>'+
+      '<span class="tcd-sp">'+esc(f.sub)+'</span>'+
+      '<button class="tcd-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button>'+
+    '</div>'+
+    '<p class="tcd-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
+    '<p class="tcd-sub">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</p>'+
+    '<button class="tcd-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',12)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',12)+'</button>'+
+    '<div class="tcd-foot">'+
+      '<span class="tcd-min">'+ic('clock',11)+'약 15분</span>'+
+      '<button class="tcd-go" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',12)+'</button>'+
+    '</div>'+
+  '</section>';
 }
 function viewRxDash(){
   const it=planItems();
-  const f=it.f, l=it.l;
   const due=pillarDue('rx');
-  const seen=rxSeen(), ld=lessonsDone();
   return (
-    '<div class="sect-t"><h2>오늘의 30처방 공부</h2><span>약 15분</span></div>'+
-    '<section class="study'+(it.rx.done?' done':'')+'">'+
-      '<div class="st-h"><span class="st-k">오늘의 처방</span>'+
-        '<button class="st-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
-      '<p class="st-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
-      '<p class="st-sub">'+esc(f.sub)+' · '+esc(f.signs[0])+'</p>'+
-      '<button class="st-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',13)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',13)+'</button>'+
-      '<div class="st-foot">'+
-        '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',13)+'</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="l/'+l.id+'">사례 강의</button></div>'+
-    '</section>'+
-
-    '<div class="sect-t"><h2>오늘 복습 · 30처방·약징</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
+    '<div class="sect-t"><h2>오늘 공부</h2><span>30처방 · 약 15분</span></div>'+
+    rxTodayCard(it)+
+    '<div class="sect-t"><h2>오늘 복습</h2><span>'+(due.length? due.length+'건 · 30처방·약징' : '없음')+'</span></div>'+
     revRows('rx')+revGoBtn('rx', due.length)+
-
-    '<div class="sect-t"><h2>30처방 커리큘럼</h2><span>학습 지도</span></div>'+
-    '<div class="stat3">'+
-      '<button class="st3" data-act="go" data-to="formulas"><b>'+F.length+'</b><span>5축 처방</span><i>'+seen+'/'+F.length+' 읽음</i></button>'+
-      '<button class="st3" data-act="go" data-to="rx/l"><b>'+LECTURES.length+'</b><span>사례 강의</span><i>'+ld+'/'+LECTURES.length+' 완료</i></button>'+
-      '<button class="st3" data-act="go" data-to="herbs"><b>'+HERBS.length+'</b><span>본초 약징</span><i>사전 열기</i></button>'+
-    '</div>'+
-    '<p class="hint" style="margin-top:8px">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 사례 강의 11강을 합쳐 41강.</p>'+
-
-    '<div class="sect-t"><h2>30처방 전용 실전</h2><span>읽은 것을 꺼내 쓰기</span></div>'+
-    '<div class="tools">'+
-      toolCard({to:'t/sx', t:'상태의학 문진 역추적', d:'증상 조합으로 축 점수와 후보 처방을 좁힘', i:'talk'})+
-      toolCard({to:'t/reaction', t:'재진 반응 판단', d:'복용 후 반응으로 계속·감량·중단', i:'pulse'})+
-      toolCard({to:'t/quiz', t:'케이스 퀴즈', d:'축 → 처방 → 기간 → 금기 4단계, 오답 노트', i:'clip'})+
-      toolCard({to:'t/hq', t:'약징 퀴즈', d:'약징 설명만 보고 본초 맞히기', i:'brain'})+
-      toolCard({act:'pairs', t:'30처방 감별·케이스 감별', d:'두 처방을 나란히 놓고 표지·문진·함정 비교', i:'scale', wide:true})+
-    '</div>'+
-    '<p class="hint" style="margin:10px 2px 2px">레고 조립·카운터 손님·한 줄 설명은 한의학 강의 기둥의 실전입니다.</p>'
+    '<p class="hint" style="margin:12px 2px 0">오늘 복습에는 30처방 노트·본초 약징·케이스 카드가 1·3·7·21·45일 주기로 다시 나옵니다.</p>'
   );
+}
+
+/* ---------- 30처방 기둥 · 커리큘럼 (5축 30처방 + 사례 11강 + 약징 지도) ---------- */
+function curBlock(o){
+  return '<button class="cblk" data-act="go" data-to="'+o.to+'">'+
+    '<span class="cblk-ico">'+ic(o.i,16)+'</span>'+
+    '<span class="cblk-b"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span>'+
+    '<span class="cblk-n">'+esc(o.n)+'</span>'+ic('chev',14)+
+  '</button>';
+}
+function viewRxCur(){
+  const seen=rxSeen(), ld=lessonsDone();
+  const axes=AXES.map(a=>{
+    const list=FORMULAS_BY_AXIS[a.id]||[];
+    const n=list.filter(f=>S.visited[f.id]).length;
+    return '<button class="axrow axr-'+a.id+'" data-act="axisc" data-id="'+a.id+'">'+
+      '<span class="axrow-d"></span>'+
+      '<span class="axrow-b"><span class="axrow-t">'+esc(a.label)+'<i>'+esc(a.hanja)+'</i></span>'+
+        '<span class="axrow-s">'+esc(a.short)+'</span></span>'+
+      '<span class="axrow-n">'+n+'<i>/'+list.length+'</i></span>'+
+      '<span class="axrow-bar"><i style="width:'+pctOf(n,list.length)+'%"></i></span>'+
+    '</button>';
+  }).join('');
+  return '<div class="sect-t"><h2>5축 30처방</h2><span>'+seen+'/'+F.length+' 읽음</span></div>'+
+    '<div class="groupcard curcard"><div class="axlist">'+axes+'</div></div>'+
+    '<p class="hint" style="margin:8px 2px 0">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 축을 누르면 그 축의 처방만 봅니다.</p>'+
+    '<div class="sect-t"><h2>사례 강의 11강</h2><span>'+ld+'/'+LECTURES.length+' 완료</span></div>'+
+    curBlock({to:'rx/l', i:'book', t:'사례 강의 목록', d:'3권 41강 = 사례 11 + 30처방 30 · 강의마다 확인 문제', n:ld+'/'+LECTURES.length})+
+    '<div class="sect-t"><h2>약징 지도</h2><span>'+HERBS.length+'종</span></div>'+
+    curBlock({to:'rx/h', i:'leaf', t:'본초 약징 사전', d:'약징에서 그 약재가 들어가는 처방과 역할까지', n:HERBS.length+'종'})+
+    '<p class="hint" style="margin:12px 2px 0">읽기 → 사례 → 문진 순서로 쌓입니다. 꺼내 쓰는 연습은 실전훈련 탭에서 합니다.</p>';
+}
+
+/* ---------- 30처방 기둥 · 실전훈련 (30처방 전용만) ---------- */
+const RX_TRAIN=[
+  {to:'t/sx',       i:'talk',   t:'문진 역추적',   d:'증상 조합으로 5축 점수와 후보 처방을 좁힙니다', n:'5축 증상'},
+  {to:'t/reaction', i:'pulse',  t:'재진 반응 판단', d:'복용 뒤 반응으로 계속·감량·중단을 고릅니다',   n:REACTIONS.length+'상황'},
+  {to:'t/quiz',     i:'clip',   t:'케이스 퀴즈',   d:'축 → 처방 → 기간 → 금기 4단계',                 n:QUIZ.length+'문항'},
+  {to:'t/hq',       i:'brain',  t:'약징 퀴즈',     d:'약징 한 줄만 보고 본초 맞히기',                 n:'10문항'},
+  {to:'pairs',      i:'scale',  t:'30처방 감별',   d:'두 처방을 나란히 놓고 표지·문진·함정 비교',     n:PAIRS.length+'쌍', act:'pairs', wide:true},
+  {to:'t/card',     i:'layers', t:'플래시카드',    d:'약재·구성·증상 카드를 뒤집어 외우기',           n:CARDS.length+'장', wide:true}
+];
+const RX_REC=[
+  {to:'t/sx',       t:'문진 역추적',    d:'증상을 2~5개 골라 축과 후보 처방을 좁혀 보세요', mins:5},
+  {to:'t/reaction', t:'재진 반응 판단', d:'복용 뒤 반응 하나로 계속·감량·중단을 정해 보세요', mins:3},
+  {to:'t/hq',       t:'약징 퀴즈',      d:'약징 한 줄만 보고 본초를 맞혀 보세요',            mins:3},
+  {to:'t/quiz',     t:'케이스 퀴즈',    d:'축→처방→기간→금기 네 단계로 풀어 보세요',        mins:4}
+];
+const rxRec = () => RX_REC[daySeed()%RX_REC.length];
+function recBand(o, tone){
+  return '<button class="recb '+tone+'" data-act="go" data-to="'+o.to+'">'+
+    '<span class="recb-k">'+ic('flame',11)+'오늘의 추천</span>'+
+    '<span class="recb-t">'+esc(o.t)+'</span>'+
+    '<span class="recb-d">'+esc(o.d)+'</span>'+
+    '<span class="recb-go">시작 · 약 '+o.mins+'분'+ic('chev',12)+'</span>'+
+  '</button>';
+}
+function trainCard(o, tone){
+  return '<button class="trg '+(tone||'rx')+(o.wide?' wide':'')+'" data-act="'+(o.act||'go')+'"'+
+    (o.act? '' : ' data-to="'+o.to+'">')+
+    '<span class="trg-i">'+ic(o.i,16)+'</span>'+
+    '<span class="trg-b"><b>'+esc(o.t)+'</b><span>'+esc(o.d)+'</span></span>'+
+    (o.n? '<span class="trg-n">'+esc(o.n)+'</span>':'')+
+  '</button>';
+}
+function viewRxTrain(){
+  const rec=rxRec(), wrong=wrongIds().length;
+  return '<div class="sect-t"><h2>실전훈련</h2><span>30처방 전용</span></div>'+
+    '<p class="hint" style="margin:-2px 2px 11px">30처방 노트와 사례 강의에서 읽은 것을 문제로 꺼내 씁니다.</p>'+
+    recBand(rec, 'rx')+
+    '<div class="trg-grid">'+RX_TRAIN.map(o=>trainCard(o,'rx')).join('')+'</div>'+
+    (wrong? '<button class="trg-note" data-act="go" data-to="t/wrong">'+ic('alert',14)+'<span>오답 노트</span><b>틀린 '+wrong+'문항</b>'+ic('chev',13)+'</button>':
+      '<div class="trg-note off">'+ic('check',14)+'<span>오답 노트</span><b>아직 틀린 문제가 없어요</b></div>')+
+    '<p class="hint" style="margin:12px 2px 0">맞힌 것도 1·3·7·21·45일 주기로 다시 꺼내고, 틀린 것은 오늘 복습으로 올립니다.</p>';
 }
 
 /* ---------- 탭 · 본초 색인 / 방제 색인 ---------- */
@@ -174,7 +227,7 @@ function lectureRow(l){
 }
 function viewLessonList(){
   const done=lessonsDone();
-  return '<div class="saferow" style="background:var(--teal-soft2);border-color:#d7f3ec;color:var(--teal-ink)">'+ic('book',15)+
+  return '<div class="saferow soft">'+ic('book',15)+
       '<span>사례 강의 '+done+'/11 · 30처방과 합쳐 41강</span></div>'+
     [1,2].map(m=>{
       const list=LECTURES.filter(l=>l.mod===m);

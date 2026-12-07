@@ -1,41 +1,9 @@
 /* ===== 한약 공부방 v2 preview · 훈련 · 복습 · 약징 퀴즈 ===== */
 
-function viewTrainMenu(){
-  const wrong=wrongIds().length, due=dueList().length;
-  const weak=Object.keys(S.cards).filter(k=>S.cards[k]&&!S.cards[k].ok).length;
-  const rec=trainRec();
-  return '<div class="listcount"><h3>실전 훈련</h3><span>읽은 것을 꺼내 쓰기</span></div>'+
-    '<button class="train-rec" data-act="go" data-to="'+rec.to+'">'+
-      '<span class="tr-k">'+ic('flame',11)+'오늘의 추천</span>'+
-      '<span class="tr-name">'+esc(rec.name)+'</span>'+
-      '<span class="tr-desc">'+esc(rec.desc)+'</span>'+
-      '<span class="tr-go">시작 · 약 '+rec.mins+'분 '+ic('chev',12)+'</span>'+
-    '</button>'+
-    '<div class="section-t" style="margin-top:16px"><h2>한의학 강의 실전</h2><span class="tiny muted">카운터·조립·설명</span></div>'+
-    '<div class="train-grid">'+
-      '<button class="train-card" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span>손님 호소 → 처방·OTC 선택 + 복약지도 한 줄</span><span class="n">'+COUNTER.length+'상황</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span>기본방에서 빼고 더해 다른 처방으로</span><span class="n">'+LEGO.length+'문제</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span>내 문장으로 쓰면 모범 설명과 비교</span><span class="n">'+EXPLAIN.length+'주제</span></button>'+
-      '<button class="train-card" data-act="go" data-to="yt/cur"><span class="ti">'+ic('play',17)+'</span><b>스텝 3문항 통과</b><span>한의학 강의 스텝 완료 전에 3문항 검증</span><span class="n">34스텝</span></button>'+
-    '</div>'+
-    '<div class="section-t"><h2>30처방 전용 실전</h2><span class="tiny muted">문진·재진·감별·약징</span></div>'+
-    '<div class="train-grid">'+
-      '<button class="train-card" data-act="go" data-to="t/sx"><span class="ti">'+ic('talk',17)+'</span><b>문진 역추적</b><span>증상을 고르면 축과 후보 처방으로 좁혀져요</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/reaction"><span class="ti">'+ic('pulse',17)+'</span><b>재진 반응</b><span>복용 후 반응으로 계속·조정·중단 판단</span></button>'+
-      '<button class="train-card" data-act="go" data-to="t/card"><span class="ti">'+ic('layers',17)+'</span><b>플래시카드</b><span>약재·구성·증상 세트 뒤집어 외우기</span>'+(weak?'<span class="n">헷갈림 '+weak+'</span>':'')+'</button>'+
-      '<button class="train-card" data-act="go" data-to="t/hq"><span class="ti">'+ic('brain',17)+'</span><b>약징 퀴즈</b><span>약징 설명만 보고 본초 맞히기</span><span class="n">10문항</span></button>'+
-      '<button class="train-card wide" data-act="go" data-to="t/quiz"><span class="ti">'+ic('clip',17)+'</span><span class="tw"><b>케이스 퀴즈</b><span>축 → 처방 → 기간 → 금기 4단계</span></span><span class="n">'+QUIZ.length+'문항</span></button>'+
-      '<button class="train-card wide" data-act="pairs"><span class="ti">'+ic('scale',17)+'</span><span class="tw"><b>처방 1:1 감별</b><span>두 처방을 나란히 놓고 표지·문진·함정 비교</span></span><span class="n">'+PAIRS.length+'쌍</span></button>'+
-      '<button class="train-card wide" data-act="go" data-to="t/wrong"><span class="ti">'+ic('alert',17)+'</span><span class="tw"><b>오답 노트</b><span>'+(wrong?'틀린 '+wrong+'문항 · 해설 다시 보기':'아직 틀린 문제가 없어요')+'</span></span>'+(wrong?'<span class="n">'+wrong+'</span>':ic('chev',16))+'</button>'+
-      '<button class="train-card wide" data-act="go" data-to="review"><span class="ti">'+ic('calendar',17)+'</span><span class="tw"><b>오늘의 복습</b><span>'+(due?due+'개 대기 — 오답 + 되살이기':'대기 중인 복습이 없어요')+'</span></span>'+(due?'<span class="badge">'+due+'</span>':ic('chev',16))+'</button>'+
-    '</div>'+
-    '<p class="hint" style="margin:11px 2px 2px">맞힌 것도 1·3·7·21·45일 주기로 다시 꺼내고, 틀린 것은 오늘 복습으로 바로 올립니다.</p>';
-}
-
 function viewTrain(sub){
   const modes={sx:'문진 역추적',reaction:'재진 반응',card:'플래시카드',quiz:'케이스 퀴즈',wrong:'오답 노트',hq:'약징 퀴즈',
     counter:'카운터 손님 시뮬',lego:'레고 조립 퍼즐',explain:'한 줄 내 말로 설명'};
-  if(!sub||!modes[sub]) return viewRx('t');
+  if(!sub||!modes[sub]) return viewRx('train');
   let body='';
   if(sub==='sx') body=renderSX();
   else if(sub==='reaction') body=renderReaction();
