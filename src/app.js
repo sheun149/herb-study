@@ -8,7 +8,7 @@ const COND = {
 };
 const F = FORMULAS, FB = F_BY_ID;
 
-const DEFAULT_STATE = () => ({ v:2, memos:{}, bookmarks:[], lessons:{}, quiz:{}, studyDates:[], cards:{}, review:{}, reactions:{}, visited:{}, safety:[], migrated:false, updatedAt:null });
+const DEFAULT_STATE = () => ({ v:2, memos:{}, bookmarks:[], lessons:{}, quiz:{}, studyDates:[], cards:{}, review:{}, reactions:{}, visited:{}, safety:[], cur:{}, migrated:false, updatedAt:null });
 let S = DEFAULT_STATE();
 
 function load(){
@@ -16,7 +16,7 @@ function load(){
   try { const raw = localStorage.getItem(KEY); if(raw) o = JSON.parse(raw); } catch(e){ o = null; }
   if(o && typeof o === "object"){
     const st = Object.assign(DEFAULT_STATE(), o);
-    ["memos","lessons","quiz","cards","review","reactions","visited"].forEach(k => { if(!st[k] || typeof st[k] !== "object") st[k] = {}; });
+    ["memos","lessons","quiz","cards","review","reactions","visited","cur"].forEach(k => { if(!st[k] || typeof st[k] !== "object") st[k] = {}; });
     ["bookmarks","studyDates","safety"].forEach(k => { if(!Array.isArray(st[k])) st[k] = []; });
     return st;
   }
@@ -141,7 +141,11 @@ const ui = {
 function pill(txt, cls){ return `<span class="badge ${cls||""}">${esc(txt)}</span>`; }
 function axisBadge(a){ const ax = AXIS_BY_ID[a]; return `<span class="badge badge-axis">${esc(ax.label)}</span>`; }
 function f100(f){
-  return f.m100 ? `<span class="badge badge-100">100처방</span>` : `<span class="badge badge-out">100처방 외</span>`;
+  const baek = f.m100 ? `<span class="badge badge-100">백처방</span>` : `<span class="badge badge-out">백처방 외</span>`;
+  if(!f.otc) return baek;
+  /* 백처방 + 일반의약품 = 한 칩, 백처방 외 + 일반의약품 = 백처방 외 옆에 OTC 칩 */
+  return f.m100 ? `<span class="badge badge-100 badge-otc">백처방 OTC</span>`
+                : baek + `<span class="badge badge-otc">OTC</span>`;
 }
 function memoOf(id){ return S.memos[id] || ""; }
 function starOn(id){ return S.bookmarks.includes(id); }
@@ -291,6 +295,25 @@ function renderStudy(){
         </span>${I.chev}</button>`;
     }).join("")}
 
+    <div class="list-head"><h3>유튜브 강의 커리큘럼 · @acupunctureclass</h3><span>${CUR_DONE()}/${CUR_TOTAL()} 완료</span></div>
+    <div class="cur-intro">
+      <p>본초 → 방제 → 질환별 3트랙 15스텝. 각 스텝마다 앱 정리 메모와 확인한 영상 링크가 함께 있습니다.</p>
+      <a class="btn-link" href="${YT_CH}" target="_blank" rel="noopener">채널 열기 ${I.arrow}</a>
+    </div>
+    ${CURRICULUM.map(tr => `
+      <div class="cur-track"><span class="tno">트랙 ${tr.no}</span><b>${esc(tr.title)}</b><i>${esc(tr.sub)}</i></div>
+      ${tr.steps.map(st => {
+        const done = S.cur[st.id] && S.cur[st.id].done;
+        const n = (st.links||[]).length + (st.cards||[]).length;
+        return `<button class="row" type="button" data-act="cur" data-id="${st.id}">
+          <span class="row-main">
+            <span class="row-top"><span class="row-name">${esc(st.title)}</span>${done?`<span class="badge badge-100">${I.check} 완료</span>`:""}</span>
+            <span class="row-sub">${esc(st.memo.slice(0,52))}…</span>
+            <span class="row-meta">${pill(n+"개 링크","badge-axis")}${st.note?pill("정리 노트","badge-otc"):""}${done?pill("완료","badge-out"):""}</span>
+          </span>${I.chev}</button>`;
+      }).join("")}
+    `).join("")}
+
     <div class="list-head"><h3>처방 1:1 감별 매트릭스</h3><span>${PAIRS.length}쌍</span></div>
     ${PAIRS.map(p => {
       const an = pairName(p.a), bn = pairName(p.b);
@@ -305,6 +328,36 @@ function renderStudy(){
       <span class="row-main"><span class="row-top"><span class="row-name">${esc(a.label)} 축</span>${pill(FORMULAS_BY_AXIS[a.id].length+"처방","badge-axis")}</span>
       <span class="row-sub">${esc(a.def)}</span></span>${I.chev}</button>`).join("")}
   `;
+}
+function CUR_TOTAL(){ return CURRICULUM.reduce((n,t)=>n+t.steps.length,0); }
+function CUR_DONE(){ return CURRICULUM.reduce((n,t)=>n+t.steps.filter(st=>S.cur[st.id]&&S.cur[st.id].done).length,0); }
+function curStep(id){
+  for(const t of CURRICULUM){ const st = t.steps.find(x=>x.id===id); if(st) return {track:t, step:st}; }
+  return null;
+}
+function openCur(id){
+  const hit = curStep(id); if(!hit) return;
+  const {track, step} = hit, rec = S.cur[id] || {};
+  const note = step.note && CUR_NOTES[step.note];
+  const body = `
+    <div class="f-hero">
+      <div><span class="nm">${esc(step.title)}</span></div>
+      <p class="sb">트랙 ${track.no} · ${esc(track.title)} — ${esc(track.sub)}</p>
+      <div class="f-tags">${rec.done?pill("완료","badge-100"):""}${step.links?pill((step.links||[]).length+"개 링크","badge-axis"):""}${step.cards?pill((step.cards||[]).length+"개 처방","badge-axis"):""}</div>
+    </div>
+    <div class="f-sec"><h4><span class="n">1</span>핵심 요약</h4><p>${esc(step.memo)}</p></div>
+    ${step.cards && step.cards.length ? `<div class="f-sec"><h4><span class="n">2</span>처방 카드</h4>
+      ${step.cards.map(c => `<div class="cur-card">
+        <div class="cc-top"><b>${esc(c.n)}</b>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">영상 ${I.arrow}</a>`:""}</div>
+        <p>${esc(c.d)}</p></div>`).join("")}
+    </div>` : ""}
+    ${step.links && step.links.length ? `<div class="f-sec"><h4><span class="n">${step.cards?3:2}</span>영상 · 노트 열기</h4>
+      ${step.links.map(l => `<a class="cur-link" href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.t)}</span>${I.arrow}</a>`).join("")}
+    </div>` : ""}
+    ${note ? `<div class="f-sec"><h4><span class="n">${(step.cards?4:3)}</span>${esc(note.title)}</h4><div class="cur-note-body">${note.body}</div></div>` : ""}
+    <p class="hint" style="margin-top:10px">영상 링크는 @acupunctureclass 채널의 실제 주소이며, 메모는 앱에서 정리한 학습 요약입니다.</p>
+  `;
+  openSheet(step.title, body, `<button class="btn ${rec.done?"btn-soft":"btn-primary"}" type="button" data-act="curdone" data-id="${id}">${rec.done?I.check+" 완료 표시됨":I.check+" 이 스텝 완료"}</button>`);
 }
 function pairName(x){ return typeof x === "string" ? (FB[x]?FB[x].name:x) : x.name; }
 
@@ -355,7 +408,7 @@ function renderFormulas(){
       <div class="chips">
         <button class="chip ${ui.axis==="all"&&!ui.only100&&!ui.memoOnly?"is-active":""}" type="button" data-act="axisf" data-id="all">전체 ${F.length}</button>
         ${AXES.map(a => `<button class="chip ${ui.axis===a.id?"is-active":""}" type="button" data-act="axisf" data-id="${a.id}">${esc(a.label)} ${FORMULAS_BY_AXIS[a.id].length}</button>`).join("")}
-        <button class="chip ${ui.only100?"is-active":""}" type="button" data-act="only100">100처방만</button>
+        <button class="chip ${ui.only100?"is-active":""}" type="button" data-act="only100">백처방만</button>
         <button class="chip ${ui.memoOnly?"is-active":""}" type="button" data-act="memoonly">내 필기</button>
       </div>
     </div>
@@ -774,8 +827,11 @@ function openFormula(id){
         <p class="hint" style="margin-top:8px">${esc(f.safenote||"")}</p>`:`<p class="hint" style="margin-top:6px">${esc(f.safenote||"등록된 특별 주의는 없지만, 임신·간신장 질환·복용 중인 양약은 항상 확인하세요.")}</p>`}
     </div>
 
-    <div class="f-sec"><h4><span class="n">7</span>100처방 수재 여부</h4>
-      <p>${f.m100?`<b>수재</b> — 별표2 수재명 «${esc(f.m100)}»${f.m100!==f.name?` · 앱 표기와 이름이 다를 수 있습니다`:""}. 조제 범위일 뿐 안전성·효능 판단이 아닙니다.`:`<b>100처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.`}</p>
+    <div class="f-sec"><h4><span class="n">7</span>백처방 수재 · 일반의약품(OTC) 여부</h4>
+      <p>${f.m100?`<b>수재</b> — 별표2 수재명 «${esc(f.m100)}»${f.m100!==f.name?` · 앱 표기와 이름이 다를 수 있습니다`:""}. 조제 범위일 뿐 안전성·효능 판단이 아닙니다.`:`<b>백처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.`}</p>
+      <p style="margin-top:8px">${f.otc
+        ? `<b>일반의약품(OTC)</b> — 일반의약품 완제품이 나와 있습니다${f.otcEx?` (예: ${f.otcEx.map(esc).join(" · ")})`:""}. 약국에서 처방전 없이 살 수 있다는 뜻이며, 복용 전 금기·상호작용 확인은 그대로 필요합니다.`
+        : `<b>일반의약품(OTC)</b> — 일반의약품 완제품 허가가 확인되지 않습니다(전문의약품이거나 조제만 하는 처방).`}${f.otcNote?`<br><span class="hint">${esc(f.otcNote)}</span>`:""}</p>
     </div>
 
     <div class="f-sec"><h4><span class="n">8</span>내 필기장</h4>
@@ -907,7 +963,7 @@ function openRecords(){
     </div>
 
     <div class="block"><h3 class="block-title">${I.note} 앱 정보</h3>
-      <div class="card" style="padding:14px"><p class="hint">공부 기준 — 《30처방으로 보는 한방병리》(이종대) 30처방: 에너지 4 · 체열 5 · 체액 4 · 순환 6 · 형체 11.<br>100처방 뱃지 — 보건복지부 고시 별표2 한약조제지침서 목록 대조.<br>${S.migrated?"이전 버전(herb-study-v1)의 북마크·퀴즈·학습일을 옮겨 왔습니다.":""}</p></div>
+      <div class="card" style="padding:14px"><p class="hint">공부 기준 — 《30처방으로 보는 한방병리》(이종대) 30처방: 에너지 4 · 체열 5 · 체액 4 · 순환 6 · 형체 11.<br>백처방·OTC 뱃지 — 백처방은 보건복지부 고시 별표2 한약조제지침서 목록 대조, OTC는 식약처 의약품안전나라 일반의약품 완제품 조회.<br>${S.migrated?"이전 버전(herb-study-v1)의 북마크·퀴즈·학습일을 옮겨 왔습니다.":""}</p></div>
       <button class="btn btn-ghost btn-block" type="button" data-act="features" style="margin-top:10px">학습 설계 10 보기</button>
       <button class="btn btn-ghost btn-block" type="button" data-act="reset" style="margin-top:8px;color:var(--danger)">기록 초기화</button>
     </div>
@@ -963,6 +1019,8 @@ document.addEventListener("click", e => {
   if(act === "revshow"){ ui.revShown = true; renderKeepingScroll(renderReview); return; }
   if(act === "revyes" || act === "revno"){ const k = dueList()[0]; if(k) reviewDone(k, act==="revyes"); ui.revShown = false; renderKeepingScroll(renderReview); return; }
   if(act === "revback"){ tab = "today"; document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("is-active", x.dataset.tab==="today")); renderToday(); window.scrollTo({top:0}); return; }
+  if(act === "cur"){ openCur(id); return; }
+  if(act === "curdone"){ S.cur[id] = Object.assign({}, S.cur[id], { done:!(S.cur[id]&&S.cur[id].done), at: today() }); markStudy(); save(); renderStudy(); openCur(id); toast(S.cur[id].done?"완료로 표시했어요":"표시를 해제했어요"); return; }
   if(act === "lessondone"){ S.lessons[id] = Object.assign({}, S.lessons[id], { done:!(S.lessons[id]&&S.lessons[id].done) }); markStudy(); save(); closeSheet(); renderStudy(); toast(S.lessons[id].done?"읽음으로 표시했어요":"표시를 해제했어요"); return; }
   if(act === "tmode"){ ui.train = id; ui.sx = new Set(); ui.rIdx = 0; ui.rPicked = null; ui.dIdx = 0; ui.flipped = false; ui.qPos = 0; ui.qPicked = null; ui.qQueue = null; ui.qFilter = id==="wrong"?"wrong":"all"; window.scrollTo({top:0}); renderTrain(); return; }
   if(act === "syt"){ if(ui.sx.has(id)) ui.sx.delete(id); else ui.sx.add(id); renderSX(); return; }

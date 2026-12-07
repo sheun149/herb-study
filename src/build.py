@@ -78,7 +78,7 @@ window.addEventListener("error", function(e){ window.__errors.push(String(e.mess
 """
 
 parts = [head, base, appcss, shell]
-for f in ["data.js", "herbs.js", "content.js", "quiz.js", "app.js"]:
+for f in ["data.js", "herbs.js", "curriculum.js", "content.js", "quiz.js", "app.js"]:
     parts.append("<script>\n" + read(f) + "\n</script>\n")
 parts.append("</body>\n</html>\n")
 

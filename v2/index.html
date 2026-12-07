@@ -85,6 +85,7 @@ img{max-width:100%;display:block}
 .badge.amber{background:var(--amber-soft);color:var(--amber)}
 .badge.rose{background:var(--rose-soft);color:var(--rose)}
 .badge.blue{background:var(--blue-soft);color:#1d4ed8}
+.badge.otc{background:#e8f1fe;color:#1d4ed8;box-shadow:inset 0 0 0 1px #cfe0fb}
 .pill{display:inline-flex;align-items:center;gap:5px;padding:7px 11px;border-radius:999px;border:1px solid var(--line);background:#fff;font-size:12.5px;font-weight:700;color:var(--ink2)}
 .pill.on{border-color:var(--teal2);background:var(--teal-soft);color:var(--teal-ink)}
 .dot-sep{color:var(--line2)}
@@ -330,6 +331,33 @@ select.inp{appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xm
   .tiles{gap:12px}
 }
 
+
+/* ===== 유튜브 강의 커리큘럼 ===== */
+.yt-step{padding:13px 14px;margin-bottom:10px}
+.yt-step.done{background:var(--teal-soft2)}
+.yt-head{display:flex;gap:10px;align-items:flex-start}
+.yt-check{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line2);background:#fff;display:flex;align-items:center;justify-content:center;flex:none;color:#fff;padding:0;cursor:pointer}
+.yt-check.on{background:var(--teal);border-color:var(--teal)}
+.yt-t{font-weight:850;font-size:14px;letter-spacing:-.3px;line-height:1.35}
+.yt-memo{font-size:12.5px;line-height:1.75;color:var(--ink2);margin-top:9px}
+.yt-cards{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.yt-fcard{border:1px solid var(--line);border-radius:11px;padding:9px 10px;background:#fff}
+.yt-fcard b{font-size:12.5px;color:var(--ink)}
+.yt-fcard span{display:block;font-size:12px;color:var(--muted);line-height:1.6;margin-top:3px}
+.yt-v{font-size:11px;font-weight:800;color:var(--rose);text-decoration:none;display:inline-flex;align-items:center;gap:3px;white-space:nowrap;flex:none}
+.yt-links{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.yt-links a{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:12.5px;color:var(--ink);text-decoration:none;background:#fff}
+.yt-links a svg{flex:none;color:var(--muted2)}
+.yt-note{margin-top:10px;border:1px dashed var(--line2);border-radius:11px;padding:9px 11px;background:var(--soft)}
+.yt-note summary{font-size:12.5px;font-weight:800;color:var(--teal-ink);cursor:pointer}
+.yt-note-body{font-size:12.5px;color:var(--ink2);line-height:1.7;margin-top:8px}
+.yt-note-body ul{list-style:none;padding:0;margin:0}
+.yt-note-body li{border-bottom:1px dashed var(--line);padding:3px 0}
+.yt-note-body .hint{font-size:11.5px;color:var(--muted);line-height:1.6}
+.yt-note-body .warn-line{font-size:11.5px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:7px 9px}
+.yt-note-body .cur-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.yt-note-body h5{font-size:12px;font-weight:800;color:var(--teal-ink);margin:0 0 4px}
+@media(min-width:520px){.yt-note-body .cur-grid{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -1654,94 +1682,94 @@ window.LESSONS = [
    (고시 제2022-315호 별표2, 2025-241호 일부개정 → 2026.1.1 시행, 100종 목록 변경 없음) */
 window.EXTRA = {
   rx:{
-    'rx-bojungikgi':{isBaek:true, no:35,
+    'rx-bojungikgi':{isBaek:true,otc:true, ex:["경방보중익기탕산", "경방보중익기탕엑스과립"], no:35,
       lens:'에너지 축의 ‘하함(下陷)’. 황기 단방의 보기승양에 인삼·백출·감초의 보중을 겹쳐 복방을 만들고, 승마·시호로 승강의 고리를 되살립니다.',
       expand:'기허+담음 → 육군자탕, 기허+혈허 → 팔물탕·십전대보탕, 설사가 심하면 이중탕 계열과 합방.'},
-    'rx-daehwajungeum':{isBaek:false,
+    'rx-daehwajungeum':{isBaek:false,otc:true, ex:["경방대화중음산", "한신대화중음산"],
       lens:'에너지 축의 ‘막힘(식적)’. 산사·맥아의 소식(消食) 단방을 축으로 후박·지실의 행기, 택사의 이수를 겹친 복방입니다.',
       expand:'오래된 적취 → 내소산, 습체가 바탕이면 평위산과 합방(향사평위산 계열).'},
-    'rx-pyeongwi':{isBaek:true, no:96,
+    'rx-pyeongwi':{isBaek:true,otc:true, ex:["경방평위산산", "경방평위산연조엑스"], no:96,
       lens:'에너지 축의 ‘습체’. 창출 단방의 조습(燥濕)에 후박·진피의 행기를 더한 최소 복방으로, 습체 치료의 기본 골격입니다.',
       expand:'속이 찬 습체 → 향사평위산, 식체 겹침 → 대화중음·보화환, 설사 겹침 → 위령탕.'},
-    'rx-soseunggi':{isBaek:false,
+    'rx-soseunggi':{isBaek:false,otc:true, ex:["한풍소승기탕엑스과립"],
       lens:'에너지 축의 ‘실체(조결)’. 대황의 공하(攻下)에 지실·후박의 파기(破氣)를 겹친 복방입니다.',
       expand:'조(燥)가 심하고 단단하면 망초를 더해 대승기탕, 열독이 겹치면 조위승기탕.'},
-    'rx-gyeji':{isBaek:false,
+    'rx-gyeji':{isBaek:false,otc:true, ex:["신텍스계지탕엑스과립"],
       lens:'체열 축의 ‘영위불화’. 계지 단방의 조영(調營)에 작약의 수렴, 생강·대추·감초의 중초 보를 겹친 복방입니다.',
       expand:'땀이 많고 기운이 허하면 계지가부자탕·계지가용골모려탕, 목덜미가 굳으면 계지가갈근탕.'},
-    'rx-bujaijung':{isBaek:false,
+    'rx-bujaijung':{isBaek:false,otc:false,
       lens:'체열 축의 ‘중초허한’. 부자·건강의 온중(溫中)에 인삼·백출·감초의 보기를 겹친 복방입니다.',
       expand:'설사가 심하면 사역탕, 수습이 겹치면 진무탕, 표한이 겹치면 마황부자세신탕.'},
-    'rx-baekho':{isBaek:false,
+    'rx-baekho':{isBaek:false,otc:false, note:"백호가인삼탕(白虎加人蔘湯)으로 일반의약품이 나와 있습니다.",
       lens:'체열 축의 ‘기분대열’. 석고 단방의 청열에 지모의 자음, 갱미·감초의 위기 보호를 겹친 복방입니다.',
       expand:'기음이 상하면 백호가인삼탕, 습열이 겹치면 청서익기탕 계열, 열독이 뭉치면 황련해독탕과 구분.'},
-    'rx-hwangryeon':{isBaek:true, no:100,
+    'rx-hwangryeon':{isBaek:true,otc:true, ex:["경방황련해독탕산", "경방황련해독탕정"], no:100,
       lens:'체열 축의 ‘화독’. 황련 단방의 사심화에 황금·황백의 삼초 청열과 치자의 소변 배출을 겹친 복방입니다.',
       expand:'혈분까지 열이 들면 서각지황탕, 국소 구설창은 용석산, 습열이 겹치면 삼황사심탕 계열.'},
-    'rx-sosihotang':{isBaek:true, no:47,
+    'rx-sosihotang':{isBaek:true,otc:true, ex:["경방소시호탕산", "경방소시호탕연조엑스"], no:47,
       lens:'체열 축의 ‘반표반리’. 시호 단방의 화해에 황금의 청담, 인삼·감초·생강·대추의 부정(扶正)을 겹친 복방입니다.',
       expand:'속이 실해 변비가 겹치면 대시호탕, 표증이 겹치면 시호계지탕, 담열이 겹치면 시함탕.'},
-    'rx-samultang':{isBaek:true, no:39,
+    'rx-samultang':{isBaek:true,otc:true, ex:["경방사물탕엑스과립", "경진사물탕엑스과립"], no:39,
       lens:'체액 축의 ‘혈허’. 숙지황 단방의 보혈에 당귀(활혈)·작약(수렴)·천궁(행기)을 겹친 복방 — 채우면서 돌리는 구조입니다.',
       expand:'기허 겹침 → 팔물탕·십전대보탕, 어혈 겹침 → 당귀수산, 출혈 겹침 → 궁귀교애탕.'},
-    'rx-oryeong':{isBaek:false,
+    'rx-oryeong':{isBaek:false,otc:true, ex:["아이월드오령산엑스과립", "자리투엑스과립"],
       lens:'체액 축의 ‘수습·기화부진’. 택사 단방의 이수에 저령·복령(방광·비), 백출(건비), 계지(기화)를 겹친 복방입니다.',
       expand:'열이 겹치면 인진오령산, 습열하주 → 팔정산, 비허가 바탕이면 위령탕.'},
-    'rx-ijin':{isBaek:true, no:79,
+    'rx-ijin':{isBaek:true,otc:true, ex:["경방이진탕산", "경방이진탕엑스과립"], no:79,
       lens:'체액 축의 ‘담음’. 반하 단방의 조담에 진피(행기)·복령(이수)·감초를 겹친 복방으로, 담음 처방의 기본 골격입니다.',
       expand:'열담 → 온담탕, 풍담·현훈 → 반하백출천마탕, 기허 겹침 → 육군자탕.'},
-    'rx-cheonga':{isBaek:false,
+    'rx-cheonga':{isBaek:false,otc:false,
       lens:'체액 축의 ‘신정부족’. 두충 단방의 강근골에 파고지(명문화)·호두육(윤택)을 겹친 소복방입니다.',
       expand:'음허 겹침 → 육미지황환, 양허가 심하면 우귀환, 습이 겹치면 독활기생탕.'},
-    'rx-gwibi':{isBaek:true, no:10,
+    'rx-gwibi':{isBaek:true,otc:false, note:"가미귀비탕(歸脾湯 加味)으로 일반의약품이 나와 있습니다.", no:10,
       lens:'순환 축의 ‘심비양허’. 인삼·황기의 보기에 당귀·용안육·산조인의 양심, 목향의 행기를 겹친 복방입니다.',
       expand:'불면이 심하면 산조인탕, 담열이 겹치면 온담탕, 혈허가 중심이면 사물탕 계열.'},
-    'rx-gwigi':{isBaek:false,
+    'rx-gwigi':{isBaek:false,otc:false,
       lens:'순환 축의 ‘기혈불화’. 황기 단방의 보기에 당귀를 1:5로 배합한 최소 복방 — 기가 혈을 끌고 갑니다.',
       expand:'혈허가 중심이면 사물탕, 곪고 열이 있으면 탁리소독음, 피부 건조엔 생혈윤부탕.'},
-    'rx-seogak':{isBaek:false,
+    'rx-seogak':{isBaek:false,otc:false,
       lens:'순환 축의 ‘혈열’. 서각(수각)의 청혈에 생지황(양혈), 작약(수렴), 목단피(활혈)를 겹친 복방입니다.',
       expand:'열독이 성하면 황련해독탕·청영탕, 어혈이 겹치면 도핵승기탕, 출혈이 심하면 십회산 계열.'},
-    'rx-yongseok':{isBaek:false,
+    'rx-yongseok':{isBaek:false,otc:false,
       lens:'순환 축의 ‘심화상염’ 국소 처방. 한수석 단방의 청열에 주사(안심)·용뇌(개규)를 겹친 산제입니다.',
       expand:'전신 열이 성하면 황련해독탕, 구설창이 반복되면 도적산·청위산과 비교.'},
-    'rx-sawi':{isBaek:false,
+    'rx-sawi':{isBaek:false,otc:true, ex:["오복환", "은치환"],
       lens:'순환 축의 ‘위열·혈허’. 사물탕의 결(혈을 돌림)에 황련·치자·목단피의 위열 청하, 형개·박하·방풍의 상초 열 흩음을 겹친 복방입니다.',
       expand:'잇몸 출혈이 중심이면 청위산, 화독이 성하면 황련해독탕, 치통엔 옥지산.'},
-    'rx-sopung':{isBaek:false,
+    'rx-sopung':{isBaek:false,otc:false,
       lens:'순환 축의 ‘풍사·기혈울체’. 강활·방풍의 거풍에 당귀·천궁(활혈), 반하·진피(화담), 오약·향부자(행기)를 겹친 복방입니다.',
       expand:'기허 겹침 → 인삼패독산, 혈허 겹침 → 가미대보탕, 중풍 후유증 → 소속명탕·강활유풍탕.'},
-    'rx-sogeonjung':{isBaek:true, no:46,
+    'rx-sogeonjung':{isBaek:true,otc:true, ex:["롱키드하이연조엑스", "마진가과립"], no:46,
       lens:'형체(1) 축의 ‘긴장·허한’. 작약감초탕의 완급(緩急)에 계지·생강·대추의 온통, 교이의 건중을 겹친 복방입니다.',
       expand:'기허 겹침 → 황기건중탕, 한이 심하면 대건중탕, 복통이 실증이면 당귀수산 쪽으로.'},
-    'rx-hyangso':{isBaek:false,
+    'rx-hyangso':{isBaek:false,otc:false,
       lens:'형체(1) 축의 ‘기체로 굳음’. 향부자 단방의 소간해울에 자소엽(표산)·진피(행기)를 겹친 소복방입니다.',
       expand:'습체 겹침 → 평위산, 담울 → 온담탕, 월경통엔 칠제향부환.'},
-    'rx-seungmagalgeun':{isBaek:true, no:55,
+    'rx-seungmagalgeun':{isBaek:true,otc:false, no:55,
       lens:'형체(1) 축의 ‘표열·발진’. 승마 단방의 발산해독에 갈근(근육의 열), 작약·감초(음혈 보호)를 겹친 복방입니다.',
       expand:'풍열이 성하면 은교산·형개연교탕, 표한이 겹치면 갈근탕, 인통엔 감길탕.'},
-    'rx-insampadok':{isBaek:true, no:82,
+    'rx-insampadok':{isBaek:true,otc:true, ex:["가쁘레엑스과립", "경방인삼패독산산"], no:82,
       lens:'형체(1) 축의 ‘기허감염’. 인삼 단방의 부정(扶正)에 패독산 계열의 거사(祛邪)를 겹친 복방입니다.',
       expand:'기허+담음 → 삼소음, 풍열 → 형방패독산·은교산, 피부 화농엔 탁리소독음.'},
-    'rx-mahwang':{isBaek:false,
+    'rx-mahwang':{isBaek:false,otc:true, ex:["크라시에마황탕엑스세립"],
       lens:'형체(1) 축의 ‘표실’. 마황 단방의 발한에 계지(온통)·행인(선폐)을 겹친 최소 복방입니다.',
       expand:'목덜미 굳음 → 갈근탕, 한음 겹침 → 소청룡탕, 표한+속열 → 대청룡탕.'},
-    'rx-sagunja':{isBaek:true, no:38,
+    'rx-sagunja':{isBaek:true,otc:false, no:38,
       lens:'형체(2) 축의 ‘이완(기허)’. 인삼 단방의 보기에 백출(건비)·복령(이수)·감초(조화)를 겹친 복방 — 보기의 기본입니다.',
       expand:'담음 겹침 → 육군자탕, 기체 겹침 → 향사육군자탕, 기혈 겹침 → 팔물탕.'},
-    'rx-yukmi':{isBaek:true, no:75, note:'별표2에는 육미지황환(丸)으로 수재 — 같은 처방입니다.',
+    'rx-yukmi':{isBaek:true,otc:true, ex:["신화육미지황원엑스과립"], no:75, note:'별표2에는 육미지황환(丸)으로 수재 — 같은 처방입니다.',
       lens:'형체(2) 축의 ‘신음허’. 숙지황 단방의 보음에 산약·산수유(삼보), 택사·복령·목단피(삼사)를 겹친 복방입니다.',
       expand:'양허 겹침 → 팔미지황환·우귀환, 기허 겹침 → 제천전, 허리 통증 중심이면 청아환.'},
-    'rx-yukhwa':{isBaek:false,
+    'rx-yukhwa':{isBaek:false,otc:false,
       lens:'형체(2) 축의 ‘서습으로 이완’. 향유·곽향의 해서(解暑)에 후박·사인·반하(화습), 인삼·감초(보기)를 겹친 복방입니다.',
       expand:'표한이 겹치면 곽향정기산, 기음 손상 → 청서익기탕, 곽란 전근엔 모과·편두 강화.'},
-    'rx-taeeum':{isBaek:false,
+    'rx-taeeum':{isBaek:false,otc:false,
       lens:'형체(2) 축의 ‘태음인의 위완수한’. 의이인·건율 단방의 보위(補胃)에 나복자(하기), 마황(산표)을 겹친 사상방입니다.',
       expand:'설사 겹침 → 고기조위탕, 해수·천식 → 마황소위탕, 음탈엔 화석조위탕.'},
-    'rx-takri':{isBaek:false,
+    'rx-takri':{isBaek:false,otc:true, ex:["탁소음과립"],
       lens:'형체(3) 축의 ‘정허독성’. 인삼·황기의 보기에 금은화·연교의 해독, 백지의 배농을 겹친 복방입니다.',
       expand:'열독이 급하면 황련해독탕·소독음, 피부 소양엔 소풍산, 만성 궤양엔 내탁산 계열.'},
-    'rx-danggwisoo':{isBaek:true, no:15,
+    'rx-danggwisoo':{isBaek:true,otc:true, ex:["경진당귀수산엑스과립", "당수롱과립"], no:15,
       lens:'형체(3) 축의 ‘손상·어혈’. 당귀미 단방의 활혈에 도인·홍화(거어), 오약·향부자(행기)를 겹친 복방입니다.',
       expand:'어혈+기허 → 보양환오탕, 흉중 어혈 → 혈부축어탕, 하초 어혈 → 계지복령환.'}
   },
@@ -1758,6 +1786,180 @@ window.EXTRA = {
 
 </script>
 <script>
+/* 유튜브 강의 커리큘럼 데이터 (src/curriculum.js 와 같은 내용) */
+(function(){
+/* ── 유튜브 강의 커리큘럼 (@acupunctureclass) ──
+   사용자가 확정한 3트랙 15스텝. 영상 URL은 2026-12-07에 oEmbed로 제목·채널을 확인한 실제 주소만 넣었습니다.
+   각 스텝 메모는 앱 정리(교과 표준)이며, 영상에서 말한 내용을 그대로 옮긴 것이 아닙니다. */
+
+const YT_CH = "https://www.youtube.com/@acupunctureclass";
+const YT = id => "https://www.youtube.com/watch?v=" + id;
+
+const CURRICULUM = [
+  { id:"herb", no:1, title:"본초", sub:"방제를 읽는 눈 만들기", desc:"약재를 효능 목록이 아니라 '기운과 역할'로 읽는 트랙",
+    steps:[
+      { id:"b1", title:"Step 1 · 공부 관점 바꾸기",
+        memo:"본초를 효능 목록으로 외우면 금방 잊습니다. 처방과 증례 속에서 '왜 이 약이 들어갔나'로 읽으면 오래갑니다. 본초 → 방제 순서가 아니라 증례 → 처방 → 약재 순으로 되짚는 습관을 먼저 들입니다.",
+        links:[ {t:"방제학을 위한 기본 본초학, 이렇게 공부하세요", u:YT("shfteQ-6Bn0")},
+                {t:"본초 공부는 처방과 증례를 통해서", u:YT("53izcmj2wAw")} ] },
+      { id:"b2", title:"Step 2 · 기운과 성미 이해",
+        memo:"한열만 보지 말고 승강조습취산(升降燥濕聚散) 여섯 기운으로 약을 배치합니다. 같은 열을 내리는 약도 어디로 보내는지가 다릅니다. 기미론을 절대 규칙으로 외우지 말고 '경향'으로 잡습니다.",
+        links:[ {t:"기운으로 이해하는 한약 (1) — 승강조습취산", u:YT("OspA0ITYv7Q")},
+                {t:"기운으로 이해하는 한약과 처방 (2)", u:YT("p18-cYFGIKs")},
+                {t:"[엉터리 한의학] 기미론, 부자가 열을 내리는 약이라고?", u:YT("W87dqwQ5jG8")} ] },
+      { id:"b3", title:"Step 3 · 핵심 단미 20선 & 대약 13쌍",
+        memo:"아래 표를 먼저 외웁니다. 단미 20개의 성질과 다용 조합 13쌍이 30처방·100처방 해설의 뼈대가 됩니다. 영상은 이 목록을 어떤 관점으로 묶는지 확인하는 용도로 보고, 목록 자체는 앱 표로 반복 확인하세요.",
+        note:"b3",
+        links:[ {t:"처방 공부 시작 시 먼저 꼭 외워야 할 한약과 대약", u:YT("VhsU-9D9VUg")},
+                {t:"Interactive TCM — 방제수업 시작 필수 지식 (단미·조합 표)", u:"https://drchoi2019.github.io/study/pre_formula.html?lang=ko"} ] },
+      { id:"b4", title:"Step 4 · 방제 속 약재 역할 변화",
+        memo:"같은 약이 처방마다 다른 일을 합니다. 처방을 볼 때 '이 약이 여기서 군인가, 사인가'를 표시해 보세요. 계지의 3작용(해표·온리·활혈)이 가장 좋은 예입니다.",
+        note:"b4",
+        links:[ {t:"한 가지 약의 다른 역할을 방제 속에서 이해하기", u:YT("IUUrCdDKJRg")},
+                {t:"방제 속 계지의 역할 — 계지 3작용", u:"https://drchoi2019.github.io/study/guizhi_3_action.html?lang=ko"} ] },
+      { id:"b5", title:"Step 5 · 실전 복습",
+        memo:"기본 본초 퀴즈로 20선을 확인하고, 틀린 약은 검색으로 약징을 다시 봅니다. 하루 10분, 주 1회면 충분합니다.",
+        links:[ {t:"Interactive TCM 한의학 공부 (본초 퀴즈·검색)", u:"https://drchoi2019.github.io/study/index.html?lang=ko"} ] }
+    ] },
+
+  { id:"formula", no:2, title:"방제", sub:"처방의 뼈대와 가감", desc:"엄마 처방 8개에서 계통별 방제로 넓히는",
+    steps:[
+      { id:"m1", title:"Step 1 · 방제학 총론(뼈대)",
+        memo:"군신좌사는 절대 규칙이 아니라 설명 도구입니다. 원방을 외우되 '왜 이 약이 빠지고 더해졌나'를 함께 적어 두면 가감이 자연스러워집니다.",
+        links:[ {t:"방제학이란? 한약 구성의 기초", u:YT("uwWohU03Mxk")},
+                {t:"처방 10개만으로 시작해보자", u:YT("xqo1HpXDnJo")},
+                {t:"한약 처방 꼭 원방대로 써야 하나요?", u:YT("hHCDtHmjMok")},
+                {t:"[엉터리 한의학] 군신좌사 (1)", u:YT("TQB_T4JHsVk")},
+                {t:"[엉터리 한의학] 군신좌사 (2)", u:YT("4cZWeYS6GUE")} ] },
+      { id:"m2", title:"Step 2 · 엄마 처방 8개 잡기",
+        memo:"계지탕 · 사군자탕 · 사물탕 · 이진탕 · 평위산 · 육미지황환 · 황련해독탕 · 사역산. 이 8개의 구성과 표지증을 입으로 설명할 수 있게 만드는 것이 1차 목표입니다.",
+        note:"m2",
+        links:[ {t:"기본 처방, 방제학 기초 재밌게 공부하기", u:YT("RJST59A3xys")},
+                {t:"보약 방제 정리 — 사군자탕·이중탕·보중익기탕·육군자탕·이공산", u:YT("QrjZlqxfgRc")},
+                {t:"[필수처방] 사물탕과 파생 처방들", u:YT("zaZFJ1ABpsU")} ] },
+      { id:"m3", title:"Step 3 · 가감과 변방(레고 조립)",
+        memo:"변방은 레고 조립입니다. 어느 약을 빼고 더했는지, 그 이유가 표지증 변화와 맞는지 확인합니다. 같은 처방에서 약 하나가 빠지는 이유를 설명할 수 있으면 그 처방은 내 것이 됩니다.",
+        links:[ {t:"기허의 대표 처방, 사군자탕의 변방 10가지", u:YT("g4HJa6a7230")},
+                {t:"사역산 변방", u:YT("lnm-RZ1X7CA")},
+                {t:"방제의 가감과 분석 — 사역산에서 지실이 왜 빠졌나?", u:YT("XS8VI4HCixE")} ] },
+      { id:"m4", title:"Step 4 · 계통별 핵심 방제",
+        memo:"해표 → 한열 → 습담 → 보익·어혈 순으로 묶어 비교합니다. 같은 계통 안에서 '무엇이 다르면 이 처방'인지 한 줄로 정리해 두세요.",
+        links:[ {t:"감기 한약 — 계지탕·마황탕·갈근탕·소청룡탕(풍한)", u:YT("gM18o6pNcfQ")},
+                {t:"소시호탕과 반하사심탕", u:YT("IN332qq3fvo")},
+                {t:"평위산과 곽향정기산 — 습을 제거하는 처방", u:YT("Toy4TN9nMzo")},
+                {t:"이뇨처방 정리 — 오령산·팔정산·저령산·인진호탕·위령탕", u:YT("pksvDQGQITg")},
+                {t:"육미지황탕의 모든 것(지백지황탕·맥미지황탕 등)", u:YT("B9RIuM-fLdw")},
+                {t:"어혈 상용처방 계지복령환", u:YT("GB_uXJRF_ew")} ] },
+      { id:"m5", title:"Step 5 · 변증과 연결",
+        memo:"한열허실 → 소증 → 장부변증 순으로 좁힙니다. 처방을 증상이 아니라 '상태'로 고르는 연습이 목표입니다. 30처방 노트의 '표지' 항목과 같이 보세요.",
+        links:[ {t:"한열허실의 진단이 혼란스러울 때", u:YT("RNF-KRdSSc8")},
+                {t:"변증(3) — 소증, 임상에서 한열의 진단", u:YT("IERxZIy6KjM")} ] }
+    ] },
+
+  { id:"case", no:3, title:"질환·증상별", sub:"증상에서 처방으로", desc:"다섯 영역으로 처방을 묶어 보는 트랙",
+    steps:[
+      { id:"c1", title:"A · 감기 · 기침 · 호흡기",
+        memo:"표한 감기는 땀·목덜미·콧물로 갈라 봅니다. 마른기침은 폐위음허 쪽으로 따로 봅니다.",
+        cards:[ {n:"계지탕 · 갈근탕 · 소청룡탕", d:"땀이 나면 계지탕, 목덜미가 굳고 땀이 없으면 갈근탕, 맑은 콧물·기침이면 소청룡탕.", u:YT("gM18o6pNcfQ")},
+                {n:"맥문동탕", d:"마른기침, 뱉기 힘든 가래 — 폐위음허.", u:YT("9Is1THwQZIY")},
+                {n:"쌍황련", d:"중국 감기약 — 열독·인후통 쪽. 국내 허가·복용은 따로 확인.", u:YT("1gkgeZVsftQ")} ] },
+      { id:"c2", title:"B · 소화기 · 습담 · 식체",
+        memo:"습체인지, 표한이 겹쳤는지, 실(변비·옆구리)이 있는지로 갈라집니다.",
+        cards:[ {n:"평위산 vs 곽향정기산", d:"습체만이면 평위산, 찬 바람·설사가 겹치면 곽향정기산.", u:YT("Toy4TN9nMzo")},
+                {n:"반하사심탕 · 소시호탕", d:"반표반리에 위열(명치 답답·구역)이 겹치면 반하사심탕, 순수 소양이면 소시호탕.", u:YT("IN332qq3fvo")},
+                {n:"대시호탕", d:"소시호탕 + 실(변비, 옆구리가 단단).", u:YT("JPW4JuKCi8M")},
+                {n:"이진탕 · 육군자탕", d:"담의 기본이 이진탕, 기허가 겹치면 육군자탕. 반하백출천마탕과 비교.", u:YT("eDmDGk74WOA")} ] },
+      { id:"c3", title:"C · 요통 · 어깨 · 관절 통증",
+        memo:"아픈 자리(상반신/온몸)와 열감·부종 유무로 나눕니다.",
+        cards:[ {n:"강활승습탕 · 견비탕", d:"어깨·상반신 습담 통증은 견비탕, 온몸이 무거운 습비는 강활승습탕.", u:YT("P5Id4Un9vIQ")},
+                {n:"계작지모탕", d:"관절이 붓고 달아오르는 한열착잡.", u:YT("qGKV9K59Rn4")},
+                {n:"오적산", d:"요통·관절통 다용 — 담습에 기혈 허가 겹친 상태.", u:YT("ByYiOHWgsqg")} ] },
+      { id:"c4", title:"D · 부인과 · 냉증 · 순환",
+        memo:"아랫배가 찬지, 어혈이 있는지, 혈이 부족한지로 갈라 봅니다.",
+        cards:[ {n:"온경탕", d:"아랫배가 차고 생리불순·생리통.", u:YT("WwEY6kGHC-s")},
+                {n:"계지복령환", d:"어혈 — 하복부 압통, 덩어리.", u:YT("GB_uXJRF_ew")},
+                {n:"궁귀교애탕", d:"혈허 출혈·임신 중 복통 — 임신·수유는 반드시 상담.", u:YT("LX2YZtEx06Q")},
+                {n:"현부이경탕", d:"찬 자궁, 생리통·냉증.", u:YT("pzAHJfgHpjI")},
+                {n:"사역탕 · 당귀사역탕", d:"수족냉증 — 사역탕은 이중탕 계열, 혈허가 겹치면 당귀사역탕.", u:YT("KSTMCCgg7H8")} ] },
+      { id:"c5", title:"E · 자율신경 · 불면 · 대사",
+        memo:"불면·두근거림·상열은 '허'인지 '열'인지, 피부·비만은 열독·어혈이 겹쳤는지로 봅니다.",
+        cards:[ {n:"시호가용골모려탕", d:"불면·두근거림·상열 — 신을 수렴.", u:YT("elz7wC0tMX8")},
+                {n:"억간산", d:"간양상항 — 어지럼·불면·초조.", u:YT("0HmXmXA_i7I")},
+                {n:"방풍통성산", d:"열독·어혈이 겹친 피부·비만.", u:YT("XgMekMiNNxI")},
+                {n:"육미지황탕 계열", d:"음허 — 지백지황탕·맥미지황탕으로 갈라짐.", u:YT("B9RIuM-fLdw")} ] }
+    ] }
+];
+
+/* 스텝에서 펼쳐 보는 정리 노트 */
+const CUR_NOTES = {
+  b3: { title:"핵심 단미 20선 & 다용 조합 13", body:`
+    <p class="hint">Interactive TCM 「방제수업 시작 필수 지식」 표를 그대로 옮긴 정리입니다. <b>*</b>는 온도(온리↔해표) 비교, <b>^</b>는 방향(승·하)이 뚜렷한 약.</p>
+    <div class="cur-grid">
+      <div><h5>단미 20</h5><ul>
+        <li><b>계피*</b> 온리 &lt; 해표 · 온경통락</li>
+        <li><b>육계*</b> 온리 &gt; 해표 · 온경통락</li>
+        <li><b>생강*</b> 온리 &lt; 해표 · 강기(중초)</li>
+        <li><b>건강*</b> 온리 &gt; 해표 · 강기(중초)</li>
+        <li><b>박하^</b> 해표</li>
+        <li><b>갈근</b> 해기 · 생진</li>
+        <li><b>반하*</b> 온담</li>
+        <li><b>복령</b> 이수 ≫ 건비</li>
+        <li><b>백출</b> 건비 &gt; 삼습</li>
+        <li><b>창출</b> 건비 &lt; 화습</li>
+        <li><b>백작</b> 보간혈하여 소간, 말랑말랑하게</li>
+        <li><b>당귀*</b> 보혈의 왕</li>
+        <li><b>천궁</b> 보혈 &lt; 활혈 · 가볍다, 두통</li>
+        <li><b>숙지황</b> 음의 왕, 보음정혈</li>
+        <li><b>인삼*</b> 보기의 왕 — 원기·곡기·천기</li>
+        <li><b>황기*</b> 보기 · 위기 · 생기 · 지한</li>
+        <li><b>우슬</b> 하부 인경 · 강근골 · 활혈지통</li>
+        <li><b>대황^</b> 사하 · 습열 · 활혈, 대장</li>
+        <li><b>부자*</b> 온리의 최강</li>
+        <li><b>시호^</b> 간 — 청열과 해표의 중간, 소양</li>
+      </ul></div>
+      <div><h5>다용 조합 13</h5><ul>
+        <li><b>황금·황련</b> 청열 / 건조</li>
+        <li><b>금은화·연교</b> 청열해독</li>
+        <li><b>석고·생지황</b> 청열 촉촉</li>
+        <li><b>지모·황백</b> 청열 허열</li>
+        <li><b>형개·방풍</b> 해표</li>
+        <li><b>강활·독활</b> 해표 + 거습, 관절 통증</li>
+        <li><b>두충·속단</b> 강근골, 통증</li>
+        <li><b>석고·지모</b> 위열증</li>
+        <li><b>목향·사인</b> 향사, 행기(중초)</li>
+        <li><b>산사·신곡·맥아</b> 소식(消食)</li>
+        <li><b>도인·홍화</b> 어혈</li>
+        <li><b>우슬·유향·몰약</b> 어혈, 통증</li>
+        <li><b>지유·괴화</b> 지혈</li>
+      </ul></div>
+    </div>` },
+  b4: { title:"계지의 3가지 작용", body:`
+    <p class="hint">「방제 속 계지의 역할」 노트 정리 — 하나의 본질이 처방에 따라 다른 일을 합니다.</p>
+    <ul class="cur-list">
+      <li><b>해표(解表)</b> — 찬 기운을 몰아내고 땀을 낸다. <i>계지탕</i>, <i>오령산</i>(표증이 풀리지 않아 열이 나고 소변이 시원치 않을 때).</li>
+      <li><b>온리(溫裏)</b> — 중초를 따뜻하게 하고 수분 대사를 돕는다. <i>영계출감탕</i>(온화수습), <i>소건중탕</i>(중초를 데워 보함).</li>
+      <li><b>활혈(活血)</b> — 어혈을 풀고 순환을 촉진한다. <i>계지복령환</i>, <i>도핵승기탕</i>(도인과 함께).</li>
+    </ul>
+    <p class="warn-line">주의 — 계지에는 쿠마린 성분이 있어 항응고제와 함께 쓰면 출혈 위험이 보고되었습니다. 약 복용 중이면 반드시 확인.</p>
+    <p class="hint">계지와 육계는 장중경 시대에 구분하지 않았습니다. 잔가지(계지)는 매운맛이 강해 해표에, 굵은 가지·껍질(육계)은 단맛이 강해 온리·보양에 적합 — 절대 구분이 아니라 경향입니다.</p>` },
+  m2: { title:"엄마 처방 8 — 구성 한눈에", body:`
+    <ul class="cur-list">
+      <li><b>계지탕</b> 계지 · 생강 · 작약 · 감초 (+대추)</li>
+      <li><b>사군자탕</b> 인삼 · 백출 · 복령 · 감초</li>
+      <li><b>사물탕</b> 당귀 · 백작 · 천궁 · 지황</li>
+      <li><b>이진탕</b> 반하 · 진피 · 복령 · 감초</li>
+      <li><b>평위산</b> 창출 · 진피 · 후박 · 감초</li>
+      <li><b>육미지황환</b> 지황 · 산수유 · 산약 · 목단피 · 택사 · 복령</li>
+      <li><b>황련해독탕</b> 황련 · 황금 · 황백 · 치자</li>
+      <li><b>사역산</b> 시호 · 작약 · 지실 · 감초</li>
+    </ul>
+    <p class="hint">합방 공식 — 이진탕 + 사군자탕 = 육군자탕, 사물탕 + 사군자탕 = 팔물탕. 8개에서 30처방이 갈라져 나옵니다.</p>` }
+};
+
+window.YT_CH = YT_CH; window.YT_CURRICULUM = CURRICULUM; window.YT_NOTES = CUR_NOTES;
+})();
+</script>
+<script>
 /* ===== 한약 공부방 · app ===== */
 (function(){
 'use strict';
@@ -1769,9 +1971,18 @@ var EXTRA = window.EXTRA || {rx:{}, lessons:{}};
 RX.forEach(function(r){
   var e = EXTRA.rx[r.id];
   r.isBaek = !!(e && e.isBaek);
+  r.otc = !!(e && e.otc); r.otcEx = e && e.ex; r.otcNote = e && e.note;
   if (e){ r.lens = e.lens; r.expand = e.expand; r.baekNo = e.no; r.baekNote = e.note; }
 });
 LES.forEach(function(l){ var e = EXTRA.lessons[l.id]; if (e) l.lens = e.lens; });
+/* 백처방 × 일반의약품(OTC) 칩 — 백처방+OTC는 한 칩, 백처방 외+OTC는 두 칩으로 읽히게 */
+function baekChips(d, small){
+  var st = small ? ' style="font-size:9.5px;padding:2px 6px"' : '';
+  var b = d.isBaek ? '<span class="badge"'+st+'>백처방</span>' : '<span class="badge gray"'+st+'>백처방 외</span>';
+  if (!d.otc) return b;
+  return d.isBaek ? '<span class="badge otc"'+st+'>백처방 OTC</span>'
+                  : b + '<span class="badge otc"'+st+'>OTC</span>';
+}
 var AXES = [
   {k:'energy', label:'에너지', short:'에너지', sub:'精氣', desc:'기운의 생성·소모·처짐'},
   {k:'heat',   label:'체열',   short:'체열',   sub:'寒熱', desc:'찬 것과 더운 것의 균형'},
@@ -1783,6 +1994,9 @@ var AXES = [
 var AX = {};
 AXES.forEach(function(a){ AX[a.k] = a; });
 var BOOK = {title:'30처방으로 보는 한방병리', author:'이종대', sub:'전 3권 41강 커리큘럼'};
+var YTC = window.YT_CURRICULUM || [];
+var YTNOTES = window.YT_NOTES || {};
+var YTCH = window.YT_CH || 'https://www.youtube.com/@acupunctureclass';
 var STORE_KEY = 'herb_study_room_v1';
 var SB = {
   url:'https://oagkbgwttywmkyiilxnw.supabase.co',
@@ -1875,8 +2089,7 @@ function defaultState(){
     wrong:[],
     caseWrong:[],
     channels:[
-      {id:'ch-youtube', name:'유튜브 한약 강의', platform:'YouTube', url:'https://www.youtube.com', color:'#ef4444', short:'YT', desc:'참고 영상 모아 보기'},
-      {id:'ch-acupunctureclass', name:'한의학 강의 (@acupunctureclass)', platform:'YouTube', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'},
+      {id:'ch-acupunctureclass', name:'한의학 강의', platform:'YouTube · @acupunctureclass', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'},
       {id:'ch-instagram', name:'인스타그램', platform:'Instagram', url:'https://www.instagram.com', color:'#d946ef', short:'IG', desc:'짧은 처방 카드'},
       {id:'ch-threads', name:'스레드', platform:'Threads', url:'https://www.threads.net', color:'#0f172a', short:'TH', desc:'임상 메모와 생각'},
       {id:'ch-blog', name:'네이버 블로그', platform:'네이버 블로그', url:'https://blog.naver.com', color:'#03c75a', short:'NB', desc:'증례로 읽는 한약'},
@@ -1886,6 +2099,7 @@ function defaultState(){
     items:{},
     books:[],
     sync:{auto:true, room:SB.room, verified:false},
+    yt:{},
     updatedAt: new Date().toISOString()
   };
 }
@@ -1898,7 +2112,13 @@ function migrate(s){
   if (!Array.isArray(s.caseWrong)) s.caseWrong = [];
   if (!s.items) s.items = {};
   if (!Array.isArray(s.channels) || !s.channels.length) s.channels = d.channels;
+  /* 포괄 카드(ch-youtube)는 정리하고, 실제 채널 카드만 남긴다 */
+  s.channels = s.channels.filter(function(c){ return c.id !== 'ch-youtube'; });
+  s.channels.forEach(function(c){
+    if (c.id === 'ch-acupunctureclass'){ c.name = '한의학 강의'; c.platform = 'YouTube · @acupunctureclass'; }
+  });
   if (!Array.isArray(s.books)) s.books = [];
+  if (!s.yt || typeof s.yt !== 'object') s.yt = {};
   if (!s.sync) s.sync = d.sync;
   if (!s.seeded || s.seeded < 2){
     if (!s.channels.some(function(c){ return c.id === 'ch-aikmp'; })){
@@ -1908,10 +2128,7 @@ function migrate(s){
   }
   if (!s.seeded || s.seeded < 3){
     if (!s.channels.some(function(c){ return c.id === 'ch-acupunctureclass'; })){
-      var acu = {id:'ch-acupunctureclass', name:'한의학 강의 (@acupunctureclass)', platform:'YouTube', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'};
-      var ytIdx = -1;
-      s.channels.forEach(function(c,i){ if (c.id === 'ch-youtube') ytIdx = i; });
-      if (ytIdx >= 0) s.channels.splice(ytIdx+1, 0, acu); else s.channels.push(acu);
+      s.channels.push({id:'ch-acupunctureclass', name:'한의학 강의', platform:'YouTube · @acupunctureclass', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'});
     }
     s.seeded = 3;
   }
@@ -2155,10 +2372,11 @@ function route(force){
   var p = parseHash();
   var view = p[0] || 'home';
   var sub = p[1] || '';
-  ui.back = ['lesson','channel','case','compare','herbs','quiz','book'].indexOf(view) >= 0;
+  ui.back = ['lesson','channel','case','compare','herbs','quiz','book','youtube'].indexOf(view) >= 0;
   var html = '', title = '한약 공부방', nav = view;
   if (view === 'home'){ html = viewHome(); }
   else if (view === 'curriculum'){ html = viewCurriculum(); title = '전체 커리큘럼'; }
+  else if (view === 'youtube'){ html = viewYoutube(); title = '유튜브 커리큘럼'; }
   else if (view === 'lesson'){ var L = getLesson(sub); if (!L){ go('curriculum'); return; } html = viewLesson(L); title = L.kind==='rx' ? BOOK.title : (L.sub||'단원'); }
   else if (view === 'review'){ html = viewReview(); title = '오늘의 복습'; }
   else if (view === 'channels'){ html = viewChannels(); title = '참고 채널 · 사이트'; }
@@ -2183,6 +2401,7 @@ function route(force){
 function renderNav(nav, view, sub){
   var cur = nav;
   if (view === 'channel' || view === 'channels') cur = 'channels';
+  if (view === 'youtube') cur = 'curriculum';
   if (view === 'lesson' || view === 'curriculum' || view === 'book') cur = (view==='lesson' && CATMAP[sub] && CATMAP[sub].kind==='rx') ? 'curriculum' : (view==='book' ? 'home' : 'curriculum');
   var it = [
     {k:'home', t:'홈', i:'home', h:'home'},
@@ -2266,6 +2485,12 @@ function viewHome(){
         '<span class="t-s">유튜브 · 인스타 · 블로그 · 학회</span>'+
         '<span class="chev">'+ic('chev',18)+'</span>'+
       '</button>'+
+      '<button class="tile" data-act="go" data-to="youtube">'+
+        '<span class="t-ico">'+ic('play',24)+'</span>'+
+        '<span class="t-t">유튜브 커리큘럼</span>'+
+        '<span class="t-s">본초 · 방제 · 질환별 15스텝</span>'+
+        '<span class="chev">'+ic('chev',18)+'</span>'+
+      '</button>'+
       '<button class="tile" data-act="addBook">'+
         '<span class="t-ico">'+ic('book',25)+'</span>'+
         '<span class="t-t">새 책 추가하기</span>'+
@@ -2311,11 +2536,68 @@ function toolGrid(){
 }
 
 /* ---------- CURRICULUM ---------- */
+/* ---------- YOUTUBE CURRICULUM (본초·방제·질환별 3트랙) ---------- */
+function ytProgress(){
+  var total = 0, done = 0;
+  YTC.forEach(function(t){ t.steps.forEach(function(st){ total++; if (S.yt[st.id] && S.yt[st.id].done) done++; }); });
+  return {total:total, done:done};
+}
+function viewYoutube(){
+  var pr = ytProgress();
+  var p = pctOf(pr.done, pr.total);
+  var out = topbar()+'<div class="main">'+
+    '<div class="h1" style="font-size:20px;margin:2px 0 4px">유튜브 강의 커리큘럼<small>한의학 강의 @acupunctureclass · 3트랙 '+pr.total+'스텝</small></div>'+
+    '<div class="progress" style="margin:12px 0 4px"><i style="width:'+p+'%"></i></div>'+
+    '<div class="row-between tiny muted"><span>'+pr.done+' / '+pr.total+' 완료</span><span>'+p+'%</span></div>'+
+    '<div class="card pad" style="margin-top:12px">'+
+      '<div class="row-between"><span class="small" style="font-weight:800">보는 순서</span><span class="badge">본초 → 방제 → 질환</span></div>'+
+      '<div class="tiny muted" style="margin-top:6px;line-height:1.7">스텝마다 요약 메모와 실제 영상 링크가 붙어 있습니다. 메모는 앱 정리, 링크는 채널의 실제 영상입니다. 본 것은 체크해 두면 진행률이 남습니다.</div>'+
+      '<a class="btn btn-out btn-sm" style="margin-top:10px;text-decoration:none" href="'+esc(YTCH)+'" target="_blank" rel="noopener">채널 열기 '+ic('link',14)+'</a>'+
+    '</div>';
+
+  YTC.forEach(function(t){
+    out += '<div class="section-t" style="margin-top:18px"><h2>트랙 '+t.no+' · '+esc(t.title)+'</h2><span class="tiny muted">'+esc(t.sub)+'</span></div>';
+    out += '<div class="tiny muted" style="margin:-4px 0 10px">'+esc(t.desc)+'</div>';
+    out += t.steps.map(function(st){
+      var done = !!(S.yt[st.id] && S.yt[st.id].done);
+      var n = (st.links||[]).length + (st.cards||[]).length;
+      var body = '<div class="yt-memo">'+esc(st.memo)+'</div>';
+      if (st.cards && st.cards.length){
+        body += '<div class="yt-cards">'+st.cards.map(function(c){
+          return '<div class="yt-fcard"><div class="row-between" style="gap:8px"><b>'+esc(c.n)+'</b>'+
+            (c.u?'<a class="yt-v" href="'+esc(c.u)+'" target="_blank" rel="noopener">'+ic('play',12)+' 영상</a>':'')+'</div>'+
+            '<span>'+esc(c.d)+'</span></div>';
+        }).join('')+'</div>';
+      }
+      if (st.links && st.links.length){
+        body += '<div class="yt-links">'+st.links.map(function(l){
+          return '<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+'</span>'+ic('chev',14)+'</a>';
+        }).join('')+'</div>';
+      }
+      var note = st.note && YTNOTES[st.note];
+      if (note) body += '<details class="yt-note"><summary>'+esc(note.title)+' 펼쳐 보기</summary><div class="yt-note-body">'+note.body+'</div></details>';
+      return '<div class="card yt-step'+(done?' done':'')+'">'+
+        '<div class="yt-head">'+
+          '<button class="yt-check'+(done?' on':'')+'" data-act="ytdone" data-id="'+st.id+'" aria-label="완료 표시">'+(done?ic('check',14):'')+'</button>'+
+          '<div style="flex:1;min-width:0"><div class="yt-t">'+esc(st.title)+'</div>'+
+          '<div class="tiny muted">'+(n?n+'개 링크':'')+(n&&note?' · ':'')+(note?'정리 노트':'')+'</div></div>'+
+        '</div>'+body+'</div>';
+    }).join('');
+  });
+  out += '<div class="tiny muted" style="margin:14px 2px 4px;line-height:1.7">영상 링크는 2026-12-07에 채널에서 제목·주소를 확인한 것입니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</div>';
+  out += '<div style="height:10px"></div></div>';
+  return out;
+}
 function viewCurriculum(){
   var out = topbar()+'<div class="main">'+
     '<div class="h1" style="font-size:20px;margin:2px 0 4px">'+BOOK.title+'<small>'+BOOK.author+' · 전 3권 · '+CAT.length+'강</small></div>'+
     '<div class="progress" style="margin:12px 0 4px"><i style="width:'+pctOf(doneCount(),CAT.length)+'%"></i></div>'+
-    '<div class="row-between tiny muted"><span>'+doneCount()+' / '+CAT.length+' 완료</span><span>'+pctOf(doneCount(),CAT.length)+'%</span></div>';
+    '<div class="row-between tiny muted"><span>'+doneCount()+' / '+CAT.length+' 완료</span><span>'+pctOf(doneCount(),CAT.length)+'%</span></div>'+
+    '<button class="card pad" data-act="go" data-to="youtube" style="width:100%;text-align:left;margin-top:12px;display:flex;gap:12px;align-items:center">'+
+      '<span class="ch-ico" style="background:#dc2626">'+ic('play',18)+'</span>'+
+      '<span style="flex:1;min-width:0"><span class="ch-t" style="display:block">유튜브 강의 커리큘럼</span>'+
+      '<span class="ch-s" style="display:block">본초 · 방제 · 질환별 15스텝 · 영상 링크</span></span>'+
+      '<span class="chev" style="color:#94a3b8">'+ic('chev',18)+'</span></button>';
 
   out += frameworkCard();
   out += modCard(1) + modCard(2) + mod3Card();
@@ -2382,7 +2664,7 @@ function mod3Card(){
         return '<button class="li" data-act="go" data-to="lesson/'+c.id+'" style="width:100%;text-align:left;padding:9px 6px">'+
           '<span class="num '+(mt==='done'?'done':(mt==='need'?'need':''))+'">'+(mt==='done'?ic('check',13):c.no)+'</span>'+
           '<span class="txt"><span class="tt">'+esc(c.title)+' <span class="tiny muted" style="font-weight:600">'+esc(c.data.hanja)+'</span></span>'+
-          '<span class="ss">'+esc(c.sub)+' · '+(c.data.isBaek?'<b style="color:#0f766e">백처방</b>':'백처방 외')+'</span></span>'+
+          '<span class="ss">'+esc(c.sub)+' · '+baekChips(c.data, true)+'</span></span>'+
           '<span class="chev">'+ic('chev',16)+'</span></button>';
       }).join('')+'</div>' : '')+
     '</div>';
@@ -2447,7 +2729,7 @@ function viewLesson(L){
       '<div class="row-between" style="align-items:flex-start">'+
         '<div><span class="badge">'+(isRx?esc(AX[d.axis].label):'단원')+' · '+esc(d.tag||'')+'</span>'+
         ' <span class="tiny muted" style="font-weight:700">'+numLabel+'</span>'+
-        (isRx ? '<div style="margin-top:8px"><button class="badge '+(d.isBaek?'':'gray')+'" data-act="baekInfo" data-id="'+L.id+'" title="백처방 여부 보기">'+(d.isBaek?'✓ 백처방':'백처방 외')+' · ⓘ</button></div>' : '')+
+        (isRx ? '<div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center"><button class="badge '+(d.isBaek?'':'gray')+'" data-act="baekInfo" data-id="'+L.id+'" title="백처방 여부 보기">'+(d.isBaek?'✓ 백처방':'백처방 외')+' · ⓘ</button>'+(d.otc?'<button class="badge otc" data-act="otcInfo" data-id="'+L.id+'" title="일반의약품(OTC) 여부 보기">OTC ⓘ</button>':'')+'</div>' : '')+
         '</div>'+
         '<button class="iconbtn" data-act="fav" data-id="'+L.id+'" aria-label="즐겨찾기" style="color:'+(ls.fav?'#0d9488':'#94a3b8')+'">'+ic('star',19)+'</button>'+
       '</div>'+
@@ -2870,7 +3152,7 @@ function viewCompare(){
       }).join('')+'</div>'+
     '</div>'+
     '<div class="card pad" style="margin-top:10px">'+
-      '<div class="row-between"><span class="badge">'+esc(AX[a.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(a.name)+'</span><span class="badge '+(a.isBaek?'':'gray')+'" style="font-size:9.5px;padding:2px 6px">'+(a.isBaek?'백처방':'백처방 외')+'</span></span></div>'+
+      '<div class="row-between"><span class="badge">'+esc(AX[a.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(a.name)+'</span>baekChips(a, true)</span></div>'+
       '<div class="tiny muted" style="margin-top:6px">'+esc(a.tag)+'</div>'+
       '<table class="tbl"><tbody>'+
         '<tr><td>주증</td><td>'+esc(a.treats.join(' · '))+'</td></tr>'+
@@ -2879,7 +3161,7 @@ function viewCompare(){
       '</tbody></table>'+
     '</div>'+
     '<div class="card pad" style="margin-top:10px">'+
-      '<div class="row-between"><span class="badge">'+esc(AX[b.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(b.name)+'</span><span class="badge '+(b.isBaek?'':'gray')+'" style="font-size:9.5px;padding:2px 6px">'+(b.isBaek?'백처방':'백처방 외')+'</span></span></div>'+
+      '<div class="row-between"><span class="badge">'+esc(AX[b.axis].label)+'</span><span style="display:flex;align-items:center;gap:6px"><span class="small" style="font-weight:850">'+esc(b.name)+'</span>baekChips(b, true)</span></div>'+
       '<div class="tiny muted" style="margin-top:6px">'+esc(b.tag)+'</div>'+
       '<table class="tbl"><tbody>'+
         '<tr><td>주증</td><td>'+esc(b.treats.join(' · '))+'</td></tr>'+
@@ -3032,13 +3314,29 @@ function addChannelSheet(){
     '<div class="field"><label>한 줄 설명 (선택)</label><input class="inp" id="chDesc" placeholder="무엇을 참고하는 채널인지"></div>'+
     '<button class="btn btn-pri btn-block" data-act="saveChannel">채널 추가</button>');
 }
+function otcInfoSheet(rxId){
+  var r = rxId ? RX.filter(function(x){ return x.id === rxId; })[0] : null;
+  var n = RX.filter(function(x){ return x.otc; }).length;
+  openSheet(sheetHead('일반의약품(OTC)이란?')+
+    (r ? '<div class="notice" style="margin-bottom:12px"><b>'+esc(r.name)+'</b> — '+
+      (r.otc?'<span style="color:#1d4ed8;font-weight:800">일반의약품 완제품 있음</span>'+(r.otcEx&&r.otcEx.length?'<br>예: '+r.otcEx.map(esc).join(' · '):'')
+            :'<span style="color:#92400e;font-weight:800">일반의약품 완제품 없음</span> — 전문의약품이거나 조제하는 처방')+
+      (r.otcNote?'<br><span class="tiny muted">'+esc(r.otcNote)+'</span>':'')+'</div>' : '')+
+    '<div class="tiny" style="line-height:1.8;color:#334155">일반의약품(OTC)은 <b>의사의 처방전 없이 약국에서 살 수 있는</b> 완제품입니다. 처방 자체가 OTC라는 뜻이 아니라, 그 처방 구성으로 허가된 완제품이 있다는 뜻입니다. 백처방(조제 범위)과는 다른 축이라 따로 표시합니다.</div>'+
+    '<div class="tiny muted" style="margin-top:8px;line-height:1.65">확인 방법: 식약처 의약품안전나라 의약품등 정보검색에서 품목구분 한약(생약)제제등 · 전문/일반=일반 · 완제 · 정상으로 조회(2026-12). 제품명에 처방명이 그대로 든 완제품만 OTC로 셌고, 가미·변방으로만 나온 경우는 아닌 것으로 두고 안내에 적었습니다.</div>'+
+    '<div class="hr"></div>'+
+    '<div class="tiny" style="font-weight:800;margin-bottom:6px">이 교재 30처방 · OTC '+n+'개</div>'+
+    '<div class="chips">'+RX.map(function(x){ return '<button class="chip '+(x.otc?'on':'')+'" data-act="go" data-to="lesson/'+x.id+'">'+esc(x.name)+'</button>'; }).join('')+'</div>');
+}
 function baekInfoSheet(rxId){
   var r = rxId ? RX.filter(function(x){ return x.id === rxId; })[0] : null;
   var baek = RX.filter(function(x){ return x.isBaek; });
   var out = RX.filter(function(x){ return !x.isBaek; });
   openSheet(sheetHead('백처방이란?')+
     (r ? '<div class="notice" style="margin-bottom:12px"><b>'+esc(r.name)+'</b> — '+(r.isBaek?'<span style="color:#0f766e;font-weight:800">백처방 수재</span>':'<span style="color:#92400e;font-weight:800">백처방 100종에 없음</span>')+
-      (r.baekNo?'<br>별표2 연번 '+r.baekNo:'')+(r.baekNote?'<br>'+esc(r.baekNote):'')+'</div>' : '')+
+      (r.baekNo?'<br>별표2 연번 '+r.baekNo:'')+(r.baekNote?'<br>'+esc(r.baekNote):'')+
+      '<br>'+(r.otc?'<b style="color:#1d4ed8">일반의약품(OTC) 있음</b>'+(r.otcEx&&r.otcEx.length?' — 예: '+r.otcEx.map(esc).join(' · '):''):'<b style="color:#92400e">일반의약품(OTC) 완제 없음</b> — 전문의약품이거나 조제하는 처방')+
+      (r.otcNote?'<br><span class="tiny muted">'+esc(r.otcNote)+'</span>':'')+'</div>' : '')+
     '<div class="tiny" style="line-height:1.8;color:#334155">백처방(100처방)은 보건복지부 고시 「한약처방의 종류 및 조제방법에 관한 규정」 별표2에 실린 100종입니다. 한약사·한약조제 자격이 있는 약사가 <b>한의사 처방 없이</b> 조제할 수 있는 범위를 정한 행정 기준이며, 임상 가치나 학습 순서의 우열과는 다른 개념입니다.</div>'+
     '<div class="tiny muted" style="margin-top:8px;line-height:1.65">근거: 고시 제2022-315호 별표2(제2025-241호 일부개정, 2026.1.1 시행) 100종. 처방명 기준이고, 육미지황원은 육미지황환(丸)으로 수재되어 있습니다.</div>'+
     '<div class="hr"></div>'+
@@ -3069,6 +3367,7 @@ function menuSheet(){
     '<div class="list">'+
       menuItem('home','홈','학습 페이스와 메인 채널')+
       menuItem('curriculum','전체 커리큘럼','41강 · 30처방')+
+      menuItem('youtube','유튜브 커리큘럼','본초 · 방제 · 질환별 15스텝')+
       menuItem('review','오늘의 복습',n? n+'건 대기 중':'대기 없음')+
       menuItem('channels','참고 채널 · 사이트',S.channels.length+'개 채널')+
       menuItem('tools','공부 도구','감별 · 비교 · 색인 · 복습')+
@@ -3272,6 +3571,13 @@ var ACT = {
     save(); route();
   },
   baekInfo: function(el){ baekInfoSheet(el.dataset.id); },
+  ytdone: function(el){
+    var id = el.dataset.id, y = window.scrollY;
+    var rec = S.yt[id] || {};
+    S.yt[id] = {done:!rec.done, at:new Date().toISOString()};
+    save(); route(true); window.scrollTo({top:y});
+  },
+  otcInfo: function(el){ otcInfoSheet(el.dataset.id); },
   baekFilter: function(el){ ui.baekFilter = el.dataset.f; route(); },
   syncSheet: function(){ syncSheet(); },
   toggleAutoSync: function(){ S.sync.auto=!S.sync.auto; save(); syncSheet(); toast(S.sync.auto?'자동 동기화를 켰어요':'자동 동기화를 껐어요'); },
