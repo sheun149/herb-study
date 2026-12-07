@@ -183,15 +183,15 @@ function boardRevList(){
         '<span class="ri-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span>'+
         '<span class="ri-chev">'+ic('down',13)+'</span>'+
       '</button>'+
-      (open? '<div class="ri-ans">'+r.a+'</div>' : '')+
-      '<div class="ri-act">'+
-        '<button class="ri-b no" data-act="revq" data-id="'+id+'" data-ok="0">'+ic('x',12)+'다시 볼래요</button>'+
-        '<button class="ri-b yes" data-act="revq" data-id="'+id+'" data-ok="1">'+ic('check',12)+'기억함</button>'+
-      '</div>'+
+      (open? '<div class="ri-ans">'+r.a+'</div>'+
+        '<div class="ri-act">'+
+          '<button class="ri-b no" data-act="revq" data-id="'+id+'" data-ok="0">'+ic('x',12)+'다시 볼래요</button>'+
+          '<button class="ri-b yes" data-act="revq" data-id="'+id+'" data-ok="1">'+ic('check',12)+'기억함</button>'+
+        '</div>' : '')+
     '</div>';
   }).join('')+'</div>'+
   (due.length>6?'<p class="hint" style="margin:8px 2px 0">외 '+(due.length-6)+'건은 복습 탭에서 이어서</p>':'')+
-  '<p class="hint" style="margin:8px 2px 0">이름을 누르면 답이 펼쳐져요. 기억함은 1·3·7·21·45일 뒤로 넘어갑니다.</p>';
+  '<p class="hint" style="margin:8px 2px 0">이름을 누르면 답이 펼쳐지고, 거기서 기억함·다시 볼래요를 고릅니다.</p>';
 }
 
 function miniQ(){
