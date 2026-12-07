@@ -1,0 +1,115 @@
+/* ===== 한약 공부방 v2 본편 — 추가 스타일 (처방 218 · 본초 191 · 강의 본문 · 교수님 퀴즈) ===== */
+
+/* 본편: 시안 바 없음 */
+.topbar{top:0}
+#pvbar{display:none}
+
+/* 홈 상단 진행바 — 30처방 진행바(teal)와 구분되는 인디고 */
+.hg-track{background:#eef2ff}
+.hg-track i{background:linear-gradient(90deg,#334155,#4f46e5);box-shadow:0 0 0 1px rgba(79,70,229,.15)}
+.hg-count.on{color:#4338ca}
+
+/* 배지 — 기초·핵심 */
+.badge.core{background:#f5f3ff;color:#5b21b6;box-shadow:inset 0 0 0 1px #ddd6fe}
+
+/* 처방 탭 상단 필터 바 */
+.fmbar{display:flex;align-items:center;gap:7px;margin:9px 0 6px}
+.fmbar .chips{margin:0;gap:5px}
+.fmbar .chip{height:30px;padding:0 10px;font-size:12px}
+.fmfilter{flex:none;display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 11px;border-radius:10px;font-size:12px;font-weight:800;
+  color:var(--ink2);background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.fmfilter.on{background:#eef2ff;color:#4338ca;box-shadow:inset 0 0 0 1px #c7d2fe}
+.afchips{display:flex;flex-wrap:wrap;gap:5px;margin:2px 0 2px}
+.afchip{display:inline-flex;align-items:center;gap:3px;height:27px;padding:0 8px;border-radius:8px;font-size:11.5px;font-weight:800;
+  color:#4338ca;background:#eef2ff;box-shadow:inset 0 0 0 1px #c7d2fe}
+.fmgroup{margin-bottom:13px}
+.fmgroup-t{font-size:12px;font-weight:850;color:var(--muted);margin:0 2px 6px;letter-spacing:-.2px}
+.fmgroup .chip{height:30px;padding:0 10px;font-size:12px}
+
+/* 성질 · 좌표 */
+.naturebox{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.nb-t,.nb-x{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 10px;border-radius:11px;font-size:15px;font-weight:900;
+  background:#0f172a;color:#fff}
+.nb-x{background:#eef2ff;color:#4338ca;font-size:13px}
+.nb-h{font-size:11px;font-weight:700;color:var(--muted)}
+.coordwrap{display:flex;flex-wrap:wrap;gap:5px}
+.cqrow{display:flex;align-items:flex-start;gap:8px;margin-bottom:5px}
+.cq-l{flex:none;width:30px;font-size:10.5px;font-weight:850;color:var(--muted2);padding-top:5px}
+.cq-v{display:flex;flex-wrap:wrap;gap:4px}
+.cq{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;border-radius:8px;font-size:11.5px;font-weight:800;background:var(--soft2);color:var(--ink2)}
+.cq i{font-style:normal;font-size:9.5px;font-weight:800;color:var(--muted2)}
+.cq-xing{background:#fef2f2;color:#b91c1c}.cq-xing i{color:#f0a3a3}
+.cq-matter{background:#ecfdf5;color:#0f766e}.cq-matter i{color:#5eead4}
+.cq-method{background:#eef2ff;color:#4338ca}.cq-method i{color:#a5b4fc}
+
+/* OTC 박스 */
+.otcbox{margin-top:10px;padding:10px 11px;border-radius:12px;background:#f8faff;box-shadow:inset 0 0 0 1px #e0e7ff}
+.ob-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:850;color:#1d4ed8;margin-bottom:4px}
+.ob-p{font-size:12.5px;line-height:1.5;color:var(--ink2)}
+
+/* 레고 합방 구조 */
+.lego{margin-top:2px}
+.legobase{padding:10px 11px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.lb-k{display:inline-block;font-size:10px;font-weight:850;color:var(--muted);margin-right:6px}
+.legobase b{font-size:14px;font-weight:850}
+.lb-h{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.lego-flow{display:grid;place-items:center;color:var(--muted2);margin:5px 0}
+.lego-add{padding:10px 11px;border-radius:12px;background:#fafafa;box-shadow:inset 0 0 0 1px var(--line)}
+.lego-bricks{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.lbrick{display:inline-flex;align-items:center;gap:3px;height:28px;padding:0 9px;border-radius:8px;font-size:12px;font-weight:800;
+  color:#0f766e;background:#ecfdf5;box-shadow:inset 0 0 0 1px #ccfbf1}
+
+/* 약재 역할표 */
+.herbtable{border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.ht-head{display:grid;grid-template-columns:74px 52px 1fr;gap:6px;padding:7px 10px;background:var(--soft2);font-size:10.5px;font-weight:850;color:var(--muted)}
+.hrow{display:grid;grid-template-columns:74px 52px 1fr;gap:6px;width:100%;padding:9px 10px;border-top:1px solid var(--line);align-items:start;text-align:left}
+.hrow:active{background:var(--teal-soft2)}
+.hr-n{font-size:13px;font-weight:850;color:var(--ink)}
+.hr-d{font-size:11px;font-weight:800;color:var(--teal);padding-top:2px}
+.hr-r{font-size:11.5px;color:var(--ink2);line-height:1.45}
+
+/* 적응증 · 안전 */
+.signchips{display:flex;flex-wrap:wrap;gap:5px}
+.signchip{padding:5px 9px;border-radius:8px;font-size:11.5px;font-weight:800;background:var(--teal-soft);color:var(--teal-ink)}
+.askbox{margin-top:10px;padding:10px 11px;border-radius:12px;background:#f8fafc;box-shadow:inset 0 0 0 1px var(--line)}
+.ab-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:850;color:var(--teal-ink);margin-bottom:5px}
+.askbox ul{margin:0;padding-left:16px;font-size:12.5px;line-height:1.6;color:var(--ink2)}
+.cautbox{margin-top:11px;padding:10px 11px;border-radius:12px;background:var(--rose-soft);box-shadow:inset 0 0 0 1px #fecaca}
+.cb-h{display:flex;align-items:center;gap:5px;font-size:11px;font-weight:850;color:var(--rose);margin-bottom:5px}
+.cautbox p{font-size:12.5px;line-height:1.55;color:#7f1d1d}
+.cautbox .safe-table{margin-top:8px}
+.cautbox .hint{color:#9f5b5b}
+
+/* 연결 강의 */
+.ltie{padding:10px 11px;border-radius:12px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);margin-bottom:7px}
+.ltie-t{display:block;margin-top:5px;font-size:13.5px;font-weight:850;color:var(--ink);text-align:left}
+.lticks{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.lticks a{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:750;
+  background:#f8fafc;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
+.lticks.all{margin-top:8px;background:#eef2ff;color:#4338ca;box-shadow:inset 0 0 0 1px #c7d2fe}
+.f-sec h4 .sub{font-size:11px;font-weight:800;color:var(--muted2);margin-left:5px}
+
+/* 강의 본문 */
+.lec-block{margin-bottom:12px}
+.lec-block h5{margin:0 0 5px;font-size:13px;font-weight:900;color:var(--teal-ink);letter-spacing:-.3px}
+.lec-block p{font-size:13.5px;line-height:1.72;color:var(--ink2);margin:0 0 5px}
+.lec-block p.lec-li{padding-left:10px;position:relative;color:var(--ink)}
+.lec-block p.lec-li:before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--teal3)}
+.points.three li{font-size:13px}
+.gq-why{margin-top:7px;padding:8px 10px;border-radius:9px;background:#f0fdfa;box-shadow:inset 0 0 0 1px #ccfbf1;
+  font-size:12px;line-height:1.55;color:#115e59}
+.empty .btn-sm{height:32px;padding:0 12px;font-size:12px}
+
+/* 본초 상세 — 들어가는 처방 행 */
+.hlinks{display:flex;flex-direction:column;gap:6px}
+.hlink{display:block;width:100%;padding:9px 11px;border-radius:11px;text-align:left;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.hlink:active{background:var(--teal-soft2)}
+.hl-top{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.hl-top b{font-size:13px;font-weight:850;color:var(--ink);letter-spacing:-.3px}
+.hl-top .hg{font-size:10px;font-weight:700;color:var(--muted2)}
+.hl-b{display:inline-flex;gap:3px;flex-wrap:wrap}
+.hl-top svg{margin-left:auto;color:var(--muted2);flex:none}
+.hl-role{display:block;margin-top:3px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.lticks.all{display:flex;align-items:center;gap:6px;padding:11px 12px;border-radius:12px;font-size:12px;font-weight:800}
+.lec-block h5.lec-sub{margin:11px 0 5px;font-size:12.5px;font-weight:900;color:var(--ink)}
+.lec-block h5.lec-sub:first-child{margin-top:0}
