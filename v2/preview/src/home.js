@@ -80,7 +80,7 @@ function homeRevRows(){
     return '<div class="rv"><span class="rtag '+tag.cls+'">'+esc(tag.t)+'</span>'+
       '<span class="rv-name">'+esc(r.q)+'</span>'+
       '<span class="rv-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span></div>';
-  }).join('')+(due.length>2?'<div class="rv-more">외 '+(due.length-2)+'건은 복습에서</div>':'')+'</div>';
+  }).join('')+'</div>';
 }
 function viewHomeFeed(){
   const it=planItems();
