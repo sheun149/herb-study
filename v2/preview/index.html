@@ -4736,13 +4736,13 @@ function viewHome(){
 function homeRevRows(){
   const due=dueList();
   if(!due.length) return '<div class="act-empty">'+ic('check',14)+'<span>오늘 복습할 것이 없어요 · '+esc(nextDueText())+'</span></div>';
-  return '<div class="act-revs">'+due.slice(0,3).map(key=>{
+  return '<div class="act-revs">'+due.slice(0,2).map(key=>{
     const r=reviewCard(key); if(!r) return '';
     const tag=reviewTag(key);
     return '<div class="rv"><span class="rtag '+tag.cls+'">'+esc(tag.t)+'</span>'+
       '<span class="rv-name">'+esc(r.q)+'</span>'+
       '<span class="rv-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span></div>';
-  }).join('')+(due.length>3?'<div class="rv-more">외 '+(due.length-3)+'건</div>':'')+'</div>';
+  }).join('')+(due.length>2?'<div class="rv-more">외 '+(due.length-2)+'건</div>':'')+'</div>';
 }
 function viewHomeFeed(){
   const it=planItems();
@@ -4770,50 +4770,49 @@ function viewHomeFeed(){
 
   const c1='<article class="act rx'+(it.rx.done?' done':'')+'">'+
     '<div class="act-top"><span class="act-no">1</span><span class="act-kick">오늘의 30처방</span>'+
-      '<span class="act-time">'+ic('clock',11)+'15분</span></div>'+
+      '<span class="act-time">'+ic('clock',11)+'15분</span>'+
+      '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
     '<div class="act-sub">'+esc(it.f.signs[0])+'</div>'+
     '<div class="act-lesson">'+ic('book',12)+'<span>사례 '+it.l.no+' · '+esc(it.l.title)+'</span></div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="l/'+it.l.id+'">사례 강의</button>'+
-      '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',14)+'</button>'+
     '</div></article>';
 
   const gs=gateState(it.hit.step);
   const c2='<article class="act yt'+(it.yt.done?' done':'')+'">'+
     '<div class="act-top"><span class="act-no">2</span><span class="act-kick">오늘의 한의학 강의</span>'+
-      '<span class="act-time">'+ic('clock',11)+it.yt.mins+'분</span></div>'+
+      '<span class="act-time">'+ic('clock',11)+it.yt.mins+'분</span>'+
+      '<button class="act-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.hit.step.title)+'</div>'+
     '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편</div>'+
     '<div class="act-lesson">'+ic('clip',12)+'<span>완료 전 3문항 통과 '+gs.n+'/'+gs.qs.length+(gs.pass?' · 통과':'')+'</span></div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-sm" style="background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+it.hit.step.id+'">강의 보기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="yt">커리큘럼</button>'+
-      '<button class="act-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',14)+'</button>'+
     '</div></article>';
 
   const c3='<article class="act trn'+(it.train.done?' done':'')+'">'+
     '<div class="act-top"><span class="act-no">3</span><span class="act-kick">오늘의 실전</span>'+
-      '<span class="act-time">'+ic('clock',11)+rec.mins+'분</span></div>'+
+      '<span class="act-time">'+ic('clock',11)+rec.mins+'분</span>'+
+      '<button class="act-check'+(it.train.done?' on':'')+'" data-act="daycheck" data-id="train" aria-label="오늘의 실전 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(rec.name)+'</div>'+
     '<div class="act-sub">'+esc(rec.desc)+'</div>'+
-    '<div class="act-lesson">'+ic('refresh',12)+'<span>'+esc(rec.tag)+' · 매일 다른 훈련 1종</span></div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-sm" style="background:#7c3aed;border-color:#7c3aed;color:#fff" data-act="go" data-to="'+rec.to+'">시작하기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="rx/t">전체 훈련</button>'+
-      '<button class="act-check'+(it.train.done?' on':'')+'" data-act="daycheck" data-id="train" aria-label="오늘의 실전 완료 표시">'+ic('check',14)+'</button>'+
     '</div></article>';
 
   const c4='<article class="act rev'+(it.rev.done?' done':'')+'">'+
     '<div class="act-top"><span class="act-no">4</span><span class="act-kick">오늘의 복습</span>'+
-      '<span class="act-time">'+ic('clock',11)+(it.due.length? it.due.length+'건' : '없음')+'</span></div>'+
+      '<span class="act-time">'+ic('clock',11)+(it.due.length? it.due.length+'건' : '없음')+'</span>'+
+      '<button class="act-check'+(it.rev.done?' on':'')+'" data-act="daycheck" data-id="rev" aria-label="오늘의 복습 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+(it.due.length? '기억 되살리기 '+it.due.length+'건' : '복습은 비어 있어요')+'</div>'+
     homeRevRows()+
     '<div class="act-foot">'+
       '<button class="btn btn-sm" style="background:#1d4ed8;border-color:#1d4ed8;color:#fff" data-act="go" data-to="review">'+(it.due.length?'바로 복습':'복습 노트')+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="t/quiz">1분 체크</button>'+
-      '<button class="act-check'+(it.rev.done?' on':'')+'" data-act="daycheck" data-id="rev" aria-label="오늘의 복습 완료 표시">'+ic('check',14)+'</button>'+
     '</div></article>';
 
   return '<div class="main">'+head+c1+c2+c3+c4+
@@ -4916,7 +4915,7 @@ function viewHomeBoard(){
         '<span class="ft-ico">'+ic('leaf',15)+'</span>'+
         '<span class="ft-lab">오늘의 30처방 · 사례 '+it.l.no+'</span>'+
         '<span class="ft-name">'+esc(it.f.name)+'</span>'+
-        '<span class="ft-meta">'+esc(it.f.sub)+' · 15분</span>'+
+        '<span class="ft-meta">'+esc(it.f.signs[0])+' · 15분</span>'+
         (it.rx.done?'<span class="ft-done">'+ic('check',9)+'완료</span>':'')+
       '</button>'+
       '<button class="ftile yt" data-act="go" data-to="y/'+it.hit.step.id+'">'+
