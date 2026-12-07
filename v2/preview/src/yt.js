@@ -54,7 +54,9 @@ function viewYtStep(id){
     (st.links&&st.links.length? '<div class="f-sec"><h4><span class="n">'+(st.cards&&st.cards.length?3:2)+'</span>영상 · 노트</h4><div class="yt-links">'+
       st.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div></div>':'')+
     (note? '<details class="yt-note"><summary>'+esc(note.title)+'</summary><div class="yt-note-body">'+note.body+'</div></details>':'')+
-    '<div style="margin:16px 0 6px"><button class="btn btn-block '+(done?'btn-out':'btn-pri')+'" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+(done?ic('check',15)+' 완료 표시됨 — 해제':'이 스텝 완료로 표시')+'</button></div>'+
+    '<div class="section-t"><h2>스텝 통과 체크</h2><span class="tiny muted">완료 전 3문항</span></div>'+
+    gateBlock(st)+
+    '<div style="margin:14px 0 6px">'+gateDoneBtn(st,done)+'</div>'+
     '<p class="hint" style="margin:6px 2px 4px">메모는 앱 정리이고, 링크는 @acupunctureclass의 실제 영상입니다. 영상과 다르게 이해한 부분은 내 필기에 남겨 두세요.</p>'+
     '<div style="height:6px"></div></div>';
 }
@@ -87,7 +89,8 @@ function viewChannels(){
       '<div class="li"><span class="num">'+ic('book',13)+'</span><span class="txt"><span class="tt">30처방 노트</span><span class="ss">병리 축 · 약재 역할 · 문진 · 기간 · 가감 · 금기 · 백처방 · OTC</span></span></div>'+
       '<div class="li"><span class="num">'+ic('leaf',13)+'</span><span class="txt"><span class="tt">약징 사전 + 약징 퀴즈</span><span class="ss">약재 '+HERBS.length+'종 · 들어가는 처방과 역할</span></span></div>'+
       '<div class="li"><span class="num">'+ic('alert',13)+'</span><span class="txt"><span class="tt">양약·기저질환 안전 필터</span><span class="ss">고혈압·당뇨·항응고제·임신 등 8가지</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('pulse',13)+'</span><span class="txt"><span class="tt">훈련 5종</span><span class="ss">문진 역추적 · 재진 반응 · 플래시카드 · 케이스 퀴즈 · 오답</span></span></div>'+
+      '<div class="li"><span class="num">'+ic('pulse',13)+'</span><span class="txt"><span class="tt">실전 훈련</span><span class="ss">문진·재진·감별 + 카운터 손님·레고 조립·한 줄 설명</span></span></div>'+
+      '<div class="li"><span class="num">'+ic('clip',13)+'</span><span class="txt"><span class="tt">스텝 3문항 통과제</span><span class="ss">유튜브 스텝 완료 전 검증 3문항</span></span></div>'+
     '</div></div>'+
 
     '<div class="section-t"><h2>기록 · 저장</h2></div>'+
@@ -121,4 +124,12 @@ function openDemo(){
     '<div class="notice" style="margin-top:11px">기록은 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</div>'+
     '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="demoreset">예시 기록 지우고 0부터 시작</button>'+
     '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="demoexpand">그대로 두고 시작</button>');
+}
+
+/* 스텝 완료 버튼 — 3문항을 다 맞혀야 열린다 */
+function gateDoneBtn(st, done){
+  if(done) return '<button class="btn btn-out" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('check',15)+' 완료 표시됨 — 해제</button>';
+  const gs=gateState(st);
+  if(gs.pass) return '<button class="btn btn-pri" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('checkc',15)+' 이 스텝 완료로 표시</button>';
+  return '<button class="btn btn-ghost" disabled style="width:100%">'+ic('clip',15)+' 3문항 '+gs.n+'/'+gs.qs.length+' — 모두 맞히면 완료</button>';
 }

@@ -35,6 +35,36 @@ document.addEventListener('click', function(e){
     S.ui=Object.assign({},S.ui,{seg:id}); save();
     route(); return;
   }
+  if(act==='daycheck'){
+    const p=dailyPlan();
+    const it=planItems();
+    const cur=(id==='rx'?it.rx: id==='yt'?it.yt: it.rev).done;
+    p.done=Object.assign({},p.done); p.done[id]=!cur;
+    save(); ui.keepScroll=true;
+    toast(!cur?'오늘 할 일 완료':'완료를 풀었어요');
+    route(); return;
+  }
+  if(act==='reveal'){
+    if(ui.revOpen.has(id)) ui.revOpen.delete(id); else ui.revOpen.add(id);
+    ui.keepScroll=true; route(); return;
+  }
+  if(act==='revq'){
+    reviewDone(id, t.dataset.ok==='1');
+    ui.revOpen.delete(id);
+    const r=S.review[id];
+    toast(t.dataset.ok==='1'? ('기억함 · 다음은 '+(r?stageLabel(r.stage):'3일 뒤'))+' 복습');
+    ui.keepScroll=true; route(); return;
+  }
+  if(act==='minimode'){
+    S.ui=Object.assign({},S.ui,{mini:id}); save();
+    ui.keepScroll=true; route(); return;
+  }
+  if(act==='minipick'){
+    const mq=miniQ(); const pick=+id;
+    S.mini={ date:todayISO(), mode:mq.mode, pick:pick, ok:pick===mq.ans };
+    markStudy(); save();
+    ui.keepScroll=true; route(); return;
+  }
   if(act==='axisf'){ ui.axis=id; var el=document.getElementById('flist'); if(el){ el.innerHTML=formulaListHtml(); } else { route(); } 
     document.querySelectorAll('[data-act="axisf"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
   if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(); }
@@ -54,9 +84,76 @@ document.addEventListener('click', function(e){
   if(act==='bookmark'){ toggleBookmark(id); ui.keepScroll=true; route(); return; }
   if(act==='addrev'){ enqueue(id); toast('복습에 넣었어요 · 1·3·7·21일 뒤 다시'); return; }
   if(act==='ytdone'){
-    S.cur[id]=Object.assign({},S.cur[id],{done:!(S.cur[id]&&S.cur[id].done)});
-    if(S.cur[id].done) markStudy();
+    const willDone=!(S.cur[id]&&S.cur[id].done);
+    S.cur[id]=Object.assign({},S.cur[id],{done:willDone});
+    if(willDone){ markStudy(); probeMark('y:'+id, true); }
     save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='gateans'){
+    const stepId=t.dataset.step, qi=+t.dataset.qi, oi=+t.dataset.oi;
+    const hit=ytStepById(stepId); if(!hit) return;
+    const qs=gateQuestions(hit.step);
+    const rec=S.cur[stepId]||{};
+    const g=Array.isArray(rec.gate)?rec.gate.slice():[];
+    if(g[qi]!=null && g[qi]===qs[qi].ans) return;
+    g[qi]=oi; rec.gate=g; S.cur[stepId]=rec;
+    const ok=oi===qs[qi].ans;
+    probeMark('y:'+stepId, ok);
+    if(ok && qs.every((q,i)=>g[i]===q.ans)) toast('3문항 통과 · 이제 완료로 표시할 수 있어요');
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='kcpick'){
+    if(!ui.kc) ui.kc={idx:0,picked:null,showed:false};
+    const k=COUNTER[ui.kc.idx%COUNTER.length];
+    ui.kc.picked=+id; ui.kc.showed=false;
+    probeMark('f:'+k.ref, +id===k.ans);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='kcshow'){
+    const k=COUNTER[ui.kc.idx%COUNTER.length];
+    const ta=document.getElementById('kcguide');
+    if(ta) S.memos['kc:'+k.id]=ta.value;
+    ui.kc.showed=true; save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='kcnext'){
+    ui.kc={idx:(ui.kc?ui.kc.idx+1:1), picked:null, showed:false, draft:null};
+    route(); return;
+  }
+  if(act==='legooff'){
+    const st=legoState();
+    if(st.off.has(id)) st.off.delete(id); else st.off.add(id);
+    st.checked=false; ui.keepScroll=true; route(); return;
+  }
+  if(act==='legoadd'){
+    const st=legoState();
+    if(st.add.has(id)) st.add.delete(id); else st.add.add(id);
+    st.checked=false; ui.keepScroll=true; route(); return;
+  }
+  if(act==='legocheck'){
+    const d=legoViewData();
+    d.st.checked=true; d.st.ok=d.okNow;
+    if(d.okNow) probeMark('f:'+d.target.id, true);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='legoreset'){
+    legoInit(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='legonext'){
+    const st=legoState(); st.idx=(st.idx+1)%LEGO.length; legoInit(); route(); return;
+  }
+  if(act==='saycheck'){
+    const e=EXPLAIN[ui.ex.idx%EXPLAIN.length];
+    const ta=document.getElementById('saytext');
+    const txt=ta?ta.value:'';
+    if(ta) S.memos['ex:'+e.id]=txt;
+    ui.ex.draft=txt; ui.ex.shown=true;
+    const hits=e.keys.filter(k=>txt.includes(k)).length;
+    probeMark(e.key, hits>=2);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='saynext'){
+    ui.ex={idx:(ui.ex?ui.ex.idx+1:1), shown:false, draft:null};
+    route(); return;
   }
   if(act==='lessondone'){
     const rec=S.lessons[id]||{};

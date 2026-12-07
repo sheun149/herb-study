@@ -15,6 +15,17 @@ function fmtDate(){ const d=new Date(); return (d.getMonth()+1)+'월 '+d.getDate
 function fmtKo(k){ const p=k.split('-'); return (+p[1])+'월 '+(+p[2])+'일'; }
 function pctOf(n,d){ return d? Math.round(n/d*100):0; }
 function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+function strSeed(s){ let h=7; for(let i=0;i<String(s).length;i++) h=(h*31+String(s).charCodeAt(i))%99991; return h; }
+function daySeed(){ const t=todayISO(); return strSeed(t)+17; }
+function seededShuffle(arr, seed){
+  const a=arr.slice(); let s=((seed||1)%2147483647+2147483647)%2147483647;
+  for(let i=a.length-1;i>0;i--){ s=(s*1103515245+12345)%2147483647; const j=s%(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+const stepShort = t => String(t||'').replace(/^Step\s*\d+\s*·\s*/,'');
+const stepNo = t => (String(t||'').match(/^Step\s*(\d+)/)||[])[1]||'';
+const KIND_SHORT = {'처방 노트':'처방','본초 약징':'본초','플래시카드':'카드','케이스 문제':'문제','유튜브 스텝':'강의'};
+const stageLabel = s => INTERVALS[Math.max(0,Math.min(INTERVALS.length-1, s||0))]+'일 차';
 
 /* ---------- icons ---------- */
 function ic(name, size){
@@ -61,16 +72,17 @@ function ic(name, size){
 /* ---------- state ---------- */
 function defaultState(){
   return { v:1, memos:{}, bookmarks:[], visited:{}, lessons:{}, cur:{}, quiz:{}, cards:{},
-           review:{}, reactions:{}, safety:[], studyDates:[], demo:false, ui:{variant:1, seg:'rx'} };
+           review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null,
+           ui:{variant:1, seg:'rx', mini:'case'} };
 }
 function loadState(){
   let o=null;
   try{ const raw=localStorage.getItem(PK); if(raw) o=JSON.parse(raw); }catch(e){ o=null; }
   if(o && typeof o==='object'){
     const st=Object.assign(defaultState(), o);
-    ['memos','visited','lessons','cur','quiz','cards','review','reactions'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object') st[k]={}; });
+    ['memos','visited','lessons','cur','quiz','cards','review','reactions','daily'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object') st[k]={}; });
     ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
-    st.ui=Object.assign({variant:1,seg:'rx'}, st.ui||{});
+    st.ui=Object.assign({variant:1,seg:'rx',mini:'case'}, st.ui||{});
     return st;
   }
   return seedDemo();
@@ -84,10 +96,12 @@ function seedDemo(){
   const flat=[]; CURRICULUM.forEach(t=>t.steps.forEach(s=>flat.push(s.id)));
   flat.slice(0,12).forEach(id=>{ st.cur[id]={done:true}; });
   const t=todayISO();
-  st.review={ 'f:bojung':{stage:1,due:t,last:addDays(t,-3),misses:0},
-              'h:황기':{stage:0,due:t,last:addDays(t,-1),misses:0},
-              'c:c21':{stage:2,due:t,last:addDays(t,-7),misses:0},
-              'f:gwibi':{stage:0,due:addDays(t,2),last:null,misses:0} };
+  st.review={ 'f:mahuang':{stage:0,due:t,last:addDays(t,-1),misses:2,weak:true},
+              'f:bojung':{stage:2,due:t,last:addDays(t,-7),misses:0,weak:false},
+              'y:b0-3':{stage:1,due:t,last:addDays(t,-3),misses:0,weak:false},
+              'h:황기':{stage:0,due:t,last:addDays(t,-1),misses:0,weak:false},
+              'c:c21':{stage:2,due:t,last:addDays(t,-7),misses:1,weak:true},
+              'y:b0-5':{stage:3,due:addDays(t,2),last:addDays(t,-14),misses:0,weak:false} };
   QUIZ.slice(0,12).forEach((q,i)=>{ const ok=i%4!==3; st.quiz[q.id]={pick:ok?q.ans:(q.ans+1)%q.opts.length, ok:ok, at:addDays(t,-2)}; });
   CARDS.slice(0,6).forEach((c,i)=>{ st.cards[c.id]={ok:i<4}; });
   st.memos={ bojung:'식후 졸림 + 탈항이 함께 올 때만 승마·시호. 두통이 생기면 승양 과다 — 빼고 감량.',
@@ -111,7 +125,14 @@ function ytProgress(){
   CURRICULUM.forEach(t=>t.steps.forEach(st=>{ total++; if(S.cur[st.id]&&S.cur[st.id].done) done++; }));
   return {total,done};
 }
-function ytVideos(){ let n=0; CURRICULUM.forEach(t=>t.steps.forEach(st=>{ n+=(st.links||[]).length; })); return n; }
+function ytVideos(){
+  const seen=new Set();
+  CURRICULUM.forEach(t=>t.steps.forEach(st=>{
+    (st.links||[]).forEach(l=>{ if(l.u) seen.add(l.u); });
+    (st.cards||[]).forEach(c=>{ if(c.u) seen.add(c.u); });
+  }));
+  return seen.size;
+}
 function markStudy(){ const k=todayISO(); if(!S.studyDates.includes(k)){ S.studyDates.push(k); if(S.studyDates.length>420) S.studyDates=S.studyDates.slice(-420); } }
 function streak(){
   const set=new Set(S.studyDates); const d=new Date();
@@ -129,9 +150,29 @@ function enqueue(key){
 }
 function reviewDone(key, ok){
   const r=S.review[key]||{stage:0,misses:0};
-  if(ok){ r.stage=Math.min((r.stage||0)+1, INTERVALS.length-1); r.due=addDays(todayISO(), INTERVALS[r.stage]); }
-  else { r.stage=0; r.due=addDays(todayISO(),1); r.misses=(r.misses||0)+1; }
+  if(ok){ r.stage=Math.min((r.stage||0)+1, INTERVALS.length-1); r.due=addDays(todayISO(), INTERVALS[r.stage]); r.weak=false; }
+  else { r.stage=0; r.due=addDays(todayISO(),1); r.misses=(r.misses||0)+1; r.weak=true; }
   r.last=todayISO(); S.review[key]=r; markStudy(); save();
+}
+/* 학습·훈련 결과를 복습 큐에 연결 — 맞힌 것은 1·3·7·21·45일 되살이기, 틀린 것은 오늘 다시 */
+function probeMark(key, ok){
+  if(!key) return;
+  const t=todayISO();
+  if(!S.review[key]){
+    S.review[key]= ok ? {stage:0,due:addDays(t,1),last:t,misses:0,weak:false}
+                      : {stage:0,due:t,last:t,misses:1,weak:true};
+  } else {
+    const r=S.review[key];
+    if(ok){ if(r.last!==t){ r.due=addDays(t, INTERVALS[Math.min(r.stage||0,INTERVALS.length-1)]); r.last=t; } r.weak=false; }
+    else { r.stage=0; r.due=t; r.misses=(r.misses||0)+1; r.weak=true; r.last=t; }
+  }
+  markStudy(); save();
+}
+function reviewTag(key){
+  const r=S.review[key]||{};
+  if(r.weak) return {t:'오답/약점', cls:'weak'};
+  const iv=INTERVALS[Math.max(0,Math.min(INTERVALS.length-1,r.stage||0))];
+  return {t:iv+'일 차 되살리기', cls:'rev'};
 }
 function nextDueText(){
   const t=todayISO(); const ds=Object.keys(S.review).map(k=>S.review[k].due).filter(d=>d>t).sort();
@@ -143,6 +184,8 @@ function reviewCard(key){
     return {kind:'처방 노트',q:f.name,a:'<b>'+esc(AXIS_BY_ID[f.axis].label)+' 축</b> · '+esc(f.sub)+'<br>'+esc(f.path)+'<br><br><b>표지</b> — '+f.signs.map(esc).join(' · ')}; }
   if(key.startsWith('h:')){ const h=H_BY_NAME[key.slice(2)]; if(!h) return null;
     return {kind:'본초 약징',q:h.name,a:'<b>'+esc(h.nature)+' · '+esc(h.flavor)+' · '+esc(h.meridian)+'</b><br>'+esc(h.jing)}; }
+  if(key.startsWith('y:')){ const hit=ytStepById(key.slice(2)); if(!hit) return null;
+    return {kind:'유튜브 스텝',q:stepShort(hit.step.title),a:'<b>트랙 '+(hit.track.no+1)+' · '+esc(hit.track.title)+'</b><br>'+esc(hit.step.memo)}; }
   if(key.startsWith('c:')){ const c=CARDS.find(x=>x.id===key.slice(2)); if(!c) return null;
     return {kind:'플래시카드',q:c.front,a:esc(c.back)}; }
   if(key.startsWith('q:')){ const q=QUIZ.find(x=>x.id===key.slice(2)); if(!q) return null;
@@ -160,7 +203,7 @@ const ui = { axis:'all', q:'', only100:false, memoOnly:false, hq:'', hcat:'all',
   train:'menu', deck:null, dIdx:0, flipped:false,
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},
-  hqList:null, hqPos:0, hqPicked:null, revShown:false, keepScroll:false };
+  hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), keepScroll:false };
 
 function parseHash(){ const h=location.hash.replace(/^#\/?/,''); return h? h.split('/') : []; }
 function go(p){ if(location.hash === '#/'+p){ route(); } else { location.hash = '#/'+p; } }
@@ -177,8 +220,8 @@ function renderPvBar(){
   const v=(S.ui&&S.ui.variant)||1;
   return '<div class="pvbar">'+
     '<span class="pv-k">시안</span>'+
-    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 두 카드</button>'+
-    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 세그먼트</button>'+
+    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 오늘 할 일</button>'+
+    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 블록 보드</button>'+
     '<button class="pv-demo" data-act="demo">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
   '</div>';
 }
@@ -228,190 +271,3 @@ function route(){
 
 window.addEventListener('hashchange', route);
 window.addEventListener('DOMContentLoaded', route);
-
-/* ---------- HOME ---------- */
-function nextFormula(){ return F.find(f=>!S.visited[f.id]) || F[0]; }
-function nextLesson(){ return LECTURES.find(l=>!(S.lessons[l.id]&&S.lessons[l.id].done)) || LECTURES[LECTURES.length-1]; }
-function nextYtStep(){
-  for(const t of CURRICULUM){ for(const st of t.steps){ if(!(S.cur[st.id]&&S.cur[st.id].done)) return {track:t, step:st}; } }
-  return {track:CURRICULUM[0], step:CURRICULUM[0].steps[0]};
-}
-function homeGreet(){
-  return '<div class="greet">'+
-    '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
-    '<h1 class="h1">오늘의 공부<small>처방 '+rxSeen()+'/30 · 사례 강의 '+lessonsDone()+'/11 · 유튜브 '+ytProgress().done+'/34스텝</small></h1>'+
-  '</div>';
-}
-function revStrip(){
-  const due=dueList().length;
-  if(!due) return '<button class="rev-strip empty" data-act="go" data-to="review">'+
-    '<span class="rs-ico">'+ic('check',18)+'</span>'+
-    '<span><span class="rs-t">오늘의 복습</span><span class="rs-n">할 것이 없어요</span></span>'+
-    '<span class="rs-go" style="background:var(--soft2);color:var(--muted)">'+esc(nextDueText())+'</span></button>';
-  return '<button class="rev-strip" data-act="go" data-to="review">'+
-    '<span class="rs-ico">'+ic('clock',18)+'</span>'+
-    '<span><span class="rs-t">오늘의 복습</span><span class="rs-n">'+due+'개 · 3분이면 끝</span></span>'+
-    '<span class="rs-go">시작 '+ic('chev',14)+'</span></button>';
-}
-function continueRows(){
-  const f=nextFormula(), l=nextLesson(), y=nextYtStep();
-  return '<div class="groupcard">'+
-    '<button class="li" data-act="go" data-to="f/'+f.id+'"><span class="num">'+ic('leaf',13)+'</span>'+
-      '<span class="txt"><span class="ss">이어 볼 처방</span><span class="tt">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></span></span>'+ic('chev',16)+'</button>'+
-    '<button class="li" data-act="go" data-to="y/'+y.step.id+'"><span class="num">'+ic('play',12)+'</span>'+
-      '<span class="txt"><span class="ss">이어 볼 유튜브 · 트랙 '+(y.track.no+1)+'</span><span class="tt">'+esc(y.step.title)+'</span></span>'+ic('chev',16)+'</button>'+
-    '<button class="li" data-act="go" data-to="l/'+l.id+'"><span class="num">'+ic('book',13)+'</span>'+
-      '<span class="txt"><span class="ss">이어 볼 강의</span><span class="tt">'+esc(l.no)+' · '+esc(l.title)+'</span></span>'+ic('chev',16)+'</button>'+
-  '</div>';
-}
-function viewHome(){
-  const v=(S.ui&&S.ui.variant)||1;
-  return topbar('한약 공부방', false)+
-    (v===2 ? viewHomeSeg() : viewHomeCards())+
-    '<p class="hint" style="margin:14px 4px 2px">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>';
-}
-
-/* 1안 — 두 기둥 카드 */
-function viewHomeCards(){
-  const seen=rxSeen(), ld=lessonsDone(), due=dueList().length;
-  const rxPct=Math.round((seen+ld)/(F.length+LECTURES.length)*100);
-  const yp=ytProgress(), ypct=pctOf(yp.done, yp.total);
-  return '<div class="main">'+homeGreet()+
-    '<article class="pillar rx">'+
-      '<div class="p-head">'+
-        '<span class="p-ico">'+ic('leaf',24)+'</span>'+
-        '<div style="min-width:0;flex:1">'+
-          '<div class="p-kick">기둥 1 · 30처방 한방병리</div>'+
-          '<div class="p-title">30처방으로 보는 한방병리</div>'+
-          '<div class="p-sub">이종대 · 전 3권 41강(30처방 + 사례 11) · 5축</div>'+
-        '</div>'+
-      '</div>'+
-      '<div class="p-stats">'+
-        '<div class="p-stat"><b>'+seen+'<span> /30</span></b><i>읽은 처방</i></div>'+
-        '<div class="p-stat"><b>'+ld+'<span> /11</span></b><i>사례 강의</i></div>'+
-        '<div class="p-stat"><b>'+due+'<span> 건</span></b><i>오늘 복습</i></div>'+
-      '</div>'+
-      '<div class="p-bar"><span class="cap">진도</span><div class="progress"><i style="width:'+rxPct+'%"></i></div><span class="pct">'+rxPct+'%</span></div>'+
-      '<div class="p-foot">'+
-        '<button class="btn btn-pri btn-sm" data-act="go" data-to="rx">처방 30</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="rx/h">약징</button>'+
-        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="rx/t">훈련</button>'+
-        '<button class="more" data-act="go" data-to="rx/l">강의 11 '+ic('chev',13)+'</button>'+
-      '</div>'+
-    '</article>'+
-    '<article class="pillar yt">'+
-      '<div class="p-head">'+
-        '<span class="p-ico">'+ic('play',22)+'</span>'+
-        '<div style="min-width:0;flex:1">'+
-          '<div class="p-kick">기둥 2 · 유튜브 강의</div>'+
-          '<div class="p-title">한의학 강의 <span style="font-size:12px;font-weight:700;color:var(--muted)">@acupunctureclass</span></div>'+
-          '<div class="p-sub">6트랙 '+yp.total+'스텝 · 확인한 영상 '+ytVideos()+'개</div>'+
-        '</div>'+
-      '</div>'+
-      '<div class="p-stats">'+
-        '<div class="p-stat"><b>'+yp.done+'<span> /'+yp.total+'</span></b><i>본 스텝</i></div>'+
-        '<div class="p-stat"><b>6<span> 트랙</span></b><i>기초→윤리</i></div>'+
-        '<div class="p-stat"><b>'+ytVideos()+'<span> 개</span></b><i>영상 링크</i></div>'+
-      '</div>'+
-      '<div class="p-bar"><span class="cap">진도</span><div class="progress"><i style="width:'+ypct+'%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div><span class="pct" style="color:#b91c1c">'+ypct+'%</span></div>'+
-      '<div class="tchips">'+CURRICULUM.map(t=>{
-        const d=t.steps.filter(st=>S.cur[st.id]&&S.cur[st.id].done).length;
-        return '<span class="tchip">'+esc(t.title.split('·')[0].trim())+' <b>'+d+'/'+t.steps.length+'</b></span>';
-      }).join('')+'</div>'+
-      '<div class="p-foot">'+
-        '<button class="btn btn-sm" style="background:#b91c1c;color:#fff;border-color:#b91c1c" data-act="go" data-to="yt">커리큘럼</button>'+
-        '<a class="btn btn-ghost btn-sm" href="'+YT_CH+'" target="_blank" rel="noopener">채널 열기 '+ic('link',13)+'</a>'+
-        '<button class="more" data-act="go" data-to="y/'+nextYtStep().step.id+'">다음 스텝 '+ic('chev',13)+'</button>'+
-      '</div>'+
-    '</article>'+
-    revStrip()+
-    '<div class="section-t"><h2>이어서</h2><span class="tiny muted">오늘 한 줄씩</span></div>'+
-    continueRows()+
-    '<div style="height:6px"></div>'+
-  '</div>';
-}
-
-/* 2안 — 상단 세그먼트 */
-function viewHomeSeg(){
-  const seg=(S.ui&&S.ui.seg)||'rx';
-  const yp=ytProgress(), ypct=pctOf(yp.done,yp.total);
-  const seen=rxSeen(), ld=lessonsDone();
-  const rxPct=Math.round((seen+ld)/(F.length+LECTURES.length)*100);
-  let body='';
-  if(seg==='rx'){
-    body=
-      '<section class="hero2">'+
-        '<div class="h2-kick">기둥 1 · 메인 교재</div>'+
-        '<div class="h2-title">30처방으로 보는 한방병리</div>'+
-        '<div class="h2-sub">이종대 · 5축 30처방 + 사례 강의 11</div>'+
-        '<div class="h2-mid"><div class="h2-pct">'+rxPct+'<small>%</small></div><div class="h2-cap">처방 · 강의 진도</div></div>'+
-        '<div class="h2-bar"><i style="width:'+rxPct+'%"></i></div>'+
-        '<div class="h2-stats">'+
-          '<div><b>'+seen+'/30</b><span>읽은 처방</span></div>'+
-          '<div><b>'+ld+'/11</b><span>사례 강의</span></div>'+
-          '<div><b>'+dueList().length+'건</b><span>오늘 복습</span></div>'+
-        '</div>'+
-        '<div class="h2-btns">'+
-          '<button class="btn solid" data-act="go" data-to="rx">처방 목록 '+ic('chev',14)+'</button>'+
-          '<button class="btn" data-act="go" data-to="rx/h">약징</button>'+
-          '<button class="btn" data-act="go" data-to="rx/t">훈련</button>'+
-        '</div>'+
-      '</section>'+
-      '<div class="section-t"><h2>5축 지도</h2><button class="link" data-act="go" data-to="rx">전체 30처방 '+ic('chev',13)+'</button></div>'+
-      '<div class="axscroll">'+AXES.map(a=>{
-        const list=FORMULAS_BY_AXIS[a.id], s=list.filter(f=>S.visited[f.id]).length;
-        return '<button class="axc" data-act="axis" data-id="'+a.id+'">'+
-          '<span class="a1"><span class="axdot ax-'+a.id+'"></span>'+esc(a.label)+' <i>'+esc(a.hanja)+'</i></span>'+
-          '<span class="a2">'+esc(a.short)+'</span>'+
-          '<span class="a3"><b>'+s+'/'+list.length+'</b><span class="progress"><i style="width:'+pctOf(s,list.length)+'%"></i></span></span>'+
-        '</button>';
-      }).join('')+'</div>'+
-      '<div class="section-t"><h2>바로 쓰는 도구</h2><button class="link" data-act="go" data-to="rx/t">훈련 전체 '+ic('chev',13)+'</button></div>'+
-      '<div class="tools">'+
-        '<button class="tool" data-act="go" data-to="rx"><span class="ti">'+ic('flask',17)+'</span><span class="tt">30처방 노트</span><span class="ts">8개 섹션 · 안전 필터</span><span class="tn">'+seen+'/30</span></button>'+
-        '<button class="tool" data-act="go" data-to="rx/h"><span class="ti">'+ic('leaf',17)+'</span><span class="tt">약징 사전</span><span class="ts">약재 '+HERBS.length+'종 · 처방 연결</span><span class="tn">색인 · 퀴즈</span></button>'+
-        '<button class="tool" data-act="go" data-to="t/hq"><span class="ti">'+ic('brain',17)+'</span><span class="tt">약징 퀴즈</span><span class="ts">약징만 보고 본초 맞히기</span><span class="tn">10문항</span></button>'+
-        '<button class="tool" data-act="go" data-to="rx/t"><span class="ti">'+ic('pulse',17)+'</span><span class="tt">훈련</span><span class="ts">카드 · 재진 · 문진 · 케이스</span><span class="tn">4종</span></button>'+
-      '</div>'+
-      '<div class="section-t"><h2>이어서</h2></div>'+continueRows();
-  } else {
-    const y=nextYtStep();
-    body=
-      '<section class="hero2 dark">'+
-        '<div class="h2-kick">기둥 2 · 유튜브 강의</div>'+
-        '<div class="h2-title">한의학 강의 <span style="font-size:12px;font-weight:600;opacity:.75">@acupunctureclass</span></div>'+
-        '<div class="h2-sub">6트랙 '+yp.total+'스텝 · 영상 '+ytVideos()+'개</div>'+
-        '<div class="h2-mid"><div class="h2-pct">'+ypct+'<small>%</small></div><div class="h2-cap">'+yp.done+' / '+yp.total+' 스텝</div></div>'+
-        '<div class="h2-bar"><i style="width:'+ypct+'%"></i></div>'+
-        '<div class="h2-stats">'+
-          '<div><b>'+yp.done+'/'+yp.total+'</b><span>본 스텝</span></div>'+
-          '<div><b>6</b><span>트랙</span></div>'+
-          '<div><b>'+ytVideos()+'</b><span>영상 링크</span></div>'+
-        '</div>'+
-        '<div class="h2-btns">'+
-          '<button class="btn solid" data-act="go" data-to="yt">커리큘럼 보기 '+ic('chev',14)+'</button>'+
-          '<a class="btn" href="'+YT_CH+'" target="_blank" rel="noopener">채널 열기</a>'+
-        '</div>'+
-      '</section>'+
-      '<div class="section-t"><h2>다음 스텝</h2><span class="tiny muted">트랙 '+(y.track.no+1)+'</span></div>'+
-      '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="y/'+y.step.id+'">'+
-        '<span class="p-ico" style="width:38px;height:38px;border-radius:12px;background:linear-gradient(150deg,#ef4444,#b91c1c);box-shadow:none">'+ic('play',16)+'</span>'+
-        '<span style="flex:1;min-width:0"><span class="ch-t">'+esc(y.step.title)+'</span><span class="ch-s">'+esc(y.track.title)+' · '+((y.step.links||[]).length)+'개 링크</span></span>'+
-        ic('chev',17)+'</button>'+
-      '<div class="section-t"><h2>트랙별 진도</h2><button class="link" data-act="go" data-to="yt">전체 '+ic('chev',13)+'</button></div>'+
-      '<div class="tracklist">'+CURRICULUM.map(t=>{
-        const d=t.steps.filter(st=>S.cur[st.id]&&S.cur[st.id].done).length;
-        return '<button class="trackrow" data-act="go" data-to="yt">'+
-          '<span class="tno '+(d?'prog':'')+'">'+(d===t.steps.length?ic('check',13):(t.no+1))+'</span>'+
-          '<span class="tb"><span class="tt">'+esc(t.title)+'</span><span class="ts">'+esc(t.sub||t.desc)+'</span>'+
-            '<span class="progress thin" style="margin-top:5px"><i style="width:'+pctOf(d,t.steps.length)+'%"></i></span></span>'+
-          '<span class="tp">'+d+'/'+t.steps.length+'</span></button>';
-      }).join('')+'</div>';
-  }
-  return '<div class="main">'+homeGreet()+
-    '<div class="pseg">'+
-      '<button class="'+(seg==='rx'?'on':'')+'" data-act="seg" data-id="rx">30처방 병리<small>'+seen+'/30 · '+rxPct+'%</small></button>'+
-      '<button class="'+(seg==='yt'?'on':'')+'" data-act="seg" data-id="yt">유튜브 강의<small>'+yp.done+'/'+yp.total+' · '+ypct+'%</small></button>'+
-    '</div>'+body+
-    '<div style="height:6px"></div></div>';
-}

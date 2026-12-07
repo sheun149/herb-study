@@ -21,7 +21,7 @@ def safe(text):
     return text.replace('</script', '<\\/script')
 
 data_files = ['data.js', 'herbs.js', 'quiz.js', 'content.js', 'curriculum.js']
-js_files = ['core.js', 'rx.js', 'train.js', 'yt.js', 'events.js']
+js_files = ['core.js', 'rx.js', 'train.js', 'yt.js', 'home.js', 'probe.js', 'events.js']
 extra = ['lectures.js']
 
 data = '\n'.join('/* ---- %s ---- */\n%s' % (f, safe(read(SRC, f))) for f in data_files)
