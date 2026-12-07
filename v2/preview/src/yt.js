@@ -151,7 +151,7 @@ function viewChannels(){
       '<div class="li"><span class="num">'+ic('leaf',13)+'</span><span class="txt"><span class="tt">약징 사전 + 약징 퀴즈</span><span class="ss">약재 '+HERBS.length+'종 · 들어가는 처방과 역할</span></span></div>'+
       '<div class="li"><span class="num">'+ic('alert',13)+'</span><span class="txt"><span class="tt">양약·기저질환 안전 필터</span><span class="ss">고혈압·당뇨·항응고제·임신 등 8가지</span></span></div>'+
       '<div class="li"><span class="num">'+ic('pulse',13)+'</span><span class="txt"><span class="tt">실전 훈련</span><span class="ss">문진·재진·감별 + 카운터 손님·레고 조립·한 줄 설명</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('clip',13)+'</span><span class="txt"><span class="tt">스텝 3문항 통과제</span><span class="ss">유튜브 스텝 완료 전 검증 3문항</span></span></div>'+
+      '<div class="li"><span class="num">'+ic('clip',13)+'</span><span class="txt"><span class="tt">스텝 3문항 통과제</span><span class="ss">한의학 강의 스텝 완료 전 검증 3문항</span></span></div>'+
     '</div></div>'+
 
     '<div class="section-t"><h2>기록 · 저장</h2></div>'+

@@ -254,7 +254,7 @@ function viewReview(){
   const pill=ui.revPillar;
   const pName = pill==='rx'? '30처방·약징' : pill==='yt'? '한의학강의' : '';
   if(!due.length){
-    return topbar('오늘의 복습', false)+'<div class="main"><div class="card done-card"><div class="d-ico">'+ic('check',26)+'</div>'+
+    return topbar(pName? pName+' 복습':'오늘의 복습', false)+'<div class="main"><div class="card done-card"><div class="d-ico">'+ic('check',26)+'</div>'+
       '<h3>'+(pName? pName+' 복습은 비어 있어요' : '복습할 것이 없어요')+'</h3><p>'+esc(nextDueText())+'</p>'+
       '<button class="btn btn-ghost btn-block" style="margin-top:14px" data-act="go" data-to="'+(pill||'home')+'">'+(pill? '기둥으로 돌아가기':'홈으로')+'</button></div></div>';
   }
@@ -262,8 +262,7 @@ function viewReview(){
   if(!r){ delete S.review[key]; save(); return viewReview(); }
   const st=(S.review[key].stage||0);
   const tag=reviewTag(key);
-  const other=(pill? revQueue().length:0);
-  return topbar('오늘의 복습', false)+'<div class="main">'+
+  return topbar(pName? pName+' 복습':'오늘의 복습', false)+'<div class="main">'+
     (pName? '<span class="badge gray" style="margin:2px 2px 0">'+esc(pName)+' 복습</span>':'')+
     '<div class="listcount"><h3>남은 복습</h3><span>'+due.length+'개</span></div>'+
     '<div class="rev-card"><span class="rev-kind">'+esc(r.kind)+' · '+(st+1)+'단계</span>'+
