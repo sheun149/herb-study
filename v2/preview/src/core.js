@@ -90,12 +90,12 @@ function loadState(){
 /* 시안 확인용 예시 기록 — 눌러서 지울 수 있음 (demo:true) */
 function seedDemo(){
   const st=defaultState(); st.demo=true;
-  const seen=['bojung','daehwajung','pyeongwi','pyeongwi2','sosoho','gyeji','mahuang','baekho','oryeong','ijin','gwibi','samul','yukmi','sogeonjung'].filter(id=>FB[id]);
-  seen.forEach((id,i)=>{ st.visited[id]=addDays(todayISO(), -(i%6)); });
-  LECTURES.slice(0,4).forEach((l,i)=>{ st.lessons[l.id]={done:i<3, note: i===0?'복통은 부위와 성질로 먼저 가른다 — 누르면 편하면 허, 아프면 실.':''}; });
-  const flat=[]; CURRICULUM.forEach(t=>t.steps.forEach(s=>flat.push(s.id)));
-  flat.slice(0,12).forEach(id=>{ st.cur[id]={done:true}; });
   const t=todayISO();
+  const seen=['bojung','daehwajung','pyeongwi','sosoho','gyeji','mahuang','baekho','oryeong','ijin','gwibi','samul','yukmi','sogeonjung'].filter(id=>FB[id]);
+  seen.forEach((id,i)=>{ st.visited[id]=addDays(t, -(1+(i%5))); });
+  LECTURES.slice(0,4).forEach((l,i)=>{ st.lessons[l.id]={done:i<2, note: i===0?'복통은 부위와 성질로 먼저 가른다 — 누르면 편하면 허, 아프면 실.':''}; });
+  const flat=[]; CURRICULUM.forEach(x=>x.steps.forEach(s=>flat.push(s.id)));
+  flat.slice(0,12).forEach(id=>{ st.cur[id]={done:true}; });
   st.review={ 'f:mahuang':{stage:0,due:t,last:addDays(t,-1),misses:2,weak:true},
               'f:bojung':{stage:2,due:t,last:addDays(t,-7),misses:0,weak:false},
               'y:b0-3':{stage:1,due:t,last:addDays(t,-3),misses:0,weak:false},
@@ -107,6 +107,14 @@ function seedDemo(){
   st.memos={ bojung:'식후 졸림 + 탈항이 함께 올 때만 승마·시호. 두통이 생기면 승양 과다 — 빼고 감량.',
              gwibi:'출산 후 불면. 숙지황이 소화를 막으면 진피·사인을 더한다.' };
   st.studyDates=[0,1,2,3].map(n=>addDays(t,-n));
+  /* 오늘의 배정을 미리 고정 — 30처방은 오늘 이미 공부한 상태(완료), 강의는 아직(미완료)로 두어
+     ‘예시 기록 ↺’ 전환 때 홈의 오늘 완료 1/2이 실제로 바뀌는 것을 보이게 한다 */
+  const ytStep = flat.find(id=>!(st.cur[id]&&st.cur[id].done)) || flat[0];
+  const rev=Object.keys(st.review).filter(k=>st.review[k].due<=t);
+  const rxF = FB['danggwi'] ? 'danggwi' : (FB[seen[0]].id);
+  const rxL = LECTURES.find(l=>(l.reps||[]).some(r=>r.name===(FB[rxF]||{}).name)) || LECTURES[2] || LECTURES[0];
+  st.daily={}; st.daily[t]={ f:rxF, l:rxL.id, yt:ytStep, rev:rev, done:{} };
+  if(FB[rxF]) st.visited[rxF]=t;
   return st;
 }
 function save(){
@@ -168,6 +176,10 @@ function probeMark(key, ok){
   }
   markStudy(); save();
 }
+/* 기둥별 복습 — y: 는 한의학강의, 나머지(f: 처방 · h: 약징 · c: 카드 · q: 케이스)는 30처방 */
+function pillarOf(key){ return String(key||'').startsWith('y:') ? 'yt' : 'rx'; }
+function pillarDue(p){ return dueList().filter(k=>pillarOf(k)===p); }
+
 function reviewTag(key){
   const r=S.review[key]||{};
   if(r.weak) return {t:'오답/약점', cls:'weak'};
@@ -203,7 +215,7 @@ const ui = { axis:'all', q:'', only100:false, memoOnly:false, hq:'', hcat:'all',
   train:'menu', deck:null, dIdx:0, flipped:false,
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},
-  hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), keepScroll:false };
+  hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), revPillar:null, keepScroll:false };
 
 function parseHash(){ const h=location.hash.replace(/^#\/?/,''); return h? h.split('/') : []; }
 function go(p){ if(location.hash === '#/'+p){ route(); } else { location.hash = '#/'+p; } }
@@ -219,10 +231,10 @@ function toast(msg){
 function renderPvBar(){
   const v=(S.ui&&S.ui.variant)||1;
   return '<div class="pvbar">'+
-    '<span class="pv-k">시안</span>'+
-    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 오늘 할 일</button>'+
-    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 블록 보드</button>'+
-    '<button class="pv-demo" data-act="demo">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
+    '<span class="pv-k">홈 시안</span>'+
+    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 듀얼 카드</button>'+
+    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 다크 보드</button>'+
+    '<button class="pv-demo" data-act="demotoggle">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
   '</div>';
 }
 function topbar(title, back){
@@ -237,7 +249,7 @@ function topbar(title, back){
 const NAVS = [
   {k:'home', t:'홈', i:'home', h:'home'},
   {k:'rx', t:'30처방', i:'book', h:'rx'},
-  {k:'yt', t:'유튜브', i:'play', h:'yt'},
+  {k:'yt', t:'한의학강의', i:'play', h:'yt'},
   {k:'review', t:'복습', i:'calendar', h:'review'},
   {k:'channels', t:'채널', i:'link', h:'channels'}
 ];
@@ -251,14 +263,18 @@ function route(){
   closeSheet();
   const p=parseHash(); const v=p[0]||'home'; const sub=p[1]?decodeURIComponent(p[1]):'';
   let html='', nav='home', title='한약 공부방', back=false;
-  if(v==='home'){ html=viewHome(); nav='home'; }
-  else if(v==='rx'){ html=viewRx(sub); nav='rx'; title='30처방 노트'; }
+  if(v==='home'){ html=viewHome(); nav='home'; ui.revPillar=null; }
+  else if(v==='rx'){ html=viewRx(sub); nav='rx'; title='30처방'; ui.revPillar=null; }
   else if(v==='f'){ html=viewFormula(sub); nav='rx'; title='30처방'; back=true; }
   else if(v==='h'){ html=viewHerb(sub); nav='rx'; title='약징'; back=true; }
   else if(v==='l'){ html=viewLesson(sub); nav='rx'; title='강의'; back=true; }
-  else if(v==='yt'){ html=viewYt(); nav='yt'; title='유튜브 커리큘럼'; }
-  else if(v==='y'){ html=viewYtStep(sub); nav='yt'; title='유튜브 스텝'; back=true; }
-  else if(v==='review'){ html=viewReview(); nav='review'; title='오늘의 복습'; }
+  else if(v==='yt'){ html=viewYt(sub); nav='yt'; title='한의학강의'; ui.revPillar=null; }
+  else if(v==='y'){ html=viewYtStep(sub); nav='yt'; title='한의학강의 스텝'; back=true; }
+  else if(v==='review'){
+    ui.revPillar = (sub==='rx'||sub==='yt') ? sub : null;
+    html=viewReview(); nav='review';
+    title = ui.revPillar==='rx' ? '30처방 복습' : ui.revPillar==='yt' ? '한의학강의 복습' : '오늘의 복습';
+  }
   else if(v==='t'){ html=viewTrain(sub); nav='rx'; title='훈련'; back=true; }
   else if(v==='channels'){ html=viewChannels(); nav='channels'; title='채널 · 기록'; }
   else { html=viewHome(); nav='home'; }

@@ -16,7 +16,7 @@ function viewTrainMenu(){
       '<button class="train-card" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span>손님 호소 → 처방·OTC 선택 + 복약지도 한 줄</span><span class="n">'+COUNTER.length+'상황</span></button>'+
       '<button class="train-card" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span>기본방에서 빼고 더해 다른 처방으로</span><span class="n">'+LEGO.length+'문제</span></button>'+
       '<button class="train-card" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span>내 문장으로 쓰면 모범 설명과 비교</span><span class="n">'+EXPLAIN.length+'주제</span></button>'+
-      '<button class="train-card" data-act="go" data-to="yt"><span class="ti">'+ic('play',17)+'</span><b>스텝 3문항 통과</b><span>유튜브 스텝 완료 전에 3문항 검증</span><span class="n">34스텝</span></button>'+
+      '<button class="train-card" data-act="go" data-to="yt/cur"><span class="ti">'+ic('play',17)+'</span><b>스텝 3문항 통과</b><span>한의학 강의 스텝 완료 전에 3문항 검증</span><span class="n">34스텝</span></button>'+
     '</div>'+
     '<div class="section-t"><h2>30처방 훈련</h2><span class="tiny muted">문진·재진·감별·약징</span></div>'+
     '<div class="train-grid">'+
@@ -244,18 +244,27 @@ function renderHq(){
 }
 
 /* ---------- 오늘의 복습 ---------- */
+function revQueue(){
+  const all=dueList();
+  if(!ui.revPillar) return all;
+  return all.filter(k=>pillarOf(k)===ui.revPillar);
+}
 function viewReview(){
-  const due=dueList();
+  const due=revQueue();
+  const pill=ui.revPillar;
+  const pName = pill==='rx'? '30처방·약징' : pill==='yt'? '한의학강의' : '';
   if(!due.length){
     return topbar('오늘의 복습', false)+'<div class="main"><div class="card done-card"><div class="d-ico">'+ic('check',26)+'</div>'+
-      '<h3>복습할 것이 없어요</h3><p>'+esc(nextDueText())+'</p>'+
-      '<button class="btn btn-ghost btn-block" style="margin-top:14px" data-act="go" data-to="home">홈으로</button></div></div>';
+      '<h3>'+(pName? pName+' 복습은 비어 있어요' : '복습할 것이 없어요')+'</h3><p>'+esc(nextDueText())+'</p>'+
+      '<button class="btn btn-ghost btn-block" style="margin-top:14px" data-act="go" data-to="'+(pill||'home')+'">'+(pill? '기둥으로 돌아가기':'홈으로')+'</button></div></div>';
   }
   const key=due[0]; const r=reviewCard(key);
   if(!r){ delete S.review[key]; save(); return viewReview(); }
   const st=(S.review[key].stage||0);
   const tag=reviewTag(key);
+  const other=(pill? revQueue().length:0);
   return topbar('오늘의 복습', false)+'<div class="main">'+
+    (pName? '<span class="badge gray" style="margin:2px 2px 0">'+esc(pName)+' 복습</span>':'')+
     '<div class="listcount"><h3>남은 복습</h3><span>'+due.length+'개</span></div>'+
     '<div class="rev-card"><span class="rev-kind">'+esc(r.kind)+' · '+(st+1)+'단계</span>'+
       '<span class="rtag '+tag.cls+'" style="margin-left:5px">'+esc(tag.t)+'</span>'+
@@ -265,7 +274,7 @@ function viewReview(){
     (ui.revShown? '<div class="flash-foot"><button class="btn btn-ghost" data-act="revno">'+ic('x',15)+' 헷갈려요</button><button class="btn btn-pri" data-act="revyes">'+ic('check',15)+' 기억났어요</button></div>'
       : '<button class="btn btn-pri btn-block" style="margin-top:11px" data-act="revshow">답 보기</button>')+
     '<div class="stage-note">'+['1일','3일','7일','21일','45일'].map((t,i)=>'<span class="'+(i===st?'on':'')+'">'+t+'</span>').join('')+'</div>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:12px" data-act="go" data-to="home">나중에 하기</button></div>';
+    '<button class="btn btn-ghost btn-block" style="margin-top:12px" data-act="go" data-to="'+(pill||'home')+'">'+(pill? '기둥으로 돌아가기':'나중에 하기')+'</button></div>';
 }
 
 

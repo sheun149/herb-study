@@ -38,31 +38,81 @@ function formulaListHtml(){
 }
 
 function rxHead(){
-  const seen=rxSeen();
-  return '<div style="padding:2px 2px 12px">'+
+  const seen=rxSeen(), ld=lessonsDone();
+  const pct=pctOf(seen+ld, F.length+LECTURES.length);
+  return '<div class="pillarhead">'+
     '<p class="eyebrow">기둥 1 · 메인 교재</p>'+
     '<h1 class="h1" style="font-size:21px;margin-top:3px">30처방으로 보는 한방병리</h1>'+
-    '<div style="display:flex;align-items:center;gap:9px;margin-top:10px">'+
-      '<div class="progress" style="flex:1"><i style="width:'+pctOf(seen,F.length)+'%"></i></div>'+
-      '<span class="tiny" style="font-weight:850;color:var(--teal)">'+seen+' / 30</span>'+
-    '</div>'+
-    '<p class="hint" style="margin-top:6px">이종대 · 전 3권 41강(30처방 + 사례 11) · 8개 섹션 · 백처방/OTC</p>'+
+    '<div class="ph-meter"><span class="pc-bar"><i style="width:'+pct+'%"></i></span>'+
+      '<span class="pc-pct" style="color:var(--teal)">'+pct+'%</span></div>'+
+    '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 백처방/OTC</p>'+
   '</div>';
 }
 function rxSubnav(cur){
-  const items=[['', '처방'],['l','강의'],['h','약징'],['t','훈련']];
-  return '<div class="subnav">'+items.map(([k,t])=>
+  const items=[['', '오늘'],['f','처방'],['l','강의'],['h','약징'],['t','훈련']];
+  return '<div class="psub">'+items.map(([k,t])=>
     '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="rx'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
 }
-
 function viewRx(sub){
-  const tab = sub==='l'?'l':sub==='h'?'h':sub==='t'?'t':'';
+  const tab = (sub==='f'||sub==='l'||sub==='h'||sub==='t')? sub : '';
   let body='';
-  if(tab==='l') body=viewLessonList();
+  if(tab==='f') body=viewFormulaList();
+  else if(tab==='l') body=viewLessonList();
   else if(tab==='h') body=viewHerbList();
   else if(tab==='t') body=viewTrainMenu();
-  else body=viewFormulaList();
-  return topbar('30처방 노트', false)+'<div class="main">'+rxHead()+rxSubnav(tab)+body+'</div>';
+  else body=viewRxDash();
+  return topbar('30처방', false)+'<div class="main">'+rxHead()+rxSubnav(tab)+body+'</div>';
+}
+
+/* ---------- 30처방 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
+function toolCard(o){
+  return '<button class="tool'+(o.wide?' wide':'')+(o.cls?' '+o.cls:'')+'" data-act="'+(o.act||'go')+'"'+
+    (o.act? '' : ' data-to="'+o.to+'"')+'>'+
+    '<span class="ti">'+ic(o.i,17)+'</span>'+
+    (o.wide? '<span class="tw"><b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span></span>'
+           : '<b>'+esc(o.t)+'</b><span class="d">'+esc(o.d)+'</span>')+
+  '</button>';
+}
+function viewRxDash(){
+  const it=planItems();
+  const f=it.f, l=it.l;
+  const due=pillarDue('rx');
+  const seen=rxSeen(), ld=lessonsDone();
+  return (
+    '<div class="sect-t"><h2>오늘의 30처방 공부</h2><span>약 15분</span></div>'+
+    '<section class="study'+(it.rx.done?' done':'')+'">'+
+      '<div class="st-h"><span class="st-k">오늘의 처방</span>'+
+        '<span class="sp">'+ic('clock',11)+'15분</span>'+
+        '<button class="st-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
+      '<p class="st-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
+      '<p class="st-sub">'+esc(f.sub)+' · '+esc(f.signs[0])+'</p>'+
+      '<button class="st-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',13)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',13)+'</button>'+
+      '<div class="st-foot">'+
+        '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',13)+'</button>'+
+        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="l/'+l.id+'">사례 강의</button></div>'+
+    '</section>'+
+
+    '<div class="sect-t"><h2>오늘 복습 · 30처방·약징</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
+    revRows('rx')+revGoBtn('rx', due.length)+
+
+    '<div class="sect-t"><h2>30처방 커리큘럼</h2><span>학습 지도</span></div>'+
+    '<div class="stat3">'+
+      '<button class="st3" data-act="go" data-to="rx/f"><b>'+F.length+'</b><span>5축 처방</span><i>'+seen+'/'+F.length+' 읽음</i></button>'+
+      '<button class="st3" data-act="go" data-to="rx/l"><b>'+LECTURES.length+'</b><span>사례 강의</span><i>'+ld+'/'+LECTURES.length+' 완료</i></button>'+
+      '<button class="st3" data-act="go" data-to="rx/h"><b>'+HERBS.length+'</b><span>본초 약징</span><i>사전 열기</i></button>'+
+    '</div>'+
+    '<p class="hint" style="margin-top:8px">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 사례 강의 11강을 합쳐 41강.</p>'+
+
+    '<div class="sect-t"><h2>30처방 전용 실전</h2><span>읽은 것을 꺼내 쓰기</span></div>'+
+    '<div class="tools">'+
+      toolCard({to:'t/sx', t:'상태의학 문진 역추적', d:'증상 조합으로 축 점수와 후보 처방을 좁힘', i:'talk'})+
+      toolCard({to:'t/reaction', t:'재진 반응 판단', d:'복용 후 반응으로 계속·감량·중단', i:'pulse'})+
+      toolCard({to:'t/quiz', t:'케이스 퀴즈', d:'축 → 처방 → 기간 → 금기 4단계, 오답 노트', i:'clip'})+
+      toolCard({to:'t/hq', t:'약징 퀴즈', d:'약징 설명만 보고 본초 맞히기', i:'brain'})+
+      toolCard({act:'pairs', t:'30처방 감별·케이스 감별', d:'두 처방을 나란히 놓고 표지·문진·함정 비교', i:'scale', wide:true})+
+    '</div>'+
+    '<p class="hint" style="margin:10px 2px 2px">레고 조립·카운터 손님·한 줄 설명은 한의학 강의 기둥의 실전입니다.</p>'
+  );
 }
 
 /* ---------- 처방 목록 ---------- */
@@ -118,7 +168,7 @@ function viewLessonList(){
         '<div class="groupcard"><div class="list">'+list.map(lectureRow).join('')+'</div></div>';
     }).join('')+
     '<div class="listcount"><h3>'+esc(MODS_V2[3])+'</h3><span>30처방</span></div>'+
-    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="rx">'+
+    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="rx/f">'+
       '<span class="ch-ico" style="background:#0f766e;width:38px;height:38px;border-radius:12px">'+ic('leaf',17)+'</span>'+
       '<span style="flex:1;min-width:0"><span class="ch-t">30처방 심화 노트</span><span class="ch-s">병리 축 · 약재 역할 · 문진 · 가감 · 금기 8개 섹션</span></span>'+ic('chev',16)+'</button>'+
     '<p class="hint" style="margin:10px 2px 2px">3권 41강 = 사례 강의 11 + 30처방 노트 30. 강의는 사례에서 축과 처방을 고르는 연습입니다.</p>';

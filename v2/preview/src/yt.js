@@ -4,43 +4,105 @@ function ytStepById(id){
   for(const t of CURRICULUM){ const st=t.steps.find(x=>x.id===id); if(st) return {track:t, step:st}; }
   return null;
 }
-function viewYt(){
+function ytHead(){
   const pr=ytProgress(); const p=pctOf(pr.done,pr.total);
-  return topbar('유튜브 커리큘럼', false)+'<div class="main">'+
-    '<div style="padding:2px 2px 12px">'+
-      '<p class="eyebrow">기둥 2 · 유튜브 강의</p>'+
-      '<h1 class="h1" style="font-size:21px;margin-top:3px">한의학 강의 <span style="font-size:13px;font-weight:700;color:var(--muted)">@acupunctureclass</span></h1>'+
-      '<div style="display:flex;align-items:center;gap:9px;margin-top:10px">'+
-        '<div class="progress" style="flex:1"><i style="width:'+p+'%;background:linear-gradient(90deg,#ef4444,#f87171)"></i></div>'+
-        '<span class="tiny" style="font-weight:850;color:#b91c1c">'+pr.done+' / '+pr.total+'</span>'+
+  return '<div class="pillarhead">'+
+    '<p class="eyebrow">기둥 2 · 유튜브 강의</p>'+
+    '<h1 class="h1" style="font-size:21px;margin-top:3px">한의학 강의 <span style="font-size:13px;font-weight:700;color:var(--muted)">@acupunctureclass</span></h1>'+
+    '<div class="ph-meter"><span class="pc-bar yt"><i style="width:'+p+'%"></i></span>'+
+      '<span class="pc-pct" style="color:#b91c1c">'+p+'%</span></div>'+
+    '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 확인한 영상 '+ytVideos()+'편</p>'+
+  '</div>';
+}
+function ytSubnav(cur){
+  const items=[['','오늘'],['cur','커리큘럼']];
+  return '<div class="psub">'+items.map(([k,t])=>'<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="yt'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
+}
+function viewYt(sub){
+  const tab = sub==='cur'?'cur':'';
+  return topbar('한의학강의', false)+'<div class="main">'+ytHead()+ytSubnav(tab)+ (tab? viewYtCur() : viewYtDash()) +'</div>';
+}
+
+/* ---------- 한의학강의 기둥 대시보드 (위: 오늘 분량·복습 / 아래: 커리큘럼·전용 실전) ---------- */
+function viewYtDash(){
+  const it=planItems();
+  const hit=it.hit, st=hit.step, tr=hit.track;
+  const gs=gateState(st);
+  const due=pillarDue('yt');
+  const no=stepNo(st.title);
+  const pr=ytProgress();
+  return (
+    '<div class="sect-t"><h2>오늘의 한의학 강의</h2><span>영상 '+it.yt.n+'편 · 약 '+it.yt.mins+'분</span></div>'+
+    '<section class="study yt'+(it.yt.done?' done':'')+'">'+
+      '<div class="st-h"><span class="st-k">다음 스텝</span>'+
+        '<span class="sp">'+ic('play',11)+'영상 '+it.yt.n+'편 · '+it.yt.mins+'분</span>'+
+        '<button class="st-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
+      '<p class="st-name">'+esc(stepShort(st.title))+'</p>'+
+      '<p class="st-sub">트랙 '+(tr.no+1)+' · '+esc(tr.title)+' · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
+      '<div class="st-meta">'+
+        (no? '<span class="badge gray">Step '+no+'</span>':'')+
+        '<span class="badge gray">'+esc(tr.sub||'')+'</span>'+
+        '<span class="badge '+(it.yt.done?'':'out')+'">'+(it.yt.done? '오늘 완료' : '미완료')+'</span>'+
       '</div>'+
-      '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · 확인한 영상 '+ytVideos()+'개 · 순서는 기초 → 본초 → 방제 → 질환 → OTC → 윤리</p>'+
+      '<div class="st-foot">'+
+        '<button class="btn btn-sm" style="flex:1;background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',13)+'</button>'+
+        '<button class="btn btn-ghost btn-sm" data-act="go" data-to="yt/cur">커리큘럼</button></div>'+
+    '</section>'+
+
+    '<div class="sect-t"><h2>오늘 복습 · 한의학강의</h2><span>'+(due.length? due.length+'건 · 오답 + 되살리기' : '없음')+'</span></div>'+
+    revRows('yt')+revGoBtn('yt', due.length)+
+
+    '<div class="sect-t"><h2>커리큘럼</h2><span>6트랙 '+pr.total+'스텝</span></div>'+
+    '<div class="groupcard"><div class="list">'+CURRICULUM.map(t=>{
+      const d=t.steps.filter(x=>S.cur[x.id]&&S.cur[x.id].done).length;
+      return '<button class="li" data-act="go" data-to="yt/cur">'+
+        '<span class="num'+(d===t.steps.length?' done':'')+'">'+(t.no+1)+'</span>'+
+        '<span class="txt"><span class="tt">'+esc(t.title)+'</span>'+
+          '<span class="ss">'+esc(t.sub||t.desc||'')+'</span></span>'+
+        '<span class="trackn">'+d+'/'+t.steps.length+'</span>'+ic('chev',15)+'</button>';
+    }).join('')+'</div></div>'+
+    '<button class="btn btn-ghost btn-block" style="margin-top:9px" data-act="go" data-to="yt/cur">'+pr.total+'스텝 전체 보기 · 3문항 통과제'+ic('chev',14)+'</button>'+
+
+    '<div class="sect-t"><h2>한의학강의 전용 실전</h2><span>강의를 꺼내 쓰기</span></div>'+
+    '<div class="tools">'+
+      '<button class="tool yt" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span class="d">엄마 처방에 가감해 변방 만들기</span></button>'+
+      '<button class="tool yt" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span class="d">증상 호소 → 백처방·OTC 선택 + 복약지도</span></button>'+
+      '<button class="tool yt" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span class="d">강의 핵심을 내 말로 정리해 비교</span></button>'+
+      '<button class="tool yt" data-act="go" data-to="yt/cur"><span class="ti">'+ic('clip',17)+'</span><b>스텝 3문항 통과제</b><span class="d">완료 전 검증 3문항 · '+pr.total+'스텝</span></button>'+
     '</div>'+
-    '<a class="chcard card" href="'+YT_CH+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
+    '<a class="chcard card" href="'+YT_CH+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;margin-top:12px">'+
       '<span class="ch-ico" style="background:#dc2626">'+ic('play',18)+'</span>'+
       '<span style="flex:1;min-width:0"><span class="ch-t">채널 열기</span><span class="ch-s">한의학 강의 · 방제학·본초학 원리 중심</span></span>'+ic('chev',16)+'</a>'+
-    CURRICULUM.map(t=>{
-      const d=t.steps.filter(st=>S.cur[st.id]&&S.cur[st.id].done).length;
-      return '<div class="yt-track"><div class="yt-thead"><span class="tno">트랙 '+(t.no+1)+'</span><b>'+esc(t.title)+'</b><span>'+d+'/'+t.steps.length+'</span></div>'+
-        '<p class="yt-desc">'+esc(t.desc)+'</p>'+
-        '<div class="groupcard"><div class="list">'+t.steps.map((st,i)=>{
-          const done=!!(S.cur[st.id]&&S.cur[st.id].done);
-          const n=(st.links||[]).length+(st.cards||[]).length;
-          return '<div class="yt-step '+(done?'done':'')+'">'+
-            '<button class="yt-check '+(done?'on':'')+'" data-act="ytdone" data-id="'+st.id+'" aria-label="완료 표시">'+ic('check',12)+'</button>'+
-            '<button class="txt" data-act="go" data-to="y/'+st.id+'" style="flex:1;min-width:0">'+
-              '<span class="tt">'+esc(st.title)+'</span>'+
-              '<span class="ss">'+esc(st.memo)+'</span>'+
-              '<span class="ss" style="color:#94a3b8;margin-top:2px">'+n+'개 링크'+(st.note?' · 정리 노트':'')+'</span>'+
-            '</button>'+ic('chev',15)+'</div>';
-        }).join('')+'</div></div></div>';
-    }).join('')+
-    '<p class="hint" style="margin:14px 2px 2px">영상 링크는 2026-12-07에 채널에서 확인한 356편 목록에서 골랐습니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
-    '<div style="height:6px"></div></div>';
+    '<p class="hint" style="margin:10px 2px 2px">문진 역추적·재진 반응·약징 퀴즈는 30처방 기둥의 실전입니다.</p>'
+  );
+}
+
+/* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 3문항) ---------- */
+function viewYtCur(){
+  const pr=ytProgress();
+  return CURRICULUM.map(t=>{
+    const d=t.steps.filter(st=>S.cur[st.id]&&S.cur[st.id].done).length;
+    return '<div class="yt-track"><div class="yt-thead"><span class="tno">트랙 '+(t.no+1)+'</span><b>'+esc(t.title)+'</b><span>'+d+'/'+t.steps.length+'</span></div>'+
+      '<p class="yt-desc">'+esc(t.desc)+'</p>'+
+      '<div class="groupcard"><div class="list">'+t.steps.map((st,i)=>{
+        const done=!!(S.cur[st.id]&&S.cur[st.id].done);
+        const n=(st.links||[]).length+(st.cards||[]).length;
+        const gs=gateState(st);
+        return '<div class="yt-step '+(done?'done':'')+'">'+
+          '<button class="yt-check '+(done?'on':'')+'" data-act="ytdone" data-id="'+st.id+'" aria-label="완료 표시">'+ic('check',12)+'</button>'+
+          '<button class="txt" data-act="go" data-to="y/'+st.id+'" style="flex:1;min-width:0">'+
+            '<span class="tt">'+esc(st.title)+'</span>'+
+            '<span class="ss">'+esc(st.memo)+'</span>'+
+            '<span class="ss" style="color:#94a3b8;margin-top:2px">'+n+'개 링크 · 3문항 '+(gs.pass?'통과':gs.n+'/'+gs.qs.length)+(st.note?' · 정리 노트':'')+'</span>'+
+          '</button>'+ic('chev',15)+'</div>';
+      }).join('')+'</div></div></div>';
+  }).join('')+
+  '<p class="hint" style="margin:14px 2px 2px">영상 링크는 2026-12-07에 채널에서 확인한 356편 목록에서 골랐습니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
+  '<p class="hint" style="margin:6px 2px 2px">스텝을 완료로 표시하려면 3문항을 모두 맞혀야 합니다. 스텝을 열어 영상과 3문항을 함께 보세요.</p>';
 }
 function viewYtStep(id){
   const hit=ytStepById(id);
-  if(!hit) return viewYt();
+  if(!hit) return viewYt('cur');
   const t=hit.track, st=hit.step, done=!!(S.cur[st.id]&&S.cur[st.id].done);
   const note=st.note&&CUR_NOTES[st.note];
   const n=(st.links||[]).length+(st.cards||[]).length;
@@ -70,7 +132,7 @@ function viewChannels(){
   return topbar('채널 · 기록', false)+'<div class="main">'+
     '<div class="greet"><p class="eyebrow">내 기록</p><h1 class="h1" style="font-size:21px">여기까지 온 만큼<small>두 기둥을 한 화면에서 봅니다</small></h1></div>'+
     '<div class="rec-grid"><div class="rec-cell"><b>'+rxPct+'%</b><span>30처방 진도</span></div>'+
-      '<div class="rec-cell"><b>'+pctOf(pr.done,pr.total)+'%</b><span>유튜브 진도</span></div>'+
+      '<div class="rec-cell"><b>'+pctOf(pr.done,pr.total)+'%</b><span>한의학강의 진도</span></div>'+
       '<div class="rec-cell"><b>'+streak()+'일</b><span>연속 학습</span></div></div>'+
     '<div class="rec-grid"><div class="rec-cell"><b>'+rxSeen()+'/30</b><span>읽은 처방</span></div>'+
       '<div class="rec-cell"><b>'+memoCount()+'</b><span>내 필기</span></div>'+
@@ -120,7 +182,7 @@ function openFeatures(){
     '<p class="hint" style="margin-top:12px">학습·복습용 정리입니다. 진료 판단을 대신하지 않습니다.</p>');
 }
 function openDemo(){
-  openSheet('기록 관리', '<p class="hint">시안을 확인하기 쉽도록 <b>예시 기록</b>(읽은 처방 13 · 강의 4 · 유튜브 12스텝 · 복습 3건)으로 시작했습니다. 지우면 0에서 내 기록으로 시작합니다.</p>'+
+  openSheet('기록 관리', '<p class="hint">시안을 확인하기 쉽도록 <b>예시 기록</b>(읽은 처방 14 · 사례 2 · 유튜브 12스텝 · 복습 5건 · 오늘 30처방 완료)으로 시작했습니다. 지우면 0에서 내 기록으로 시작합니다.</p>'+
     '<div class="notice" style="margin-top:11px">기록은 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</div>'+
     '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="demoseed">예시 기록 다시 채우기</button>'+
     '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="demoreset">기록 지우고 0부터 시작</button>'+

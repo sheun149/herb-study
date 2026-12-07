@@ -1,4 +1,4 @@
-/* ===== 한약 공부방 v2 preview · 홈 (오늘 해야 하는 공부 · 4축) ===== */
+/* ===== 한약 공부방 v2 preview · 홈 (두 기둥 진도 + 오늘 완료) ===== */
 
 function nextFormula(){ return F.find(f=>!S.visited[f.id]) || F[Math.max(0, daySeed()%F.length)]; }
 function nextLesson(){ return LECTURES.find(l=>!(S.lessons[l.id]&&S.lessons[l.id].done)) || LECTURES[LECTURES.length-1]; }
@@ -61,117 +61,47 @@ function planItems(){
   };
 }
 
+/* ---------- 두 기둥 요약 (홈 두 안이 함께 씀) ---------- */
+function todayLine(it, key){
+  const due=pillarDue(key);
+  const tail = due.length? ' + 복습 '+due.length+'건' : '';
+  if(key==='rx') return it.f.name + tail;
+  const no=stepNo(it.hit.step.title);
+  return (no? 'Step '+no+' ' : '') + stepShort(it.hit.step.title) + tail;
+}
+function pillars(){
+  const it=planItems();
+  const seen=rxSeen(), ld=lessonsDone(), yp=ytProgress();
+  const rxDue=pillarDue('rx'), ytDue=pillarDue('yt');
+  const rx={ key:'rx', no:1, name:'30처방', title:'30처방으로 보는 한방병리',
+    pct:pctOf(seen+ld, F.length+LECTURES.length), done:it.rx.done, mins:15,
+    due:rxDue.length, today:todayLine(it,'rx'),
+    nums:[['30처방', seen+'/'+F.length],['사례', ld+'/'+LECTURES.length]] };
+  const yt={ key:'yt', no:2, name:'한의학 강의', title:'한의학 강의 · @acupunctureclass',
+    pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
+    due:ytDue.length, today:todayLine(it,'yt'),
+    nums:[['스텝', yp.done+'/'+yp.total],['영상', ytVideos()+'편']] };
+  const done=(rx.done?1:0)+(yt.done?1:0);
+  return { it, rx, yt, done, all:done===2 };
+}
+
 /* ---------- HOME ---------- */
 function viewHome(){
   const v=(S.ui&&S.ui.variant)||1;
   return topbar('한약 공부방', false)+
-    (v===2 ? viewHomeBoard() : viewHomeFeed())+
+    (v===2 ? viewHomeBoard() : viewHomeDual())+
     '<p class="hint" style="margin:14px 4px 2px">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>'+
     '<div style="height:6px"></div>';
 }
 
-/* ===== 1안 · 오늘 할 일 체크리스트 ===== */
-function homeRevRows(){
-  const due=dueList();
-  if(!due.length) return '<div class="act-empty">'+ic('check',14)+'<span>오늘 복습할 것이 없어요 · '+esc(nextDueText())+'</span></div>';
-  return '<div class="act-revs">'+due.slice(0,2).map(key=>{
-    const r=reviewCard(key); if(!r) return '';
-    const tag=reviewTag(key);
-    return '<div class="rv"><span class="rtag '+tag.cls+'">'+esc(tag.t)+'</span>'+
-      '<span class="rv-name">'+esc(r.q)+'</span>'+
-      '<span class="rv-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span></div>';
-  }).join('')+'</div>';
-}
-function viewHomeFeed(){
-  const it=planItems();
-  const items=[it.rx, it.yt, it.train, it.rev];
-  const total=items.length, doneN=items.filter(x=>x.done).length;
-  const leftM=items.filter(x=>!x.done).reduce((a,x)=>a+x.mins,0);
-  const pct=total?Math.round(doneN/total*100):0;
-  const seen=rxSeen(), ld=lessonsDone();
-  const rxPct=Math.round((seen+ld)/(F.length+LECTURES.length)*100);
-  const yp=ytProgress(), ypct=pctOf(yp.done,yp.total);
-  const allDone=doneN===total;
-  const rec=it.rec;
-
-  const head='<div class="dayhead">'+
-    '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
-    '<div class="dh-row"><h1 class="h1">오늘 공부할 것</h1>'+
-      '<span class="dh-count'+(allDone?' on':'')+'">'+doneN+'<i>/'+total+'</i></span></div>'+
-    '<div class="dh-meta"><div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
-      '<p class="dh-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b>' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</p></div>'+
-  '</div>';
-
-  const c1='<article class="act rx'+(it.rx.done?' done':'')+'">'+
-    '<div class="act-top"><span class="act-no">1</span><span class="act-kick">오늘의 30처방</span>'+
-      '<span class="act-time">'+ic('clock',11)+'15분</span>'+
-      '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
-    '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
-    '<div class="act-sub">'+esc(it.f.signs[0])+'</div>'+
-    '<div class="act-foot">'+
-      '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
-      '<button class="act-link ell" data-act="go" data-to="l/'+it.l.id+'">사례 '+it.l.no+' · '+esc(String(it.l.title).split(':')[0])+'</button>'+
-    '</div></article>';
-
-  const gs=gateState(it.hit.step);
-  const c2='<article class="act yt'+(it.yt.done?' done':'')+'">'+
-    '<div class="act-top"><span class="act-no">2</span><span class="act-kick">오늘의 한의학 강의</span>'+
-      '<span class="act-time">'+ic('clock',11)+it.yt.mins+'분</span>'+
-      '<button class="act-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
-    '<div class="act-title">'+esc(it.hit.step.title)+'</div>'+
-    '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편 · '+
-      (gs.pass?'3문항 통과':'3문항 '+gs.n+'/'+gs.qs.length)+'</div>'+
-    '<div class="act-foot">'+
-      '<button class="btn btn-sm" style="background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+it.hit.step.id+'">강의 보기'+ic('chev',13)+'</button>'+
-      '<button class="act-link" data-act="go" data-to="yt">커리큘럼</button>'+
-    '</div></article>';
-
-  const c3='<article class="act trn'+(it.train.done?' done':'')+'">'+
-    '<div class="act-top"><span class="act-no">3</span><span class="act-kick">오늘의 실전</span>'+
-      '<span class="act-time">'+ic('clock',11)+rec.mins+'분</span>'+
-      '<button class="act-check'+(it.train.done?' on':'')+'" data-act="daycheck" data-id="train" aria-label="오늘의 실전 완료 표시">'+ic('check',13)+'</button></div>'+
-    '<div class="act-title">'+esc(rec.name)+'</div>'+
-    '<div class="act-sub">'+esc(rec.desc)+'</div>'+
-    '<div class="act-foot">'+
-      '<button class="btn btn-sm" style="background:#7c3aed;border-color:#7c3aed;color:#fff" data-act="go" data-to="'+rec.to+'">시작하기'+ic('chev',13)+'</button>'+
-      '<button class="act-link" data-act="go" data-to="rx/t">전체 훈련</button>'+
-    '</div></article>';
-
-  const c4='<article class="act rev'+(it.rev.done?' done':'')+'">'+
-    '<div class="act-top"><span class="act-no">4</span><span class="act-kick">오늘의 복습</span>'+
-      '<span class="act-time">'+ic('clock',11)+(it.due.length? it.due.length+'건' : '없음')+'</span>'+
-      '<button class="act-check'+(it.rev.done?' on':'')+'" data-act="daycheck" data-id="rev" aria-label="오늘의 복습 완료 표시">'+ic('check',13)+'</button></div>'+
-    '<div class="act-title">'+(it.due.length? '기억 되살리기 '+it.due.length+'건' : '복습은 비어 있어요')+'</div>'+
-    homeRevRows()+
-    '<div class="act-foot">'+
-      '<button class="btn btn-sm" style="background:#1d4ed8;border-color:#1d4ed8;color:#fff" data-act="go" data-to="review">'+(it.due.length?'바로 복습':'복습 노트')+ic('chev',13)+'</button>'+
-      '<button class="act-link" data-act="go" data-to="t/quiz">1분 체크</button>'+
-    '</div></article>';
-
-  return '<div class="main">'+head+c1+c2+c3+c4+
-    '<div class="section-t"><h2>두 기둥 진도</h2><span class="tiny muted">전체</span></div>'+
-    '<div class="miniprog">'+
-      '<div class="mp-row"><span class="mp-lab">30처방</span><span class="mp-bar"><i style="width:'+rxPct+'%"></i></span>'+
-        '<span class="mp-num">'+seen+'/'+F.length+' · 강의 '+ld+'/'+LECTURES.length+'</span><span class="mp-pct">'+rxPct+'%</span></div>'+
-      '<div class="mp-row yt"><span class="mp-lab">한의학 강의</span><span class="mp-bar"><i style="width:'+ypct+'%"></i></span>'+
-        '<span class="mp-num">'+yp.done+'/'+yp.total+' 스텝</span><span class="mp-pct">'+ypct+'%</span></div>'+
-    '</div>'+
-    '<div class="quick">'+
-      '<button class="qk" data-act="go" data-to="rx">30처방 전체</button>'+
-      '<button class="qk" data-act="go" data-to="rx/h">약징 사전</button>'+
-      '<button class="qk" data-act="go" data-to="rx/t">훈련</button>'+
-      '<button class="qk" data-act="go" data-to="yt">커리큘럼</button>'+
-    '</div>'+
-  '</div>';
-}
-
-/* ===== 2안 · 오늘의 블록 보드 ===== */
-function boardRevList(){
-  const due=dueList();
-  if(!due.length){
+/* ---------- 기둥 안쪽 · 오늘 복습 목록 (30처방 / 한의학강의 각각) ---------- */
+function revRows(pillar, max){
+  const list=pillarDue(pillar);
+  if(!list.length){
     return '<div class="revnone">'+ic('check',15)+'<div><b>오늘 복습은 없어요</b><span>'+esc(nextDueText())+'</span></div></div>';
   }
-  return '<div class="revlist">'+due.slice(0,6).map(key=>{
+  const show=list.slice(0, max||6);
+  return '<div class="revlist">'+show.map(key=>{
     const r=reviewCard(key); if(!r) return '';
     const tag=reviewTag(key);
     const open=ui.revOpen.has(key);
@@ -190,110 +120,85 @@ function boardRevList(){
         '</div>' : '')+
     '</div>';
   }).join('')+'</div>'+
-  (due.length>6?'<p class="hint" style="margin:8px 2px 0">외 '+(due.length-6)+'건은 복습 탭에서 이어서</p>':'')+
+  (list.length>show.length? '<p class="hint" style="margin:8px 2px 0">외 '+(list.length-show.length)+'건은 복습 탭에서 이어서</p>':'')+
   '<p class="hint" style="margin:8px 2px 0">이름을 누르면 답이 펼쳐지고, 거기서 기억함·다시 볼래요를 고릅니다.</p>';
 }
-
-function miniQ(){
-  const mode=(S.ui&&S.ui.mini)||'case';
-  const seed=daySeed();
-  if(mode==='herb'){
-    const h=HERBS[seed%HERBS.length];
-    const others=seededShuffle(HERBS.filter(x=>x.name!==h.name), seed+31).slice(0,3).map(x=>x.name);
-    const opts=seededShuffle([h.name].concat(others), seed+77);
-    return { mode:'herb', q:h.jing.split('. ')[0], stem:'약징 — 이 설명에 해당하는 본초는?', opts:opts, ans:opts.indexOf(h.name),
-             why:h.effect+' · '+h.nature+' '+h.flavor+' · '+h.meridian, to:'h/'+encodeURIComponent(h.name), toLabel:'약징 카드' };
-  }
-  const q=QUIZ[seed%QUIZ.length];
-  const cs=q.caseId?CASES.find(c=>c.id===q.caseId):null;
-  return { mode:'case', q:q.q, stem:cs?('케이스 '+cs.no+' · '+cs.title+' — '+cs.stem):'', opts:q.opts, ans:q.ans, why:q.why,
-           to:(q.ref&&FB[q.ref])?'f/'+q.ref:'', toLabel:'처방 노트' };
-}
-function miniCard(){
-  const mq=miniQ();
-  const rec=(S.mini&&S.mini.date===todayISO()&&S.mini.mode===mq.mode)?S.mini:null;
-  const picked=rec?rec.pick:null;
-  const ok=picked===mq.ans;
-  return '<section class="mini">'+
-    '<div class="mini-h"><span class="mini-k">'+ic('brain',13)+'1분 이해도 체크</span>'+
-      '<span class="mini-seg">'+
-        '<button class="'+(mq.mode==='case'?'on':'')+'" data-act="minimode" data-id="case">케이스</button>'+
-        '<button class="'+(mq.mode==='herb'?'on':'')+'" data-act="minimode" data-id="herb">약징</button>'+
-      '</span></div>'+
-    (mq.stem?'<p class="mini-stem">'+esc(mq.stem)+'</p>':'')+
-    '<p class="mini-q">'+esc(mq.q)+'</p>'+
-    '<div class="mini-opts">'+mq.opts.map((o,i)=>{
-      let cls='mo';
-      if(picked!=null){ if(i===mq.ans) cls+=' right'; else if(i===picked) cls+=' wrong'; }
-      return '<button class="'+cls+'" data-act="minipick" data-id="'+i+'"'+(picked!=null?' disabled':'')+'>'+
-        '<span class="mol">'+String.fromCharCode(65+i)+'</span><span>'+esc(o)+'</span></button>';
-    }).join('')+'</div>'+
-    (picked!=null? '<div class="mini-exp'+(ok?'':' bad')+'"><b>'+ic(ok?'check':'alert',11)+(ok?'정답':'다시 볼 지점')+'</b>'+esc(mq.why)+
-      (mq.to?'<button class="mini-link" data-act="go" data-to="'+mq.to+'">'+mq.toLabel+' 열기 '+ic('chev',11)+'</button>':'')+'</div>' : '')+
-  '</section>';
+function revGoBtn(pillar, n){
+  return '<button class="btn '+(n?'btn-pri':'btn-ghost')+' btn-block" style="margin-top:9px" data-act="go" data-to="review/'+pillar+'">'+
+    ic('calendar',15)+(n? '바로 복습 · '+n+'건' : '복습 노트 열기')+ic('chev',14)+'</button>';
 }
 
+/* ===== 1안 · 클린 듀얼 카드 ===== */
+function homeHead(){
+  const p=pillars();
+  const pct=Math.round(p.done/2*100);
+  const left=[p.rx,p.yt].filter(x=>!x.done);
+  const leftM=left.reduce((a,x)=>a+x.mins,0);
+  return '<div class="dayhead">'+
+    '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
+    '<div class="dh-row"><h1 class="h1">오늘의 두 기둥</h1>'+
+      '<span class="dh-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
+    '<div class="dh-meta"><div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="dh-cap">'+(p.all? '<b>오늘 몫은 끝냈어요</b>' : '남은 '+left.length+'개 · 약 '+leftM+'분')+'</p></div>'+
+  '</div>';
+}
+function pillarCard(d){
+  const k=d.key;
+  return '<article class="pc '+k+(d.done?' done':'')+'" data-act="go" data-to="'+k+'" role="button" tabindex="0">'+
+    '<div class="pc-top"><span class="pc-no">'+d.no+'</span><span class="pc-kick">'+esc(d.name)+'</span>'+
+      '<span class="pc-state'+(d.done?' on':'')+'">'+(d.done? ic('check',10)+'오늘 완료' : '오늘 미완료 · '+d.mins+'분 남음')+'</span></div>'+
+    '<h2 class="pc-title">'+esc(d.title)+'</h2>'+
+    '<div class="pc-meter"><span class="pc-bar"><i style="width:'+d.pct+'%"></i></span><span class="pc-pct">'+d.pct+'%</span></div>'+
+    '<p class="pc-nums">'+d.nums.map(x=>'<b>'+esc(x[0])+'</b> '+esc(x[1])).join(' · ')+'</p>'+
+    '<div class="pc-today"><span class="lbl">오늘</span><span class="txt">'+esc(d.today)+'</span></div>'+
+    '<div class="pc-foot"><span class="pc-min">'+ic('clock',11)+'약 '+d.mins+'분</span>'+
+      '<span class="pc-go">들어가기 '+ic('chev',13)+'</span></div>'+
+  '</article>';
+}
+function viewHomeDual(){
+  const p=pillars();
+  return '<div class="main">'+homeHead()+
+    '<div class="tpill">'+pillarCard(p.rx)+pillarCard(p.yt)+'</div>'+
+    '<p class="hint" style="margin:12px 4px 0">카드를 누르면 그 기둥의 오늘 분량·복습과 커리큘럼·전용 실전이 열립니다.</p>'+
+  '</div>';
+}
+
+/* ===== 2안 · 다크 요약 + 듀얼 보드 ===== */
+function ringHtml(done){
+  return '<span class="ring'+(done?'':' off')+'"><i>'+ic(done?'check':'clock',14)+'</i></span>';
+}
+function boardCard(d){
+  return '<article class="bc '+d.key+'" data-act="go" data-to="'+d.key+'" role="button" tabindex="0">'+
+    '<div class="bc-h"><span class="bc-k">기둥 '+d.no+'</span><span class="bc-t">'+esc(d.name)+'</span>'+
+      '<span class="bc-pct">'+d.pct+'%</span></div>'+
+    '<div class="bc-bar"><i style="width:'+d.pct+'%"></i></div>'+
+    '<div class="bc-grid">'+
+      '<div class="bc-cell"><b>'+d.nums[0][1]+'</b><span>'+esc(d.nums[0][0])+'</span></div>'+
+      '<div class="bc-cell"><b>'+d.due+'건</b><span>오늘 복습</span></div>'+
+      '<div class="bc-cell"><b>'+(d.done? '완료' : '약 '+d.mins+'분')+'</b><span>오늘 분량</span></div>'+
+    '</div>'+
+    '<div class="bc-today"><span class="lbl">오늘</span><span class="txt">'+esc(d.today)+'</span>'+
+      '<span class="bc-done'+(d.done?'':' off')+'">'+(d.done? '완료' : '미완료')+'</span></div>'+
+  '</article>';
+}
 function viewHomeBoard(){
-  const it=planItems();
-  const seen=rxSeen(), ld=lessonsDone();
-  const rxPct=Math.round((seen+ld)/(F.length+LECTURES.length)*100);
-  const yp=ytProgress(), ypct=pctOf(yp.done,yp.total);
-  const no=stepNo(it.hit.step.title);
-  const rec=it.rec;
-  const totalMins=15+it.yt.mins;
-  const hero='<section class="focus">'+
-    '<div class="focus-h"><span class="fh-k">오늘의 집중</span><span class="fh-m">약 '+totalMins+'분</span></div>'+
-    '<div class="focus-g">'+
-      '<button class="ftile rx" data-act="go" data-to="f/'+it.f.id+'">'+
-        '<span class="ft-ico">'+ic('leaf',15)+'</span>'+
-        '<span class="ft-lab">오늘의 30처방 · 사례 '+it.l.no+'</span>'+
-        '<span class="ft-name">'+esc(it.f.name)+'</span>'+
-        '<span class="ft-meta">'+esc(it.f.signs[0])+' · 15분</span>'+
-        (it.rx.done?'<span class="ft-done">'+ic('check',9)+'완료</span>':'')+
-      '</button>'+
-      '<button class="ftile yt" data-act="go" data-to="y/'+it.hit.step.id+'">'+
-        '<span class="ft-ico">'+ic('play',12)+'</span>'+
-        '<span class="ft-lab">오늘의 한의학 강의'+(no?' · Step '+no:'')+'</span>'+
-        '<span class="ft-name">'+esc(stepShort(it.hit.step.title))+'</span>'+
-        '<span class="ft-meta">영상 '+it.yt.n+'편 · '+it.yt.mins+'분</span>'+
-        (it.yt.done?'<span class="ft-done">'+ic('check',9)+'완료</span>':'')+
-      '</button>'+
-    '</div>'+
-    '<div class="focus-f">'+ic('flame',11)+'연속 '+streak()+'일 · 오늘 복습 '+(it.due.length?(it.due.length+'건'):'없음')+'</div>'+
-  '</section>';
-
-  const trainCard='<button class="trcard" data-act="go" data-to="'+rec.to+'">'+
-      '<span class="trcard-ico">'+ic('flame',16)+'</span>'+
-      '<span class="trcard-b"><span class="trcard-k">오늘의 추천 · '+esc(rec.tag)+'</span>'+
-        '<b>'+esc(rec.name)+'</b><span class="trcard-d">'+esc(rec.desc)+'</span></span>'+
-      '<span class="trcard-go">'+ic('chev',15)+'</span>'+
-    '</button>'+
-    '<div class="trchiprow">'+
-      '<button class="qk" data-act="go" data-to="t/counter">카운터</button>'+
-      '<button class="qk" data-act="go" data-to="t/lego">레고 조립</button>'+
-      '<button class="qk" data-act="go" data-to="t/explain">한 줄 설명</button>'+
-      '<button class="qk" data-act="go" data-to="rx/t">전체 훈련</button>'+
-    '</div>';
-
+  const p=pillars();
+  const left=[p.rx,p.yt].filter(x=>!x.done);
+  const leftM=left.reduce((a,x)=>a+x.mins,0);
   return '<div class="main">'+
-    '<div class="boardhead"><p class="eyebrow">'+fmtDate()+'</p><h1 class="h1">오늘의 블록<small>집중 → 실전 → 복습, 세 블록이면 오늘 몫</small></h1></div>'+
-    hero+
-    '<div class="blk-h"><span class="blk-n">BLOCK 2</span><h2>오늘의 실전</h2><span>'+esc(rec.tag)+'</span></div>'+
-    trainCard+
-    '<div class="blk-h"><span class="blk-n">BLOCK 3</span><h2>오늘의 복습</h2><span>'+(it.due.length? it.due.length+'건 · 오답 + 되살리기':'없음')+'</span></div>'+
-    boardRevList()+
-    '<div class="blk-h"><span class="blk-n">BLOCK 4</span><h2>마무리 1분</h2><span>한 문제</span></div>'+
-    miniCard()+
-    '<div class="blk-h"><span class="blk-n">전체</span><h2>두 기둥 진도</h2></div>'+
-    '<div class="progcard">'+
-      '<div class="mp-row"><span class="mp-lab">30처방</span><span class="mp-bar"><i style="width:'+rxPct+'%"></i></span>'+
-        '<span class="mp-num">'+seen+'/'+F.length+' · 강의 '+ld+'/'+LECTURES.length+'</span><span class="mp-pct">'+rxPct+'%</span></div>'+
-      '<div class="mp-row yt"><span class="mp-lab">한의학 강의</span><span class="mp-bar"><i style="width:'+ypct+'%"></i></span>'+
-        '<span class="mp-num">'+yp.done+'/'+yp.total+' 스텝</span><span class="mp-pct">'+ypct+'%</span></div>'+
-      '<div class="pc-foot">'+
-        '<button class="qk" data-act="go" data-to="rx">30처방 전체</button>'+
-        '<button class="qk" data-act="go" data-to="yt">커리큘럼</button>'+
+    '<section class="ph">'+
+      '<div class="ph-top"><span class="ph-date">'+fmtDate()+'</span>'+
+        '<span class="ph-streak">'+ic('flame',11)+'연속 '+streak()+'일</span></div>'+
+      '<p class="ph-title">오늘의 두 기둥</p>'+
+      '<div class="ph-two">'+
+        '<div class="ph-p'+(p.rx.done?' on':'')+'">'+ringHtml(p.rx.done)+
+          '<div><b>30처방</b><span>'+(p.rx.done?'완료':'미완료')+' · '+p.rx.pct+'%</span></div></div>'+
+        '<div class="ph-p'+(p.yt.done?' on':'')+'">'+ringHtml(p.yt.done)+
+          '<div><b>한의학 강의</b><span>'+(p.yt.done?'완료':'미완료')+' · '+p.yt.pct+'%</span></div></div>'+
       '</div>'+
-    '</div>'+
+      '<p class="ph-sum">'+(p.all? '두 기둥 모두 <b>오늘 완료</b>' : '<b>'+p.done+'/2</b> 완료 · 남은 '+left.length+'개 · 약 '+leftM+'분')+'</p>'+
+    '</section>'+
+    boardCard(p.rx)+boardCard(p.yt)+
+    '<p class="hint" style="margin:12px 4px 0">카드를 누르면 그 기둥의 오늘 분량·복습과 커리큘럼·전용 실전이 열립니다.</p>'+
   '</div>';
 }

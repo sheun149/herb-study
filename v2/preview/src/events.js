@@ -38,10 +38,10 @@ document.addEventListener('click', function(e){
   if(act==='daycheck'){
     const p=dailyPlan();
     const it=planItems();
-    const cur=(id==='rx'?it.rx: id==='yt'?it.yt: it.rev).done;
+    const cur=(id==='yt')? it.yt.done : it.rx.done;
     p.done=Object.assign({},p.done); p.done[id]=!cur;
     save(); ui.keepScroll=true;
-    toast(!cur?'오늘 할 일 완료':'완료를 풀었어요');
+    toast(!cur?(id==='yt'?'한의학강의 오늘 완료':'30처방 오늘 완료'):'완료를 풀었어요');
     route(); return;
   }
   if(act==='reveal'){
@@ -61,17 +61,11 @@ document.addEventListener('click', function(e){
     S.ui=Object.assign({},S.ui,{mini:id}); save();
     ui.keepScroll=true; route(); return;
   }
-  if(act==='minipick'){
-    const mq=miniQ(); const pick=+id;
-    S.mini={ date:todayISO(), mode:mq.mode, pick:pick, ok:pick===mq.ans };
-    markStudy(); save();
-    ui.keepScroll=true; route(); return;
-  }
   if(act==='axisf'){ ui.axis=id; var el=document.getElementById('flist'); if(el){ el.innerHTML=formulaListHtml(); } else { route(); } 
     document.querySelectorAll('[data-act="axisf"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
   if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(); }
     document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
-  if(act==='axis'){ ui.axis=id; go('rx'); return; }
+  if(act==='axis'){ ui.axis=id; go('rx/f'); return; }
   if(act==='only100'){ ui.only100=!ui.only100; route(); return; }
   if(act==='memoonly'){ ui.memoOnly=!ui.memoOnly; route(); return; }
   if(act==='hidebad'){ ui.hideBad=!ui.hideBad; route(); return; }
@@ -206,7 +200,7 @@ document.addEventListener('click', function(e){
   if(act==='hqrestart'){ ui.hqList=null; ui.hqPos=0; ui.hqPicked=null; route(); return; }
   if(act==='revshow'){ ui.revShown=true; route(); return; }
   if(act==='revyes'||act==='revno'){
-    const key=dueList()[0]; if(!key) return;
+    const key=revQueue()[0]; if(!key) return;
     reviewDone(key, act==='revyes'); ui.revShown=false; route(); return;
   }
   if(act==='lq'){ ui.lq[t.dataset.lid+'|'+t.dataset.qi]=+t.dataset.oi; ui.keepScroll=true; route(); return; }
@@ -214,11 +208,16 @@ document.addEventListener('click', function(e){
   if(act==='pair'){ openPair(id); return; }
   if(act==='features'){ openFeatures(); return; }
   if(act==='demo'){ openDemo(); return; }
+  if(act==='demotoggle'){
+    if(S.demo){ S=defaultState(); S.demo=false; toast('내 기록 · 오늘 0/2로 바뀌었어요'); }
+    else { S=seedDemo(); save(); toast('예시 기록 · 오늘 1/2로 바뀌었어요'); }
+    ui.revOpen.clear(); ui.keepScroll=false; route(); return;
+  }
   if(act==='demoseed'){
-    S=seedDemo(); save(); closeSheet(); toast('예시 기록으로 다시 채웠어요'); route(); return;
+    S=seedDemo(); save(); closeSheet(); ui.revOpen.clear(); toast('예시 기록으로 다시 채웠어요 · 오늘 1/2'); route(); return;
   }
   if(act==='demoreset'){
-    S=defaultState(); S.demo=false; save(); closeSheet(); toast('예시 기록을 지웠어요'); route(); return;
+    S=defaultState(); S.demo=false; save(); closeSheet(); ui.revOpen.clear(); toast('예시 기록을 지웠어요 · 오늘 0/2'); route(); return;
   }
   if(act==='demoexpand'){ closeSheet(); return; }
 });
