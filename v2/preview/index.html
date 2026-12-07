@@ -4028,7 +4028,7 @@ function topbar(title, back){
 const NAVS = [
   {k:'home', t:'공부', i:'home', h:'home'},
   {k:'herbs', t:'본초', i:'leaf', h:'herbs'},
-  {k:'formulas', t:'방제', i:'book', h:'formulas'},
+  {k:'formulas', t:'처방', i:'book', h:'formulas'},
   {k:'channels', t:'참고', i:'link', h:'channels'}
 ];
 function renderNav(cur){
@@ -4049,7 +4049,7 @@ function route(){
   else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }
   else if(v==='y'){ html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
   else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
-  else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='방제'; ui.revPillar=null; }
+  else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='처방'; ui.revPillar=null; }
   else if(v==='review'){
     ui.revPillar = (sub==='rx'||sub==='yt') ? sub : null;
     html=viewReview(); nav='home';
@@ -4194,10 +4194,10 @@ function viewHerbs(){
     viewHerbList(true)+'</div>';
 }
 function viewFormulas(){
-  return topbar('방제', false)+'<div class="main">'+
-    '<div class="pillarhead"><p class="eyebrow">방제 · 처방 색인</p>'+
+  return topbar('처방', false)+'<div class="main">'+
+    '<div class="pillarhead"><p class="eyebrow">처방 색인</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
-      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 백처방/OTC 표시. 100처방+OTC 방제 사전으로 넓힐 자리입니다.</p></div>'+
+      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 백처방/OTC 표시. 100처방+OTC 처방 사전으로 넓힐 자리입니다.</p></div>'+
     viewFormulaList(true)+'</div>';
 }
 

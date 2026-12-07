@@ -249,7 +249,7 @@ function topbar(title, back){
 const NAVS = [
   {k:'home', t:'공부', i:'home', h:'home'},
   {k:'herbs', t:'본초', i:'leaf', h:'herbs'},
-  {k:'formulas', t:'방제', i:'book', h:'formulas'},
+  {k:'formulas', t:'처방', i:'book', h:'formulas'},
   {k:'channels', t:'참고', i:'link', h:'channels'}
 ];
 function renderNav(cur){
@@ -270,7 +270,7 @@ function route(){
   else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }
   else if(v==='y'){ html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
   else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
-  else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='방제'; ui.revPillar=null; }
+  else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='처방'; ui.revPillar=null; }
   else if(v==='review'){
     ui.revPillar = (sub==='rx'||sub==='yt') ? sub : null;
     html=viewReview(); nav='home';
