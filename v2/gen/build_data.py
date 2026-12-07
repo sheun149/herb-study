@@ -498,7 +498,8 @@ for e in ALL:
     if e.get('baek_no') or e.get('m100'): e['kind'].append('백처방')
     if e.get('otc'): e['kind'].append('OTC')
     if e.get('special') or e['name'] in SPECIALS: e['kind'].append('기초·핵심')
-    if not e['kind']: e['kind'] = ['백처방'] if e.get('m100') else ['OTC']
+    if not e['kind']:
+        e['kind'] = ['기초·핵심'] if e.get('m30') else ['OTC']
     # 좌표
     au = AUTH.get(e['name']) or SPEC.get(e['name'])
     if au and au.get('method'):

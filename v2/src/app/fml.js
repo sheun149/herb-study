@@ -74,7 +74,7 @@ function viewFormulas(){
   return topbar('처방', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">처방 색인 · OTC 마스터</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 사전 '+n+'방</h1>'+
-      '<p class="hint" style="margin-top:6px">백처방 100 · OTC '+ALLF.filter(f=>f.otc).length+' · 기초·핵심 11 · 30처방 노트 7 — 구성·좌표·약재 역할·OTC 제품까지</p></div>'+
+      '<p class="hint" style="margin-top:6px">백처방 '+ALLF.filter(f=>f.kind.includes('백처방')).length+' · OTC '+ALLF.filter(f=>f.otc).length+' · 기초·핵심 '+ALLF.filter(f=>f.kind.includes('기초·핵심')).length+' — OTC 마스터 200 + 기초·핵심 11 + 30처방 노트 7</p></div>'+
     '<div class="search">'+ic('search',17)+
       '<input id="fmq" type="search" inputmode="search" placeholder="처방 · 약재 · 증상 · 내 필기" value="'+esc(fm.q)+'" autocomplete="off">'+
       '<button data-act="fmclearq" aria-label="지우기" style="display:'+(fm.q?'grid':'none')+'">'+ic('x',15)+'</button></div>'+
