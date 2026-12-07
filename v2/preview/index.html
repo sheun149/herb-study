@@ -636,6 +636,16 @@ img{max-width:100%;display:block}
 .say-score{margin-top:8px;font-size:11px;color:var(--muted);border-top:1px dashed var(--line);padding-top:7px;line-height:1.5}
 .say-score b{color:var(--teal-ink)}
 
+.dh-row{display:flex;align-items:center;gap:9px;margin-top:3px}
+.dh-row .h1{flex:1;min-width:0}
+.dh-count{flex:none;display:inline-flex;align-items:baseline;font-size:15px;font-weight:900;letter-spacing:-.5px;color:var(--ink);font-variant-numeric:tabular-nums}
+.dh-count i{font-style:normal;font-size:11px;font-weight:800;color:var(--muted2);margin-left:1px}
+.dh-count.on{color:var(--teal)}
+.dh-cap{font-size:11px;font-weight:750;color:var(--muted);margin-top:6px}
+.dh-cap b{color:var(--teal-ink);font-weight:850}
+.dayhead .ds-bar{height:6px;border-radius:99px;background:#e6edf3;overflow:hidden;margin-top:9px}
+.dayhead .ds-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal3));transition:width .4s ease}
+
 </style>
 </head>
 <body>
@@ -4759,14 +4769,10 @@ function viewHomeFeed(){
 
   const head='<div class="dayhead">'+
     '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
-    '<h1 class="h1">오늘 공부할 것</h1>'+
-    '<div class="daystat'+(allDone?' on':'')+'">'+
-      '<div class="ds-num"><b>'+doneN+'</b><span>/'+total+'</span></div>'+
-      '<div class="ds-body">'+
-        '<div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
-        '<div class="ds-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b> · 내일 또 만나요' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</div>'+
-      '</div>'+
-    '</div>'+
+    '<div class="dh-row"><h1 class="h1">오늘 공부할 것</h1>'+
+      '<span class="dh-count'+(allDone?' on':'')+'">'+doneN+'<i>/'+total+'</i></span></div>'+
+    '<div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="dh-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b> · 내일 또 만나요' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</p>'+
   '</div>';
 
   const c1='<article class="act rx'+(it.rx.done?' done':'')+'">'+
@@ -4774,8 +4780,7 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+'15분</span>'+
       '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
-    '<div class="act-sub">'+esc(it.f.signs[0])+'</div>'+
-    '<div class="act-lesson">'+ic('book',12)+'<span>사례 '+it.l.no+' · '+esc(it.l.title)+'</span></div>'+
+    '<div class="act-sub">'+esc(it.f.signs[0])+' · 사례 '+it.l.no+' '+esc(it.l.title)+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="l/'+it.l.id+'">사례 강의</button>'+
@@ -4787,8 +4792,8 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+it.yt.mins+'분</span>'+
       '<button class="act-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.hit.step.title)+'</div>'+
-    '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편</div>'+
-    '<div class="act-lesson">'+ic('clip',12)+'<span>완료 전 3문항 통과 '+gs.n+'/'+gs.qs.length+(gs.pass?' · 통과':'')+'</span></div>'+
+    '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편 · '+
+      (gs.pass?'3문항 통과':'3문항 '+gs.n+'/'+gs.qs.length)+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-sm" style="background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+it.hit.step.id+'">강의 보기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="yt">커리큘럼</button>'+

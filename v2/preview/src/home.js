@@ -89,14 +89,10 @@ function viewHomeFeed(){
 
   const head='<div class="dayhead">'+
     '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
-    '<h1 class="h1">오늘 공부할 것</h1>'+
-    '<div class="daystat'+(allDone?' on':'')+'">'+
-      '<div class="ds-num"><b>'+doneN+'</b><span>/'+total+'</span></div>'+
-      '<div class="ds-body">'+
-        '<div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
-        '<div class="ds-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b> · 내일 또 만나요' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</div>'+
-      '</div>'+
-    '</div>'+
+    '<div class="dh-row"><h1 class="h1">오늘 공부할 것</h1>'+
+      '<span class="dh-count'+(allDone?' on':'')+'">'+doneN+'<i>/'+total+'</i></span></div>'+
+    '<div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
+    '<p class="dh-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b> · 내일 또 만나요' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</p>'+
   '</div>';
 
   const c1='<article class="act rx'+(it.rx.done?' done':'')+'">'+
@@ -104,8 +100,7 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+'15분</span>'+
       '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
-    '<div class="act-sub">'+esc(it.f.signs[0])+'</div>'+
-    '<div class="act-lesson">'+ic('book',12)+'<span>사례 '+it.l.no+' · '+esc(it.l.title)+'</span></div>'+
+    '<div class="act-sub">'+esc(it.f.signs[0])+' · 사례 '+it.l.no+' '+esc(it.l.title)+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="l/'+it.l.id+'">사례 강의</button>'+
@@ -117,8 +112,8 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+it.yt.mins+'분</span>'+
       '<button class="act-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.hit.step.title)+'</div>'+
-    '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편</div>'+
-    '<div class="act-lesson">'+ic('clip',12)+'<span>완료 전 3문항 통과 '+gs.n+'/'+gs.qs.length+(gs.pass?' · 통과':'')+'</span></div>'+
+    '<div class="act-sub">트랙 '+(it.hit.track.no+1)+' · '+esc(it.hit.track.title)+' · 영상 '+it.yt.n+'편 · '+
+      (gs.pass?'3문항 통과':'3문항 '+gs.n+'/'+gs.qs.length)+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-sm" style="background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+it.hit.step.id+'">강의 보기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="yt">커리큘럼</button>'+
