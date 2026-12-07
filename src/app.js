@@ -263,6 +263,12 @@ function renderToday(){
         <span class="row-sub">복습 큐 · 5축 강의 · 감별 매트릭스 · 30처방 노트 · 본초 약징 · 안전 필터 · 문진 역추적 · 재진 시뮬 · 플래시카드 · 케이스 퀴즈</span>
       </span>${I.chev}
     </button>
+    <div class="list-head"><h3>참고 사이트</h3><span>${REFS.length}곳</span></div>
+    ${REFS.map(r => `<a class="row" href="${esc(r.url)}" target="_blank" rel="noopener">
+      <span class="row-main">
+        <span class="row-top"><span class="row-name">${esc(r.name)}</span></span>
+        <span class="row-sub">${esc(r.desc)}</span>
+      </span>${I.chev}</a>`).join("")}
     <p class="hint" style="margin:12px 4px 0">《30처방으로 보는 한방병리》(이종대) 30처방을 기준으로 만든 개인 학습 노트입니다. 진료 판단을 대신하지 않습니다.</p>
   `;
 }

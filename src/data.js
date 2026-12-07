@@ -502,6 +502,12 @@ const LIST100 = [
 ];
 const LIST100_SET = new Set(LIST100);
 
+/* 참고 사이트 — 강의를 들은 뒤 원문·강의 영상으로 이어 볼 곳 */
+const REFS = [
+  { id:"yt-acupunctureclass", name:"한의학 강의 (@acupunctureclass)", url:"https://www.youtube.com/@acupunctureclass",
+    desc:"방제학·본초학 원리 중심 정통 한의학 유튜브 강의" }
+];
+
 const F_BY_ID = Object.fromEntries(FORMULAS.map(f => [f.id, f]));
 const FORMULAS_BY_AXIS = {};
 AXES.forEach(a => { FORMULAS_BY_AXIS[a.id] = FORMULAS.filter(f => f.axis === a.id); });

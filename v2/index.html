@@ -1876,6 +1876,7 @@ function defaultState(){
     caseWrong:[],
     channels:[
       {id:'ch-youtube', name:'유튜브 한약 강의', platform:'YouTube', url:'https://www.youtube.com', color:'#ef4444', short:'YT', desc:'참고 영상 모아 보기'},
+      {id:'ch-acupunctureclass', name:'한의학 강의 (@acupunctureclass)', platform:'YouTube', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'},
       {id:'ch-instagram', name:'인스타그램', platform:'Instagram', url:'https://www.instagram.com', color:'#d946ef', short:'IG', desc:'짧은 처방 카드'},
       {id:'ch-threads', name:'스레드', platform:'Threads', url:'https://www.threads.net', color:'#0f172a', short:'TH', desc:'임상 메모와 생각'},
       {id:'ch-blog', name:'네이버 블로그', platform:'네이버 블로그', url:'https://blog.naver.com', color:'#03c75a', short:'NB', desc:'증례로 읽는 한약'},
@@ -1904,6 +1905,15 @@ function migrate(s){
       s.channels.push({id:'ch-aikmp', name:'대한임상방제학회', platform:'aikmp.or.kr', url:'https://aikmp.or.kr', color:'#1d4ed8', short:'방제', desc:'상태의학 · 변증도표 · 30처방 강의'});
     }
     s.seeded = 2;
+  }
+  if (!s.seeded || s.seeded < 3){
+    if (!s.channels.some(function(c){ return c.id === 'ch-acupunctureclass'; })){
+      var acu = {id:'ch-acupunctureclass', name:'한의학 강의 (@acupunctureclass)', platform:'YouTube', url:'https://www.youtube.com/@acupunctureclass', color:'#dc2626', short:'한의', desc:'방제학·본초학 원리 중심 정통 한의학 유튜브 강의'};
+      var ytIdx = -1;
+      s.channels.forEach(function(c,i){ if (c.id === 'ch-youtube') ytIdx = i; });
+      if (ytIdx >= 0) s.channels.splice(ytIdx+1, 0, acu); else s.channels.push(acu);
+    }
+    s.seeded = 3;
   }
   return s;
 }
