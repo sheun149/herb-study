@@ -4653,8 +4653,9 @@ function openFeatures(){
 function openDemo(){
   openSheet('기록 관리', '<p class="hint">시안을 확인하기 쉽도록 <b>예시 기록</b>(읽은 처방 13 · 강의 4 · 유튜브 12스텝 · 복습 3건)으로 시작했습니다. 지우면 0에서 내 기록으로 시작합니다.</p>'+
     '<div class="notice" style="margin-top:11px">기록은 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</div>'+
-    '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="demoreset">예시 기록 지우고 0부터 시작</button>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="demoexpand">그대로 두고 시작</button>');
+    '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="demoseed">예시 기록 다시 채우기</button>'+
+    '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="demoreset">기록 지우고 0부터 시작</button>'+
+    '<button class="btn btn-ghost btn-block" style="margin-top:7px" data-act="demoexpand">그대로 두고 시작</button>');
 }
 
 /* 스텝 완료 버튼 — 3문항을 다 맞혀야 열린다 */
@@ -5456,6 +5457,9 @@ document.addEventListener('click', function(e){
   if(act==='pair'){ openPair(id); return; }
   if(act==='features'){ openFeatures(); return; }
   if(act==='demo'){ openDemo(); return; }
+  if(act==='demoseed'){
+    S=seedDemo(); save(); closeSheet(); toast('예시 기록으로 다시 채웠어요'); route(); return;
+  }
   if(act==='demoreset'){
     S=defaultState(); S.demo=false; save(); closeSheet(); toast('예시 기록을 지웠어요'); route(); return;
   }

@@ -211,6 +211,9 @@ document.addEventListener('click', function(e){
   if(act==='pair'){ openPair(id); return; }
   if(act==='features'){ openFeatures(); return; }
   if(act==='demo'){ openDemo(); return; }
+  if(act==='demoseed'){
+    S=seedDemo(); save(); closeSheet(); toast('예시 기록으로 다시 채웠어요'); route(); return;
+  }
   if(act==='demoreset'){
     S=defaultState(); S.demo=false; save(); closeSheet(); toast('예시 기록을 지웠어요'); route(); return;
   }
