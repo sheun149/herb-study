@@ -4699,12 +4699,19 @@ function ytMins(st){
 }
 
 /* ---------- 오늘의 배정 (하루 고정) ---------- */
+/* 사례 강의를 먼저 고르고, 그 사례가 다루는 처방 중 아직 안 본 것을 오늘의 처방으로 */
+function pickRxPair(){
+  const l=nextLesson();
+  const cand=(l.reps||[]).map(r=>F_NAME[r.name]).filter(Boolean);
+  const f=cand.find(x=>!S.visited[x.id]) || cand[0] || nextFormula();
+  return {f:f, l:l};
+}
 function dailyPlan(){
   const t=todayISO();
   if(!S.daily||typeof S.daily!=='object') S.daily={};
   let p=S.daily[t];
   if(!p||!p.f||!p.yt){
-    const f=nextFormula(), l=nextLesson(), y=nextYtStep();
+    const pair=pickRxPair(), f=pair.f, l=pair.l, y=nextYtStep();
     p={ f:f.id, l:l.id, yt:y.step.id, rev:dueList().slice(0,10), done:{} };
     S.daily[t]=p;
     const ks=Object.keys(S.daily).sort();
@@ -4781,7 +4788,7 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+'15분</span>'+
       '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
-    '<div class="act-sub">'+esc(it.f.signs[0])+' · 사례 '+it.l.no+' '+esc(it.l.title)+'</div>'+
+    '<div class="act-sub">'+esc(it.f.signs[0])+' · 사례 '+it.l.no+' '+esc(String(it.l.title).split(':')[0])+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
       '<button class="act-link" data-act="go" data-to="l/'+it.l.id+'">사례 강의</button>'+
