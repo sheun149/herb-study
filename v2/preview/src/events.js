@@ -61,9 +61,9 @@ document.addEventListener('click', function(e){
     S.ui=Object.assign({},S.ui,{mini:id}); save();
     ui.keepScroll=true; route(); return;
   }
-  if(act==='axisf'){ ui.axis=id; var el=document.getElementById('flist'); if(el){ el.innerHTML=formulaListHtml(); } else { route(); } 
+  if(act==='axisf'){ ui.axis=id; var el=document.getElementById('flist'); if(el){ el.innerHTML=formulaListHtml(el.dataset.nohead==='1'); } else { route(); } 
     document.querySelectorAll('[data-act="axisf"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
-  if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(); }
+  if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(el2.dataset.nohead==='1'); }
     document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
   if(act==='axis'){ ui.axis=id; go('formulas'); return; }
   if(act==='only100'){ ui.only100=!ui.only100; route(); return; }
@@ -226,12 +226,12 @@ document.addEventListener('input', function(e){
   const t=e.target;
   if(t.id==='fq'){
     ui.q=t.value;
-    const list=document.getElementById('flist'); if(list) list.innerHTML=formulaListHtml();
+    const list=document.getElementById('flist'); if(list) list.innerHTML=formulaListHtml(list.dataset.nohead==='1');
     const btn=t.parentNode.querySelector('[data-act="clearq"]'); if(btn) btn.style.display=t.value?'grid':'none';
   }
   if(t.id==='hq'){
     ui.hq=t.value;
-    const list=document.getElementById('hlist'); if(list) list.innerHTML=herbListHtml();
+    const list=document.getElementById('hlist'); if(list) list.innerHTML=herbListHtml(list.dataset.nohead==='1');
     const btn=t.parentNode.querySelector('[data-act="clearhq"]'); if(btn) btn.style.display=t.value?'grid':'none';
   }
   if(t.id==='saytext'){

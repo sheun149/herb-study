@@ -23,9 +23,9 @@ function fBadges(f){
   if((S.memos[f.id]||'').trim()) out.push('<span class="badge out">필기</span>');
   return out.join('');
 }
-function formulaListHtml(){
+function formulaListHtml(noHead){
   const list=formulaList();
-  return '<div class="listcount"><h3>'+(ui.axis==='all'?'30처방 전수':AXIS_BY_ID[ui.axis].label+' 축 '+FORMULAS_BY_AXIS[ui.axis].length+'처방')+'</h3><span>'+list.length+'개</span></div>'+
+  return (noHead? '' : '<div class="listcount"><h3>'+(ui.axis==='all'?'30처방 전수':AXIS_BY_ID[ui.axis].label+' 축 '+FORMULAS_BY_AXIS[ui.axis].length+'처방')+'</h3><span>'+list.length+'개</span></div>')+
     (list.length ? '<div class="groupcard"><div class="list">'+list.map(f=>
       '<button class="li" data-act="go" data-to="f/'+f.id+'">'+
         '<span class="axdot ax-'+f.axis+'" style="align-self:flex-start;margin-top:7px"></span>'+
@@ -120,18 +120,18 @@ function viewHerbs(){
     '<div class="pillarhead"><p class="eyebrow">본초 · 약징 색인</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">본초 약징 사전</h1>'+
       '<p class="hint" style="margin-top:6px">본초 '+HERBS.length+'종 · 약징에서 그 약재가 들어가는 처방으로. 100처방·OTC 본초 사전으로 넓힐 자리입니다.</p></div>'+
-    viewHerbList()+'</div>';
+    viewHerbList(true)+'</div>';
 }
 function viewFormulas(){
   return topbar('방제', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">방제 · 처방 색인</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
       '<p class="hint" style="margin-top:6px">30처방 '+F.length+' · 5축 · 백처방/OTC 표시. 100처방+OTC 방제 사전으로 넓힐 자리입니다.</p></div>'+
-    viewFormulaList()+'</div>';
+    viewFormulaList(true)+'</div>';
 }
 
 /* ---------- 처방 목록 ---------- */
-function viewFormulaList(){
+function viewFormulaList(noHead){
   const badCount=S.safety.length? F.filter(f=>worst(f)==='금기').length:0;
   return '<div class="search">'+ic('search',17)+
       '<input id="fq" type="search" inputmode="search" placeholder="처방 · 약재 · 증상 · 내 필기 검색" value="'+esc(ui.q)+'" autocomplete="off">'+
@@ -151,7 +151,7 @@ function viewFormulaList(){
       '<span>'+(S.safety.length? S.safety.map(c=>COND[c]).join(' · ') : '양약·기저질환 안전 필터')+'</span>'+
       (badCount?'<span class="cnt">금기 '+badCount+'</span>':'<span class="hint">'+(S.safety.length?'켜짐':'8가지')+' '+ic('chev',12)+'</span>')+
     '</button>'+
-    '<div id="flist">'+formulaListHtml()+'</div>'+
+    '<div id="flist"'+(noHead?' data-nohead="1"':'')+'>'+formulaListHtml(noHead)+'</div>'+
     '<p class="hint" style="margin:10px 4px 2px">목록의 금기·주의는 처방 노트의 안전 요약입니다. 최종 판단은 원문과 환자 상태로.</p>';
 }
 
@@ -230,9 +230,9 @@ function herbList(){
   return HERBS.filter(h=> (ui.hcat==='all'||h.cat===ui.hcat)
     && (!q || norm([h.name,h.hanja,h.jing,h.effect,h.meridian,h.cat].join(' ')).includes(norm(q))));
 }
-function herbListHtml(){
+function herbListHtml(noHead){
   const list=herbList();
-  return '<div class="listcount"><h3>본초 약징 사전</h3><span>'+list.length+'종</span></div>'+
+  return (noHead? '' : '<div class="listcount"><h3>본초 약징 사전</h3><span>'+list.length+'종</span></div>')+
     (list.length? '<div class="groupcard"><div class="list">'+list.map(h=>{
       const n=herbFormulas(h.name).length;
       return '<button class="li" data-act="go" data-to="h/'+encodeURIComponent(h.name)+'">'+
@@ -243,7 +243,7 @@ function herbListHtml(){
     }).join('')+'</div></div>'
       : '<div class="empty">'+ic('leaf',22)+'<div style="margin-top:8px">찾는 본초가 없어요</div></div>');
 }
-function viewHerbList(){
+function viewHerbList(noHead){
   return '<div class="search">'+ic('search',17)+
       '<input id="hq" type="search" inputmode="search" placeholder="본초 · 약징 검색 (예: 자한, 담, 습)" value="'+esc(ui.hq)+'" autocomplete="off">'+
       '<button data-act="clearhq" aria-label="지우기" style="display:'+(ui.hq?'grid':'none')+'">'+ic('x',15)+'</button>'+
@@ -257,7 +257,7 @@ function viewHerbList(){
       '<span class="rs-ico">'+ic('brain',18)+'</span>'+
       '<span><span class="rs-t">약징 퀴즈</span><span class="rs-n" style="font-size:13.5px">약징만 보고 본초 맞히기</span></span>'+
       '<span class="rs-go">10문항 '+ic('chev',14)+'</span></button>'+
-    '<div id="hlist">'+herbListHtml()+'</div>'+
+    '<div id="hlist"'+(noHead?' data-nohead="1"':'')+'>'+herbListHtml(noHead)+'</div>'+
     '<p class="hint" style="margin:10px 4px 2px">약징은 그 약재를 쓰는 증상의 표지입니다. 들어가는 처방에서의 역할까지 함께 보세요.</p>';
 }
 
