@@ -73,7 +73,7 @@ function homeRevRows(){
     return '<div class="rv"><span class="rtag '+tag.cls+'">'+esc(tag.t)+'</span>'+
       '<span class="rv-name">'+esc(r.q)+'</span>'+
       '<span class="rv-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span></div>';
-  }).join('')+(due.length>2?'<div class="rv-more">외 '+(due.length-2)+'건</div>':'')+'</div>';
+  }).join('')+(due.length>2?'<div class="rv-more">외 '+(due.length-2)+'건은 복습에서</div>':'')+'</div>';
 }
 function viewHomeFeed(){
   const it=planItems();
@@ -91,8 +91,8 @@ function viewHomeFeed(){
     '<p class="eyebrow">'+fmtDate()+' · 연속 '+streak()+'일</p>'+
     '<div class="dh-row"><h1 class="h1">오늘 공부할 것</h1>'+
       '<span class="dh-count'+(allDone?' on':'')+'">'+doneN+'<i>/'+total+'</i></span></div>'+
-    '<div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
-    '<p class="dh-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b> · 내일 또 만나요' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</p>'+
+    '<div class="dh-meta"><div class="ds-bar"><i style="width:'+pct+'%"></i></div>'+
+      '<p class="dh-cap">'+(allDone? '<b>오늘 몫은 끝냈어요</b>' : '남은 '+Math.max(0,total-doneN)+'건 · 약 '+leftM+'분')+'</p></div>'+
   '</div>';
 
   const c1='<article class="act rx'+(it.rx.done?' done':'')+'">'+
