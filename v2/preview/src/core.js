@@ -231,9 +231,9 @@ function toast(msg){
 function renderPvBar(){
   const v=(S.ui&&S.ui.variant)||1;
   return '<div class="pvbar">'+
-    '<span class="pv-k">홈 시안</span>'+
-    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 듀얼 카드</button>'+
-    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 다크 보드</button>'+
+    '<span class="pv-k">시안</span>'+
+    '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 듀얼</button>'+
+    '<button class="pv-opt '+(v===2?'on':'')+'" data-act="variant" data-id="2">2안 · 다크</button>'+
     '<button class="pv-demo" data-act="demotoggle">'+(S.demo?'예시 기록':'내 기록')+' '+ic('refresh',11)+'</button>'+
   '</div>';
 }
@@ -247,11 +247,10 @@ function topbar(title, back){
   '</div></div>';
 }
 const NAVS = [
-  {k:'home', t:'홈', i:'home', h:'home'},
-  {k:'rx', t:'30처방', i:'book', h:'rx'},
-  {k:'yt', t:'한의학강의', i:'play', h:'yt'},
-  {k:'review', t:'복습', i:'calendar', h:'review'},
-  {k:'channels', t:'채널', i:'link', h:'channels'}
+  {k:'home', t:'공부', i:'home', h:'home'},
+  {k:'herbs', t:'본초', i:'leaf', h:'herbs'},
+  {k:'formulas', t:'방제', i:'book', h:'formulas'},
+  {k:'channels', t:'참고', i:'link', h:'channels'}
 ];
 function renderNav(cur){
   document.getElementById('nav').innerHTML = NAVS.map(x=>
@@ -264,15 +263,17 @@ function route(){
   const p=parseHash(); const v=p[0]||'home'; const sub=p[1]?decodeURIComponent(p[1]):'';
   let html='', nav='home', title='한약 공부방', back=false;
   if(v==='home'){ html=viewHome(); nav='home'; ui.revPillar=null; }
-  else if(v==='rx'){ html=viewRx(sub); nav='rx'; title='30처방'; ui.revPillar=null; }
-  else if(v==='f'){ html=viewFormula(sub); nav='rx'; title='30처방'; back=true; }
-  else if(v==='h'){ html=viewHerb(sub); nav='rx'; title='약징'; back=true; }
-  else if(v==='l'){ html=viewLesson(sub); nav='rx'; title='강의'; back=true; }
-  else if(v==='yt'){ html=viewYt(sub); nav='yt'; title='한의학강의'; ui.revPillar=null; }
-  else if(v==='y'){ html=viewYtStep(sub); nav='yt'; title='한의학강의 스텝'; back=true; }
+  else if(v==='rx'){ html=viewRx(sub); nav='home'; title='30처방'; ui.revPillar=null; }
+  else if(v==='f'){ html=viewFormula(sub); nav='formulas'; title='30처방'; back=true; }
+  else if(v==='h'){ html=viewHerb(sub); nav='herbs'; title='약징'; back=true; }
+  else if(v==='l'){ html=viewLesson(sub); nav='home'; title='강의'; back=true; }
+  else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }
+  else if(v==='y'){ html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
+  else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
+  else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='방제'; ui.revPillar=null; }
   else if(v==='review'){
     ui.revPillar = (sub==='rx'||sub==='yt') ? sub : null;
-    html=viewReview(); nav='review';
+    html=viewReview(); nav='home';
     title = ui.revPillar==='rx' ? '30처방 복습' : ui.revPillar==='yt' ? '한의학강의 복습' : '오늘의 복습';
   }
   else if(v==='t'){ html=viewTrain(sub); nav='rx'; title='훈련'; back=true; }

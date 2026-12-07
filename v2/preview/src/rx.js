@@ -49,7 +49,7 @@ function rxHead(){
   '</div>';
 }
 function rxSubnav(cur){
-  const items=[['', '오늘'],['f','처방'],['l','강의'],['h','약징'],['t','훈련']];
+  const items=[['', '오늘'],['l','사례 강의'],['t','훈련']];
   return '<div class="psub">'+items.map(([k,t])=>
     '<button class="'+(cur===k?'on':'')+'" data-act="go" data-to="rx'+(k?'/'+k:'')+'">'+t+'</button>').join('')+'</div>';
 }
@@ -97,9 +97,9 @@ function viewRxDash(){
 
     '<div class="sect-t"><h2>30처방 커리큘럼</h2><span>학습 지도</span></div>'+
     '<div class="stat3">'+
-      '<button class="st3" data-act="go" data-to="rx/f"><b>'+F.length+'</b><span>5축 처방</span><i>'+seen+'/'+F.length+' 읽음</i></button>'+
+      '<button class="st3" data-act="go" data-to="formulas"><b>'+F.length+'</b><span>5축 처방</span><i>'+seen+'/'+F.length+' 읽음</i></button>'+
       '<button class="st3" data-act="go" data-to="rx/l"><b>'+LECTURES.length+'</b><span>사례 강의</span><i>'+ld+'/'+LECTURES.length+' 완료</i></button>'+
-      '<button class="st3" data-act="go" data-to="rx/h"><b>'+HERBS.length+'</b><span>본초 약징</span><i>사전 열기</i></button>'+
+      '<button class="st3" data-act="go" data-to="herbs"><b>'+HERBS.length+'</b><span>본초 약징</span><i>사전 열기</i></button>'+
     '</div>'+
     '<p class="hint" style="margin-top:8px">'+AXES.map(a=>esc(a.label)+' '+FORMULAS_BY_AXIS[a.id].length).join(' · ')+' = 30처방. 사례 강의 11강을 합쳐 41강.</p>'+
 
@@ -113,6 +113,22 @@ function viewRxDash(){
     '</div>'+
     '<p class="hint" style="margin:10px 2px 2px">레고 조립·카운터 손님·한 줄 설명은 한의학 강의 기둥의 실전입니다.</p>'
   );
+}
+
+/* ---------- 탭 · 본초 색인 / 방제 색인 ---------- */
+function viewHerbs(){
+  return topbar('본초', false)+'<div class="main">'+
+    '<div class="pillarhead"><p class="eyebrow">본초 · 약징 색인</p>'+
+      '<h1 class="h1" style="font-size:21px;margin-top:3px">본초 약징 사전</h1>'+
+      '<p class="hint" style="margin-top:6px">본초 '+HERBS.length+'종 · 약징에서 그 약재가 들어가는 처방으로. 100처방·OTC 본초 사전으로 넓힐 자리입니다.</p></div>'+
+    viewHerbList()+'</div>';
+}
+function viewFormulas(){
+  return topbar('방제', false)+'<div class="main">'+
+    '<div class="pillarhead"><p class="eyebrow">방제 · 처방 색인</p>'+
+      '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
+      '<p class="hint" style="margin-top:6px">30처방 '+F.length+' · 5축 · 백처방/OTC 표시. 100처방+OTC 방제 사전으로 넓힐 자리입니다.</p></div>'+
+    viewFormulaList()+'</div>';
 }
 
 /* ---------- 처방 목록 ---------- */
@@ -168,7 +184,7 @@ function viewLessonList(){
         '<div class="groupcard"><div class="list">'+list.map(lectureRow).join('')+'</div></div>';
     }).join('')+
     '<div class="listcount"><h3>'+esc(MODS_V2[3])+'</h3><span>30처방</span></div>'+
-    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="rx/f">'+
+    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="formulas">'+
       '<span class="ch-ico" style="background:#0f766e;width:38px;height:38px;border-radius:12px">'+ic('leaf',17)+'</span>'+
       '<span style="flex:1;min-width:0"><span class="ch-t">30처방 심화 노트</span><span class="ch-s">병리 축 · 약재 역할 · 문진 · 가감 · 금기 8개 섹션</span></span>'+ic('chev',16)+'</button>'+
     '<p class="hint" style="margin:10px 2px 2px">3권 41강 = 사례 강의 11 + 30처방 노트 30. 강의는 사례에서 축과 처방을 고르는 연습입니다.</p>';

@@ -220,7 +220,7 @@ function renderHq(){
     const ok=list.filter((x,i)=>S.cards['hq'+i]&&S.cards['hq'+i].ok).length;
     return '<div class="card done-card"><div class="d-ico">'+ic('leaf',24)+'</div><h3>약징 10문항 끝</h3><p>정답 '+ok+' / '+list.length+'</p>'+
       '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="hqrestart">새 문제로 다시</button>'+
-      '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="go" data-to="rx/h">약징 사전</button></div>';
+      '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="go" data-to="herbs">약징 사전</button></div>';
   }
   const item=list[ui.hqPos]; const picked=ui.hqPicked;
   const answered=picked!=null;
@@ -240,7 +240,7 @@ function renderHq(){
         '<div style="margin-top:8px"><button class="badge" style="border:0" data-act="go" data-to="h/'+encodeURIComponent(item.h.name)+'">약징 카드 열기 '+ic('chev',11)+'</button></div></div>'+
         '<div class="qfoot"><button class="btn btn-pri" data-act="hqnext">'+(ui.hqPos>=list.length-1?'결과 보기':'다음 문제')+' '+ic('chev',14)+'</button></div>':'')+
     '</section>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:10px" data-act="go" data-to="rx/h">약징 사전</button>';
+    '<button class="btn btn-ghost btn-block" style="margin-top:10px" data-act="go" data-to="herbs">약징 사전</button>';
 }
 
 /* ---------- 오늘의 복습 ---------- */

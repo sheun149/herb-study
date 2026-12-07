@@ -65,7 +65,7 @@ document.addEventListener('click', function(e){
     document.querySelectorAll('[data-act="axisf"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
   if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(); }
     document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
-  if(act==='axis'){ ui.axis=id; go('rx/f'); return; }
+  if(act==='axis'){ ui.axis=id; go('formulas'); return; }
   if(act==='only100'){ ui.only100=!ui.only100; route(); return; }
   if(act==='memoonly'){ ui.memoOnly=!ui.memoOnly; route(); return; }
   if(act==='hidebad'){ ui.hideBad=!ui.hideBad; route(); return; }

@@ -175,7 +175,7 @@ function boardCard(d){
     '<div class="bc-grid">'+
       '<div class="bc-cell"><b>'+d.nums[0][1]+'</b><span>'+esc(d.nums[0][0])+'</span></div>'+
       '<div class="bc-cell"><b>'+d.due+'건</b><span>오늘 복습</span></div>'+
-      '<div class="bc-cell"><b>'+(d.done? '완료' : '약 '+d.mins+'분')+'</b><span>오늘 분량</span></div>'+
+      '<div class="bc-cell"><b>약 '+d.mins+'분</b><span>예상 시간</span></div>'+
     '</div>'+
     '<div class="bc-today"><span class="lbl">오늘</span><span class="txt">'+esc(d.today)+'</span>'+
       '<span class="bc-done'+(d.done?'':' off')+'">'+(d.done? '완료' : '미완료')+'</span></div>'+
