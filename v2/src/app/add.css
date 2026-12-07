@@ -114,6 +114,6 @@
 .lec-block h5.lec-sub{margin:11px 0 5px;font-size:12.5px;font-weight:900;color:var(--ink)}
 .lec-block h5.lec-sub:first-child{margin-top:0}
 .tcd-badges{display:flex;gap:4px;flex-wrap:wrap;margin-top:5px}
-.fmgroup .chip{background:#f8fafc;border-color:#dbe3ec}
+.fmgroup .chip{background:#eef2f6;border-color:#cdd8e4;color:#334155}
 .fmgroup .chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
 .fmgroup .chip.on b{color:#ccfbf1}
