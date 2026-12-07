@@ -5297,7 +5297,9 @@ document.addEventListener('click', function(e){
     reviewDone(id, t.dataset.ok==='1');
     ui.revOpen.delete(id);
     const r=S.review[id];
-    toast(t.dataset.ok==='1'? ('기억함 · 다음은 '+(r?stageLabel(r.stage):'3일 뒤'))+' 복습');
+    toast(t.dataset.ok==='1'
+      ? '기억함 · 다음은 '+stageLabel(r?r.stage:0)+' 복습'
+      : '다시 볼래요 · 오늘 복습에 남겼어요');
     ui.keepScroll=true; route(); return;
   }
   if(act==='minimode'){
