@@ -107,10 +107,10 @@ function viewHomeFeed(){
       '<span class="act-time">'+ic('clock',11)+'15분</span>'+
       '<button class="act-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
     '<div class="act-title">'+esc(it.f.name)+'<span class="han">'+esc(it.f.hanja)+'</span></div>'+
-    '<div class="act-sub">'+esc(it.f.signs[0])+' · 사례 '+it.l.no+' '+esc(String(it.l.title).split(':')[0])+'</div>'+
+    '<div class="act-sub">'+esc(it.f.signs[0])+'</div>'+
     '<div class="act-foot">'+
       '<button class="btn btn-pri btn-sm" data-act="go" data-to="f/'+it.f.id+'">공부하기'+ic('chev',13)+'</button>'+
-      '<button class="act-link" data-act="go" data-to="l/'+it.l.id+'">사례 강의</button>'+
+      '<button class="act-link ell" data-act="go" data-to="l/'+it.l.id+'">사례 '+it.l.no+' · '+esc(String(it.l.title).split(':')[0])+'</button>'+
     '</div></article>';
 
   const gs=gateState(it.hit.step);
