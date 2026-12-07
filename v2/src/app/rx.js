@@ -73,6 +73,7 @@ function rxTodayCard(it){
       '<button class="tcd-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button>'+
     '</div>'+
     '<p class="tcd-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
+    '<div class="tcd-badges">'+kindBadges(f)+'</div>'+
     '<p class="tcd-sub">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</p>'+
     '<button class="tcd-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',12)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',12)+'</button>'+
     '<div class="tcd-foot">'+
@@ -214,8 +215,8 @@ function viewFormulaList(noHead){
 const MODS_V2={1:'1권 · 한약의 경험',2:'2권 · 기초 한방병리',3:'3권 · 30처방 심화 해설'};
 const F_NAME={}; F.forEach(f=>{ F_NAME[f.name]=f; });
 function repChip(r){
-  const f=F_NAME[r.name];
-  return f ? '<button class="herb-chip" data-act="go" data-to="f/'+f.id+'">'+esc(r.name)+' <i>'+esc(f.sub)+'</i></button>'
+  const f=ALLF_BY_NAME[r.name] || F_NAME[r.name];
+  return f ? '<button class="herb-chip" data-act="go" data-to="f/'+f.id+'">'+esc(r.name)+' '+kindBadges(f)+' <i>'+esc(f.sub)+'</i></button>'
            : '<span class="herb-chip">'+esc(r.name)+' <i>30처방 밖</i></span>';
 }
 function lectureRow(l){
