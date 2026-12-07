@@ -82,7 +82,6 @@ function viewRxDash(){
     '<div class="sect-t"><h2>오늘의 30처방 공부</h2><span>약 15분</span></div>'+
     '<section class="study'+(it.rx.done?' done':'')+'">'+
       '<div class="st-h"><span class="st-k">오늘의 처방</span>'+
-        '<span class="sp">'+ic('clock',11)+'15분</span>'+
         '<button class="st-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button></div>'+
       '<p class="st-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
       '<p class="st-sub">'+esc(f.sub)+' · '+esc(f.signs[0])+'</p>'+

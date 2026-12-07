@@ -35,14 +35,13 @@ function viewYtDash(){
     '<div class="sect-t"><h2>오늘의 한의학 강의</h2><span>영상 '+it.yt.n+'편 · 약 '+it.yt.mins+'분</span></div>'+
     '<section class="study yt'+(it.yt.done?' done':'')+'">'+
       '<div class="st-h"><span class="st-k">다음 스텝</span>'+
-        '<span class="sp">'+ic('play',11)+'영상 '+it.yt.n+'편 · '+it.yt.mins+'분</span>'+
+        '<span class="sp">트랙 '+(tr.no+1)+' · '+esc(tr.title)+'</span>'+
         '<button class="st-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button></div>'+
       '<p class="st-name">'+esc(stepShort(st.title))+'</p>'+
-      '<p class="st-sub">트랙 '+(tr.no+1)+' · '+esc(tr.title)+' · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
+      '<p class="st-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
       '<div class="st-meta">'+
         (no? '<span class="badge gray">Step '+no+'</span>':'')+
-        '<span class="badge gray">'+esc(tr.sub||'')+'</span>'+
-        '<span class="badge '+(it.yt.done?'':'out')+'">'+(it.yt.done? '오늘 완료' : '미완료')+'</span>'+
+        '<span class="badge '+(it.yt.done?'':'out')+'">'+(it.yt.done? '오늘 완료' : '오늘 미완료')+'</span>'+
       '</div>'+
       '<div class="st-foot">'+
         '<button class="btn btn-sm" style="flex:1;background:#b91c1c;border-color:#b91c1c;color:#fff" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',13)+'</button>'+
