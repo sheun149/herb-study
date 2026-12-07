@@ -11,14 +11,14 @@ function viewTrainMenu(){
       '<span class="tr-desc">'+esc(rec.desc)+'</span>'+
       '<span class="tr-go">시작 · 약 '+rec.mins+'분 '+ic('chev',12)+'</span>'+
     '</button>'+
-    '<div class="section-t" style="margin-top:16px"><h2>유튜브 실무</h2><span class="tiny muted">카운터·조립·설명</span></div>'+
+    '<div class="section-t" style="margin-top:16px"><h2>한의학 강의 실전</h2><span class="tiny muted">카운터·조립·설명</span></div>'+
     '<div class="train-grid">'+
       '<button class="train-card" data-act="go" data-to="t/counter"><span class="ti">'+ic('talk',17)+'</span><b>카운터 손님 시뮬</b><span>손님 호소 → 처방·OTC 선택 + 복약지도 한 줄</span><span class="n">'+COUNTER.length+'상황</span></button>'+
       '<button class="train-card" data-act="go" data-to="t/lego"><span class="ti">'+ic('layers',17)+'</span><b>레고 조립 퍼즐</b><span>기본방에서 빼고 더해 다른 처방으로</span><span class="n">'+LEGO.length+'문제</span></button>'+
       '<button class="train-card" data-act="go" data-to="t/explain"><span class="ti">'+ic('pen',17)+'</span><b>한 줄 내 말로 설명</b><span>내 문장으로 쓰면 모범 설명과 비교</span><span class="n">'+EXPLAIN.length+'주제</span></button>'+
       '<button class="train-card" data-act="go" data-to="yt/cur"><span class="ti">'+ic('play',17)+'</span><b>스텝 3문항 통과</b><span>한의학 강의 스텝 완료 전에 3문항 검증</span><span class="n">34스텝</span></button>'+
     '</div>'+
-    '<div class="section-t"><h2>30처방 훈련</h2><span class="tiny muted">문진·재진·감별·약징</span></div>'+
+    '<div class="section-t"><h2>30처방 전용 실전</h2><span class="tiny muted">문진·재진·감별·약징</span></div>'+
     '<div class="train-grid">'+
       '<button class="train-card" data-act="go" data-to="t/sx"><span class="ti">'+ic('talk',17)+'</span><b>문진 역추적</b><span>증상을 고르면 축과 후보 처방으로 좁혀져요</span></button>'+
       '<button class="train-card" data-act="go" data-to="t/reaction"><span class="ti">'+ic('pulse',17)+'</span><b>재진 반응</b><span>복용 후 반응으로 계속·조정·중단 판단</span></button>'+
