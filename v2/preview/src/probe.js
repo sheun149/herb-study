@@ -43,7 +43,7 @@ function gateQuestions(step){
   const links=step.links||[];
   if(links.length){
     const right2=links[seed%links.length].t;
-    const wrong2=pick(3,21).filter(x=>(x.s.links||[]).length).slice(0,3).map(x=>x.s.links[0].t);
+    const wrong2=pick(10,21).filter(x=>(x.s.links||[]).length).slice(0,3).map(x=>x.s.links[0].t);
     const o2=seededShuffle([right2].concat(wrong2), seed+22);
     q2={k:'영상 확인', q:'이 스텝에서 실제로 보는 영상은?', opts:o2, ans:o2.indexOf(right2)};
   }
@@ -80,8 +80,8 @@ function gateBlock(step){
     return '<div class="gate done"><div class="gate-h">'+ic('checkc',15)+'<b>3문항 통과</b><span>이 스텝은 검증을 마쳤어요</span></div></div>';
   }
   return '<div class="gate">'+
-    '<div class="gate-h">'+ic('clip',15)+'<b>완료 전 3문항</b><span class="gate-cnt'+(st.pass?' on':'')+'">'+st.n+' / '+st.qs.length+' 통과</span></div>'+
-    '<p class="gate-lead">영상을 봤다면 답할 수 있는 것만 물었습니다. 다 맞히면 완료로 넘어가요.</p>'+
+    '<div class="gate-h">'+ic('clip',15)+'<b>'+(done?'다시 확인 3문항':'완료 전 3문항')+'</b><span class="gate-cnt'+(st.pass?' on':'')+'">'+st.n+' / '+st.qs.length+' 통과</span></div>'+
+    '<p class="gate-lead">'+(done?'이미 완료한 스텝입니다. 기억이 남아 있는지 다시 확인해 보세요.':'영상을 봤다면 답할 수 있는 것만 물었습니다. 다 맞히면 완료로 넘어가요.')+'</p>'+
     st.qs.map((q,qi)=>{
       const picked=st.g[qi];
       const answered=picked!=null;

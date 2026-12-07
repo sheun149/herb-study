@@ -54,7 +54,7 @@ function viewYtStep(id){
     (st.links&&st.links.length? '<div class="f-sec"><h4><span class="n">'+(st.cards&&st.cards.length?3:2)+'</span>영상 · 노트</h4><div class="yt-links">'+
       st.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div></div>':'')+
     (note? '<details class="yt-note"><summary>'+esc(note.title)+'</summary><div class="yt-note-body">'+note.body+'</div></details>':'')+
-    '<div class="section-t"><h2>스텝 통과 체크</h2><span class="tiny muted">완료 전 3문항</span></div>'+
+    '<div class="section-t"><h2>스텝 통과 체크</h2><span class="tiny muted">3문항</span></div>'+
     gateBlock(st)+
     '<div style="margin:14px 0 6px">'+gateDoneBtn(st,done)+'</div>'+
     '<p class="hint" style="margin:6px 2px 4px">메모는 앱 정리이고, 링크는 @acupunctureclass의 실제 영상입니다. 영상과 다르게 이해한 부분은 내 필기에 남겨 두세요.</p>'+
