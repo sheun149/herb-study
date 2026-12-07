@@ -137,6 +137,9 @@ document.addEventListener('click', function(e){
     if(d.okNow) probeMark('f:'+d.target.id, true);
     save(); ui.keepScroll=true; route(); return;
   }
+  if(act==='legosel'){
+    const st=legoState(); st.idx=+id; legoInit(); route(); return;
+  }
   if(act==='legoreset'){
     legoInit(); ui.keepScroll=true; route(); return;
   }

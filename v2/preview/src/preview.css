@@ -638,3 +638,8 @@ img{max-width:100%;display:block}
 .dh-cap b{color:var(--teal-ink);font-weight:850}
 .dayhead .ds-bar{flex:1;height:6px;border-radius:99px;background:#e6edf3;overflow:hidden}
 .dayhead .ds-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal3));transition:width .4s ease}
+
+.legopick{display:flex;gap:5px;overflow-x:auto;padding:0 2px 9px;scrollbar-width:none}
+.legopick::-webkit-scrollbar{display:none}
+.lp{flex:none;font-size:10.5px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 9px;white-space:nowrap}
+.lp.on{color:var(--teal-ink);background:var(--teal-soft);border-color:#b9e6dc}

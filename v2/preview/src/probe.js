@@ -193,7 +193,7 @@ function legoViewData(){
   const bk=bHerbs.map(herbKey);
   const tk=new Set(tHerbs.map(herbKey));
   const adds=tHerbs.filter(n=>!bk.includes(herbKey(n)));
-  const distr=seededShuffle(FORMULAS.map(f=>f.name).filter(n=>!tHerbs.includes(n)&&!bHerbs.includes(n)), strSeed(z.id)+5).slice(0,4);
+  const distr=seededShuffle(HERBS.map(h=>h.name).filter(n=>!tHerbs.includes(n)&&!bHerbs.includes(n)), strSeed(z.id)+5).slice(0,4);
   const keep=bHerbs.filter(n=>!st.off.has(n));
   const cur=keep.concat(Array.from(st.add));
   const okNow=cur.length===tHerbs.length && cur.every(n=>tk.has(herbKey(n)));
@@ -203,6 +203,8 @@ function viewLego(){
   const d=legoViewData();
   const st=d.st, z=d.z, base=d.base, target=d.target, bHerbs=d.bHerbs, tHerbs=d.tHerbs, pool=d.pool, cur=d.cur;
   return '<div class="listcount"><h3>레고 조립 퍼즐</h3><span>'+(st.idx%LEGO.length+1)+' / '+LEGO.length+'</span></div>'+
+    '<div class="legopick">'+LEGO.map((x,i)=>
+      '<button class="lp'+(i===st.idx%LEGO.length?' on':'')+'" data-act="legosel" data-id="'+i+'">'+esc(FB[x.base].name)+' → '+esc(FB[x.target].name)+'</button>').join('')+'</div>'+
     '<div class="lego-head">'+
       '<div class="lh-cell"><span class="lh-k">기본방</span><b>'+esc(base.name)+'</b><span class="lh-n">'+bHerbs.length+'미</span></div>'+
       '<span class="lh-arrow">'+ic('chev',16)+'</span>'+

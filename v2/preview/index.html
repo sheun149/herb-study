@@ -648,6 +648,11 @@ img{max-width:100%;display:block}
 .dayhead .ds-bar{flex:1;height:6px;border-radius:99px;background:#e6edf3;overflow:hidden}
 .dayhead .ds-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--teal2),var(--teal3));transition:width .4s ease}
 
+.legopick{display:flex;gap:5px;overflow-x:auto;padding:0 2px 9px;scrollbar-width:none}
+.legopick::-webkit-scrollbar{display:none}
+.lp{flex:none;font-size:10.5px;font-weight:800;color:var(--muted);background:#fff;border:1px solid var(--line);border-radius:99px;padding:5px 9px;white-space:nowrap}
+.lp.on{color:var(--teal-ink);background:var(--teal-soft);border-color:#b9e6dc}
+
 </style>
 </head>
 <body>
@@ -5176,7 +5181,7 @@ function legoViewData(){
   const bk=bHerbs.map(herbKey);
   const tk=new Set(tHerbs.map(herbKey));
   const adds=tHerbs.filter(n=>!bk.includes(herbKey(n)));
-  const distr=seededShuffle(FORMULAS.map(f=>f.name).filter(n=>!tHerbs.includes(n)&&!bHerbs.includes(n)), strSeed(z.id)+5).slice(0,4);
+  const distr=seededShuffle(HERBS.map(h=>h.name).filter(n=>!tHerbs.includes(n)&&!bHerbs.includes(n)), strSeed(z.id)+5).slice(0,4);
   const keep=bHerbs.filter(n=>!st.off.has(n));
   const cur=keep.concat(Array.from(st.add));
   const okNow=cur.length===tHerbs.length && cur.every(n=>tk.has(herbKey(n)));
@@ -5186,6 +5191,8 @@ function viewLego(){
   const d=legoViewData();
   const st=d.st, z=d.z, base=d.base, target=d.target, bHerbs=d.bHerbs, tHerbs=d.tHerbs, pool=d.pool, cur=d.cur;
   return '<div class="listcount"><h3>레고 조립 퍼즐</h3><span>'+(st.idx%LEGO.length+1)+' / '+LEGO.length+'</span></div>'+
+    '<div class="legopick">'+LEGO.map((x,i)=>
+      '<button class="lp'+(i===st.idx%LEGO.length?' on':'')+'" data-act="legosel" data-id="'+i+'">'+esc(FB[x.base].name)+' → '+esc(FB[x.target].name)+'</button>').join('')+'</div>'+
     '<div class="lego-head">'+
       '<div class="lh-cell"><span class="lh-k">기본방</span><b>'+esc(base.name)+'</b><span class="lh-n">'+bHerbs.length+'미</span></div>'+
       '<span class="lh-arrow">'+ic('chev',16)+'</span>'+
@@ -5396,6 +5403,9 @@ document.addEventListener('click', function(e){
     d.st.checked=true; d.st.ok=d.okNow;
     if(d.okNow) probeMark('f:'+d.target.id, true);
     save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='legosel'){
+    const st=legoState(); st.idx=+id; legoInit(); route(); return;
   }
   if(act==='legoreset'){
     legoInit(); ui.keepScroll=true; route(); return;
