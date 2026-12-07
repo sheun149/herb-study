@@ -297,7 +297,7 @@ function renderStudy(){
 
     <div class="list-head"><h3>유튜브 강의 커리큘럼 · @acupunctureclass</h3><span>${CUR_DONE()}/${CUR_TOTAL()} 완료</span></div>
     <div class="cur-intro">
-      <p>본초 → 방제 → 질환별 3트랙 15스텝. 각 스텝마다 앱 정리 메모와 확인한 영상 링크가 함께 있습니다.</p>
+      <p>기초이론 → 본초 → 방제 → 질환별 → OTC·양약 → 윤리 6트랙 ${CUR_TOTAL()}스텝. 각 스텝마다 앱 정리 메모와 확인한 영상 링크가 함께 있습니다.</p>
       <a class="btn-link" href="${YT_CH}" target="_blank" rel="noopener">채널 열기 ${I.arrow}</a>
     </div>
     ${CURRICULUM.map(tr => `
@@ -348,11 +348,11 @@ function openCur(id){
     <div class="f-sec"><h4><span class="n">1</span>핵심 요약</h4><p>${esc(step.memo)}</p></div>
     ${step.cards && step.cards.length ? `<div class="f-sec"><h4><span class="n">2</span>처방 카드</h4>
       ${step.cards.map(c => `<div class="cur-card">
-        <div class="cc-top"><b>${esc(c.n)}</b>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">영상 ${I.arrow}</a>`:""}</div>
+        <div class="cc-top"><b>${esc(c.n)}</b>${c.u?`<a href="${c.u}" target="_blank" rel="noopener">영상${c.v?` · ${esc(c.v)}`:""} ${I.arrow}</a>`:""}</div>
         <p>${esc(c.d)}</p></div>`).join("")}
     </div>` : ""}
     ${step.links && step.links.length ? `<div class="f-sec"><h4><span class="n">${step.cards?3:2}</span>영상 · 노트 열기</h4>
-      ${step.links.map(l => `<a class="cur-link" href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.t)}</span>${I.arrow}</a>`).join("")}
+      ${step.links.map(l => `<a class="cur-link" href="${l.u}" target="_blank" rel="noopener"><span>${esc(l.t)}${l.d?` <span class="hint">· ${esc(l.d)}</span>`:""}</span>${I.arrow}</a>`).join("")}
     </div>` : ""}
     ${note ? `<div class="f-sec"><h4><span class="n">${(step.cards?4:3)}</span>${esc(note.title)}</h4><div class="cur-note-body">${note.body}</div></div>` : ""}
     <p class="hint" style="margin-top:10px">영상 링크는 @acupunctureclass 채널의 실제 주소이며, 메모는 앱에서 정리한 학습 요약입니다.</p>
