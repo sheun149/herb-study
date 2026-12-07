@@ -5502,6 +5502,10 @@ document.addEventListener('input', function(e){
     const list=document.getElementById('hlist'); if(list) list.innerHTML=herbListHtml();
     const btn=t.parentNode.querySelector('[data-act="clearhq"]'); if(btn) btn.style.display=t.value?'grid':'none';
   }
+  if(t.id==='saytext'){
+    const c=t.parentNode.querySelector('.memo-foot span');
+    if(c) c.textContent=t.value.length+'자 · 이 기기에만 저장';
+  }
   if(t.id==='fmemo'){
     const fid=t.dataset.fid; if(!fid) return;
     S.memos[fid]=t.value;
