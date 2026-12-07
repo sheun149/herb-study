@@ -126,47 +126,46 @@ function viewYtStep(id){
     '<div style="height:6px"></div></div>';
 }
 
-/* ---------- 채널 · 기록 ---------- */
+/* ---------- 참고 탭 · 채널 · 강의 노트 · 사이트만 ---------- */
+function noteStep(noteKey){
+  for(const t of CURRICULUM){ const st=t.steps.find(x=>x.note===noteKey); if(st) return {track:t, step:st}; }
+  return null;
+}
+function refCard(href, color, ico, title, sub){
+  return '<a class="chcard card" href="'+esc(href)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
+    '<span class="ch-ico" style="background:'+color+'">'+ic(ico,17)+'</span>'+
+    '<span style="flex:1;min-width:0"><span class="ch-t">'+esc(title)+'</span><span class="ch-s">'+esc(sub)+'</span></span>'+ic('chev',16)+'</a>';
+}
 function viewChannels(){
   const pr=ytProgress();
-  const answered=Object.keys(S.quiz).length;
-  const ok=QUIZ.filter(q=>S.quiz[q.id]&&S.quiz[q.id].ok).length;
-  const rxPct=Math.round((rxSeen()+lessonsDone())/(F.length+LECTURES.length)*100);
+  const notes=Object.keys(CUR_NOTES).map(k=>({k:k, n:CUR_NOTES[k], hit:noteStep(k)}));
+  const main=REFS[0];
   return topbar('참고', false)+'<div class="main">'+
-    '<div class="greet"><p class="eyebrow">참고 · 내 기록</p><h1 class="h1" style="font-size:21px">여기까지 온 만큼<small>두 기둥을 한 화면에서 봅니다</small></h1></div>'+
-    '<div class="rec-grid"><div class="rec-cell"><b>'+rxPct+'%</b><span>30처방 진도</span></div>'+
-      '<div class="rec-cell"><b>'+pctOf(pr.done,pr.total)+'%</b><span>한의학강의 진도</span></div>'+
-      '<div class="rec-cell"><b>'+streak()+'일</b><span>연속 학습</span></div></div>'+
-    '<div class="rec-grid"><div class="rec-cell"><b>'+rxSeen()+'/30</b><span>읽은 처방</span></div>'+
-      '<div class="rec-cell"><b>'+memoCount()+'</b><span>내 필기</span></div>'+
-      '<div class="rec-cell"><b>'+(answered?Math.round(ok/answered*100):0)+'%</b><span>퀴즈 정답률</span></div></div>'+
+    '<div class="section-t" style="margin-top:12px"><h2>참고 유튜브 채널</h2><span class="tiny muted">2곳</span></div>'+
+    refCard(main.url, '#dc2626', 'play', main.name, main.desc)+
+    refCard(YT_CH+'/playlists', '#0f766e', 'layers', '트랙별 재생목록', '6트랙 '+pr.total+'스텝 · 채널에서 이어 보기')+
 
-    '<div class="section-t"><h2>참고 채널 · 사이트</h2><span class="tiny muted">'+REFS.length+'곳</span></div>'+
-    REFS.map(r=>'<a class="chcard card" href="'+esc(r.url)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
-      '<span class="ch-ico" style="background:#dc2626">'+ic('play',17)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">'+esc(r.name)+'</span><span class="ch-s">'+esc(r.desc)+'</span></span>'+ic('chev',16)+'</a>').join('')+
-    '<a class="chcard card" href="'+YT_CH+'/playlists" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
-      '<span class="ch-ico" style="background:#0f766e">'+ic('layers',17)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">트랙별 재생목록</span><span class="ch-s">6트랙 '+pr.total+'스텝 · 채널에서 이어 보기</span></span>'+ic('chev',16)+'</a>'+
+    '<div class="section-t" style="margin-top:18px"><h2>강의 노트</h2><span class="tiny muted">'+notes.length+'편</span></div>'+
+    notes.map(x=>{
+      const no=x.hit? stepNo(x.hit.step.title) : '';
+      const where=x.hit? '트랙 '+(x.hit.track.no+1)+' · '+(no? 'Step '+no : x.hit.track.title) : '한의학 강의';
+      return '<details class="card nt">'+
+        '<summary><span class="nt-k">'+esc(where)+'</span><span class="nt-t">'+esc(x.n.title)+'</span>'+
+          '<span class="nt-chev">'+ic('down',15)+'</span></summary>'+
+        '<div class="yt-note-body nt-body">'+x.n.body+
+          (x.hit? '<a class="nt-go" href="#/y/'+esc(x.hit.step.id)+'">'+esc(stepShort(x.hit.step.title))+' 열기'+ic('chev',12)+'</a>':'')+
+        '</div></details>';
+    }).join('')+
 
-    '<div class="section-t"><h2>이 앱에 담긴 것</h2><button class="link" data-act="features">10가지 '+ic('chev',13)+'</button></div>'+
-    '<div class="groupcard"><div class="list">'+
-      '<div class="li"><span class="num">'+ic('book',13)+'</span><span class="txt"><span class="tt">30처방 노트</span><span class="ss">병리 축 · 약재 역할 · 문진 · 기간 · 가감 · 금기 · 백처방 · OTC</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('leaf',13)+'</span><span class="txt"><span class="tt">약징 사전 + 약징 퀴즈</span><span class="ss">약재 '+HERBS.length+'종 · 들어가는 처방과 역할</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('alert',13)+'</span><span class="txt"><span class="tt">양약·기저질환 안전 필터</span><span class="ss">고혈압·당뇨·항응고제·임신 등 8가지</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('pulse',13)+'</span><span class="txt"><span class="tt">실전 훈련</span><span class="ss">문진·재진·감별 + 카운터 손님·레고 조립·한 줄 설명</span></span></div>'+
-      '<div class="li"><span class="num">'+ic('clip',13)+'</span><span class="txt"><span class="tt">스텝 3문항 통과제</span><span class="ss">한의학 강의 스텝 완료 전 검증 3문항</span></span></div>'+
-    '</div></div>'+
+    '<div class="section-t" style="margin-top:18px"><h2>참고 사이트</h2><span class="tiny muted">3곳</span></div>'+
+    refCard('https://aikmp.or.kr', '#1d4ed8', 'link', '대한임상방제학회', '상태의학 · 변증도표 · aikmp.or.kr')+
+    refCard('https://drchoi2019.github.io/study/index.html?lang=ko', '#7c3aed', 'pen', '강의 노트 원문', '단미·조합 표, 계지의 작용 · drchoi2019.github.io')+
+    refCard('https://nedrug.mfds.go.kr/', '#0d9488', 'flask', '의약품안전나라', 'OTC 완제품 허가 정보 조회 · 식약처')+
 
-    '<div class="section-t"><h2>기록 · 저장</h2></div>'+
-    '<div class="notice">기록은 이 기기 브라우저에만 저장됩니다. 시안 확인을 위해 <b>예시 기록</b>으로 시작했어요 — 지우고 내 기록으로 쓰면 됩니다.</div>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:9px" data-act="demo">기록 관리 '+ic('chev',14)+'</button>'+
-    '<div class="section-t"><h2>공부 기준</h2></div>'+
-    '<div class="notice">《30처방으로 보는 한방병리》(이종대) 30처방 — 에너지 4 · 체열 5 · 체액 4 · 순환 6 · 형체 11.<br>'+
-      '백처방은 보건복지부 고시 별표2 한약조제지침서 목록 대조, OTC는 식약처 의약품안전나라 완제품 조회(2026-12). 백처방과 OTC는 따로 표시하고, 원방 그대로 없이 가미·변방으로만 나온 처방은 「가미·변방 OTC」로 적습니다.</div>'+
-    '<p class="hint" style="margin:12px 2px 2px">학습용 노트입니다. 임신·수유, 간·신장 질환, 항응고제·심장약 복용, 고혈압·당뇨가 있으면 어떤 처방이든 원문 금기와 환자 상태를 먼저 확인하세요.</p>'+
+    '<p class="hint refnote">학습용 정리 · 선택·용량·금기는 원문으로 확인 · 기록은 이 기기에만 저장</p>'+
     '<div style="height:6px"></div></div>';
 }
+
 
 function openFeatures(){
   const items=[

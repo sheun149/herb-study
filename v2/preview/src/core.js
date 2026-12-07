@@ -73,7 +73,7 @@ function ic(name, size){
 function defaultState(){
   return { v:1, memos:{}, bookmarks:[], visited:{}, lessons:{}, cur:{}, quiz:{}, cards:{},
            review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null,
-           ui:{variant:1, seg:'rx', mini:'case'} };
+           ui:{variant:2, seg:'rx', mini:'case', picked:false} };
 }
 function loadState(){
   let o=null;
@@ -82,7 +82,8 @@ function loadState(){
     const st=Object.assign(defaultState(), o);
     ['memos','visited','lessons','cur','quiz','cards','review','reactions','daily'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object') st[k]={}; });
     ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
-    st.ui=Object.assign({variant:1,seg:'rx',mini:'case'}, st.ui||{});
+    st.ui=Object.assign({variant:2,seg:'rx',mini:'case',picked:false}, st.ui||{});
+    if(!st.ui.picked) st.ui.variant=2;   /* 2안이 기본 — 한 번 고르면 그 선택을 지킨다 */
     return st;
   }
   return seedDemo();
@@ -229,7 +230,7 @@ function toast(msg){
 }
 
 function renderPvBar(){
-  const v=(S.ui&&S.ui.variant)||1;
+  const v=(S.ui&&S.ui.variant)||2;
   return '<div class="pvbar">'+
     '<span class="pv-k">시안</span>'+
     '<button class="pv-opt '+(v===1?'on':'')+'" data-act="variant" data-id="1">1안 · 웜크림</button>'+

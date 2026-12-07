@@ -25,7 +25,7 @@ document.addEventListener('click', function(e){
   if(act==='channels'){ go('channels'); return; }
   if(act==='closesheet'){ closeSheet(); return; }
   if(act==='variant'){
-    S.ui=Object.assign({},S.ui,{variant:+id}); save();
+    S.ui=Object.assign({},S.ui,{variant:+id, picked:true}); save();
     ui.keepScroll=false;
     const cur=parseHash()[0]||'home';
     if(cur==='home') route(); else go('home');

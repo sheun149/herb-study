@@ -92,9 +92,8 @@ function pillars(){
 function viewHome(){
   const v=varnt();
   return topbar('한약 공부방', false)+
-    (v===2 ? viewHomeGlass() : viewHomeWarm())+
-    '<p class="hint hw-legal">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>'+
-    '<div style="height:6px"></div>';
+    (v===2 ? viewHomeGlass()
+           : viewHomeWarm()+'<p class="hint hw-legal">학습·복습용 정리입니다. 처방의 선택·용량·금기는 원문과 환자 상태로 확인하세요.</p>'+'<div style="height:6px"></div>');
 }
 
 /* ---------- 기둥 안쪽 · 오늘 복습 목록 (30처방 / 한의학강의 각각) ---------- */
@@ -179,16 +178,13 @@ function viewHomeWarm(){
    2안 · 모던 네이티브 글래스 (토스형)
    ========================================================= */
 function hgCard(d){
-  const seg=Math.max(0,Math.min(10,Math.round(d.pct/10)));
-  let bars='';
-  for(let i=0;i<10;i++) bars+='<i class="'+(i<seg?'on':'')+'"></i>';
   return '<article class="hg-card '+d.key+(d.done?' done':'')+'" data-act="go" data-to="'+d.key+'" role="button" tabindex="0">'+
     '<div class="hg-h">'+
       '<span class="hg-ico">'+ic(d.key==='rx'?'book':'play',17)+'</span>'+
       '<div class="hg-t"><b>'+esc(d.name)+'</b><span>'+esc(d.sub)+'</span></div>'+
       '<span class="hg-pct">'+d.pct+'<em>%</em></span>'+
     '</div>'+
-    '<div class="hg-seg">'+bars+'</div>'+
+    '<div class="hg-bar"><i style="width:'+Math.max(0,Math.min(100,d.pct))+'%"></i></div>'+
     '<div class="hg-stats">'+
       d.nums.map(x=>'<div><b>'+esc(x[1])+'</b><span>'+esc(x[0])+'</span></div>').join('')+
       '<div><b>'+(d.due? d.due+'건':'0건')+'</b><span>오늘 복습</span></div>'+
@@ -215,6 +211,6 @@ function viewHomeGlass(){
       '</div>'+
     '</header>'+
     hgCard(p.rx)+hgCard(p.yt)+
-    '<p class="hg-note">카드를 누르면 그 기둥의 오늘 공부·커리큘럼·실전훈련이 열립니다.</p>'+
+    '<p class="hg-legal">학습·복습용 정리 · 처방 선택·용량·금기는 원문과 환자 상태로 확인</p>'+
   '</div>';
 }
