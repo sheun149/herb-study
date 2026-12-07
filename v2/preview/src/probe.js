@@ -38,14 +38,19 @@ function gateQuestions(step){
   const o1=seededShuffle([right1].concat(wrong1), seed+12);
   const q1={k:'핵심 요약', q:'이 스텝의 핵심을 옳게 정리한 것은?', opts:o1, ans:o1.indexOf(right1)};
 
-  /* Q2 — 이 스텝에서 보는 영상 */
+  /* Q2 — 이 스텝에서 보는 영상 (링크가 없으면 처방 카드 안의 영상) */
   let q2=null;
   const links=step.links||[];
   if(links.length){
     const right2=links[seed%links.length].t;
     const wrong2=pick(10,21).filter(x=>(x.s.links||[]).length).slice(0,3).map(x=>x.s.links[0].t);
-    const o2=seededShuffle([right2].concat(wrong2), seed+22);
-    q2={k:'영상 확인', q:'이 스텝에서 실제로 보는 영상은?', opts:o2, ans:o2.indexOf(right2)};
+    const all=seededShuffle([right2].concat(wrong2), seed+22);
+    q2={k:'영상 확인', q:'이 스텝에서 실제로 보는 영상은?', opts:all, ans:all.indexOf(right2)};
+  } else if((step.cards||[]).some(c=>c.u)){
+    const right2=step.cards.filter(c=>c.u)[seed%step.cards.filter(c=>c.u).length].n;
+    const wrong2=pick(14,25).filter(x=>(x.s.cards||[]).some(c=>c.u)).slice(0,3).map(x=>x.s.cards.filter(c=>c.u)[0].n);
+    const all=seededShuffle([right2].concat(wrong2), seed+23);
+    q2={k:'영상 확인', q:'이 스텝의 처방 카드 영상에 나오는 것은?', opts:all, ans:all.indexOf(right2)};
   }
 
   /* Q3 — 이 스텝의 처방 카드 또는 커리큘럼에서의 자리 */
