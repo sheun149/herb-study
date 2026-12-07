@@ -142,10 +142,11 @@ function pill(txt, cls){ return `<span class="badge ${cls||""}">${esc(txt)}</spa
 function axisBadge(a){ const ax = AXIS_BY_ID[a]; return `<span class="badge badge-axis">${esc(ax.label)}</span>`; }
 function f100(f){
   const baek = f.m100 ? `<span class="badge badge-100">백처방</span>` : `<span class="badge badge-out">백처방 외</span>`;
-  if(!f.otc) return baek;
-  /* 백처방 + 일반의약품 = 한 칩, 백처방 외 + 일반의약품 = 백처방 외 옆에 OTC 칩 */
-  return f.m100 ? `<span class="badge badge-100 badge-otc">백처방 OTC</span>`
-                : baek + `<span class="badge badge-otc">OTC</span>`;
+  /* 백처방과 OTC는 다른 축 — 항상 두 칩으로 나눠 그린다 */
+  if(f.otc) return baek + `<span class="badge badge-otc">OTC</span>`;
+  if(f.otcMod) return baek + `<span class="badge badge-otc-var" title="가미·변방으로만 일반의약품이 있습니다">가미·변방 OTC</span>`;
+  if(f.otcSame) return baek + `<span class="badge badge-otc-same" title="같은 구성이 다른 이름·제형으로 일반의약품에 있습니다">동일 구성 OTC</span>`;
+  return baek;
 }
 function memoOf(id){ return S.memos[id] || ""; }
 function starOn(id){ return S.bookmarks.includes(id); }
@@ -831,7 +832,11 @@ function openFormula(id){
       <p>${f.m100?`<b>수재</b> — 별표2 수재명 «${esc(f.m100)}»${f.m100!==f.name?` · 앱 표기와 이름이 다를 수 있습니다`:""}. 조제 범위일 뿐 안전성·효능 판단이 아닙니다.`:`<b>백처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.`}</p>
       <p style="margin-top:8px">${f.otc
         ? `<b>일반의약품(OTC)</b> — 일반의약품 완제품이 나와 있습니다${f.otcEx?` (예: ${f.otcEx.map(esc).join(" · ")})`:""}. 약국에서 처방전 없이 살 수 있다는 뜻이며, 복용 전 금기·상호작용 확인은 그대로 필요합니다.`
-        : `<b>일반의약품(OTC)</b> — 일반의약품 완제품 허가가 확인되지 않습니다(전문의약품이거나 조제만 하는 처방).`}${f.otcNote?`<br><span class="hint">${esc(f.otcNote)}</span>`:""}</p>
+        : f.otcMod
+          ? `<b>가미·변방으로 일반의약품 있음</b> — 원방 «${esc(f.name)}» 그대로의 완제품은 없고, 가미·변방(${f.otcMod.map(esc).join(" · ")})으로 나와 있습니다. 가미·변방은 구성이 달라 원방과 같은 처방으로 보지 않습니다.`
+          : f.otcSame
+            ? `<b>동일 구성 OTC</b> — 구성이 같은 완제품이 다른 이름·제형(${f.otcSame.map(esc).join(" · ")})으로 일반의약품에 나와 있습니다.`
+            : `<b>일반의약품(OTC)</b> — 일반의약품 완제품 허가가 확인되지 않았습니다(전문의약품이거나 조제만 하는 처방).`}${f.otcNote?`<br><span class="hint">${esc(f.otcNote)}</span>`:""}</p>
     </div>
 
     <div class="f-sec"><h4><span class="n">8</span>내 필기장</h4>
@@ -963,7 +968,7 @@ function openRecords(){
     </div>
 
     <div class="block"><h3 class="block-title">${I.note} 앱 정보</h3>
-      <div class="card" style="padding:14px"><p class="hint">공부 기준 — 《30처방으로 보는 한방병리》(이종대) 30처방: 에너지 4 · 체열 5 · 체액 4 · 순환 6 · 형체 11.<br>백처방·OTC 뱃지 — 백처방은 보건복지부 고시 별표2 한약조제지침서 목록 대조, OTC는 식약처 의약품안전나라 일반의약품 완제품 조회.<br>${S.migrated?"이전 버전(herb-study-v1)의 북마크·퀴즈·학습일을 옮겨 왔습니다.":""}</p></div>
+      <div class="card" style="padding:14px"><p class="hint">공부 기준 — 《30처방으로 보는 한방병리》(이종대) 30처방: 에너지 4 · 체열 5 · 체액 4 · 순환 6 · 형체 11.<br>백처방·OTC 뱃지 — 백처방은 보건복지부 고시 별표2 한약조제지침서 목록 대조, OTC는 식약처 의약품안전나라 일반의약품 완제품 조회(2026-12). 백처방과 OTC는 따로 표시하고, 원방 그대로는 없고 가미·변방으로만 나온 처방은 「가미·변방 OTC」로 적습니다.<br>${S.migrated?"이전 버전(herb-study-v1)의 북마크·퀴즈·학습일을 옮겨 왔습니다.":""}</p></div>
       <button class="btn btn-ghost btn-block" type="button" data-act="features" style="margin-top:10px">학습 설계 10 보기</button>
       <button class="btn btn-ghost btn-block" type="button" data-act="reset" style="margin-top:8px;color:var(--danger)">기록 초기화</button>
     </div>

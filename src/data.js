@@ -774,11 +774,21 @@ const OTC_NOTE = {
  "양격산": "회춘양격산(回春凉膈散)으로 일반의약품이 나와 있습니다."
 };
 
+/* 원방 이름 그대로의 완제품은 없고, 가미·변방으로만 일반의약품이 있는 처방 */
+const OTC_MOD = {
+ "백호탕": ["백호가인삼탕"],
+ "귀비탕": ["가미귀비탕"]
+};
+/* 구성은 같고 이름·제형만 다른 일반의약품 (30처방에는 해당 없음) */
+const OTC_SAME = {};
+
 FORMULAS.forEach(f => {
   const ex = OTC_EX[f.name];
   f.otc = !!ex;
   if(ex) f.otcEx = ex;
   if(OTC_NOTE[f.name]) f.otcNote = OTC_NOTE[f.name];
+  if(OTC_MOD[f.name]) f.otcMod = OTC_MOD[f.name];
+  if(OTC_SAME[f.name]) f.otcSame = OTC_SAME[f.name];
 });
 
 const F_BY_ID = Object.fromEntries(FORMULAS.map(f => [f.id, f]));
