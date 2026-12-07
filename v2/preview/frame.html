@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>미리보기 프레임</title>
+<style>html,body{margin:0;padding:0;background:#fff;overflow:hidden}iframe{display:block;border:0;background:#fff}</style>
+</head>
+<body>
+<iframe id="pv" scrolling="no"></iframe>
+<script>
+var p=new URLSearchParams(location.search);
+var f=document.getElementById('pv');
+var w=+(p.get('w')||390), h=+(p.get('h')||844), y=+(p.get('y')||0), hash=p.get('hash')||'';
+f.style.width=w+'px'; f.style.height=h+'px';
+f.src='./index.html?f='+Date.now()+(hash?('#'+hash):'');
+f.addEventListener('load', function(){ if(y) f.contentWindow.scrollTo(0,y); });
+</script>
+</body>
+</html>
