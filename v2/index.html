@@ -4551,7 +4551,7 @@ const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<'
 const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
 const WD = ['일','월','화','수','목','금','토'];
 function fmtDate(){ const d=new Date(); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일'; }
-function fmtKo(k){ const p=k.split('-'); return (+p[1])+'월 '+(+p[2])+'일'; }
+function fmtKo(k){ const p=String(k||'').split('-'); return (+p[1])+'월 '+(+p[2])+'일'; }
 function pctOf(n,d){ return d? Math.round(n/d*100):0; }
 function shuffle(a){ const r=a.slice(); for(let i=r.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); const t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
 function strSeed(s){ let h=7; for(let i=0;i<String(s).length;i++) h=(h*31+String(s).charCodeAt(i))%99991; return h; }
