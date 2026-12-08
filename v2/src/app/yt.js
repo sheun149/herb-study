@@ -11,7 +11,7 @@ function ytHead(){
     '<h1 class="h1" style="font-size:21px;margin-top:3px">한의학 강의 <span style="font-size:13px;font-weight:700;color:var(--muted)">@acupunctureclass</span></h1>'+
     '<div class="ph-meter"><span class="pc-bar yt"><i style="width:'+p+'%"></i></span>'+
       '<span class="pc-pct" style="color:#b91c1c">'+p+'%</span></div>'+
-    '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 확인한 영상 '+ytVideos()+'편</p>'+
+    '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 연결된 영상 '+ytVideos()+'편</p>'+
   '</div>';
 }
 function viewYt(sub){
@@ -25,7 +25,6 @@ function viewYt(sub){
 function ytTodayCard(it){
   const hit=it.hit, st=hit.step, tr=hit.track;
   const gs=gateState(st);
-  const no=stepNo(st.title);
   return '<section class="tcd yt'+(it.yt.done?' done':'')+'">'+
     '<div class="tcd-h">'+
       '<span class="tcd-ico">'+ic('play',15)+'</span>'+
@@ -34,9 +33,9 @@ function ytTodayCard(it){
       '<button class="tcd-check'+(it.yt.done?' on':'')+'" data-act="daycheck" data-id="yt" aria-label="오늘의 한의학 강의 완료 표시">'+ic('check',13)+'</button>'+
     '</div>'+
     '<p class="tcd-name">'+esc(stepShort(st.title))+'</p>'+
-    '<p class="tcd-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 3문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
+    '<p class="tcd-sub">영상 '+it.yt.n+'편 · '+it.yt.mins+'분 · 확인 '+gs.qs.length+'문항 '+(gs.pass? '통과' : gs.n+'/'+gs.qs.length)+'</p>'+
     '<div class="tcd-foot">'+
-      '<span class="tcd-min">'+(no? 'Step '+no : '다음 스텝')+'</span>'+
+      '<span class="tcd-min">'+(stepCode(st.title)||'다음 스텝')+'</span>'+
       '<button class="tcd-go yt" data-act="go" data-to="y/'+st.id+'">강의 보기'+ic('chev',12)+'</button>'+
     '</div>'+
   '</section>';
@@ -84,7 +83,7 @@ function viewYtTrain(){
     '<p class="hint" style="margin:12px 2px 0">스텝마다 붙은 확인 문제를 모두 맞혀야 완료로 넘길 수 있습니다.</p>';
 }
 
-/* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 3문항) ---------- */
+/* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 확인 문제) ---------- */
 function viewYtCur(){
   const pr=ytProgress();
   return CURRICULUM.map(t=>{
@@ -96,7 +95,7 @@ function viewYtCur(){
         const n=(st.links||[]).length+(st.cards||[]).length;
         const gs=gateState(st);
         return '<div class="yt-step '+(done?'done':'')+'">'+
-          '<button class="yt-check '+(done?'on':'')+'" data-act="ytdone" data-id="'+st.id+'" aria-label="완료 표시">'+ic('check',12)+'</button>'+
+          '<button class="yt-check '+(done?'on':(gs.pass?'':'lock'))+'" data-act="ytdone" data-id="'+st.id+'" aria-label="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제를 먼저 풀어야 완료할 수 있어요'))+'" title="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제 '+gs.n+'/'+gs.qs.length+' — 먼저 풀어야 해요'))+'">'+ic(done?'check':'clip',12)+'</button>'+
           '<button class="txt" data-act="go" data-to="y/'+st.id+'" style="flex:1;min-width:0">'+
             '<span class="tt">'+esc(st.title)+'</span>'+
             '<span class="ss">'+esc(st.memo)+'</span>'+
@@ -175,8 +174,8 @@ function viewChannels(){
 
     '<div class="section-t" style="margin-top:18px"><h2>강의 노트</h2><span class="tiny muted">'+notes.length+'편</span></div>'+
     notes.map(x=>{
-      const no=x.hit? stepNo(x.hit.step.title) : '';
-      const where=x.hit? '트랙 '+(x.hit.track.no+1)+' · '+(no? 'Step '+no : x.hit.track.title) : '한의학 강의';
+      const code=x.hit? stepCode(x.hit.step.title) : '';
+      const where=x.hit? '트랙 '+(x.hit.track.no+1)+' · '+(code||x.hit.track.title) : '한의학 강의';
       return '<details class="card nt">'+
         '<summary><span class="nt-k">'+esc(where)+'</span><span class="nt-t">'+esc(x.n.title)+'</span>'+
           '<span class="nt-chev">'+ic('down',15)+'</span></summary>'+
@@ -190,11 +189,11 @@ function viewChannels(){
     refCard('https://drchoi2019.github.io/study/index.html?lang=ko', '#7c3aed', 'pen', '강의 노트 원문', '단미·조합 표, 계지의 작용 · drchoi2019.github.io')+
     refCard('https://nedrug.mfds.go.kr/', '#0d9488', 'flask', '의약품안전나라', 'OTC 완제품 허가 정보 조회 · 식약처')+
 
-    '<div class="section-t" style="margin-top:18px"><h2>기록</h2><span class="tiny muted">이 기기에만</span></div>'+
-    '<button class="chcard card" data-act="demo" style="width:100%;text-align:left">'+
-      '<span class="ch-ico" style="background:#475569">'+ic('refresh',17)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">기록 관리</span><span class="ch-s">'+(S.demo?'예시 기록으로 보는 중':'내 기록 · 예시 불러오기·초기화')+'</span></span>'+ic('chev',16)+'</button>'+
-    '<p class="hint refnote">학습용 정리 · 선택·용량·금기는 원문으로 확인 · 기록은 이 기기에만 저장</p>'+
+    '<div class="section-t" style="margin-top:18px"><h2>기록</h2><span class="tiny muted">'+esc(syncStatusText())+'</span></div>'+
+    '<button class="chcard card" data-act="datasheet" style="width:100%;text-align:left">'+
+      '<span class="ch-ico" style="background:#475569">'+ic('sync',17)+'</span>'+
+      '<span style="flex:1;min-width:0"><span class="ch-t">기록 · 동기화</span><span class="ch-s">'+esc(syncCardSub())+'</span></span>'+ic('chev',16)+'</button>'+
+    '<p class="hint refnote">학습용 정리 · 선택·용량·금기는 원문으로 확인 · 기록은 이 기기와 내 방 코드에 저장</p>'+
     '<div style="height:6px"></div></div>';
 }
 
@@ -215,18 +214,12 @@ function openFeatures(){
   openSheet('학습 설계 10', items.map((it,i)=>'<div style="display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--soft2)"><span style="width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-ink);font-size:10.5px;font-weight:850;display:grid;place-items:center;flex:none">'+(i+1)+'</span><div><b style="font-size:12.5px">'+esc(it[0])+'</b><p class="hint" style="margin-top:2px">'+esc(it[1])+'</p></div></div>').join('')+
     '<p class="hint" style="margin-top:12px">학습·복습용 정리입니다. 진료 판단을 대신하지 않습니다.</p>');
 }
-function openDemo(){
-  openSheet('기록 관리', '<p class="hint">시안을 확인하기 쉽도록 <b>예시 기록</b>(읽은 처방 14 · 사례 2 · 유튜브 12스텝 · 복습 5건 · 오늘 30처방 완료)으로 시작했습니다. 지우면 0에서 내 기록으로 시작합니다.</p>'+
-    '<div class="notice" style="margin-top:11px">기록은 이 기기 브라우저(localStorage)에만 저장되고 서버로 보내지 않습니다.</div>'+
-    '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="demoseed">예시 기록 다시 채우기</button>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="demoreset">기록 지우고 0부터 시작</button>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:7px" data-act="demoexpand">그대로 두고 시작</button>');
-}
+function openDataSheet(){ try{ openSyncSheet(); }catch(e){ openSheet('기록 · 동기화', '<p class="hint">기록 설정을 열지 못했어요: '+esc(String(e&&e.message||e))+'</p>'); } }
 
-/* 스텝 완료 버튼 — 3문항을 다 맞혀야 열린다 */
+/* 스텝 완료 버튼 — 확인 문제를 다 맞혀야 열린다 */
 function gateDoneBtn(st, done){
   if(done) return '<button class="btn btn-out" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('check',15)+' 완료 표시됨 — 해제</button>';
   const gs=gateState(st);
   if(gs.pass) return '<button class="btn btn-pri" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('checkc',15)+' 이 스텝 완료로 표시</button>';
-  return '<button class="btn btn-ghost" disabled style="width:100%">'+ic('clip',15)+' '+gs.qs.length+'문항 '+gs.n+'/'+gs.qs.length+' — 모두 맞히면 완료</button>';
+  return '<button class="btn btn-ghost" disabled style="width:100%">'+ic('clip',15)+' 확인 '+gs.qs.length+'문항 '+gs.n+'/'+gs.qs.length+' — 모두 맞히면 완료</button>';
 }

@@ -84,7 +84,7 @@ function renderCards(){
     (ui.flipped? '<div class="flash-foot"><button class="btn btn-ghost" data-act="cardno">'+ic('x',15)+' 헷갈려요</button><button class="btn btn-pri" data-act="cardyes">'+ic('check',15)+' 알아요</button></div>'
       : '<div class="flash-foot"><button class="btn btn-soft btn-block" data-act="flip">답 보기</button></div>')+
     '<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-ghost" style="flex:1" data-act="cdeck">섞기</button><button class="btn btn-ghost" style="flex:1" data-act="back">훈련 목록</button></div>'+
-    '<p class="hint" style="margin-top:11px">‘헷갈려요’는 복습 큐에 넣어 1·3·7·21일 뒤 다시 만나게 해요.</p>';
+    '<p class="hint" style="margin-top:11px">‘헷갈려요’는 복습 큐에 넣어 1·3·7·21·45일 뒤 다시 만나게 해요.</p>';
 }
 
 /* ---------- 케이스 퀴즈 ---------- */
@@ -178,14 +178,14 @@ function hqBuild(){
     const others=shuffle(HERBS.filter(x=>x.name!==h.name)).slice(0,3).map(x=>x.name);
     const opts=shuffle([h.name,...others]);
     const jing=h.jing.split('. ')[0];
-    return { id:'hq'+i, h, q:jing, opts, ans:opts.indexOf(h.name) };
+    return { id:'hq:'+h.name, h, q:jing, opts, ans:opts.indexOf(h.name) };
   });
 }
 function hqQueue(){ if(!ui.hqList) ui.hqList=hqBuild(); return ui.hqList; }
 function renderHq(){
   const list=hqQueue();
   if(ui.hqPos>=list.length){
-    const ok=list.filter((x,i)=>S.cards['hq'+i]&&S.cards['hq'+i].ok).length;
+    const ok=list.filter(x=>S.cards[x.id]&&S.cards[x.id].ok).length;
     return '<div class="card done-card"><div class="d-ico">'+ic('leaf',24)+'</div><h3>약징 10문항 끝</h3><p>정답 '+ok+' / '+list.length+'</p>'+
       '<button class="btn btn-pri btn-block" style="margin-top:14px" data-act="hqrestart">새 문제로 다시</button>'+
       '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="go" data-to="herbs">약징 사전</button></div>';

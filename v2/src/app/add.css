@@ -117,3 +117,32 @@
 html.theme-2 .fmgroup .chip{background:#eef2f6;border:1px solid #cdd8e4;color:#334155;box-shadow:none;font-size:12px;height:31px;padding:0 10px}
 html.theme-2 .fmgroup .chip.on{background:var(--teal);border:1px solid var(--teal);color:#fff}
 .fmgroup .chip.on b{color:#ccfbf1}
+
+/* ---------- 학습 완료 · 복습 등록 (열람과 분리) ---------- */
+.studybox{padding:13px 13px 12px;border-radius:16px;background:#f8fafc;box-shadow:inset 0 0 0 1px var(--line)}
+.study-act{display:flex;gap:7px}
+.study-act .btn{flex:1;font-size:12.5px;height:42px;padding:0 8px;white-space:nowrap}
+html.theme-2 .studybox{background:#fff;box-shadow:var(--shadow)}
+
+/* 확인 문제를 안 풀었을 때 체크 원 */
+.yt-check.lock{color:#94a3b8;background:#f1f5f9;border-style:dashed}
+.yt-check.lock svg{opacity:.8}
+
+/* ---------- 기록 · 동기화 시트 ---------- */
+.syncline{display:flex;align-items:center;gap:7px;font-size:12px;font-weight:800;color:var(--ink2);background:var(--soft);border-radius:11px;padding:9px 11px;margin-bottom:10px;line-height:1.4}
+.syncline i{width:7px;height:7px;border-radius:50%;background:#94a3b8;flex:none}
+.syncline.ok i{background:#0d9488}.syncline.busy i{background:#f59e0b}.syncline.err i{background:#f97316}
+.sblab{display:block;font-size:11px;font-weight:850;color:var(--muted);margin:0 2px 5px}
+.sbrow{display:flex;gap:7px;align-items:center}
+.sbin{flex:1;min-width:0;height:42px;border-radius:11px;border:1px solid var(--line2);background:#fff;padding:0 11px;font-size:13px;font-weight:750;color:var(--ink);font-family:inherit;letter-spacing:.2px}
+.sbin:focus{outline:none;border-color:var(--teal2);box-shadow:0 0 0 3px var(--teal-soft)}
+.sbtoggle{display:flex;align-items:center;gap:7px;width:100%;padding:10px 11px;border-radius:11px;background:var(--soft);font-size:12.5px;font-weight:800;color:var(--ink2);text-align:left}
+.sbtoggle .hint{margin:0;font-weight:600}
+.sbtoggle .sw{margin-left:auto;width:38px;height:22px;border-radius:99px;background:#cbd5e1;position:relative;flex:none;transition:background .15s}
+.sbtoggle .sw:after{content:'';position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s}
+.sbtoggle.on{background:#ecfdf5;color:#115e59}
+.sbtoggle.on .sw{background:#0d9488}
+.sbtoggle.on .sw:after{left:18px}
+.sbstat{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
+.sbstat span{font-size:11px;font-weight:800;color:var(--muted);background:#f1f5f9;border-radius:8px;padding:4px 8px}
+

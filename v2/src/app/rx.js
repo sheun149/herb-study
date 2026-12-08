@@ -170,22 +170,6 @@ function viewRxTrain(){
     '<p class="hint" style="margin:12px 2px 0">맞힌 것도 1·3·7·21·45일 주기로 다시 꺼내고, 틀린 것은 오늘 복습으로 올립니다.</p>';
 }
 
-/* ---------- 탭 · 본초 색인 / 방제 색인 ---------- */
-function viewHerbs(){
-  return topbar('본초', false)+'<div class="main">'+
-    '<div class="pillarhead"><p class="eyebrow">본초 · 약징 색인</p>'+
-      '<h1 class="h1" style="font-size:21px;margin-top:3px">본초 약징 사전</h1>'+
-      '<p class="hint" style="margin-top:6px">본초 '+HERBS.length+'종 · 약징에서 그 약재가 들어가는 처방으로. 100처방·OTC 본초 사전으로 넓힐 자리입니다.</p></div>'+
-    viewHerbList(true)+'</div>';
-}
-function viewFormulas(){
-  return topbar('처방', false)+'<div class="main">'+
-    '<div class="pillarhead"><p class="eyebrow">처방 색인</p>'+
-      '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
-      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 100처방/OTC 표시. 100처방+OTC 처방 사전으로 넓힐 자리입니다.</p></div>'+
-    viewFormulaList(true)+'</div>';
-}
-
 /* ---------- 처방 목록 ---------- */
 function viewFormulaList(noHead){
   const badCount=S.safety.length? F.filter(f=>worst(f)==='금기').length:0;
@@ -315,86 +299,6 @@ function viewHerbList(noHead){
       '<span class="rs-go">10문항 '+ic('chev',14)+'</span></button>'+
     '<div id="hlist"'+(noHead?' data-nohead="1"':'')+'>'+herbListHtml(noHead)+'</div>'+
     '<p class="hint" style="margin:10px 4px 2px">약징은 그 약재를 쓰는 증상의 표지입니다. 들어가는 처방에서의 역할까지 함께 보세요.</p>';
-}
-
-/* ---------- 처방 상세 ---------- */
-function viewFormula(id){
-  const f=FB[id];
-  if(!f) return topbar('30처방', true)+'<div class="main"><div class="empty">처방을 찾을 수 없어요</div></div>';
-  S.visited[f.id]=todayISO(); markStudy(); save();
-  if(!S.review['f:'+f.id]) enqueue('f:'+f.id);   /* 공부한 처방은 1일 차 되살이기로 등록 */
-  const memo=S.memos[f.id]||'';
-  const safes=Object.keys(COND).filter(c=>f.safety&&f.safety[c]);
-  const rec=S.review['f:'+f.id];
-  const body=
-    '<div class="f-hero">'+
-      '<div><span class="f-nm">'+esc(f.name)+'</span><span class="f-hj">'+esc(f.hanja)+'</span></div>'+
-      '<p class="f-sb">'+esc(f.sub)+' — '+esc(AXIS_BY_ID[f.axis].short)+'</p>'+
-      '<p class="f-src">'+esc(f.src)+'</p>'+
-      '<div class="f-tags">'+fBadges(f)+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+(S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+'</div>'+
-    '</div>'+
-    '<div class="f-sec"><h4><span class="n">1</span>병리 축 & 한방병리 원리</h4><p>'+esc(f.path)+'</p></div>'+
-    '<div class="f-sec"><h4><span class="n">2</span>구성 약재 & 역할(약징)</h4>'+
-      '<div class="herb-role">'+f.herbs.map(h=>
-        '<button class="herb-line" data-act="go" data-to="h/'+encodeURIComponent(h[0])+'">'+
-          '<span class="hn">'+esc(h[0])+(h[1]?'<span class="hg">'+h[1]+'g</span>':'')+'</span>'+
-          '<span class="hr">'+esc(h[2]||'')+'</span></button>').join('')+'</div>'+
-      '<p class="hint" style="margin-top:8px">약재를 누르면 약징과 다른 처방에서의 역할을 봐요.</p>'+
-    '</div>'+
-    '<div class="f-sec"><h4><span class="n">3</span>핵심 문진 질문</h4><ul class="qa">'+f.ask.map(a=>'<li>'+esc(a)+'</li>').join('')+'</ul>'+
-      '<p class="hint" style="margin-top:9px">표지 — '+f.signs.map(esc).join(' · ')+'</p></div>'+
-    '<div class="f-sec"><h4><span class="n">4</span>투약 기간 & 중단·전환</h4><p><b>기간</b> — '+esc(f.period)+'</p><p><b>중단·전환</b> — '+esc(f.stop)+'</p></div>'+
-    '<div class="f-sec"><h4><span class="n">5</span>가감·합방의 원리</h4><p>'+esc(f.modify)+'</p><p style="margin-top:8px"><b>감별</b> — '+esc(f.differ)+'</p></div>'+
-    '<div class="f-sec caution"><h4><span class="n">6</span>금기 · 양약·기저질환 주의</h4><p>'+esc(f.caution)+'</p>'+
-      (safes.length? '<table class="safe-table"><thead><tr><th>상태</th><th>판정</th></tr></thead><tbody>'+
-        safes.map(c=>'<tr><td>'+esc(COND[c])+'</td><td class="v-'+esc(f.safety[c])+'">'+esc(f.safety[c])+'</td></tr>').join('')+
-        '</tbody></table><p class="hint" style="margin-top:8px">'+esc(f.safenote||'')+'</p>'
-        : '<p class="hint" style="margin-top:6px">'+esc(f.safenote||'등록된 특별 주의는 없지만, 임신·간신장 질환·복용 중인 양약은 항상 확인하세요.')+'</p>')+
-    '</div>'+
-    '<div class="f-sec"><h4><span class="n">7</span>100처방 수재 · 일반의약품(OTC)</h4>'+
-      '<p>'+(f.m100? '<b>수재</b> — 별표2 수재명 «'+esc(f.m100)+'»'+(f.m100!==f.name?' · 앱 표기와 이름이 다를 수 있습니다':'')+'. 조제 범위일 뿐 안전성·효능 판단이 아닙니다.'
-        : '<b>100처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.')+'</p>'+
-      '<p>'+(f.otc? '<b>일반의약품(OTC)</b> — 완제품이 나와 있습니다'+(f.otcEx?' (예: '+f.otcEx.map(esc).join(' · ')+')':'')+'. 약국에서 처방전 없이 살 수 있다는 뜻이며, 금기·상호작용 확인은 그대로 필요합니다.'
-        : f.otcMod? '<b>가미·변방으로 OTC 있음</b> — 원방 «'+esc(f.name)+'» 그대로의 완제품은 없고, 가미·변방('+f.otcMod.map(esc).join(' · ')+')으로 나와 있습니다. 가미·변방은 구성이 달라 같은 처방으로 보지 않습니다.'
-        : f.otcSame? '<b>동일 구성 OTC</b> — 구성이 같은 완제품이 다른 이름·제형('+f.otcSame.map(esc).join(' · ')+')으로 나와 있습니다.'
-        : '<b>일반의약품(OTC)</b> — 완제품 허가가 확인되지 않았습니다(전문의약품이거나 조제만 하는 처방).')+
-      (f.otcNote?'<br><span class="hint">'+esc(f.otcNote)+'</span>':'')+'</p></div>'+
-    '<div class="f-sec"><h4><span class="n">8</span>내 필기장</h4>'+
-      '<div class="memo"><textarea id="fmemo" data-fid="'+f.id+'" placeholder="내 환자에서 본 반응, 헷갈린 점, 다음에 확인할 것">'+esc(memo)+'</textarea>'+
-      '<div class="memo-foot"><span id="fmemoCount">'+memo.length+'자</span><span class="saved" id="fmemoSaved">자동 저장됨</span></div></div></div>'+
-    '<div style="display:flex;gap:8px;margin-top:14px">'+
-      '<button class="btn btn-ghost" style="flex:1" data-act="bookmark" data-id="'+f.id+'">'+ic('star',15)+' '+(S.bookmarks.includes(f.id)?'북마크 해제':'북마크')+'</button>'+
-      '<button class="btn btn-soft" style="flex:1" data-act="addrev" data-id="f:'+f.id+'">'+ic('calendar',15)+' 어렵다 · 복습</button>'+
-    '</div>'+
-    '<p class="hint" style="margin-top:10px">감별이 헷갈리면 <b>30처방 · 훈련</b>에서 두 처방을 나란히 놓고 보세요.</p>';
-  return topbar(f.name, true)+'<div class="main">'+body+'<div style="height:8px"></div></div>';
-}
-
-/* ---------- 본초 상세 ---------- */
-function viewHerb(name){
-  const h=H_BY_NAME[name];
-  if(!h) return topbar('약징', true)+'<div class="main"><div class="empty">본초를 찾을 수 없어요</div></div>';
-  const links=herbFormulas(name);
-  const rec=S.review['h:'+name];
-  if(!rec) enqueue('h:'+name);   /* 본 약징도 망각 주기로 다시 */
-  return topbar(h.name, true)+'<div class="main">'+
-    '<div class="f-hero">'+
-      '<div><span class="f-nm">'+esc(h.name)+'</span><span class="f-hj">'+esc(h.hanja)+'</span></div>'+
-      '<p class="f-sb">'+esc(h.cat)+' · '+esc(h.effect)+'</p>'+
-      '<div class="f-tags"><span class="badge gray">'+esc(h.nature)+' 성</span><span class="badge gray">'+esc(h.flavor)+' 미</span><span class="badge gray">'+esc(h.meridian)+'</span>'+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+'</div>'+
-    '</div>'+
-    '<div class="f-sec"><h4><span class="n">1</span>약징 — 언제 이 약을 쓰나</h4><p>'+esc(h.jing)+'</p></div>'+
-    '<div class="f-sec"><h4><span class="n">2</span>들어가는 처방 '+links.length+'개</h4>'+
-      '<div class="herb-role">'+links.map(x=>
-        '<button class="herb-line" data-act="go" data-to="f/'+x.f.id+'">'+
-          '<span class="hn">'+esc(x.f.name)+(x.g?'<span class="hg">'+x.g+'g</span>':'')+'</span>'+
-          '<span class="hr">'+esc(x.role)+'</span></button>').join('')+'</div>'+
-      '<p class="hint" style="margin-top:8px">처방을 누르면 그 처방 노트로 이동해요.</p></div>'+
-    '<div class="f-sec"><h4><span class="n">3</span>용량 · 주의</h4><p><b>용량</b> — '+esc(h.dose)+'</p><p>'+esc(h.caution)+'</p></div>'+
-    '<div style="display:flex;gap:8px;margin-top:14px">'+
-      '<button class="btn btn-ghost" style="flex:1" data-act="addrev" data-id="h:'+encodeURIComponent(name)+'">'+ic('calendar',15)+' 복습 등록</button>'+
-      '<button class="btn btn-soft" style="flex:1" data-act="go" data-to="t/hq">'+ic('brain',15)+' 약징 퀴즈</button>'+
-    '</div><div style="height:8px"></div></div>';
 }
 
 /* ---------- 안전 필터 시트 ---------- */

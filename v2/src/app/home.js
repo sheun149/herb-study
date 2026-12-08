@@ -83,7 +83,7 @@ function pillars(){
     sub:'@acupunctureclass · 6트랙 '+yp.total+'스텝',
     pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
     due:ytDue.length, today:todayLine(it,'yt'),
-    nums:[['스텝', yp.done+'/'+yp.total],['영상', ytVideos()+'편']] };
+    nums:[['스텝', yp.done+'/'+yp.total],['연결 영상', ytVideos()+'편']] };
   const done=(rx.done?1:0)+(yt.done?1:0);
   return { it, rx, yt, done, all:done===2 };
 }

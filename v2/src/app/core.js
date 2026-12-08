@@ -36,8 +36,10 @@ function seededShuffle(arr, seed){
   for(let i=a.length-1;i>0;i--){ s=(s*1103515245+12345)%2147483647; const j=s%(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
 }
-const stepShort = t => String(t||'').replace(/^Step\s*\d+\s*·\s*/,'');
-const stepNo = t => (String(t||'').match(/^Step\s*(\d+)/)||[])[1]||'';
+const stepShort = t => String(t||'').replace(/^(Step\s*\d+|[A-Z])\s*·\s*/,'');
+const stepNo = t => (String(t||'').match(/^Step\s*(\d+)/)||[])[1] || (String(t||'').match(/^([A-Z])\s*·/)||[])[1] || '';
+/* 'Step 3' · 'A' — 트랙4는 제목이 'A · 감기…'처럼 문자 번호라 그대로 쓴다 */
+const stepCode = t => { const n=stepNo(t); return !n ? '' : /^[A-Z]$/.test(n) ? n : 'Step '+n; };
 const KIND_SHORT = {'처방 노트':'처방','본초 약징':'본초','플래시카드':'카드','케이스 문제':'문제','유튜브 스텝':'강의'};
 const stageLabel = s => INTERVALS[Math.max(0,Math.min(INTERVALS.length-1, s||0))]+'일 차';
 
@@ -63,6 +65,7 @@ function ic(name, size){
     leaf:'M5 20c0-8 5-14 14-15 0 9-6 14-14 15z M5 20c2-5 5-8 9-10',
     pen:'M4 20h4L20 8l-4-4L4 16v4z',
     star:'M12 3l2.7 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17.3 6.5 20.2l1.1-6.2L3 9.6l6.3-.9z',
+    sync:'M21 12a9 9 0 01-9 9 9 9 0 01-7.5-4M3 12a9 9 0 019-9 9 9 0 017.5 4 M21 4v5h-5 M3 20v-5h5',
     x:'M6 6l12 12M18 6L6 18',
     brain:'M9.5 3A3.5 3.5 0 006 6.5 3.5 3.5 0 004 10a3.5 3.5 0 001.5 3A3.5 3.5 0 009 17v4 M14.5 3A3.5 3.5 0 0118 6.5 3.5 3.5 0 0120 10a3.5 3.5 0 01-1.5 3A3.5 3.5 0 0115 17v4 M12 3v18',
     alert:'M12 8v5M12 17h.01 M10.3 3.5L2.5 17a1.7 1.7 0 001.5 2.5h16a1.7 1.7 0 001.5-2.5L13.7 3.5a2 2 0 00-3.4 0z',
@@ -87,55 +90,48 @@ function ic(name, size){
 function defaultState(){
   return { v:1, memos:{}, bookmarks:[], visited:{}, lessons:{}, cur:{}, quiz:{}, cards:{},
            review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null,
+           sync:{auto:false, room:'', verified:false, lastAt:null},
            ui:{seg:'rx', mini:'case'} };
 }
-function loadState(){
-  let o=null;
-  try{ const raw=localStorage.getItem(PK); if(raw) o=JSON.parse(raw); }catch(e){ o=null; }
-  if(o && typeof o==='object'){
-    const st=Object.assign(defaultState(), o);
-    ['memos','visited','lessons','cur','quiz','cards','review','reactions','daily'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object') st[k]={}; });
-    ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
-    st.ui=Object.assign({seg:'rx',mini:'case'}, st.ui||{});
-    return st;
-  }
-  return seedDemo();
-}
-/* 시안 확인용 예시 기록 — 눌러서 지울 수 있음 (demo:true) */
-function seedDemo(){
-  const st=defaultState(); st.demo=true;
-  const t=todayISO();
-  const seen=['bojung','daehwajung','pyeongwi','sosoho','gyeji','mahuang','baekho','oryeong','ijin','gwibi','samul','yukmi','sogeonjung'].filter(id=>FB[id]);
-  seen.forEach((id,i)=>{ st.visited[id]=addDays(t, -(1+(i%5))); });
-  LECTURES.slice(0,4).forEach((l,i)=>{ st.lessons[l.id]={done:i<2, note: i===0?'복통은 부위와 성질로 먼저 가른다 — 누르면 편하면 허, 아프면 실.':''}; });
-  const flat=[]; CURRICULUM.forEach(x=>x.steps.forEach(s=>flat.push(s.id)));
-  flat.slice(0,12).forEach(id=>{ st.cur[id]={done:true}; });
-  st.review={ 'f:mahuang':{stage:0,due:t,last:addDays(t,-1),misses:2,weak:true},
-              'f:bojung':{stage:2,due:t,last:addDays(t,-7),misses:0,weak:false},
-              'y:b0-3':{stage:1,due:t,last:addDays(t,-3),misses:0,weak:false},
-              'h:황기':{stage:0,due:t,last:addDays(t,-1),misses:0,weak:false},
-              'c:c21':{stage:2,due:t,last:addDays(t,-7),misses:1,weak:true},
-              'y:b0-5':{stage:3,due:addDays(t,2),last:addDays(t,-14),misses:0,weak:false} };
-  QUIZ.slice(0,12).forEach((q,i)=>{ const ok=i%4!==3; st.quiz[q.id]={pick:ok?q.ans:(q.ans+1)%q.opts.length, ok:ok, at:addDays(t,-2)}; });
-  CARDS.slice(0,6).forEach((c,i)=>{ st.cards[c.id]={ok:i<4}; });
-  st.memos={ bojung:'식후 졸림 + 탈항이 함께 올 때만 승마·시호. 두통이 생기면 승양 과다 — 빼고 감량.',
-             gwibi:'출산 후 불면. 숙지황이 소화를 막으면 진피·사인을 더한다.' };
-  st.studyDates=[0,1,2,3].map(n=>addDays(t,-n));
-  /* 오늘의 배정을 미리 고정 — 30처방은 오늘 이미 공부한 상태(완료), 강의는 아직(미완료)로 두어
-     ‘예시 기록 ↺’ 전환 때 홈의 오늘 완료 1/2이 실제로 바뀌는 것을 보이게 한다 */
-  const ytStep = flat.find(id=>!(st.cur[id]&&st.cur[id].done)) || flat[0];
-  const rev=Object.keys(st.review).filter(k=>st.review[k].due<=t);
-  const rxF = FB['danggwi'] ? 'danggwi' : (FB[seen[0]].id);
-  const rxL = LECTURES.find(l=>(l.reps||[]).some(r=>r.name===(FB[rxF]||{}).name)) || LECTURES[2] || LECTURES[0];
-  st.daily={}; st.daily[t]={ f:rxF, l:rxL.id, yt:ytStep, rev:rev, done:{} };
-  if(FB[rxF]) st.visited[rxF]=t;
+/* 저장값을 읽지 못했을 때의 상태 — 조용히 덮어쓰지 않고 화면에서 알린다 */
+let loadIssue = null;
+const BROKEN_KEY = PK + '-broken';
+function normalizeState(o){
+  const st=Object.assign(defaultState(), o);
+  ['memos','visited','lessons','cur','quiz','cards','review','reactions','daily'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k])) st[k]={}; });
+  ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
+  st.ui=Object.assign({seg:'rx',mini:'case'}, st.ui||{});
+  st.sync=Object.assign({auto:false, room:'', verified:false, lastAt:null}, st.sync||{});
   return st;
 }
-function save(){
-  try{ S.updatedAt=new Date().toISOString(); localStorage.setItem(PK, JSON.stringify(S)); }catch(e){}
+/* 첫 실행은 깨끗한 빈 기록으로 시작한다 (예시 기록을 몰래 넣지 않음) */
+function loadState(){
+  let raw=null;
+  try{ raw=localStorage.getItem(PK); }
+  catch(e){ loadIssue={kind:'read', at:new Date().toISOString(), raw:null}; return defaultState(); }
+  if(!raw) return defaultState();
+  try{
+    const o=JSON.parse(raw);
+    if(!o || typeof o!=='object' || Array.isArray(o)) throw new Error('not_object');
+    return normalizeState(o);
+  }catch(e){
+    loadIssue={kind:'parse', at:new Date().toISOString(), raw:raw, msg:String((e&&e.message)||e)};
+    try{ localStorage.setItem(BROKEN_KEY, raw); }catch(_){}
+    return defaultState();
+  }
+}
+let saveFailAt=0;
+function save(opt){
+  try{
+    S.updatedAt=new Date().toISOString();
+    localStorage.setItem(PK, JSON.stringify(S));
+  }catch(e){
+    const now=Date.now();
+    if(now-saveFailAt>8000){ saveFailAt=now; toast('저장하지 못했어요 — 브라우저 저장 공간을 확인해 주세요'); }
+  }
+  if(!(opt&&opt.noSync) && typeof scheduleSyncPush==='function') scheduleSyncPush();
 }
 let S = loadState();
-if(S.demo) save();
 
 /* ---------- progress / review ---------- */
 const rxSeen = () => F.filter(f=>S.visited[f.id]).length;

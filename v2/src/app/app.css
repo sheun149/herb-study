@@ -571,7 +571,7 @@ html.theme-2 .nt-body{border-top-color:#F1F5F9}
 .trcard-go{color:var(--muted2);flex:none;display:grid;place-items:center}
 .trchiprow{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
 
-/* ===== ① 3문항 통과 게이트 ===== */
+/* ===== ① 확인 문제 통과 게이트 ===== */
 .gate{background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 13px 8px;box-shadow:var(--shadow)}
 .gate.done{padding:12px 13px}
 .gate-h{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:850;letter-spacing:-.2px}

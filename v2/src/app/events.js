@@ -96,9 +96,34 @@ document.addEventListener('click', function(e){
     save(); closeSheet(); ui.keepScroll=true; route(); openSafety(); return;
   }
   if(act==='bookmark'){ toggleBookmark(id); ui.keepScroll=true; route(); return; }
-  if(act==='addrev'){ enqueue(id); toast('복습에 넣었어요 · 1·3·7·21일 뒤 다시'); return; }
+  if(act==='addrev'){ enqueue(id); toast('복습에 넣었어요 · 1·3·7·21·45일 뒤 다시'); return; }
+  if(act==='studydone'){
+    const key=t.dataset.key||'';
+    const rkey=t.dataset.rkey||key;
+    if(!key) return;
+    const on=!S.visited[key];
+    if(on){
+      S.visited[key]=todayISO(); markStudy();
+      if(!S.review[rkey]){ probeMark(rkey, true); } else { save(); }
+      toast('학습 완료로 기록했어요 · 복습에도 넣었어요');
+    } else {
+      delete S.visited[key];
+      toast('학습 완료를 해제했어요 (복습 등록은 그대로)');
+      save();
+    }
+    ui.keepScroll=true; route(); return;
+  }
   if(act==='ytdone'){
     const willDone=!(S.cur[id]&&S.cur[id].done);
+    if(willDone){
+      const hit=ytStepById(id);
+      const gs=hit?gateState(hit.step):null;
+      if(!gs||!gs.qs.length||!gs.pass){
+        toast('확인 문제 '+(gs?gs.n+'/'+gs.qs.length:'0/0')+' — 모두 맞혀야 완료할 수 있어요');
+        if(hit && parseHash()[0]!=='y'){ ui.keepScroll=false; go('y/'+id); }
+        return;
+      }
+    }
     S.cur[id]=Object.assign({},S.cur[id],{done:willDone});
     if(willDone){ markStudy(); probeMark('y:'+id, true); }
     save(); ui.keepScroll=true; route(); return;
@@ -226,10 +251,12 @@ document.addEventListener('click', function(e){
     ui.qQueue=q?[q]:QUIZ.slice(); ui.qPos=0; ui.qPicked=null; go('t/quiz'); return;
   }
   if(act==='hqopt'){
-    const item=hqQueue()[ui.hqPos];
+    const item=hqQueue()[ui.hqPos]; if(!item) return;
+    const ok=(+id)===item.ans;
     ui.hqPicked=+id;
-    S.cards['hq'+ui.hqPos]={ok:(+id)===item.ans};
-    markStudy(); save(); refreshTrainBody(); return;
+    S.cards[item.id]={ok:ok, at:todayISO()};
+    probeMark('h:'+item.h.name, ok);
+    save(); refreshTrainBody(); return;
   }
   if(act==='hqnext'){ ui.hqPos++; ui.hqPicked=null; route(); return; }
   if(act==='hqrestart'){ ui.hqList=null; ui.hqPos=0; ui.hqPicked=null; route(); return; }
@@ -242,19 +269,7 @@ document.addEventListener('click', function(e){
   if(act==='pairs'){ openPairs(); return; }
   if(act==='pair'){ openPair(id); return; }
   if(act==='features'){ openFeatures(); return; }
-  if(act==='demo'){ openDemo(); return; }
-  if(act==='demotoggle'){
-    if(S.demo){ S=defaultState(); S.demo=false; toast('내 기록 · 오늘 0/2로 바뀌었어요'); }
-    else { S=seedDemo(); save(); toast('예시 기록 · 오늘 1/2로 바뀌었어요'); }
-    ui.revOpen.clear(); ui.keepScroll=false; route(); return;
-  }
-  if(act==='demoseed'){
-    S=seedDemo(); save(); closeSheet(); ui.revOpen.clear(); toast('예시 기록으로 다시 채웠어요 · 오늘 1/2'); route(); return;
-  }
-  if(act==='demoreset'){
-    S=defaultState(); S.demo=false; save(); closeSheet(); ui.revOpen.clear(); toast('예시 기록을 지웠어요 · 오늘 0/2'); route(); return;
-  }
-  if(act==='demoexpand'){ closeSheet(); return; }
+  if(act==='datasheet'){ openDataSheet(); return; }
 });
 
 document.addEventListener('input', function(e){

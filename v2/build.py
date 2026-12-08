@@ -36,6 +36,7 @@ JS = [
     ('app/train.js',   '훈련·복습·교수님 퀴즈'),
     ('app/yt.js',      '한의학강의 기둥'),
     ('app/home.js',    '홈'),
+    ('app/sync.js',    '기록 동기화·JSON'),
     ('app/probe.js',   '실전 훈련'),
     ('app/events.js',  '이벤트'),
 ]

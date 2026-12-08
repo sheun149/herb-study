@@ -71,10 +71,13 @@ function fmFilterChips(){
 }
 function viewFormulas(){
   const n=ALLF.length;
+  const n100=ALLF.filter(f=>(f.kind||[]).includes('100처방')).length;
+  const notc=ALLF.filter(f=>f.otc).length;
+  const ncore=ALLF.filter(f=>(f.kind||[]).includes('기초·핵심')).length;
   return topbar('처방', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">처방 색인 · OTC 마스터</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 사전 '+n+'방</h1>'+
-      '<p class="hint" style="margin-top:6px">100처방 '+ALLF.filter(f=>f.kind.includes('100처방')).length+' · OTC '+ALLF.filter(f=>f.otc).length+' · 기초·핵심 '+ALLF.filter(f=>f.kind.includes('기초·핵심')).length+' — OTC 마스터 200 + 기초·핵심 11 + 30처방 노트 7</p></div>'+
+      '<p class="hint" style="margin-top:6px">100처방 '+n100+' · OTC '+notc+' · 기초·핵심 '+ncore+' — 한 처방이 여러 배지에 들 수 있어 합계('+(n100+notc+ncore)+')는 전체 '+n+'방보다 큽니다.</p></div>'+
     '<div class="search">'+ic('search',17)+
       '<input id="fmq" type="search" inputmode="search" placeholder="처방 · 약재 · 증상 · 내 필기" value="'+esc(fm.q)+'" autocomplete="off">'+
       '<button data-act="fmclearq" aria-label="지우기" style="display:'+(fm.q?'grid':'none')+'">'+ic('x',15)+'</button></div>'+
@@ -104,6 +107,18 @@ function openFmFilter(){
   '<div style="display:flex;gap:8px;margin-top:14px"><button class="btn btn-ghost" style="flex:1" data-act="fmreset">비우기</button>'+
   '<button class="btn btn-pri" style="flex:1.4" data-act="closesheet">'+fmList().length+'방 보기</button></div>';
   openSheet('좌표 필터', body);
+}
+
+/* ---------- 학습 완료 · 복습 등록 (열람과 분리) ---------- */
+function studyBox(vkey, rkey, hint){
+  const done=!!S.visited[vkey];
+  const rec=S.review[rkey];
+  return '<div class="f-sec studybox"><h4><span class="n">✓</span>학습 기록</h4>'+
+    '<p class="hint" style="margin:-2px 0 9px">'+(hint||'읽기만 해서는 진도·오늘 완료·복습에 들어가지 않습니다. 공부를 마쳤을 때 직접 표시해 주세요.')+'</p>'+
+    '<div class="study-act">'+
+      '<button class="btn '+(done?'btn-out':'btn-pri')+'" data-act="studydone" data-key="'+esc(vkey)+'" data-rkey="'+esc(rkey)+'">'+ic(done?'checkc':'check',15)+' '+(done?'학습 완료 · '+esc(fmtKo(S.visited[vkey]))+' (해제)':'학습 완료로 표시')+'</button>'+
+      '<button class="btn btn-soft" data-act="addrev" data-id="'+esc(rkey)+'">'+ic('calendar',15)+' '+(rec?stageLabel(rec.stage||0)+' · '+esc(fmtKo(rec.due)):'복습 등록')+'</button>'+
+    '</div></div>';
 }
 
 /* ---------- 처방 상세 (5단) ---------- */
@@ -155,10 +170,9 @@ function legoHtml(f){
 function viewFormula(id){
   const f=FB[id];
   if(!f) return topbar('처방', true)+'<div class="main"><div class="empty">처방을 찾을 수 없어요</div></div>';
-  S.visited[f.id]=todayISO(); markStudy(); save();
-  if(!S.review['f:'+f.id]) enqueue('f:'+f.id);
   const memo=S.memos[f.id]||'';
   const rec=S.review['f:'+f.id];
+  const done=!!S.visited[f.id];
   const lec=lectureFor(f.name);
   let steps=ytStepsFor(f.name);
   let stepApprox=false;
@@ -169,7 +183,7 @@ function viewFormula(id){
       '<div><span class="f-nm">'+esc(f.name)+'</span>'+(f.hanja?'<span class="f-hj">'+esc(f.hanja)+'</span>':'')+'</div>'+
       '<p class="f-sb">'+esc(f.sub||'')+'</p>'+
       '<p class="f-src">'+esc(f.src||'')+'</p>'+
-      '<div class="f-tags">'+kindBadges(f)+(f.axis&&AXIS_BY_ID[f.axis]?'<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+' 축</span>':'')+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+(S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+'</div>'+
+      '<div class="f-tags">'+kindBadges(f)+(f.axis&&AXIS_BY_ID[f.axis]?'<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+' 축</span>':'')+(done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+(S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+'</div>'+
     '</div>';
 
   const coords=sec(1,'성질 · 좌표 · 배지',
@@ -225,12 +239,12 @@ function viewFormula(id){
   }
 
   return topbar(f.name, true)+'<div class="main">'+hero+coords+s2+s3+s4+s5+
+    studyBox(f.id, 'f:'+f.id)+
     sec('+','내 필기장',
       '<div class="memo"><textarea id="fmemo" data-fid="'+f.id+'" placeholder="내 환자에서 본 반응, 헷갈린 점, 다음에 확인할 것">'+esc(memo)+'</textarea>'+
       '<div class="memo-foot"><span id="fmemoCount">'+memo.length+'자</span><span class="saved" id="fmemoSaved">자동 저장됨</span></div></div>'+
       '<div style="display:flex;gap:8px;margin-top:10px">'+
-        '<button class="btn btn-ghost" style="flex:1" data-act="bookmark" data-id="'+f.id+'">'+ic('star',15)+' '+(S.bookmarks.includes(f.id)?'북마크 해제':'북마크')+'</button>'+
-        '<button class="btn btn-soft" style="flex:1" data-act="addrev" data-id="f:'+f.id+'">'+ic('calendar',15)+' 어렵다 · 복습</button></div>')+
+        '<button class="btn btn-ghost" style="flex:1" data-act="bookmark" data-id="'+f.id+'">'+ic('star',15)+' '+(S.bookmarks.includes(f.id)?'북마크 해제':'북마크')+'</button></div>')+
     '<div style="height:8px"></div></div>';
 }
 
@@ -284,13 +298,13 @@ function viewHerb(name){
   if(!h) return topbar('본초', true)+'<div class="main"><div class="empty">본초를 찾을 수 없어요</div></div>';
   const links=herbFormulas(h.name);
   const rec=S.review['h:'+h.name];
-  if(!rec) enqueue('h:'+h.name);
+  const done=!!S.visited['h:'+h.name];
   const sec=(n,t,body)=>'<div class="f-sec"><h4><span class="n">'+n+'</span>'+t+'</h4>'+body+'</div>';
   return topbar(h.name, true)+'<div class="main">'+
     '<div class="f-hero"><div><span class="f-nm">'+esc(h.name)+'</span>'+(h.hanja?'<span class="f-hj">'+esc(h.hanja)+'</span>':'')+'</div>'+
       '<p class="f-sb">'+esc(h.cat)+' · '+esc(h.effect)+'</p>'+
       '<div class="f-tags"><span class="badge gray">'+esc(h.nature)+' 성</span><span class="badge gray">'+esc(h.flavor)+' 미</span>'+
-      '<span class="badge out">'+esc(h.meridian)+'</span>'+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+'</div>'+
+      '<span class="badge out">'+esc(h.meridian)+'</span>'+(done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+'</div>'+
       ((h.alias||[]).length? '<p class="hint" style="margin-top:6px">다른 표기 — '+h.alias.map(esc).join(' · ')+'</p>':'')+
     '</div>'+
     sec(1,'약징 — 언제 이 약을 쓰나','<p>'+esc(h.jing)+'</p>')+
@@ -307,8 +321,8 @@ function viewHerb(name){
         : '<p class="hint">아직 연결된 처방이 없어요.</p>')+
     sec(4,'용량 · 주의',
       '<p><b>용량</b> — '+esc(h.dose||'원문 확인')+'</p>'+(h.caution?'<p style="margin-top:6px">'+esc(h.caution)+'</p>':''))+
+    studyBox('h:'+h.name, 'h:'+h.name, '약징을 읽기만 해서는 진도·오늘 완료·복습에 들어가지 않습니다. 이 본초를 외웠을 때 직접 표시해 주세요.')+
     '<div style="display:flex;gap:8px;margin-top:14px">'+
-      '<button class="btn btn-ghost" style="flex:1" data-act="addrev" data-id="h:'+encodeURIComponent(h.name)+'">'+ic('calendar',15)+' 복습 등록</button>'+
       '<button class="btn btn-soft" style="flex:1" data-act="go" data-to="t/hq">'+ic('brain',15)+' 약징 퀴즈</button></div>'+
     '<div style="height:8px"></div></div>';
 }

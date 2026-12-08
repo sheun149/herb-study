@@ -1,4 +1,4 @@
-/* ===== 한약 공부방 v2 preview · 실전 훈련 (3문항 통과 · 카운터 · 레고 · 한 줄 설명) ===== */
+/* ===== 한약 공부방 v2 preview · 실전 훈련 (확인 문제 통과 · 카운터 · 레고 · 한 줄 설명) ===== */
 
 /* ---------- 공통 ---------- */
 function trainRec(){
@@ -14,7 +14,7 @@ const DAILY_TRAIN=[
 ];
 
 /* =========================================================
-   ① 유튜브 스텝 3문항 통과제
+   ① 유튜브 스텝 확인 문제 통과제
    ========================================================= */
 function gateAllSteps(){
   const out=[]; CURRICULUM.forEach(t=>t.steps.forEach(s=>out.push({t:t, s:s})));
@@ -249,7 +249,7 @@ function viewLego(){
       : '<div class="model bad"><div class="model-h">'+ic('alert',12)+'아직 '+esc(target.name)+'이 아니에요</div>'+
         '<p>'+cur.filter(n=>!d.tk.has(herbKey(n))).length+'미는 목표에 없고, '+tHerbs.filter(n=>!cur.map(herbKey).includes(herbKey(n))).length+'미가 비어 있어요. 빼기와 넣기를 다시 보세요.</p></div>')
       : '')+
-    '<p class="hint" style="margin:11px 2px 2px">맞히면 목표 처방이 복습 큐에 들어가 3일 뒤 되살이기로 나옵니다.</p>';
+    '<p class="hint" style="margin:11px 2px 2px">맞히면 목표 처방이 복습 큐에 들어가 내일(1일 차) 되살이기로 나옵니다.</p>';
 }
 
 /* =========================================================
