@@ -6428,6 +6428,7 @@ function openSyncSheet(){
   const auto=!!(S.sync&&S.sync.auto);
   const body=
     syncLineHtml()+
+    (S.demo? '<div class="notice" style="margin-bottom:10px;background:#fff7ed;border-color:#fed7aa;color:#9a3412">이 기기의 기록은 예전 <b>예시 기록</b>으로 시작된 상태예요. 실제로 공부하지 않은 처방·필기가 섞여 있을 수 있으니, 아래 <b>이 기기의 학습 기록 지우기</b>로 0부터 시작하는 편이 좋아요.</div>':'')+
     '<p class="hint" style="margin:-2px 0 12px">같은 방 코드를 넣은 기기끼리 학습 기록이 오갑니다. 서버에는 학습 기록만 올라가고 이름·전화번호는 담기지 않습니다.</p>'+
     '<label class="sblab" for="sbRoom">방 코드</label>'+
     '<div class="sbrow"><input id="sbRoom" class="sbin" value="'+esc(room)+'" placeholder="예: herb-7k3m9q-x2p8" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text">'+
