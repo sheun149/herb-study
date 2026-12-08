@@ -5310,7 +5310,7 @@ function fmListHtml(){
        '<button class="btn btn-ghost btn-sm" style="margin-top:12px" data-act="fmreset">필터 비우기</button></div>');
 }
 function fmTitle(){
-  if(fm.kind!=='all') return fm.kind+' 처방';
+  if(fm.kind!=='all') return fm.kind==='100처방'? '100처방 100방' : fm.kind+' 처방';
   if(fmAny()) return '조건에 맞는 처방';
   return '처방 전체';
 }
@@ -6482,7 +6482,7 @@ const COUNTER=[
     keys:['평위산','식후','기름','술'], ref:'pyeongwi' },
   { id:'kc3', who:'50대 여성 · 약국 카운터',
     line:'“배가 은근히 아프고 손으로 눌러 주면 오히려 편해요. 손발이 차고 변이 묽어요. 찬 음료 마시면 더 아파요.”',
-    opts:['소건중탕','소승기탕 100처방','황련해독탕','평위산'], ans:0,
+    opts:['소건중탕','소승기탕(100처방)','황련해독탕','평위산'], ans:0,
     why:'눌러서 편해지고 손발이 찬 허한 복통은 소건중탕입니다. 교이가 중초를 세우고 작약·감초가 긴장을 풉니다.',
     guide:'소건중탕 1일 3회 식전 온복, 3~5일 반응을 보세요. 교이(엿)가 들어가니 당뇨가 있으면 감량·상담이 먼저입니다.',
     keys:['소건중탕','온복','당뇨','식전'], ref:'sogeonjung' },

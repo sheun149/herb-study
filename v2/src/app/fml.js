@@ -57,7 +57,7 @@ function fmListHtml(){
        '<button class="btn btn-ghost btn-sm" style="margin-top:12px" data-act="fmreset">필터 비우기</button></div>');
 }
 function fmTitle(){
-  if(fm.kind!=='all') return fm.kind+' 처방';
+  if(fm.kind!=='all') return fm.kind==='100처방'? '100처방 100방' : fm.kind+' 처방';
   if(fmAny()) return '조건에 맞는 처방';
   return '처방 전체';
 }
