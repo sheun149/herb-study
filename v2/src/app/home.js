@@ -197,14 +197,12 @@ function viewHomeGlass(){
   const p=pillars();
   const left=[p.rx,p.yt].filter(x=>!x.done);
   const leftM=left.reduce((a,x)=>a+x.mins,0);
-  const pct=Math.round(p.done/2*100);
   return '<div class="main hg-main">'+
     '<header class="hg-head">'+
       '<div class="hg-top"><span class="hg-date">'+fmtDate()+'</span>'+
         '<span class="hg-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
       '<div class="hg-row"><h1 class="hg-title">오늘의 공부</h1>'+
         '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
-      '<div class="hg-track"><i style="width:'+pct+'%"></i></div>'+
       '<div class="hg-chips">'+
         [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
         '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+

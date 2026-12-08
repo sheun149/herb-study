@@ -45,7 +45,7 @@ function rxHead(){
     '<h1 class="h1" style="font-size:21px;margin-top:3px">30처방으로 보는 한방병리</h1>'+
     '<div class="ph-meter"><span class="pc-bar"><i style="width:'+pct+'%"></i></span>'+
       '<span class="pc-pct" style="color:var(--teal)">'+pct+'%</span></div>'+
-    '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 백처방/OTC</p>'+
+    '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 100처방/OTC</p>'+
   '</div>';
 }
 function viewRx(sub){
@@ -182,7 +182,7 @@ function viewFormulas(){
   return topbar('처방', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">처방 색인</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 목록</h1>'+
-      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 백처방/OTC 표시. 100처방+OTC 처방 사전으로 넓힐 자리입니다.</p></div>'+
+      '<p class="hint" style="margin-top:6px">처방 '+F.length+'개 · 5축 · 100처방/OTC 표시. 100처방+OTC 처방 사전으로 넓힐 자리입니다.</p></div>'+
     viewFormulaList(true)+'</div>';
 }
 
@@ -198,7 +198,7 @@ function viewFormulaList(noHead){
       AXES.map(a=>'<button class="chip '+(ui.axis===a.id?'on':'')+'" data-act="axisf" data-id="'+a.id+'">'+esc(a.label)+' <b>'+FORMULAS_BY_AXIS[a.id].length+'</b></button>').join('')+
     '</div>'+
     '<div class="chips" style="margin-top:4px">'+
-      '<button class="chip '+(ui.only100?'on':'')+'" data-act="only100">백처방만</button>'+
+      '<button class="chip '+(ui.only100?'on':'')+'" data-act="only100">100처방만</button>'+
       '<button class="chip '+(ui.memoOnly?'on':'')+'" data-act="memoonly">내 필기</button>'+
       '<button class="chip '+(ui.hideBad?'on':'')+'" data-act="hidebad">금기 숨기기</button>'+
     '</div>'+
@@ -351,9 +351,9 @@ function viewFormula(id){
         '</tbody></table><p class="hint" style="margin-top:8px">'+esc(f.safenote||'')+'</p>'
         : '<p class="hint" style="margin-top:6px">'+esc(f.safenote||'등록된 특별 주의는 없지만, 임신·간신장 질환·복용 중인 양약은 항상 확인하세요.')+'</p>')+
     '</div>'+
-    '<div class="f-sec"><h4><span class="n">7</span>백처방 수재 · 일반의약품(OTC)</h4>'+
+    '<div class="f-sec"><h4><span class="n">7</span>100처방 수재 · 일반의약품(OTC)</h4>'+
       '<p>'+(f.m100? '<b>수재</b> — 별표2 수재명 «'+esc(f.m100)+'»'+(f.m100!==f.name?' · 앱 표기와 이름이 다를 수 있습니다':'')+'. 조제 범위일 뿐 안전성·효능 판단이 아닙니다.'
-        : '<b>백처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.')+'</p>'+
+        : '<b>100처방 외</b> — 조제지침서 별표2 목록에 없는 처방입니다. 임상 사용 시 조제 범위와 안전성을 따로 확인하세요.')+'</p>'+
       '<p>'+(f.otc? '<b>일반의약품(OTC)</b> — 완제품이 나와 있습니다'+(f.otcEx?' (예: '+f.otcEx.map(esc).join(' · ')+')':'')+'. 약국에서 처방전 없이 살 수 있다는 뜻이며, 금기·상호작용 확인은 그대로 필요합니다.'
         : f.otcMod? '<b>가미·변방으로 OTC 있음</b> — 원방 «'+esc(f.name)+'» 그대로의 완제품은 없고, 가미·변방('+f.otcMod.map(esc).join(' · ')+')으로 나와 있습니다. 가미·변방은 구성이 달라 같은 처방으로 보지 않습니다.'
         : f.otcSame? '<b>동일 구성 OTC</b> — 구성이 같은 완제품이 다른 이름·제형('+f.otcSame.map(esc).join(' · ')+')으로 나와 있습니다.'

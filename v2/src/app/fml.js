@@ -8,7 +8,7 @@ const COORD = {
   method: { label:'치법', items:['발한','청열','온리','보익','소도','거담이수'] }
 };
 const METHOD_KO = { '거담이수':'거담·이수' };
-const KIND_ORDER = ['백처방','OTC','기초·핵심'];
+const KIND_ORDER = ['100처방','OTC','기초·핵심'];
 const fm = { q:'', wei:'all', xing:'all', matter:'all', method:'all', kind:'all', mine:false };
 function fmAny(){ return fm.wei!=='all'||fm.xing!=='all'||fm.matter!=='all'||fm.method!=='all'||fm.mine; }
 function fmActiveCount(){ return ['wei','xing','matter','method'].filter(k=>fm[k]!=='all').length + (fm.mine?1:0); }
@@ -74,7 +74,7 @@ function viewFormulas(){
   return topbar('처방', false)+'<div class="main">'+
     '<div class="pillarhead"><p class="eyebrow">처방 색인 · OTC 마스터</p>'+
       '<h1 class="h1" style="font-size:21px;margin-top:3px">처방 사전 '+n+'방</h1>'+
-      '<p class="hint" style="margin-top:6px">백처방 '+ALLF.filter(f=>f.kind.includes('백처방')).length+' · OTC '+ALLF.filter(f=>f.otc).length+' · 기초·핵심 '+ALLF.filter(f=>f.kind.includes('기초·핵심')).length+' — OTC 마스터 200 + 기초·핵심 11 + 30처방 노트 7</p></div>'+
+      '<p class="hint" style="margin-top:6px">100처방 '+ALLF.filter(f=>f.kind.includes('100처방')).length+' · OTC '+ALLF.filter(f=>f.otc).length+' · 기초·핵심 '+ALLF.filter(f=>f.kind.includes('기초·핵심')).length+' — OTC 마스터 200 + 기초·핵심 11 + 30처방 노트 7</p></div>'+
     '<div class="search">'+ic('search',17)+
       '<input id="fmq" type="search" inputmode="search" placeholder="처방 · 약재 · 증상 · 내 필기" value="'+esc(fm.q)+'" autocomplete="off">'+
       '<button data-act="fmclearq" aria-label="지우기" style="display:'+(fm.q?'grid':'none')+'">'+ic('x',15)+'</button></div>'+

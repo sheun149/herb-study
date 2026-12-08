@@ -11,11 +11,11 @@ function herbFormulas(name){
     .map(f => { const h=(f.herbs||[]).find(x=>canonHerb(x[0])===key)||[];
                 return { f, role:h[2]||'', g:h[1]||'' }; });
 }
-const KIND_STYLE = {'백처방':'b100','OTC':'otc','기초·핵심':'core'};
+const KIND_STYLE = {'100처방':'b100','OTC':'otc','기초·핵심':'core'};
 function kindBadges(f){
   if(!f) return '';
   const k = f.kind || [];
-  return k.map(x=>'<span class="badge '+({ '백처방':'b100','OTC':'otc','기초·핵심':'core' }[x]||'gray')+'">'+esc(x)+'</span>').join('');
+  return k.map(x=>'<span class="badge '+({ '100처방':'b100','OTC':'otc','기초·핵심':'core' }[x]||'gray')+'">'+esc(x)+'</span>').join('');
 }
 
 const pad = n => String(n).padStart(2,'0');

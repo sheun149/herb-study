@@ -495,7 +495,7 @@ for e in ALL:
     e['signs'] = e.get('signs') or []
     e['herbs'] = e.get('herbs') or []
     e['kind'] = []
-    if e.get('baek_no') or e.get('m100'): e['kind'].append('백처방')
+    if e.get('baek_no') or e.get('m100'): e['kind'].append('100처방')
     if e.get('otc'): e['kind'].append('OTC')
     if e.get('special') or e['name'] in SPECIALS: e['kind'].append('기초·핵심')
     if not e['kind']:
