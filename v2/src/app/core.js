@@ -293,6 +293,7 @@ function route(){
   else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
   else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='처방'; ui.revPillar=null; }
   else if(v==='rx30'){ html=viewRx30(); nav='home'; title='3권 · 30처방 심화'; back=true; ui.revPillar=null; }
+  else if(v==='f30'){ html=viewFormula30(sub); nav='home'; title=((F.find(x=>x.id===sub)||{}).name||'30처방 심화'); back=true; ui.revPillar=null; }
   else if(v==='review'){
     ui.revPillar = (sub==='rx'||sub==='yt') ? sub : null;
     html=viewReview(); nav='home';

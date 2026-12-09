@@ -197,7 +197,7 @@ function viewFormulaList(noHead){
 
 /* ---------- 3권 · 30처방 전용 목록 (218방 처방 사전과 분리) ---------- */
 function rx30Row(f){
-  return '<button class="li" data-act="go" data-to="f/'+f.id+'">'+
+  return '<button class="li" data-act="go" data-to="f30/'+f.id+'">'+
     '<span class="axdot ax-'+f.axis+'" style="align-self:flex-start;margin-top:7px"></span>'+
     '<span class="txt"><span class="tt">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></span>'+
       '<span class="ss">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</span>'+
@@ -218,6 +218,72 @@ function viewRx30(){
     body+
     '<p class="hint" style="margin:12px 4px 2px">전체 '+F.length+'방 · 축별 묶음은 학습용 분류입니다. 최종 판단은 원문과 환자 상태로.</p>'+
     '<div style="height:6px"></div></div>';
+}
+
+/* ---------- 3권 · 30처방 전용 상세 (f30) — 책 내용만. 처방 사전·유튜브 강의 요소는 넣지 않는다 ---------- */
+function f30Sec(n,t,body){ return '<div class="f-sec"><h4><span class="n">'+n+'</span>'+t+'</h4>'+body+'</div>'; }
+function f30Dose(d){
+  const s=String(d==null?'':d);
+  return !s ? '' : (/^[0-9.]+$/.test(s) ? s+'g' : s);
+}
+function viewFormula30(id){
+  const f = F.find(x=>x.id===id);
+  if(!f) return topbar('30처방', true)+'<div class="main"><div class="empty">처방을 찾을 수 없어요</div></div>';
+  const a = AXIS_BY_ID[f.axis] || {label:'',hanja:'',short:'',def:''};
+  const memo = S.memos[f.id]||'';
+  const rec = S.review['f:'+f.id];
+  const done = !!S.visited[f.id];
+  const ingNote = f.ingNote || ((typeof ALLF_BY_ID!=='undefined' && ALLF_BY_ID[f.id]) ? ALLF_BY_ID[f.id].ingNote : '');
+
+  const hero='<div class="f-hero">'+
+      '<p class="eyebrow">3권 · 30처방 심화 해설</p>'+
+      '<div><span class="f-nm">'+esc(f.name)+'</span>'+(f.hanja?'<span class="f-hj">'+esc(f.hanja)+'</span>':'')+'</div>'+
+      '<p class="f-sb">'+esc(f.sub||'')+'</p>'+
+      '<p class="f-src">'+esc(f.src||'')+'</p>'+
+      '<div class="f-tags">'+
+        (a.label?'<span class="badge gray">'+esc(a.label)+' 축</span>':'')+
+        (done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+
+        (rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+
+        (S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+
+      '</div></div>';
+
+  const s1=f30Sec(1,'5축 병리 해석',
+    '<div class="saferow soft" style="margin:0 0 10px;align-items:flex-start">'+
+      '<span class="axdot ax-'+f.axis+'" style="margin-top:5px"></span>'+
+      '<span style="flex:1;min-width:0"><b style="font-size:12.5px">'+esc(a.label)+' '+esc(a.hanja)+' 축 — '+esc(a.short||'')+'</b>'+
+      (a.def?'<span class="hint" style="display:block;margin:4px 0 0;font-weight:600;line-height:1.6">'+esc(a.def)+'</span>':'')+'</span>'+
+    '</div>'+
+    (f.path?'<p><b>병리</b> — '+esc(f.path)+'</p>':'')+
+    ((f.signs||[]).length? '<p style="margin-top:11px;font-size:11px;font-weight:850;color:var(--muted);letter-spacing:.02em">핵심 표지증</p>'+
+      '<div class="signchips" style="margin-top:6px">'+f.signs.map(x=>'<span class="signchip">'+esc(x)+'</span>').join('')+'</div>':''));
+
+  const s2=f30Sec(2,'약재 역할표 <span class="sub">'+((f.herbs||[]).length)+'미</span>',
+    '<div class="herbtable"><div class="ht-head"><span>약재</span><span>용량</span><span>역할(약징)</span></div>'+
+      (f.herbs||[]).map(h=>'<div class="hrow"><span class="hr-n">'+esc(h[0])+'</span><span class="hr-d">'+esc(f30Dose(h[1]))+'</span><span class="hr-r">'+esc(h[2]||'')+'</span></div>').join('')+
+    '</div>'+
+    (ingNote?'<p class="hint" style="margin-top:8px">'+esc(ingNote)+'</p>':''));
+
+  const s3=f30Sec(3,'핵심 문진 · 가감 · 감별',
+    ((f.ask||[]).length? '<div class="askbox" style="margin-top:0"><div class="ab-h">'+ic('talk',12)+'핵심 문진</div><ul>'+
+      f.ask.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>':'')+
+    (f.modify?'<p style="margin-top:10px"><b>가감</b> — '+esc(f.modify)+'</p>':'')+
+    (f.differ?'<p style="margin-top:6px"><b>감별</b> — '+esc(f.differ)+'</p>':''));
+
+  const s4=f30Sec(4,'투약 기간 · 중단 · 주의',
+    (f.period?'<p><b>투약 기간</b> — '+esc(f.period)+'</p>':'')+
+    (f.stop?'<p style="margin-top:6px"><b>중단·전환</b> — '+esc(f.stop)+'</p>':'')+
+    '<div class="cautbox"><div class="cb-h">'+ic('alert',12)+'주의 · 복약 체크</div>'+
+      '<p>'+esc(f.caution||'등록된 주의는 없지만 임신·간신장 질환·복용 중인 양약은 항상 확인하세요.')+'</p>'+
+      (f.safenote?'<p class="hint" style="margin-top:6px">'+esc(f.safenote)+'</p>':'')+'</div>');
+
+  return topbar(f.name, true)+'<div class="main">'+hero+s1+s2+s3+s4+
+    studyBox(f.id,'f:'+f.id)+
+    f30Sec('+','내 필기장',
+      '<div class="memo"><textarea id="fmemo" data-fid="'+f.id+'" placeholder="교재를 읽고 남은 생각, 헷갈린 점, 다음에 확인할 것">'+esc(memo)+'</textarea>'+
+      '<div class="memo-foot"><span id="fmemoCount">'+memo.length+'자</span><span class="saved" id="fmemoSaved">자동 저장됨</span></div></div>'+
+      '<div style="display:flex;gap:8px;margin-top:10px">'+
+        '<button class="btn btn-ghost" style="flex:1" data-act="bookmark" data-id="'+f.id+'">'+ic('star',15)+' '+(S.bookmarks.includes(f.id)?'북마크 해제':'북마크')+'</button></div>')+
+    '<div style="height:8px"></div></div>';
 }
 
 /* ---------- 강의 (3권 41강 = 30처방 + 사례 11강) ---------- */
