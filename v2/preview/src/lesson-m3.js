@@ -5,11 +5,11 @@
 */
 
 const LS_SVG_A =
-'<svg class="ls-svg" viewBox="0 0 358 326" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사군자탕에서 약을 빼고 더해 갈라지는 변방 트리">'+
+'<svg class="ls-svg" viewBox="0 0 358 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사군자탕에서 약을 빼고 더해 갈라지는 변방 트리">'+
   '<rect x="6" y="4" width="346" height="46" rx="13" fill="#ECFDF5" stroke="#99F6E4"/>'+
-  '<text x="18" y="25" font-size="15" font-weight="800" fill="#0F172A">사군자탕</text>'+
-  '<text x="18" y="41" font-size="10.5" fill="#0F766E" font-weight="700">인삼 · 백출 · 복령 · 감초 — 비기허의 기본</text>'+
-  '<path d="M20 50 V 284" stroke="#CBD5E1" stroke-width="1.5" fill="none"/>'+
+  '<text x="18" y="25" font-size="16" font-weight="800" fill="#0F172A">사군자탕</text>'+
+  '<text x="18" y="42" font-size="11.5" fill="#0F766E" font-weight="700">인삼 · 백출 · 복령 · 감초 — 비기허의 기본</text>'+
+  '<path d="M20 50 V 292" stroke="#CBD5E1" stroke-width="1.5" fill="none"/>'+
   ['이공산|＋진피',
    '육군자탕|＋진피·반하',
    '이중환|－복령 ＋건강',
@@ -20,35 +20,35 @@ const LS_SVG_A =
    '태산반석탕|＋사물탕 －복령 ＋속단·황금',
    '삼령백출산|＋산약·의이인·백편두',
    '영계출감탕|－인삼 ＋계지'].map(function(r,i){
-    var p=r.split('|'), y=64+i*24;
+    var p=r.split('|'), y=64+i*25;
     return '<path d="M20 '+y+' H32" stroke="#CBD5E1" stroke-width="1.5" fill="none"/>'+
       '<circle cx="32" cy="'+y+'" r="2.4" fill="#0D9488"/>'+
-      '<text x="40" y="'+(y+4)+'" font-size="12.5" font-weight="800" fill="#0F172A">'+p[0]+
-      '<tspan dx="7" font-size="10.5" font-weight="700" fill="#0F766E">'+p[1]+'</tspan></text>';
+      '<text x="40" y="'+(y+5)+'" font-size="13.5" font-weight="800" fill="#0F172A">'+p[0]+
+      '<tspan dx="7" font-size="12.3" font-weight="700" fill="#0F766E">'+p[1]+'</tspan></text>';
   }).join('')+
-  '<text x="40" y="316" font-size="9.5" fill="#94A3B8">마지막 영계출감탕은 근원이 다른 처방 — 구성만 빌려 온 경우</text>'+
+  '<text x="40" y="318" font-size="10.5" fill="#94A3B8">마지막 영계출감탕은 근원이 다른 처방 — 구성만 빌려 온 경우</text>'+
 '</svg>';
 
 const LS_SVG_B =
 '<svg class="ls-svg" viewBox="0 0 358 128" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="사역산에서 소요산·시호소간산·혈부축어탕으로 갈라지는 흐름">'+
   '<rect x="104" y="2" width="150" height="38" rx="12" fill="#F0FDFA" stroke="#5EEAD4"/>'+
-  '<text x="179" y="21" font-size="14" font-weight="800" fill="#0F172A" text-anchor="middle">사역산</text>'+
-  '<text x="179" y="34" font-size="9.5" fill="#0F766E" text-anchor="middle" font-weight="700">시호 · 적작약 · 지각 · 감초</text>'+
+  '<text x="179" y="21" font-size="15" font-weight="800" fill="#0F172A" text-anchor="middle">사역산</text>'+
+  '<text x="179" y="34" font-size="10.5" fill="#0F766E" text-anchor="middle" font-weight="700">시호 · 적작약 · 지각 · 감초</text>'+
   '<path d="M179 40 V 54" stroke="#CBD5E1" stroke-width="1.5"/>'+
   '<path d="M60 54 H 298" stroke="#CBD5E1" stroke-width="1.5"/>'+
   '<path d="M60 54 V 66 M179 54 V 66 M298 54 V 66" stroke="#CBD5E1" stroke-width="1.5"/>'+
   '<rect x="6" y="66" width="108" height="54" rx="11" fill="#fff" stroke="#E2E8F0"/>'+
-  '<text x="60" y="84" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="middle">소요산</text>'+
-  '<text x="60" y="98" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="700">보 補 · 허실 섞임</text>'+
-  '<text x="60" y="112" font-size="9.5" fill="#0F766E" text-anchor="middle" font-weight="700">－지각</text>'+
+  '<text x="60" y="85" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">소요산</text>'+
+  '<text x="60" y="99" font-size="10.5" fill="#64748B" text-anchor="middle" font-weight="700">보 補 · 허실 섞임</text>'+
+  '<text x="60" y="113" font-size="10.5" fill="#0F766E" text-anchor="middle" font-weight="700">－지각</text>'+
   '<rect x="125" y="66" width="108" height="54" rx="11" fill="#fff" stroke="#E2E8F0"/>'+
-  '<text x="179" y="84" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="middle">시호소간산</text>'+
-  '<text x="179" y="98" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="700">사 瀉 · 실증 통증</text>'+
-  '<text x="179" y="112" font-size="9.5" fill="#BE123C" text-anchor="middle" font-weight="700">－당귀 ＋천궁</text>'+
+  '<text x="179" y="85" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">시호소간산</text>'+
+  '<text x="179" y="99" font-size="10.5" fill="#64748B" text-anchor="middle" font-weight="700">사 瀉 · 실증 통증</text>'+
+  '<text x="179" y="113" font-size="10.5" fill="#BE123C" text-anchor="middle" font-weight="700">－당귀 ＋천궁</text>'+
   '<rect x="244" y="66" width="108" height="54" rx="11" fill="#fff" stroke="#E2E8F0"/>'+
-  '<text x="298" y="84" font-size="12.5" font-weight="800" fill="#0F172A" text-anchor="middle">혈부축어탕</text>'+
-  '<text x="298" y="98" font-size="9.5" fill="#64748B" text-anchor="middle" font-weight="700">＋어혈 · ＋혈허</text>'+
-  '<text x="298" y="112" font-size="9.5" fill="#BE123C" text-anchor="middle" font-weight="700">＋도인·홍화</text>'+
+  '<text x="298" y="85" font-size="13" font-weight="800" fill="#0F172A" text-anchor="middle">혈부축어탕</text>'+
+  '<text x="298" y="99" font-size="10.5" fill="#64748B" text-anchor="middle" font-weight="700">＋어혈 · ＋혈허</text>'+
+  '<text x="298" y="113" font-size="10.5" fill="#BE123C" text-anchor="middle" font-weight="700">＋도인·홍화</text>'+
 '</svg>';
 
 const LS_SVG_C =
@@ -57,12 +57,12 @@ const LS_SVG_C =
    '계지가계탕|2 : 1|4|2',
    '계지가작약탕|1 : 2|2|4'].map(function(r,i){
     var p=r.split('|'), y=6+i*46, n=parseInt(p[2],10), m=parseInt(p[3],10);
-    return '<text x="6" y="'+(y+13)+'" font-size="12" font-weight="800" fill="#0F172A">'+p[0]+'</text>'+
+    return '<text x="6" y="'+(y+14)+'" font-size="13" font-weight="800" fill="#0F172A">'+p[0]+'</text>'+
       '<rect x="96" y="'+(y+2)+'" width="'+(n*44)+'" height="10" rx="5" fill="#0D9488"/>'+
       '<rect x="96" y="'+(y+18)+'" width="'+(m*44)+'" height="10" rx="5" fill="#FB923C"/>'+
-      '<text x="306" y="'+(y+18)+'" font-size="11.5" font-weight="800" fill="#0F172A">'+p[1]+'</text>';
+      '<text x="306" y="'+(y+19)+'" font-size="12.5" font-weight="800" fill="#0F172A">'+p[1]+'</text>';
   }).join('')+
-  '<text x="96" y="142" font-size="9.5" fill="#94A3B8">막대 길이 = 용량 비율 · 위 청록 계지 / 아래 주황 작약</text>'+
+  '<text x="96" y="143" font-size="10.5" fill="#94A3B8">막대 길이 = 용량 비율 · 위 청록 계지 / 아래 주황 작약</text>'+
 '</svg>';
 
 const LESSON_STEPS = {
