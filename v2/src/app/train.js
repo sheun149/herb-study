@@ -37,7 +37,7 @@ function renderSX(){
         '<div class="score-row"><span class="sl">'+esc(a.label)+'</span><span class="sb"><i style="width:'+Math.round((axes[a.id]||0)/maxAxis*100)+'%"></i></span><span class="sv">'+axes[a.id]+'</span></div>').join('')+
       '<div class="listcount"><h3>후보 처방</h3><span>가중치 순</span></div>'+
       cands.map(([fid,w])=>{ const f=FB[fid]; if(!f) return '';
-        return '<button class="cand" data-act="go" data-to="f/'+fid+'"><span class="ct">'+esc(f.name)+'<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+'</span><span class="badge">일치 '+hit[fid].length+'</span></span>'+
+        return '<button class="cand" data-act="go" data-to="'+fRoute(fid)+'"><span class="ct">'+esc(f.name)+'<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+'</span><span class="badge">일치 '+hit[fid].length+'</span></span>'+
           '<p class="why">'+esc(f.signs[0])+'<br>맞은 증상 — '+esc(hit[fid].slice(0,3).join(' · '))+'</p></button>';
       }).join('')+
       '<p class="hint" style="margin-top:9px">후보는 좁히기용입니다. 마지막은 감별 문진과 금기로 결정하세요.</p></div>'
@@ -97,7 +97,7 @@ function quizQueue(){
 function quizAnswerHtml(q,picked,isLast){
   const ok=picked===q.ans;
   return '<div class="exp '+(ok?'':'bad')+'"><div class="eh">'+ic(ok?'check':'alert',13)+(ok?'정답':'오답')+' · 해설</div>'+esc(q.why)+
-    (q.ref&&FB[q.ref]?'<div style="margin-top:7px"><button class="badge" style="border:0" data-act="go" data-to="f/'+q.ref+'">'+esc(FB[q.ref].name)+' 노트 열기 '+ic('chev',11)+'</button></div>':'')+'</div>'+
+    (q.ref&&FB[q.ref]?'<div style="margin-top:7px"><button class="badge" style="border:0" data-act="go" data-to="'+fRoute(q.ref)+'">'+esc(FB[q.ref].name)+' 노트 열기 '+ic('chev',11)+'</button></div>':'')+'</div>'+
     '<div class="qfoot"><button class="btn btn-pri" data-act="qnext">'+(isLast?'결과 보기':'다음 문제')+' '+ic('chev',14)+'</button></div>';
 }
 function renderQuiz(){
@@ -261,8 +261,8 @@ function openPair(id){
     '<div class="table-wrap" style="margin-top:10px"><table class="t4"><thead><tr><th></th><th>'+esc(an)+'</th><th>'+esc(bn)+'</th></tr></thead><tbody>'+
       p.rows.map(r=>'<tr><th>'+esc(r[0])+'</th><td>'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>').join('')+'</tbody></table></div>'+
     '<div style="display:flex;gap:7px;margin-top:12px">'+
-      (a?'<button class="btn btn-soft btn-sm" style="flex:1" data-act="go" data-to="f/'+a.id+'">'+esc(a.name)+' 노트</button>':'')+
-      (b?'<button class="btn btn-soft btn-sm" style="flex:1" data-act="go" data-to="f/'+b.id+'">'+esc(b.name)+' 노트</button>':'')+
+      (a?'<button class="btn btn-soft btn-sm" style="flex:1" data-act="go" data-to="'+fRoute(a.id)+'">'+esc(a.name)+' 노트</button>':'')+
+      (b?'<button class="btn btn-soft btn-sm" style="flex:1" data-act="go" data-to="'+fRoute(b.id)+'">'+esc(b.name)+' 노트</button>':'')+
     '</div>'+
     '<p class="hint" style="margin-top:9px">30처방 밖의 비교 처방은 빈용 101처방 기준 구성입니다. 감별의 축만 가져가면 됩니다.</p>');
 }

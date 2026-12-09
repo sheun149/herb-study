@@ -233,7 +233,7 @@ function worst(f){
 }
 
 /* ---------- ui / router ---------- */
-const ui = { axis:'all', q:'', only100:false, memoOnly:false, hq:'', hcat:'all',
+const ui = { axis:'all', q:'', memoOnly:false, hq:'', hcat:'all',
   train:'menu', deck:null, dIdx:0, flipped:false,
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},

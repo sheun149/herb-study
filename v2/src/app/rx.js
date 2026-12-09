@@ -7,31 +7,29 @@ function matchFormula(f,q){
 }
 function formulaList(){
   return F.filter(f => (ui.axis==='all'||f.axis===ui.axis)
-    && (!ui.only100 || f.m100)
     && (!ui.memoOnly || (S.memos[f.id]||'').trim())
     && matchFormula(f, ui.q)
     && (!ui.hideBad || worst(f)!=='금기'));
 }
-function fBadges(f){
-  let out=[]; const w=worst(f);
-  out.push('<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+'</span>');
-  if(f.m100) out.push('<span class="badge b100">100처방</span>');
-  if(f.otc) out.push('<span class="badge otc">OTC</span>');
-  else if(f.otcMod) out.push('<span class="badge otcvar">가미·변방 OTC</span>');
-  else if(f.otcSame) out.push('<span class="badge otcsame">동일구성 OTC</span>');
+/* 30처방 영역 전용 배지 — 책 내용(축·금기·주의)과 내 학습 상태만. 100처방·OTC 같은 처방 사전 표시는 달지 않는다. */
+function rx30Badges(f){
+  const out=['<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+'</span>']; const w=worst(f);
   if(w) out.push('<span class="badge '+(w==='금기'?'rose':'amber')+'">'+w+'</span>');
+  if(S.visited[f.id]) out.push('<span class="badge out">'+ic('check',11)+' 학습 완료</span>');
   if((S.memos[f.id]||'').trim()) out.push('<span class="badge out">필기</span>');
   return out.join('');
 }
+/* 30처방 안의 처방이면 f30(책 전용 화면), 밖이면 기존 처방 사전(f) */
+function fRoute(fid){ return (typeof F_BY_ID!=='undefined' && F_BY_ID[fid]) ? 'f30/'+fid : 'f/'+fid; }
 function formulaListHtml(noHead){
   const list=formulaList();
   return (noHead? '' : '<div class="listcount"><h3>'+(ui.axis==='all'?'30처방 전수':AXIS_BY_ID[ui.axis].label+' 축 '+FORMULAS_BY_AXIS[ui.axis].length+'처방')+'</h3><span>'+list.length+'개</span></div>')+
     (list.length ? '<div class="groupcard"><div class="list">'+list.map(f=>
-      '<button class="li" data-act="go" data-to="f/'+f.id+'">'+
+      '<button class="li" data-act="go" data-to="f30/'+f.id+'">'+
         '<span class="axdot ax-'+f.axis+'" style="align-self:flex-start;margin-top:7px"></span>'+
         '<span class="txt"><span class="tt">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></span>'+
           '<span class="ss">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</span>'+
-          '<span class="rowbadges">'+fBadges(f)+'</span></span>'+
+          '<span class="rowbadges">'+rx30Badges(f)+'</span></span>'+
         ic('chev',16)+
       '</button>').join('')+'</div></div>'
       : '<div class="empty">'+ic('search',22)+'<div style="margin-top:8px">조건에 맞는 처방이 없어요</div></div>');
@@ -45,7 +43,7 @@ function rxHead(){
     '<h1 class="h1" style="font-size:21px;margin-top:3px">30처방으로 보는 한방병리</h1>'+
     '<div class="ph-meter"><span class="pc-bar"><i style="width:'+pct+'%"></i></span>'+
       '<span class="pc-pct" style="color:var(--teal)">'+pct+'%</span></div>'+
-    '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종 · 100처방/OTC</p>'+
+    '<p class="hint" style="margin-top:6px">30처방 '+seen+'/'+F.length+' · 사례 강의 '+ld+'/'+LECTURES.length+' · 약징 '+HERBS.length+'종</p>'+
   '</div>';
 }
 function viewRx(sub){
@@ -73,12 +71,12 @@ function rxTodayCard(it){
       '<button class="tcd-check'+(it.rx.done?' on':'')+'" data-act="daycheck" data-id="rx" aria-label="오늘의 30처방 완료 표시">'+ic('check',13)+'</button>'+
     '</div>'+
     '<p class="tcd-name">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></p>'+
-    '<div class="tcd-badges">'+kindBadges(f)+'</div>'+
+    '<div class="tcd-badges"><span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+'</span></div>'+
     '<p class="tcd-sub">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</p>'+
     '<button class="tcd-link" data-act="go" data-to="l/'+l.id+'">'+ic('book',12)+'<span>연결 사례 · '+esc(l.title)+'</span>'+ic('chev',12)+'</button>'+
     '<div class="tcd-foot">'+
       '<span class="tcd-min">'+ic('clock',11)+'약 15분</span>'+
-      '<button class="tcd-go" data-act="go" data-to="f/'+f.id+'">공부하기'+ic('chev',12)+'</button>'+
+      '<button class="tcd-go" data-act="go" data-to="f30/'+f.id+'">공부하기'+ic('chev',12)+'</button>'+
     '</div>'+
   '</section>';
 }
@@ -182,7 +180,6 @@ function viewFormulaList(noHead){
       AXES.map(a=>'<button class="chip '+(ui.axis===a.id?'on':'')+'" data-act="axisf" data-id="'+a.id+'">'+esc(a.label)+' <b>'+FORMULAS_BY_AXIS[a.id].length+'</b></button>').join('')+
     '</div>'+
     '<div class="chips" style="margin-top:4px">'+
-      '<button class="chip '+(ui.only100?'on':'')+'" data-act="only100">100처방만</button>'+
       '<button class="chip '+(ui.memoOnly?'on':'')+'" data-act="memoonly">내 필기</button>'+
       '<button class="chip '+(ui.hideBad?'on':'')+'" data-act="hidebad">금기 숨기기</button>'+
     '</div>'+
@@ -201,7 +198,7 @@ function rx30Row(f){
     '<span class="axdot ax-'+f.axis+'" style="align-self:flex-start;margin-top:7px"></span>'+
     '<span class="txt"><span class="tt">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></span>'+
       '<span class="ss">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</span>'+
-      '<span class="rowbadges">'+fBadges(f)+'</span></span>'+
+      '<span class="rowbadges">'+rx30Badges(f)+'</span></span>'+
     ic('chev',16)+'</button>';
 }
 function viewRx30(){
@@ -290,8 +287,8 @@ function viewFormula30(id){
 const MODS_V2={1:'1권 · 한약의 경험',2:'2권 · 기초 한방병리',3:'3권 · 30처방 심화 해설'};
 const F_NAME={}; F.forEach(f=>{ F_NAME[f.name]=f; });
 function repChip(r){
-  const f=ALLF_BY_NAME[r.name] || F_NAME[r.name];
-  return f ? '<button class="herb-chip" data-act="go" data-to="f/'+f.id+'">'+esc(r.name)+' '+kindBadges(f)+' <i>'+esc(f.sub)+'</i></button>'
+  const f=F_NAME[r.name] || F.find(x=>x.name===r.name);
+  return f ? '<button class="herb-chip" data-act="go" data-to="f30/'+f.id+'">'+esc(r.name)+' <i>'+esc(f.sub)+'</i></button>'
            : '<span class="herb-chip">'+esc(r.name)+' <i>30처방 밖</i></span>';
 }
 function lectureRow(l){
