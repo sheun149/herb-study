@@ -79,7 +79,7 @@ function pillars(){
     pct:pctOf(seen+ld, F.length+LECTURES.length), done:it.rx.done, mins:15,
     due:rxDue.length, today:todayLine(it,'rx'),
     nums:[['30처방', seen+'/'+F.length],['사례', ld+'/'+LECTURES.length]] };
-  const yt={ key:'yt', no:'02', name:'한의학 강의', title:'6트랙 영상 강의',
+  const yt={ key:'yt', no:'02', name:'한의학 강의', title:'한의학 강의',
     sub:'@acupunctureclass · 6트랙 '+yp.total+'스텝',
     pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
     due:ytDue.length, today:todayLine(it,'yt'),
@@ -202,11 +202,13 @@ function viewHomeGlass(){
       '<div class="hg-top"><span class="hg-date">'+fmtDate()+'</span>'+
         '<span class="hg-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
       '<div class="hg-row"><h1 class="hg-title">오늘의 공부</h1>'+
-        '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
-      '<div class="hg-chips">'+
-        [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
-        '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+
-      '</div>'+
+        '<div class="hg-chips">'+
+          [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
+        '</div>'+
+        '<div class="hg-side">'+
+          '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span>'+
+          '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+
+        '</div></div>'+
     '</header>'+
     hgCard(p.rx)+hgCard(p.yt)+
     '<p class="hg-legal">학습·복습용 정리 · 처방 선택·용량·금기는 원문과 환자 상태로 확인</p>'+

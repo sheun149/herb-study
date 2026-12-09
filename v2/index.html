@@ -36,6 +36,7 @@
   --r:18px;
   --shadow:0 1px 2px rgba(15,23,42,.04), 0 10px 26px -18px rgba(15,23,42,.28);
   --nav-h:66px;
+  --safe-b:env(safe-area-inset-bottom, 0px);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0}
@@ -53,7 +54,7 @@ h1,h2,h3,h4,p{margin:0}
 img{max-width:100%;display:block}
 ::selection{background:#ccfbf1}
 
-.app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;padding-bottom:calc(var(--nav-h) + 22px + env(safe-area-inset-bottom));position:relative;box-shadow:0 0 60px -40px rgba(15,23,42,.35)}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:#fff;padding-bottom:calc(var(--nav-h) + 22px + var(--safe-b));position:relative;box-shadow:0 0 60px -40px rgba(15,23,42,.35)}
 
 /* ===== preview switch bar ===== */
 #pvbar{position:sticky;top:0;z-index:60}
@@ -385,11 +386,11 @@ html.theme-2 .nt-body{border-top-color:#F1F5F9}
 .cond.on{border-color:var(--amber);background:var(--amber-soft);color:#92400e}
 .cond .mk{width:18px;height:18px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:transparent;flex:none}
 .cond.on .mk{background:var(--amber);border-color:var(--amber);color:#fff}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px);background:#0f172a;color:#fff;font-size:12px;font-weight:750;padding:9px 15px;border-radius:99px;z-index:200;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h) + 16px + var(--safe-b));background:#0f172a;color:#fff;font-size:12px;font-weight:750;padding:9px 15px;border-radius:99px;z-index:200;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:88vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
 .toast.on{opacity:1}
 
 /* ===== nav ===== */
-.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--nav-h);background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:env(safe-area-inset-bottom)}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:calc(var(--nav-h) + var(--safe-b));background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;z-index:50;padding-bottom:var(--safe-b)}
 .nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--muted);font-size:10px;font-weight:750;letter-spacing:-.3px}
 .nav a.on{color:var(--teal)}
 .nav a .nicon{width:23px;height:23px;display:grid;place-items:center}
@@ -844,17 +845,19 @@ html.theme-2 .nt-body{border-top-color:#F1F5F9}
 .hg-top{display:flex;align-items:center;gap:8px}
 .hg-date{font-size:12px;font-weight:700;color:#64748B}
 .hg-streak{margin-left:auto;font-size:11px;font-weight:800;color:#F97316;display:inline-flex;align-items:center;gap:3px}
-.hg-row{display:flex;align-items:center;gap:10px;margin-top:4px}
-.hg-title{font-size:22px;font-weight:850;letter-spacing:-.9px;color:#0F172A}
-.hg-count{margin-left:auto;font-size:15px;font-weight:850;color:#94A3B8;font-variant-numeric:tabular-nums}
+.hg-row{display:flex;align-items:center;gap:9px;margin-top:4px;flex-wrap:wrap;row-gap:7px}
+.hg-title{font-size:22px;font-weight:850;letter-spacing:-.9px;color:#0F172A;flex:none}
+.hg-side{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:1px;flex:none}
+.hg-count{margin-left:auto;font-size:15px;font-weight:850;color:#94A3B8;font-variant-numeric:tabular-nums;line-height:1.05}
+.hg-side .hg-count{margin-left:0}
 .hg-count i{font-style:normal;font-size:11px}
 .hg-count.on{color:#0D9488}
 .hg-track{height:8px;border-radius:99px;background:#E3E9F1;margin-top:11px;overflow:hidden}
 .hg-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#0D9488,#2DD4BF);transition:width .4s ease}
-.hg-chips{display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
-.hg-pill{display:inline-flex;align-items:center;gap:3px;font-size:10.5px;font-weight:800;color:#64748B;background:#fff;border-radius:99px;padding:5px 9px;box-shadow:0 1px 4px -1px rgba(15,23,42,.16)}
+.hg-chips{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.hg-pill{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:800;color:#64748B;background:#fff;border-radius:99px;padding:4px 8px;box-shadow:0 1px 4px -1px rgba(15,23,42,.16);white-space:nowrap}
 .hg-pill.on{color:#0D9488;background:#ECFDF5}
-.hg-left{margin-left:auto;font-size:10.5px;font-weight:800;color:#94A3B8}
+.hg-left{margin-left:auto;font-size:10px;font-weight:800;color:#94A3B8;letter-spacing:-.1px;line-height:1.15;white-space:nowrap}
 .hg-card{display:block;width:100%;text-align:left;background:#fff;border:0;border-radius:22px;padding:14px 15px 13px;margin-top:11px;box-shadow:0 16px 36px -26px rgba(15,23,42,.55), 0 2px 6px -4px rgba(15,23,42,.1)}
 .hg-card:active{transform:scale(.995)}
 .hg-h{display:flex;align-items:center;gap:10px}
@@ -16738,7 +16741,7 @@ function pillars(){
     pct:pctOf(seen+ld, F.length+LECTURES.length), done:it.rx.done, mins:15,
     due:rxDue.length, today:todayLine(it,'rx'),
     nums:[['30처방', seen+'/'+F.length],['사례', ld+'/'+LECTURES.length]] };
-  const yt={ key:'yt', no:'02', name:'한의학 강의', title:'6트랙 영상 강의',
+  const yt={ key:'yt', no:'02', name:'한의학 강의', title:'한의학 강의',
     sub:'@acupunctureclass · 6트랙 '+yp.total+'스텝',
     pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
     due:ytDue.length, today:todayLine(it,'yt'),
@@ -16861,11 +16864,13 @@ function viewHomeGlass(){
       '<div class="hg-top"><span class="hg-date">'+fmtDate()+'</span>'+
         '<span class="hg-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
       '<div class="hg-row"><h1 class="hg-title">오늘의 공부</h1>'+
-        '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span></div>'+
-      '<div class="hg-chips">'+
-        [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
-        '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+
-      '</div>'+
+        '<div class="hg-chips">'+
+          [p.rx,p.yt].map(x=>'<span class="hg-pill'+(x.done?' on':'')+'">'+ic(x.done?'check':'clock',10)+esc(x.name)+'</span>').join('')+
+        '</div>'+
+        '<div class="hg-side">'+
+          '<span class="hg-count'+(p.all?' on':'')+'">'+p.done+'<i>/2</i></span>'+
+          '<span class="hg-left">'+(p.all? '두 기둥 완료' : '약 '+leftM+'분 남음')+'</span>'+
+        '</div></div>'+
     '</header>'+
     hgCard(p.rx)+hgCard(p.yt)+
     '<p class="hg-legal">학습·복습용 정리 · 처방 선택·용량·금기는 원문과 환자 상태로 확인</p>'+
