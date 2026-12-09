@@ -22,7 +22,7 @@ def safe(text):
 
 data_files = ['data.js', 'herbs.js', 'quiz.js', 'content.js', 'curriculum.js']
 js_files = ['core.js', 'rx.js', 'train.js', 'yt.js', 'home.js', 'probe.js', 'events.js']
-extra = ['lectures.js']
+extra = ['lectures.js', 'lesson-m3.js']
 
 data = '\n'.join('/* ---- %s ---- */\n%s' % (f, safe(read(SRC, f))) for f in data_files)
 js = '\n'.join('/* ---- %s ---- */\n%s' % (f, safe(read(P, f))) for f in extra + js_files)

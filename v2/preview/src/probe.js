@@ -25,6 +25,8 @@ function gateFind(stepId){
   return null;
 }
 function gateQuestions(step){
+  const ls=(typeof LESSON_STEPS!=='undefined')?LESSON_STEPS[step.id]:null;
+  if(ls && ls.quiz && ls.quiz.length) return ls.quiz.map(q=>({k:q.k, q:q.q, opts:q.opts, ans:q.ans, explain:q.explain||''}));
   const seed=strSeed(step.id);
   const loc=gateFind(step.id);
   const tno=loc?loc.t.no:0, sno=loc?loc.i+1:1;
@@ -101,6 +103,7 @@ function gateBlock(step){
           return '<button class="'+cls+'" data-act="gateans" data-step="'+step.id+'" data-qi="'+qi+'" data-oi="'+oi+'"'+((ok)?' disabled':'')+'>'+
             '<span class="gol">'+String.fromCharCode(65+oi)+'</span><span>'+esc(o)+'</span></button>';
         }).join('')+'</div>'+
+        (ok&&q.explain? '<p class="gq-ex">'+esc(q.explain)+'</p>':'')+
       '</div>';
     }).join('')+
   '</div>';

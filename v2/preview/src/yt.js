@@ -103,26 +103,58 @@ function viewYtCur(){
   '<p class="hint" style="margin:14px 2px 2px">영상 링크는 2026-12-07에 채널에서 확인한 356편 목록에서 골랐습니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
   '<p class="hint" style="margin:6px 2px 2px">스텝을 완료로 표시하려면 3문항을 모두 맞혀야 합니다. 스텝을 열어 영상과 3문항을 함께 보세요.</p>';
 }
+/* ---------- 강의 본문 블록 렌더러 (표 · 도식 · 콜아웃 · 2단 카드) ---------- */
+function lsBlocks(blocks){
+  return (blocks||[]).map(b=>{
+    if(!b) return '';
+    if(b.t==='p') return '<p class="ls-p">'+esc(b.text)+'</p>';
+    if(b.t==='h') return '<h5 class="ls-h">'+esc(b.text)+'</h5>';
+    if(b.t==='q') return '<div class="ls-q"><div class="ls-q-k">'+ic('talk',12)+'<span>'+esc(b.label||'질문')+'</span></div>'+
+      '<p class="ls-q-t">'+esc(b.text)+'</p>'+(b.by?'<p class="ls-q-by">'+esc(b.by)+'</p>':'')+'</div>';
+    if(b.t==='quote') return '<blockquote class="ls-quote"><p>'+esc(b.text)+'</p>'+(b.by?'<cite>'+esc(b.by)+'</cite>':'')+'</blockquote>';
+    if(b.t==='analogy') return '<div class="ls-ana"><div class="ls-ana-h"><span class="ls-ana-k">비유</span><b>'+esc(b.title)+'</b></div><p>'+esc(b.text)+'</p></div>';
+    if(b.t==='note') return '<div class="ls-note '+(b.kind||'')+'">'+(b.title?'<b>'+esc(b.title)+'</b>':'')+'<p>'+esc(b.text)+'</p></div>';
+    if(b.t==='svg') return '<figure class="ls-fig">'+(b.title?'<figcaption>'+esc(b.title)+'</figcaption>':'')+b.svg+(b.cap?'<p class="ls-cap">'+esc(b.cap)+'</p>':'')+'</figure>';
+    if(b.t==='tbl') return '<div class="ls-tblwrap"><table class="ls-tbl"><colgroup>'+b.widths.map(w=>'<col style="width:'+w+'">').join('')+'</colgroup>'+
+      '<thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
+      b.rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="ls-td-name"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+    if(b.t==='map') return '<div class="ls-map">'+b.items.map(it=>'<div class="ls-mapc">'+
+      '<span class="ls-mapk">'+esc(it.k)+'</span><b>'+esc(it.n)+'</b>'+
+      '<span class="ls-mapc-c">'+esc(it.c)+'</span><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
+    if(b.t==='tiles') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+b.items.map(it=>'<div class="ls-tile">'+
+      '<span class="ls-tile-a">'+esc(it.a)+'</span><div class="ls-tile-b"><b>'+esc(it.n)+'</b><span>'+esc(it.d)+'</span></div></div>').join('')+'</div>';
+    if(b.t==='duo') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+b.items.map(it=>'<div class="ls-duoc">'+
+      '<span class="ls-duok">'+esc(it.k)+'</span><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
+    if(b.t==='reasons') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+b.items.map(it=>'<div class="ls-reason">'+
+      '<span class="ls-reason-k">'+esc(it.k)+'</span><div><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div></div>').join('')+'</div>';
+    return '';
+  }).join('');
+}
 function viewYtStep(id){
   const hit=ytStepById(id);
   if(!hit) return viewYt('cur');
   const t=hit.track, st=hit.step, done=!!(S.cur[st.id]&&S.cur[st.id].done);
   const note=st.note&&CUR_NOTES[st.note];
+  const ls=LESSON_STEPS[st.id];
   const n=(st.links||[]).length+(st.cards||[]).length;
+  let no=1;
+  const sec=(title, body, sub)=>'<div class="f-sec"><h4><span class="n">'+(no++)+'</span>'+title+(sub?' <span class="sub">'+sub+'</span>':'')+'</h4>'+body+'</div>';
   return topbar('트랙 '+(t.no+1), true)+'<div class="main">'+
     '<div class="f-hero"><p class="eyebrow">트랙 '+(t.no+1)+' · '+esc(t.title)+'</p>'+
       '<h1 class="l-title" style="margin-top:5px">'+esc(st.title)+'</h1>'+
-      '<div class="f-tags"><span class="badge gray">'+n+'개 링크</span>'+(st.cards&&st.cards.length?'<span class="badge">처방 카드 '+st.cards.length+'</span>':'')+(done?'<span class="badge">'+ic('check',11)+' 완료</span>':'')+'</div></div>'+
-    '<div class="f-sec"><h4><span class="n">1</span>핵심 요약</h4><p>'+esc(st.memo)+'</p></div>'+
-    (st.cards&&st.cards.length? '<div class="f-sec"><h4><span class="n">2</span>처방 카드</h4>'+
-      st.cards.map(c=>'<div class="yt-fcard"><div class="rowb"><b>'+esc(c.n)+'</b>'+(c.u?'<a class="v" href="'+esc(c.u)+'" target="_blank" rel="noopener">'+ic('play',11)+' 영상'+(c.v?' · '+esc(c.v):'')+'</a>':'')+'</div><p>'+esc(c.d)+'</p></div>').join('')+'</div>':'')+
-    (st.links&&st.links.length? '<div class="f-sec"><h4><span class="n">'+(st.cards&&st.cards.length?3:2)+'</span>영상 · 노트</h4><div class="yt-links">'+
-      st.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div></div>':'')+
+      '<div class="f-tags"><span class="badge gray">'+n+'개 링크</span>'+(st.cards&&st.cards.length?'<span class="badge">처방 카드 '+st.cards.length+'</span>':'')+(ls? '<span class="badge">'+esc(ls.badge)+'</span>':'')+(done?'<span class="badge">'+ic('check',11)+' 완료</span>':'')+'</div></div>'+
+    sec('핵심 요약', '<p>'+esc(st.memo)+'</p>')+
+    (ls? sec('강의 본문', lsBlocks(ls.blocks), '표·도식으로 보는 변방') : '')+
+    (ls? sec('3줄 요약', '<ul class="points three">'+ls.takeaways.map((k,i)=>'<li><span class="dot">'+(i+1)+'</span><span>'+esc(k)+'</span></li>').join('')+'</ul>') : '')+
+    (st.cards&&st.cards.length? sec('처방 카드',
+      st.cards.map(c=>'<div class="yt-fcard"><div class="rowb"><b>'+esc(c.n)+'</b>'+(c.u?'<a class="v" href="'+esc(c.u)+'" target="_blank" rel="noopener">'+ic('play',11)+' 영상'+(c.v?' · '+esc(c.v):'')+'</a>':'')+'</div><p>'+esc(c.d)+'</p></div>').join('')) : '')+
+    (st.links&&st.links.length? sec('영상 · 노트',
+      '<div class="yt-links">'+st.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div>') : '')+
     (note? '<details class="yt-note"><summary>'+esc(note.title)+'</summary><div class="yt-note-body">'+note.body+'</div></details>':'')+
     '<div class="section-t"><h2>스텝 통과 체크</h2><span class="tiny muted">3문항</span></div>'+
     gateBlock(st)+
     '<div style="margin:14px 0 6px">'+gateDoneBtn(st,done)+'</div>'+
-    '<p class="hint" style="margin:6px 2px 4px">메모는 앱 정리이고, 링크는 @acupunctureclass의 실제 영상입니다. 영상과 다르게 이해한 부분은 내 필기에 남겨 두세요.</p>'+
+    '<p class="hint" style="margin:6px 2px 4px">본문은 Step 3 영상 5편의 자막을 학습용으로 정리한 시안입니다. 영상과 다르게 이해한 부분은 내 필기에 남겨 두세요.</p>'+
     '<div style="height:6px"></div></div>';
 }
 
