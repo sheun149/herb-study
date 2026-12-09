@@ -1175,3 +1175,100 @@ html.theme-2 .yt-thead .tno{background:#E7ECF3;color:#475569;border-radius:99px;
 html.theme-2 .groupcard .yt-step, html.theme-2 .yt-step{border-bottom:1px solid #F4F7FA}
 html.theme-2 .curch-ico{border-radius:12px;background:#FFF1F2;color:#BE123C;width:38px;height:38px}
 html.theme-2 .nav{background:rgba(255,255,255,.96);border-top:1px solid transparent;box-shadow:0 -10px 30px -24px rgba(15,23,42,.5)}
+
+/* =========================================================
+   LESSON BODY v2 · 강의 본문 블록 (표 · SVG 도식 · 콜아웃)
+   시안: 트랙 2 m3 Step 3
+   ========================================================= */
+.f-sec h4 .sub{font-size:10.5px;font-weight:800;color:var(--muted2);letter-spacing:-.1px}
+.ls-p{font-size:13px;line-height:1.75;color:var(--ink2);margin:0}
+.ls-p + .ls-p{margin-top:8px}
+.ls-h{font-size:12.5px;font-weight:850;letter-spacing:-.3px;color:var(--teal-ink);margin:18px 0 8px;display:flex;align-items:center;gap:6px}
+.ls-h:first-child{margin-top:0}
+.ls-h:before{content:'';width:3px;height:12px;border-radius:2px;background:var(--teal2);flex:none}
+
+/* 질문 · 인용 콜아웃 */
+.ls-q{background:linear-gradient(180deg,#F0FDFA,#ECFDF5);border:1px solid #CCFBF1;border-radius:16px;padding:12px 14px 13px;margin:12px 0}
+.ls-q-k{display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:850;color:var(--teal-ink);letter-spacing:-.1px}
+.ls-q-t{font-size:14px;font-weight:850;line-height:1.5;letter-spacing:-.4px;color:#0B3B37;margin-top:6px}
+.ls-q-by{font-size:10.5px;color:#5E8F89;margin-top:6px;line-height:1.5}
+.ls-quote{margin:12px 0;padding:2px 0 2px 13px;border-left:3px solid var(--teal3)}
+.ls-quote p{font-size:12.5px;line-height:1.8;color:var(--ink2)}
+.ls-quote cite{display:block;font-style:normal;font-size:10.5px;font-weight:800;color:var(--muted2);margin-top:6px}
+
+/* 비유 · 노트 */
+.ls-ana{background:#F8FAFC;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin:12px 0}
+.ls-ana-h{display:flex;align-items:center;gap:6px}
+.ls-ana-k{font-size:9.5px;font-weight:900;color:#fff;background:var(--teal2);border-radius:999px;padding:2px 7px;flex:none}
+.ls-ana-h b{font-size:12px;font-weight:850;letter-spacing:-.3px}
+.ls-ana p{font-size:12px;line-height:1.7;color:var(--ink2);margin-top:6px}
+.ls-note{border-radius:14px;padding:10px 12px;margin:12px 0;background:var(--soft);border:1px solid var(--line)}
+.ls-note b{display:block;font-size:11.5px;font-weight:850;letter-spacing:-.2px;margin-bottom:4px}
+.ls-note p{font-size:11.5px;line-height:1.68;color:var(--ink2);margin:0}
+.ls-note.tip{background:var(--teal-soft);border-color:#CCFBF1}
+.ls-note.tip b{color:var(--teal-ink)}
+.ls-note.warn{background:var(--amber-soft);border-color:#FDE68A}
+.ls-note.warn b{color:var(--amber)}
+
+/* 도식 */
+.ls-fig{margin:14px 0 10px;padding:11px 11px 9px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.ls-fig figcaption{font-size:10.5px;font-weight:850;color:var(--muted2);letter-spacing:-.1px;margin:0 2px 8px}
+.ls-svg{display:block;width:100%;height:auto}
+.ls-cap{font-size:10.5px;line-height:1.55;color:var(--muted);margin:8px 2px 0}
+
+/* 비교표 */
+.ls-tblwrap{margin:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ls-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
+.ls-tbl th{font-size:9.5px;font-weight:850;color:var(--muted2);letter-spacing:-.1px;text-align:left;padding:0 6px 6px 0;border-bottom:1px solid var(--line)}
+.ls-tbl td{font-size:11px;line-height:1.55;color:var(--ink2);padding:9px 6px 9px 0;border-bottom:1px solid var(--soft2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}
+.ls-tbl tr:last-child td{border-bottom:0}
+.ls-tbl .ls-td-name{font-size:11.5px;font-weight:850;color:var(--ink);letter-spacing:-.3px}
+
+/* 엄마 처방 지도 (2×2) */
+.ls-map{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 6px}
+.ls-mapc{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px 11px;min-width:0}
+.ls-mapk{position:absolute;top:9px;right:9px;font-size:9px;font-weight:900;color:var(--teal-ink);background:var(--teal-soft);border-radius:999px;padding:2px 6px}
+.ls-mapc b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-.3px}
+.ls-mapc-c{display:block;font-size:10px;color:var(--teal-ink);font-weight:750;margin-top:2px;line-height:1.45;padding-right:14px}
+.ls-mapc p{font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:5px}
+
+/* 가감 타일 */
+.ls-tiles-t{font-size:10.5px;font-weight:850;color:var(--muted2);margin:12px 0 7px}
+.ls-tiles{display:flex;flex-direction:column;gap:0}
+.ls-tile{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:1px dashed var(--soft2);min-width:0}
+.ls-tile:last-child{border-bottom:0;padding-bottom:2px}
+.ls-tile-a{flex:0 0 92px;width:92px;font-size:9.5px;font-weight:850;color:var(--teal-ink);background:var(--teal-soft);border-radius:8px;padding:3px 6px;line-height:1.35;text-align:center;word-break:keep-all}
+.ls-tile-b{flex:1;min-width:0}
+.ls-tile-b b{display:block;font-size:12px;font-weight:850;letter-spacing:-.3px;line-height:1.35}
+.ls-tile-b span{display:block;font-size:10.5px;line-height:1.5;color:var(--muted);margin-top:1px}
+
+/* 2단 비교 카드 */
+.ls-duo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 4px}
+.ls-duoc{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0}
+.ls-duok{display:inline-block;font-size:9.5px;font-weight:850;color:var(--rose);background:var(--rose-soft);border-radius:999px;padding:2px 6px;margin-bottom:6px}
+.ls-duoc b{display:block;font-size:11.5px;font-weight:850;letter-spacing:-.3px;line-height:1.35}
+.ls-duoc p{font-size:10.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+
+/* 이유 목록 */
+.ls-reasons{display:flex;flex-direction:column;gap:0;margin:8px 0 2px}
+.ls-reason{display:flex;gap:9px;padding:9px 0;border-bottom:1px dashed var(--soft2)}
+.ls-reason:last-child{border-bottom:0}
+.ls-reason-k{flex:none;width:66px;font-size:11px;font-weight:850;color:var(--teal-ink);letter-spacing:-.3px;line-height:1.45}
+.ls-reason b{display:block;font-size:11.5px;font-weight:850;letter-spacing:-.2px;line-height:1.4}
+.ls-reason p{font-size:11px;line-height:1.6;color:var(--muted);margin-top:2px}
+
+/* 확인 문제 해설 */
+.gq-ex{font-size:11px;line-height:1.6;color:var(--teal-ink);background:var(--teal-soft);border-radius:9px;padding:7px 9px;margin-top:7px}
+
+/* 글래스 톤(2안) 보정 */
+html.theme-2 .ls-fig, html.theme-2 .ls-mapc, html.theme-2 .ls-duoc,
+html.theme-2 .ls-note, html.theme-2 .ls-ana{border:0;background:#fff;border-radius:18px;box-shadow:0 12px 28px -24px rgba(15,23,42,.6),0 1px 4px -3px rgba(15,23,42,.12)}
+html.theme-2 .ls-fig{padding:12px 12px 10px}
+html.theme-2 .ls-q{border:0;border-radius:18px;background:linear-gradient(180deg,#F0FDFA,#E6FBF4)}
+html.theme-2 .ls-note{background:#F7F9FC}
+html.theme-2 .ls-note.tip{background:#ECFDF5}
+html.theme-2 .ls-note.warn{background:#FFFBEB}
+html.theme-2 .ls-ana{background:#F7F9FC}
+html.theme-2 .ls-tbl th{border-bottom:1px solid #E8EDF4}
+html.theme-2 .ls-tbl td{border-bottom:1px solid #F1F5F9}
+

@@ -22,6 +22,7 @@ DATA = [
     ('data/10_formulas.js', '처방 218방'),
     ('data/20_herbs.js',    '본초 191종'),
     ('data/30_lessons.js',  '34스텝 본문'),
+    ('data/30b_lesson_steps.js', '34스텝 본문 블록(표·도식)'),
     ('data/40_drchoi.js',   '교수님 퀴즈 306'),
     ('app/data.js',         '30처방 노트·5축·퀴즈 데이터'),
     ('app/quiz.js',         '케이스·카드'),

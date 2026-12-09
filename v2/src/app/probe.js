@@ -25,7 +25,18 @@ function gateFind(stepId){
   return null;
 }
 function gateQuestions(step){
-  /* 스텝에 연결된 강의 본문의 실제 확인 문제를 쓴다 (정답은 1-based → 0-based) */
+  /* 1순위: 스텝 본문 블록(LESSON_STEPS)에 실린 실제 3문항 (ans는 0부터) */
+  const ls = (typeof LESSON_STEPS!=='undefined') && LESSON_STEPS ? LESSON_STEPS[step.id] : null;
+  if(ls && (ls.quiz||[]).length){
+    return ls.quiz.map(q=>({
+      k: q.k || '확인',
+      q: q.q,
+      opts: q.opts,
+      ans: Math.max(0, Math.min(q.opts.length-1, q.ans!=null ? q.ans : 0)),
+      explain: q.explain || ''
+    }));
+  }
+  /* 2순위: 예전 줄글 본문(LESSON_BODY)의 확인 문제 (정답은 1-based → 0-based) */
   const lec = (typeof LESSON_BODY!=='undefined') && LESSON_BODY ? LESSON_BODY[step.id] : null;
   if(lec && (lec.quiz||[]).length){
     return lec.quiz.map((q,i)=>({
@@ -112,7 +123,7 @@ function gateBlock(step){
           return '<button class="'+cls+'" data-act="gateans" data-step="'+step.id+'" data-qi="'+qi+'" data-oi="'+oi+'"'+((ok)?' disabled':'')+'>'+
             '<span class="gol">'+String.fromCharCode(65+oi)+'</span><span>'+esc(o)+'</span></button>';
         }).join('')+'</div>'+
-        (ok && q.why? '<div class="gq-why">'+esc(q.why)+'</div>':'')+
+        (ok && (q.explain || q.why)? '<div class="gq-ex">'+esc(q.explain || q.why)+'</div>':'')+
       '</div>';
     }).join('')+
   '</div>';
