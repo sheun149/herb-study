@@ -195,6 +195,31 @@ function viewFormulaList(noHead){
     '<p class="hint" style="margin:10px 4px 2px">목록의 금기·주의는 처방 노트의 안전 요약입니다. 최종 판단은 원문과 환자 상태로.</p>';
 }
 
+/* ---------- 3권 · 30처방 전용 목록 (218방 처방 사전과 분리) ---------- */
+function rx30Row(f){
+  return '<button class="li" data-act="go" data-to="f/'+f.id+'">'+
+    '<span class="axdot ax-'+f.axis+'" style="align-self:flex-start;margin-top:7px"></span>'+
+    '<span class="txt"><span class="tt">'+esc(f.name)+'<span class="han">'+esc(f.hanja)+'</span></span>'+
+      '<span class="ss">'+esc(f.signs[0])+(f.signs[1]?' · '+esc(f.signs[1]):'')+'</span>'+
+      '<span class="rowbadges">'+fBadges(f)+'</span></span>'+
+    ic('chev',16)+'</button>';
+}
+function viewRx30(){
+  const body=AXES.map(a=>{
+    const list=FORMULAS_BY_AXIS[a.id]||[];
+    if(!list.length) return '';
+    return '<div class="listcount"><h3>'+esc(a.label)+' <span class="han">'+esc(a.hanja)+'</span></h3><span>'+list.length+'처방</span></div>'+
+      '<div class="groupcard"><div class="list">'+list.map(rx30Row).join('')+'</div></div>';
+  }).join('');
+  return topbar('3권 · 30처방 심화', true)+'<div class="main">'+
+    '<div class="pillarhead"><p class="eyebrow">3권 · 30처방 심화 해설</p>'+
+      '<h1 class="h1" style="font-size:21px;margin-top:3px">30처방 심화 노트</h1>'+
+      '<p class="hint" style="margin-top:6px">《30처방으로 보는 한방병리》 30방만 모은 목록입니다. 처방 사전(218방)과 분리되어 있고, 처방을 누르면 병리 축 · 약재 역할 · 문진 · 가감 · 금기 8개 섹션으로 들어갑니다.</p></div>'+
+    body+
+    '<p class="hint" style="margin:12px 4px 2px">전체 '+F.length+'방 · 축별 묶음은 학습용 분류입니다. 최종 판단은 원문과 환자 상태로.</p>'+
+    '<div style="height:6px"></div></div>';
+}
+
 /* ---------- 강의 (3권 41강 = 30처방 + 사례 11강) ---------- */
 const MODS_V2={1:'1권 · 한약의 경험',2:'2권 · 기초 한방병리',3:'3권 · 30처방 심화 해설'};
 const F_NAME={}; F.forEach(f=>{ F_NAME[f.name]=f; });
@@ -223,9 +248,9 @@ function viewLessonList(){
         '<div class="groupcard"><div class="list">'+list.map(lectureRow).join('')+'</div></div>';
     }).join('')+
     '<div class="listcount"><h3>'+esc(MODS_V2[3])+'</h3><span>30처방</span></div>'+
-    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="formulas">'+
+    '<button class="card pad" style="width:100%;text-align:left;display:flex;gap:11px;align-items:center" data-act="go" data-to="rx30">'+
       '<span class="ch-ico" style="background:#0f766e;width:38px;height:38px;border-radius:12px">'+ic('leaf',17)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">30처방 심화 노트</span><span class="ch-s">병리 축 · 약재 역할 · 문진 · 가감 · 금기 8개 섹션</span></span>'+ic('chev',16)+'</button>'+
+      '<span style="flex:1;min-width:0"><span class="ch-t">30처방 심화 노트</span><span class="ch-s">병리 축 · 약재 역할 · 문진 · 가감 · 금기 8개 섹션</span></span>'+ic('chev',16)+'</button>'+ ''
     '<p class="hint" style="margin:10px 2px 2px">3권 41강 = 사례 강의 11 + 30처방 노트 30. 강의는 사례에서 축과 처방을 고르는 연습입니다.</p>';
 }
 function lectureQuizHtml(l){
