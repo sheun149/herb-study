@@ -87,15 +87,15 @@
 .lticks a{display:inline-flex;align-items:center;gap:4px;padding:5px 8px;border-radius:8px;font-size:11px;font-weight:750;
   background:#f8fafc;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
 .lticks.all{margin-top:8px;background:#eef2ff;color:#4338ca;box-shadow:inset 0 0 0 1px #c7d2fe}
-.f-sec h4 .sub{font-size:11px;font-weight:800;color:var(--muted2);margin-left:5px}
+.f-sec h4 .sub{font-size:11.5px;font-weight:800;color:var(--muted2);margin-left:5px}
 
 /* 강의 본문 */
 .lec-block{margin-bottom:12px}
-.lec-block h5{margin:0 0 5px;font-size:13px;font-weight:900;color:var(--teal-ink);letter-spacing:-.3px}
-.lec-block p{font-size:13.5px;line-height:1.72;color:var(--ink2);margin:0 0 5px}
+.lec-block h5{margin:0 0 5px;font-size:14px;font-weight:900;color:var(--teal-ink);letter-spacing:-.3px}
+.lec-block p{font-size:14.5px;line-height:1.66;color:var(--ink2);margin:0 0 5px}
 .lec-block p.lec-li{padding-left:10px;position:relative;color:var(--ink)}
 .lec-block p.lec-li:before{content:'';position:absolute;left:0;top:9px;width:4px;height:4px;border-radius:50%;background:var(--teal3)}
-.points.three li{font-size:13px}
+.points.three li{font-size:13.5px}
 .gq-why{margin-top:7px;padding:8px 10px;border-radius:9px;background:#f0fdfa;box-shadow:inset 0 0 0 1px #ccfbf1;
   font-size:12px;line-height:1.55;color:#115e59}
 .empty .btn-sm{height:32px;padding:0 12px;font-size:12px}
