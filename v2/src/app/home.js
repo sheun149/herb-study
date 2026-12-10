@@ -56,7 +56,7 @@ function planItems(){
   return {
     f, l, hit, due, revAll, revLeft, rec:trainRec(),
     rx:{ done:mark('rx'), mins:15 },
-    yt:{ done:mark('yt'), mins:ytMins(hit.step), n:(hit.step.links||[]).length },
+    yt:{ done:mark('yt'), mins:ytMins(hit.step), n:(hit.step.vids||0) },
     train:{ done:mark('train'), mins:(trainRec().mins||4) },
     rev:{ done:mark('rev'), mins:Math.max(1, revAll.length), has:revAll.length>0, n:revLeft.length }
   };
@@ -80,10 +80,10 @@ function pillars(){
     due:rxDue.length, today:todayLine(it,'rx'),
     nums:[['30처방', seen+'/'+F.length],['사례', ld+'/'+LECTURES.length]] };
   const yt={ key:'yt', no:'02', name:'한의학 강의', title:'한의학 강의',
-    sub:'@acupunctureclass · 6트랙 '+yp.total+'스텝',
+    sub:'@acupunctureclass · 7트랙 '+yp.total+'스텝',
     pct:pctOf(yp.done,yp.total), done:it.yt.done, mins:it.yt.mins,
     due:ytDue.length, today:todayLine(it,'yt'),
-    nums:[['스텝', yp.done+'/'+yp.total],['연결 영상', ytVideos()+'편']] };
+    nums:[['스텝', yp.done+'/'+yp.total],['영상', ytVideos()+'편']] };
   const done=(rx.done?1:0)+(yt.done?1:0);
   return { it, rx, yt, done, all:done===2 };
 }

@@ -36,10 +36,10 @@ function seededShuffle(arr, seed){
   for(let i=a.length-1;i>0;i--){ s=(s*1103515245+12345)%2147483647; const j=s%(i+1); const t=a[i]; a[i]=a[j]; a[j]=t; }
   return a;
 }
-const stepShort = t => String(t||'').replace(/^(Step\s*\d+|[A-Z])\s*·\s*/,'');
+const stepShort = t => String(t||'').replace(/^(Step\s*\d+|[A-Z]|들어가며)\s*·\s*/,'');
 const stepNo = t => (String(t||'').match(/^Step\s*(\d+)/)||[])[1] || (String(t||'').match(/^([A-Z])\s*·/)||[])[1] || '';
 /* 'Step 3' · 'A' — 트랙4는 제목이 'A · 감기…'처럼 문자 번호라 그대로 쓴다 */
-const stepCode = t => { const n=stepNo(t); return !n ? '' : /^[A-Z]$/.test(n) ? n : 'Step '+n; };
+const stepCode = t => { const n=stepNo(t); if(!n) return /^들어가며/.test(String(t||'')) ? '들어가며' : ''; return /^[A-Z]$/.test(n) ? n : 'Step '+n; };
 const KIND_SHORT = {'처방 노트':'처방','본초 약징':'본초','플래시카드':'카드','케이스 문제':'문제','유튜브 스텝':'강의'};
 const stageLabel = s => INTERVALS[Math.max(0,Math.min(INTERVALS.length-1, s||0))]+'일 차';
 
@@ -144,10 +144,11 @@ function ytProgress(){
   return {total,done};
 }
 function ytVideos(){
+  /* 영상 수 — 유튜브 링크만 센다(교수님 사이트 노트 링크 제외). 2026-12-10 기준 232편 */
   const seen=new Set();
   CURRICULUM.forEach(t=>t.steps.forEach(st=>{
-    (st.links||[]).forEach(l=>{ if(l.u) seen.add(l.u); });
-    (st.cards||[]).forEach(c=>{ if(c.u) seen.add(c.u); });
+    (st.links||[]).forEach(l=>{ if(l.u && /youtu/.test(l.u)) seen.add(l.u); });
+    (st.cards||[]).forEach(c=>{ if(c.u && /youtu/.test(c.u)) seen.add(c.u); });
   }));
   return seen.size;
 }

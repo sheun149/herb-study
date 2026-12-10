@@ -21,13 +21,13 @@ def safe(text):
 DATA = [
     ('data/10_formulas.js', '처방 218방'),
     ('data/20_herbs.js',    '본초 191종'),
-    ('data/30_lessons.js',  '34스텝 본문'),
-    ('data/30b_lesson_steps.js', '34스텝 본문 블록(표·도식)'),
+    ('data/30_lessons.js',  '예전 34스텝 줄글 본문(대체 렌더)'),
+    ('data/30b_lesson_steps.js', '46스텝 232편 본문 블록(표·도식)'),
     ('data/40_drchoi.js',   '교수님 퀴즈 306'),
     ('app/data.js',         '30처방 노트·5축·퀴즈 데이터'),
     ('app/quiz.js',         '케이스·카드'),
     ('app/content.js',      '증상·감별·반응'),
-    ('app/curriculum.js',   '6트랙 34스텝'),
+    ('app/curriculum.js',   '7트랙 46스텝 232편'),
     ('app/lectures.js',     '사례 강의 11강'),
 ]
 JS = [

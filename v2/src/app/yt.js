@@ -11,7 +11,7 @@ function ytHead(){
     '<h1 class="h1" style="font-size:21px;margin-top:3px">한의학 강의 <span style="font-size:13px;font-weight:700;color:var(--muted)">@acupunctureclass</span></h1>'+
     '<div class="ph-meter"><span class="pc-bar yt"><i style="width:'+p+'%"></i></span>'+
       '<span class="pc-pct" style="color:#b91c1c">'+p+'%</span></div>'+
-    '<p class="hint" style="margin-top:6px">6트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 연결된 영상 '+ytVideos()+'편</p>'+
+    '<p class="hint" style="margin-top:6px">7트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 영상 '+ytVideos()+'편</p>'+
   '</div>';
 }
 function viewYt(sub){
@@ -83,7 +83,7 @@ function viewYtTrain(){
     '<p class="hint" style="margin:12px 2px 0">스텝마다 붙은 확인 문제를 모두 맞혀야 완료로 넘길 수 있습니다.</p>';
 }
 
-/* ---------- 커리큘럼 (6트랙 34스텝 · 스텝마다 완료 전 확인 문제) ---------- */
+/* ---------- 커리큘럼 (7트랙 46스텝 232편 · 스텝마다 완료 전 확인 문제) ---------- */
 function viewYtCur(){
   const pr=ytProgress();
   return CURRICULUM.map(t=>{
@@ -92,18 +92,18 @@ function viewYtCur(){
       '<p class="yt-desc">'+esc(t.desc)+'</p>'+
       '<div class="groupcard"><div class="list">'+t.steps.map((st,i)=>{
         const done=!!(S.cur[st.id]&&S.cur[st.id].done);
-        const n=(st.links||[]).length+(st.cards||[]).length;
+        const notes=(st.links||[]).filter(l=>!/youtu/.test(l.u)).length;
         const gs=gateState(st);
         return '<div class="yt-step '+(done?'done':'')+'">'+
           '<button class="yt-check '+(done?'on':(gs.pass?'':'lock'))+'" data-act="ytdone" data-id="'+st.id+'" aria-label="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제를 먼저 풀어야 완료할 수 있어요'))+'" title="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제 '+gs.n+'/'+gs.qs.length+' — 먼저 풀어야 해요'))+'">'+ic(done?'check':'clip',12)+'</button>'+
           '<button class="txt" data-act="go" data-to="y/'+st.id+'" style="flex:1;min-width:0">'+
             '<span class="tt">'+esc(st.title)+'</span>'+
             '<span class="ss">'+esc(st.memo)+'</span>'+
-            '<span class="ss" style="color:#94a3b8;margin-top:2px">'+n+'개 링크 · 확인 '+gs.qs.length+'문항 '+(gs.pass?'통과':gs.n+'/'+gs.qs.length)+(st.note?' · 정리 노트':'')+'</span>'+
+            '<span class="ss" style="color:#94a3b8;margin-top:2px">영상 '+(st.vids||0)+'편'+(notes?' · 노트 '+notes+'개':'')+' · 확인 '+gs.qs.length+'문항 '+(gs.pass?'통과':gs.n+'/'+gs.qs.length)+(st.note?' · 정리 노트':'')+'</span>'+
           '</button>'+ic('chev',15)+'</div>';
       }).join('')+'</div></div></div>';
   }).join('')+
-  '<p class="hint" style="margin:14px 2px 2px">영상 링크는 2026-12-07에 채널에서 확인한 356편 목록에서 골랐습니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
+  '<p class="hint" style="margin:14px 2px 2px">영상 232편은 2026-12-10 통합 커리큘럼(7트랙 46스텝) 기준입니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
   '<p class="hint" style="margin:6px 2px 2px">스텝을 완료로 표시하려면 확인 문제를 모두 맞혀야 합니다. 스텝을 열어 본문과 문제를 함께 보세요.</p>';
 }
 /* ---------- 강의 본문 블록 렌더러 (표 · 도식 · 콜아웃 · 2단 카드) ---------- */
@@ -163,7 +163,8 @@ function viewYtStep(id){
   const ls=(typeof LESSON_STEPS!=='undefined')?LESSON_STEPS[st.id]:null;
   const lec=(typeof LESSON_BODY!=='undefined')?LESSON_BODY[st.id]:null;
   const tk=ls?((ls.takeaways&&ls.takeaways.length)?ls.takeaways:(ls.keyTakeaways||[])):[];
-  const n=(st.links||[]).length+(st.cards||[]).length;
+  const vids=(st.links||[]).filter(l=>/youtu/.test(l.u));
+  const notes=(st.links||[]).filter(l=>!/youtu/.test(l.u));
   const secs=[{title:'핵심 요약', body:'<p>'+esc(st.memo)+'</p>'}];
   if(ls && (ls.blocks||[]).length) secs.push({title:'강의 본문', sub:'표·도식으로 보는 본문', body:lsBlocks(ls.blocks)});
   else if(lec) secs.push.apply(secs, lecSections(lec));
@@ -171,13 +172,15 @@ function viewYtStep(id){
     tk.map((k,i)=>'<li><span class="dot">'+(i+1)+'</span><span>'+esc(k)+'</span></li>').join('')+'</ul>'});
   if(st.cards&&st.cards.length) secs.push({title:'처방 카드', body:
     st.cards.map(c=>'<div class="yt-fcard"><div class="rowb"><b>'+esc(c.n)+'</b>'+(c.u?'<a class="v" href="'+esc(c.u)+'" target="_blank" rel="noopener">'+ic('play',11)+' 영상'+(c.v?' · '+esc(c.v):'')+'</a>':'')+'</div><p>'+esc(c.d)+'</p></div>').join('')});
-  if(st.links&&st.links.length) secs.push({title:'영상 · 노트', body:
-    '<div class="yt-links">'+st.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div>'});
+  if(vids.length) secs.push({title:'유튜브 영상', sub:vids.length+'편', body:
+    '<div class="yt-links">'+vids.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div>'});
+  if(notes.length) secs.push({title:'교수님 노트', sub:notes.length+'개', body:
+    '<div class="yt-links">'+notes.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div>'});
   let no=0;
   return topbar('트랙 '+(t.no+1), true)+'<div class="main">'+
     '<div class="f-hero"><p class="eyebrow">트랙 '+(t.no+1)+' · '+esc(t.title)+'</p>'+
       '<h1 class="l-title" style="margin-top:5px">'+esc(st.title)+'</h1>'+
-      '<div class="f-tags"><span class="badge gray">'+n+'개 링크</span>'+
+      '<div class="f-tags"><span class="badge gray">영상 '+vids.length+'편</span>'+(notes.length?'<span class="badge gray">노트 '+notes.length+'</span>':'')+
       (st.cards&&st.cards.length?'<span class="badge">처방 카드 '+st.cards.length+'</span>':'')+
       (ls?'<span class="badge out">'+esc(ls.badge||'강의 본문')+'</span>':(lec?'<span class="badge out">본문 '+(lec.lecture||'').length+'자</span>':''))+
       (done?'<span class="badge">'+ic('check',11)+' 완료</span>':'')+'</div></div>'+
@@ -207,7 +210,7 @@ function viewChannels(){
   return topbar('참고', false)+'<div class="main">'+
     '<div class="section-t" style="margin-top:12px"><h2>참고 유튜브 채널</h2><span class="tiny muted">2곳</span></div>'+
     refCard(main.url, '#dc2626', 'play', main.name, main.desc)+
-    refCard(YT_CH+'/playlists', '#0f766e', 'layers', '트랙별 재생목록', '6트랙 '+pr.total+'스텝 · 채널에서 이어 보기')+
+    refCard(YT_CH+'/playlists', '#0f766e', 'layers', '트랙별 재생목록', '7트랙 '+pr.total+'스텝 · 채널에서 이어 보기')+
 
     '<div class="section-t" style="margin-top:18px"><h2>강의 노트</h2><span class="tiny muted">'+notes.length+'편</span></div>'+
     notes.map(x=>{
@@ -246,7 +249,7 @@ function openFeatures(){
     ['재진 반응 시뮬레이션','복용 후 반응 12상황 — 계속/감량/중단 판단'],
     ['양약·기저질환 안전 필터','고혈압·당뇨·항응고제·임신수유·간·신장 등 8가지'],
     ['망각곡선 복습','어렵다·헷갈림·오답을 1·3·7·21·45일 주기로'],
-    ['유튜브 6트랙 커리큘럼','기초·본초·방제·질환·OTC·윤리 34스텝 · 영상 링크']
+    ['유튜브 7트랙 커리큘럼','기초·본초·방제·질환·OTC·윤리·의학용어 46스텝 · 영상 232편']
   ];
   openSheet('학습 설계 10', items.map((it,i)=>'<div style="display:flex;gap:9px;padding:8px 0;border-bottom:1px solid var(--soft2)"><span style="width:20px;height:20px;border-radius:6px;background:var(--teal-soft);color:var(--teal-ink);font-size:10.5px;font-weight:850;display:grid;place-items:center;flex:none">'+(i+1)+'</span><div><b style="font-size:12.5px">'+esc(it[0])+'</b><p class="hint" style="margin-top:2px">'+esc(it[1])+'</p></div></div>').join('')+
     '<p class="hint" style="margin-top:12px">학습·복습용 정리입니다. 진료 판단을 대신하지 않습니다.</p>');

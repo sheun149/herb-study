@@ -133,13 +133,13 @@ function ytStepsFor(name){
   return out;
 }
 const STEP_FALLBACK = {
-  '발한':'m4', '청열':'m4', '온리':'m5', '보익':'m6', '소도':'m5', '거담이수':'c2'
+  '발한':'m4', '청열':'m4', '온리':'m7', '보익':'m8', '소도':'c3', '거담이수':'c2'
 };
 function fallbackStep(f){
   let id=null;
-  if((f.matter||[]).includes('혈')) id='c3';
+  if((f.matter||[]).includes('혈')) id='c4b';
   if(!id) for(const m of (f.method||[])){ if(STEP_FALLBACK[m]){ id=STEP_FALLBACK[m]; break; } }
-  if(!id && (f.wei||[]).includes('하초')) id='m6';
+  if(!id && (f.wei||[]).includes('하초')) id='m8b';
   if(!id) id='m1';
   for(const t of CURRICULUM){ const st=t.steps.find(x=>x.id===id); if(st) return {trackNo:t.no+1, track:t.title, step:st, links:[], cards:[], approx:true}; }
   return null;
