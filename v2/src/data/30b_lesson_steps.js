@@ -850,7 +850,7 @@ const LESSON_STEPS = {
 [
 "간기울결",
 "옆구리 결림·한숨·이유 없는 화·우울",
-"소요산·월극환"
+"소요산·월국환"
 ],
 [
 "간혈어",
@@ -2483,12 +2483,12 @@ const LESSON_STEPS = {
 },
 {
 "t":"p",
-"text":"평위산(창출·후박·진피·감초)에 곽향·소엽을 더하면 곽향전기산이 되고, 여기에 인삼·백출 등을 더 보강한 것이 불환금정기산입니다. 여름철 체기와 토사곽란에 쓰는 처방들이 모두 이 짝 위에 서 있습니다."
+"text":"평위산(창출·후박·진피·감초)에 곽향·소엽을 더하면 곽향정기산이 되고, 여기에 인삼·백출 등을 더 보강한 것이 불환금정기산입니다. 여름철 체기와 토사곽란에 쓰는 처방들이 모두 이 짝 위에 서 있습니다."
 },
 {
 "t":"svg",
 "title":"평위산에서 불환금정기산까지",
-"svg":"<svg class=\"ls-svg\" viewBox=\"0 0 360 166\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"평위산에 곽향·소엽을 더해 곽향전기산, 다시 보강해 불환금정기산이 되는 도식\"><rect x=\"6\" y=\"6\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1\"/><text x=\"16\" y=\"22\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">평위산</text><text x=\"16\" y=\"35\" font-size=\"9.8\" font-weight=\"700\" fill=\"#B45309\">창출·후박·진피·감초</text><text x=\"236\" y=\"26\" font-size=\"9.8\" font-weight=\"800\" fill=\"#B45309\">+ 곽향·소엽</text><path d=\"M116 40 V52\" stroke=\"#CBD5E1\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M112 50 L116 57 L120 50 Z\" fill=\"#CBD5E1\"/><rect x=\"6\" y=\"58\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1\"/><text x=\"16\" y=\"74\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">곽향전기산</text><text x=\"16\" y=\"87\" font-size=\"9.8\" font-weight=\"700\" fill=\"#B45309\">평위산 + 곽향·소엽</text><text x=\"236\" y=\"78\" font-size=\"9.8\" font-weight=\"800\" fill=\"#B45309\">+ 인삼·백출 등</text><path d=\"M116 92 V104\" stroke=\"#CBD5E1\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M112 102 L116 109 L120 102 Z\" fill=\"#CBD5E1\"/><rect x=\"6\" y=\"110\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#C7D2FE\" stroke-width=\"1\"/><text x=\"16\" y=\"126\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">불환금정기산</text><text x=\"16\" y=\"139\" font-size=\"9.8\" font-weight=\"700\" fill=\"#4338CA\">여름철 체기·토사곽란</text><text x=\"8\" y=\"160\" font-size=\"9.8\" font-weight=\"700\" fill=\"#94A3B8\">창출·후박·진피에 곽향·소엽을 얹는 구조</text></svg>",
+"svg":"<svg class=\"ls-svg\" viewBox=\"0 0 360 166\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"평위산에 곽향·소엽을 더해 곽향정기산, 다시 보강해 불환금정기산이 되는 도식\"><rect x=\"6\" y=\"6\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1\"/><text x=\"16\" y=\"22\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">평위산</text><text x=\"16\" y=\"35\" font-size=\"9.8\" font-weight=\"700\" fill=\"#B45309\">창출·후박·진피·감초</text><text x=\"236\" y=\"26\" font-size=\"9.8\" font-weight=\"800\" fill=\"#B45309\">+ 곽향·소엽</text><path d=\"M116 40 V52\" stroke=\"#CBD5E1\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M112 50 L116 57 L120 50 Z\" fill=\"#CBD5E1\"/><rect x=\"6\" y=\"58\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#FFFBEB\" stroke=\"#FCD34D\" stroke-width=\"1\"/><text x=\"16\" y=\"74\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">곽향정기산</text><text x=\"16\" y=\"87\" font-size=\"9.8\" font-weight=\"700\" fill=\"#B45309\">평위산 + 곽향·소엽</text><text x=\"236\" y=\"78\" font-size=\"9.8\" font-weight=\"800\" fill=\"#B45309\">+ 인삼·백출 등</text><path d=\"M116 92 V104\" stroke=\"#CBD5E1\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M112 102 L116 109 L120 102 Z\" fill=\"#CBD5E1\"/><rect x=\"6\" y=\"110\" width=\"220\" height=\"34\" rx=\"10\" fill=\"#EEF2FF\" stroke=\"#C7D2FE\" stroke-width=\"1\"/><text x=\"16\" y=\"126\" font-size=\"11.6\" font-weight=\"800\" fill=\"#0F172A\">불환금정기산</text><text x=\"16\" y=\"139\" font-size=\"9.8\" font-weight=\"700\" fill=\"#4338CA\">여름철 체기·토사곽란</text><text x=\"8\" y=\"160\" font-size=\"9.8\" font-weight=\"700\" fill=\"#94A3B8\">창출·후박·진피에 곽향·소엽을 얹는 구조</text></svg>",
 "cap":"가감의 원리가 짝에서 나옵니다 — 창출·후박·진피(조습·행기)에 곽향·소엽(해표+화습)을 얹는 구조입니다."
 },
 {
@@ -2595,13 +2595,13 @@ const LESSON_STEPS = {
 ],
 "keyTakeaways":[
 "방아잎(곽향)·깻잎(소엽)은 꿀풀과로, 해표와 화습을 동시에 한다 — 여름 감기·토사곽란·체기에 쓴다",
-"평위산에 곽향·소엽을 더하면 곽향전기산, 더 보강하면 불환금정기산 — 가감의 원리가 짝에서 나온다",
+"평위산에 곽향·소엽을 더하면 곽향정기산, 더 보강하면 불환금정기산 — 가감의 원리가 짝에서 나온다",
 "본초 분류는 시대마다 달랐다 — 신농본초경(상중하품), 본초강목(9부), 동의보감 탕액편",
 "분류의 역사를 알면 분류에 덜 매이고 처방을 중심에 둘 수 있다"
 ],
 "takeaways":[
 "방아잎(곽향)·깻잎(소엽)은 꿀풀과로, 해표와 화습을 동시에 한다 — 여름 감기·토사곽란·체기에 쓴다",
-"평위산에 곽향·소엽을 더하면 곽향전기산, 더 보강하면 불환금정기산 — 가감의 원리가 짝에서 나온다",
+"평위산에 곽향·소엽을 더하면 곽향정기산, 더 보강하면 불환금정기산 — 가감의 원리가 짝에서 나온다",
 "본초 분류는 시대마다 달랐다 — 신농본초경(상중하품), 본초강목(9부), 동의보감 탕액편",
 "분류의 역사를 알면 분류에 덜 매이고 처방을 중심에 둘 수 있다"
 ],
@@ -2622,13 +2622,13 @@ const LESSON_STEPS = {
 "k":"평위산 가감",
 "q":"평위산에 곽향·소엽을 더한 처방은?",
 "opts":[
-"곽향전기산",
+"곽향정기산",
 "불환금정기산",
 "향사양위탕",
 "평위산 그대로"
 ],
 "ans":0,
-"explain":"평위산(창출·진피·후박·감초)에 곽향·소엽을 더하면 곽향전기산, 여기에 인삼·백출 등을 더 보강한 것이 불환금정기산입니다."
+"explain":"평위산(창출·진피·후박·감초)에 곽향·소엽을 더하면 곽향정기산, 여기에 인삼·백출 등을 더 보강한 것이 불환금정기산입니다."
 },
 {
 "k":"분류사",

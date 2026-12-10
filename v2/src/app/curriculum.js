@@ -30,6 +30,36 @@ const CURRICULUM = [
       "t": "오장의 기능: 임상적으로 중요한 것만 요약",
       "u": "https://www.youtube.com/watch?v=UlX4VtMI0os",
       "d": "23:52"
+     },
+     {
+      "t": "음양 태극도 — 음양은 실체가 아니라 기울기",
+      "u": "https://drchoi2019.github.io/study/yinyang_gram.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "오행(五行) 인터랙티브 도식",
+      "u": "https://drchoi2019.github.io/study/five_diagram.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "오장육부 기능 인포그래픽",
+      "u": "https://drchoi2019.github.io/study/five_organs_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "장상론 — 뇌가 없는데 뇌병을 치료하는 이유",
+      "u": "https://drchoi2019.github.io/study/organ_theory.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "음양 퀴즈",
+      "u": "https://drchoi2019.github.io/study/yinyang_k.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "오행 탑 쌓기(게임)",
+      "u": "https://drchoi2019.github.io/study/5_tower.html?lang=ko",
+      "d": "퀴즈"
      }
     ]
    },
@@ -52,6 +82,26 @@ const CURRICULUM = [
       "t": "간이란 무엇인가? 오장의 개념",
       "u": "https://www.youtube.com/watch?v=CVZYuDUqX3M",
       "d": "9:06"
+     },
+     {
+      "t": "기의 형성과 순환",
+      "u": "https://drchoi2019.github.io/study/qi_letter.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "음양상호소모",
+      "u": "https://drchoi2019.github.io/study/yinyang_consum_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "오장육부 기능 인포그래픽",
+      "u": "https://drchoi2019.github.io/study/five_organs_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "장상론",
+      "u": "https://drchoi2019.github.io/study/organ_theory.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -79,6 +129,26 @@ const CURRICULUM = [
       "t": "변증(2)-틀리기 쉬운 한열의 진단, 임상에서 한열 변증",
       "u": "https://www.youtube.com/watch?v=loV4QqqotcI",
       "d": "12:42"
+     },
+     {
+      "t": "변증 기초",
+      "u": "https://drchoi2019.github.io/study/pattern_basic_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "증(證)과 증(症)의 분화",
+      "u": "https://drchoi2019.github.io/study/symptom_pattern.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "16패턴(변증) 정리",
+      "u": "https://drchoi2019.github.io/study/16pattern.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "음허열(허열)의 다섯 특징",
+      "u": "https://drchoi2019.github.io/study/empty_heat_k.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -87,7 +157,11 @@ const CURRICULUM = [
     "title": "Step 4 · 장부변증 — 오장으로 좁히기",
     "memo": "간·심·비·폐·신 다섯 장부의 변증을 훑습니다. \"이 증상 묶음은 어느 장부인가\"를 먼저 정하면 처방 후보가 절반으로 줄어듭니다.",
     "links": [
-{"t":"오장변증(4) — 폐장, 호흡기질환의 변증","u":"https://www.youtube.com/watch?v=8aiLfxnf0M4","d":"15:59"},
+     {
+      "t": "오장변증(4) — 폐장, 호흡기질환의 변증",
+      "u": "https://www.youtube.com/watch?v=8aiLfxnf0M4",
+      "d": "15:59"
+     },
      {
       "t": "듣는 장부변증 - 변증논치, 장부변증이란?",
       "u": "https://www.youtube.com/watch?v=TummMTEJb_U",
@@ -112,6 +186,36 @@ const CURRICULUM = [
       "t": "한의학, 오장 변증(3) - 신장 변증, 비뇨 생식기계, 비신양허, 신불납기 등등",
       "u": "https://www.youtube.com/watch?v=wUixBySS1Dc",
       "d": "20:56"
+     },
+     {
+      "t": "장부변증 요약표",
+      "u": "https://drchoi2019.github.io/study/organ_pattern_table.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "장부변증 마인드맵",
+      "u": "https://drchoi2019.github.io/study/organ_pattern_mindmap.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "장부변증 학습 카드",
+      "u": "https://drchoi2019.github.io/study/organpattern_card.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "장부변증 조합 퀴즈",
+      "u": "https://drchoi2019.github.io/study/organpattern_comb.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "장부변증 퀴즈(117문항)",
+      "u": "https://drchoi2019.github.io/study/organpattern_quiz.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "근육은 비가 주관하나 간이 주관하나",
+      "u": "https://drchoi2019.github.io/study/spleen_liver.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -144,6 +248,31 @@ const CURRICULUM = [
       "t": "손톱으로 보는 건강, 진단 - 손톱 모양, 색, 조반월, 테리 손톱, 빈혈",
       "u": "https://www.youtube.com/watch?v=RS-9YiGqN64",
       "d": "47:40"
+     },
+     {
+      "t": "설진 기초",
+      "u": "https://drchoi2019.github.io/study/tongue101.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "맥진 기초",
+      "u": "https://drchoi2019.github.io/study/pulse101.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "기본 변증의 맥진·설진",
+      "u": "https://drchoi2019.github.io/study/pulse_tongue_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "복합 맥상 시각화",
+      "u": "https://drchoi2019.github.io/study/pulse_vis_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "빈호맥학 퀴즈",
+      "u": "https://drchoi2019.github.io/study/pulse_quiz_k.html?lang=ko",
+      "d": "퀴즈"
      }
     ]
    }
@@ -170,6 +299,26 @@ const CURRICULUM = [
       "t": "본초 공부는 처방과 증례를 통해서",
       "u": "https://www.youtube.com/watch?v=53izcmj2wAw",
       "d": "10:07"
+     },
+     {
+      "t": "방제학이란?",
+      "u": "https://drchoi2019.github.io/study/what_formula_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "본초 정보 검색",
+      "u": "https://drchoi2019.github.io/study/herb_index.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "본초 효능 퀴즈",
+      "u": "https://drchoi2019.github.io/study/single_herb_quiz.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "흔히 잘못 이해되는 고대 한자 용어",
+      "u": "https://drchoi2019.github.io/study/history_wrong_chinese.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -197,6 +346,26 @@ const CURRICULUM = [
       "t": "[엉터리 한의학] 이론에 사실을 끼워맞추는 나쁜 놈들, 왜 죽여의 귀경에 담이 들어갔나?",
       "u": "https://www.youtube.com/watch?v=A3VADiP4fhc",
       "d": "17:35"
+     },
+     {
+      "t": "본초 정보 검색(성미·귀경)",
+      "u": "https://drchoi2019.github.io/study/herb_index.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "본초 효능 퀴즈",
+      "u": "https://drchoi2019.github.io/study/single_herb_quiz.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "방풍 — 해표 그 이상의 의미",
+      "u": "https://drchoi2019.github.io/study/fangfeng_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "오행, 오해된 번역과 철학",
+      "u": "https://drchoi2019.github.io/study/term_wuxing.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -272,7 +441,11 @@ const CURRICULUM = [
     "title": "Step 1 · 방제학 총론(뼈대)",
     "memo": "군신좌사는 절대 규칙이 아니라 설명 도구입니다. 원방을 외우되 \"왜 이 약이 빠지고 더해졌나\"를 함께 적어 두세요.",
     "links": [
-{"t":"어려운 '화해소양'의 개념 — 소시호탕 계열의 이론 축","u":"https://www.youtube.com/watch?v=iWqUGDokPLI","d":"28:39"},
+     {
+      "t": "어려운 '화해소양'의 개념 — 소시호탕 계열의 이론 축",
+      "u": "https://www.youtube.com/watch?v=iWqUGDokPLI",
+      "d": "28:39"
+     },
      {
       "t": "방제학이란? 한약 구성의 기초, 이걸 알아야 처방을 할수 있습니다",
       "u": "https://www.youtube.com/watch?v=uwWohU03Mxk",
@@ -302,6 +475,36 @@ const CURRICULUM = [
       "t": "한약 처방시 꼭 알아야할 기본 원칙, '이법방약'",
       "u": "https://www.youtube.com/watch?v=hHLGC2hkU8k",
       "d": "16:11"
+     },
+     {
+      "t": "방제학이란?",
+      "u": "https://drchoi2019.github.io/study/what_formula_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "화해(和解) 개념",
+      "u": "https://drchoi2019.github.io/study/harmonize.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "기본 처방",
+      "u": "https://drchoi2019.github.io/study/formula_basic.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "처방 이름 뜯어보기",
+      "u": "https://drchoi2019.github.io/study/hack_names.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "처방 이름 퀴즈",
+      "u": "https://drchoi2019.github.io/study/formula_name_quiz.html?lang=ko",
+      "d": "퀴즈"
+     },
+     {
+      "t": "육경전변",
+      "u": "https://drchoi2019.github.io/study/history_6_stages.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -330,6 +533,36 @@ const CURRICULUM = [
       "t": "기본 레고 처방 공부-사군자탕,진무탕, 당귀작약산, 보중익기탕,이공산, 이중환, 사물탕, 삼백탕, 육군자탕, 향사육군자탕",
       "u": "https://www.youtube.com/watch?v=zW7ikZHt5zQ",
       "d": "14:39"
+     },
+     {
+      "t": "사군자탕(Si Jun Zi Tang)",
+      "u": "https://drchoi2019.github.io/study/4gentle.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사물탕(Si Wu Tang)",
+      "u": "https://drchoi2019.github.io/study/4wutang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사군자탕 변방",
+      "u": "https://drchoi2019.github.io/study/fourgentle_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕",
+      "u": "https://drchoi2019.github.io/study/erchentang_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "평위산 변방",
+      "u": "https://drchoi2019.github.io/study/pws_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "기본 처방",
+      "u": "https://drchoi2019.github.io/study/formula_basic.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -362,6 +595,41 @@ const CURRICULUM = [
       "t": "[레고한약처방] 만병의 원인, 담을 치료하는 '이진탕' 변방들",
       "u": "https://www.youtube.com/watch?v=ygLKwwMFo7Y",
       "d": "34:27"
+     },
+     {
+      "t": "필수 방제 가감",
+      "u": "https://drchoi2019.github.io/study/formula_modifications.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사군자탕 변방",
+      "u": "https://drchoi2019.github.io/study/fourgentle_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사역산 변방",
+      "u": "https://drchoi2019.github.io/study/sinisan_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "계지탕 변방",
+      "u": "https://drchoi2019.github.io/study/guizhi_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕 변방",
+      "u": "https://drchoi2019.github.io/study/erchentang_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "평위산 변방",
+      "u": "https://drchoi2019.github.io/study/pws_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "육미지황환 변방",
+      "u": "https://drchoi2019.github.io/study/lwdh_variations.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -370,7 +638,11 @@ const CURRICULUM = [
     "title": "Step 4 · 해표·청열 계통",
     "memo": "해표제는 표의 막힘을 푸는 처방군, 청열제는 열의 자리(기분·혈분·장부)를 따라 갑니다. 같은 계통 안에서 \"무엇이 다르면 이 처방\"인지 한 줄로 정리하세요.",
     "links": [
-{"t":"계지·마황류 이해하기 (갈근탕·소청룡탕·대청룡탕·마행감석탕)","u":"https://www.youtube.com/watch?v=5F7aNUyuidA","d":"5:49"},
+     {
+      "t": "계지·마황류 이해하기 (갈근탕·소청룡탕·대청룡탕·마행감석탕)",
+      "u": "https://www.youtube.com/watch?v=5F7aNUyuidA",
+      "d": "5:49"
+     },
      {
       "t": "[레고 방제학] 해표제 정리",
       "u": "https://www.youtube.com/watch?v=Apk9bSg8QmA",
@@ -400,6 +672,36 @@ const CURRICULUM = [
       "t": "대시호탕",
       "u": "https://www.youtube.com/watch?v=JPW4JuKCi8M",
       "d": "17:22"
+     },
+     {
+      "t": "해표제의 이해",
+      "u": "https://drchoi2019.github.io/study/fangfeng_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "계지탕",
+      "u": "https://drchoi2019.github.io/study/guizhitang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "시호 계열 처방",
+      "u": "https://drchoi2019.github.io/study/chaihu_formula.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "대시호탕",
+      "u": "https://drchoi2019.github.io/study/dachaihu.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "소시호탕 사건(안전성)",
+      "u": "https://drchoi2019.github.io/study/xiaochaihu.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "화해 개념",
+      "u": "https://drchoi2019.github.io/study/harmonize.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -432,6 +734,26 @@ const CURRICULUM = [
       "t": "[레고한약처방] 평위산에서 시작하는 처방들, 곽향정기산, 불환금정기산, 쌍금탕",
       "u": "https://www.youtube.com/watch?v=hrNsB8Mua6U",
       "d": "12:12"
+     },
+     {
+      "t": "오령산",
+      "u": "https://drchoi2019.github.io/study/5ling.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "평위산 변방",
+      "u": "https://drchoi2019.github.io/study/pws_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "좌귀음·우귀음 비교",
+      "u": "https://drchoi2019.github.io/study/formula_left_right.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "기본방에서 갈라진 처방",
+      "u": "https://drchoi2019.github.io/study/formula_var.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -440,7 +762,11 @@ const CURRICULUM = [
     "title": "Step 6 · 보약·기본 처방 확장",
     "memo": "보약은 \"무엇이 모자란가\"보다 \"지금 먹여도 되는가\"를 먼저 봅니다. 공진단·경옥고 같은 단방 보약과 육미지황환 계열 변방을 함께 훑습니다.",
     "links": [
-{"t":"(자막)한의원 1위 처방, 육미지황탕의 모든 것 — 변방 7종","u":"https://www.youtube.com/watch?v=B9RIuM-fLdw","d":"30:35"},
+     {
+      "t": "(자막)한의원 1위 처방, 육미지황탕의 모든 것 — 변방 7종",
+      "u": "https://www.youtube.com/watch?v=B9RIuM-fLdw",
+      "d": "30:35"
+     },
      {
       "t": "보약 ! 현대인에게 꼭 필요한 보약, 공진단 경옥고 쌍화탕, 자세히 알기",
       "u": "https://www.youtube.com/watch?v=HzCJ9MDCLxo",
@@ -465,6 +791,26 @@ const CURRICULUM = [
       "t": "보약(8)-찬 체질, 몸이 찬사람들을 위한 한약 처방, 한의학강의",
       "u": "https://www.youtube.com/watch?v=RmcPIf2iEM0",
       "d": "17:18"
+     },
+     {
+      "t": "육미지황환 변방",
+      "u": "https://drchoi2019.github.io/study/lwdh_variations.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "귀비탕(Gui Pi Tang)",
+      "u": "https://drchoi2019.github.io/study/m_tcm.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "처방 사용 순위 통계",
+      "u": "https://drchoi2019.github.io/study/formula_stats.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "사군자탕",
+      "u": "https://drchoi2019.github.io/study/4gentle.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -544,6 +890,23 @@ const CURRICULUM = [
       "u": "https://www.youtube.com/watch?v=1gkgeZVsftQ",
       "v": "6:38"
      }
+    ],
+    "links": [
+     {
+      "t": "해표제의 이해",
+      "u": "https://drchoi2019.github.io/study/fangfeng_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "계지탕",
+      "u": "https://drchoi2019.github.io/study/guizhitang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕(담·기침)",
+      "u": "https://drchoi2019.github.io/study/erchentang_v_k.html?lang=ko",
+      "d": "노트"
+     }
     ]
    },
    {
@@ -580,6 +943,28 @@ const CURRICULUM = [
       "d": "스트레스성 소화기 문제는 간을 함께 봅니다.",
       "u": "https://www.youtube.com/watch?v=8SpvDA6Ct2M",
       "v": "8:28"
+     }
+    ],
+    "links": [
+     {
+      "t": "평위산 변방",
+      "u": "https://drchoi2019.github.io/study/pws_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕 — 담의 개념",
+      "u": "https://drchoi2019.github.io/study/erchentang_basic.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕 변방",
+      "u": "https://drchoi2019.github.io/study/erchentang_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사군자탕",
+      "u": "https://drchoi2019.github.io/study/4gentle.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -625,11 +1010,39 @@ const CURRICULUM = [
       "v": "24:23"
      }
     ],
-"links": [
-{"t":"오적산(2) 가감법 — 보험처방 1위, 요통·관절염","u":"https://www.youtube.com/watch?v=ldHcN27Dp1E","d":"14:10"},
-{"t":"청나라 왕청임의 어혈 처방 — 축어탕·현호색","u":"https://www.youtube.com/watch?v=TCJLXaYZ2o0","d":"10:25"}
-]
-},
+    "links": [
+     {
+      "t": "오적산(2) 가감법 — 보험처방 1위, 요통·관절염",
+      "u": "https://www.youtube.com/watch?v=ldHcN27Dp1E",
+      "d": "14:10"
+     },
+     {
+      "t": "청나라 왕청임의 어혈 처방 — 축어탕·현호색",
+      "u": "https://www.youtube.com/watch?v=TCJLXaYZ2o0",
+      "d": "10:25"
+     },
+     {
+      "t": "보간신·강근골 — 근골격",
+      "u": "https://drchoi2019.github.io/study/muscle_bone.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "좌귀음·우귀음",
+      "u": "https://drchoi2019.github.io/study/formula_left_right.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "자감초탕",
+      "u": "https://drchoi2019.github.io/study/zhigancaotang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "근골격 통증 개요(영문)",
+      "u": "https://drchoi2019.github.io/study/common_diseases.html?lang=ko",
+      "d": "노트"
+     }
+    ]
+   },
    {
     "id": "c4",
     "title": "D · 부인과·냉증·순환 (산후·불임)",
@@ -678,10 +1091,29 @@ const CURRICULUM = [
       "v": "10:32"
      }
     ],
-"links": [
-{"t":"현부이경탕 보강 — 아랫배가 차고 생리통","u":"https://www.youtube.com/watch?v=UmRP-ub3jHA","d":"26:18"}
-]
-},
+    "links": [
+     {
+      "t": "현부이경탕 보강 — 아랫배가 차고 생리통",
+      "u": "https://www.youtube.com/watch?v=UmRP-ub3jHA",
+      "d": "26:18"
+     },
+     {
+      "t": "사물탕",
+      "u": "https://drchoi2019.github.io/study/4wutang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "현부이경탕 개요",
+      "u": "https://drchoi2019.github.io/study/hyunbu.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사역산 변방",
+      "u": "https://drchoi2019.github.io/study/sinisan_var.html?lang=ko",
+      "d": "노트"
+     }
+    ]
+   },
    {
     "id": "c5",
     "title": "E · 자율신경·수면·대사",
@@ -730,10 +1162,29 @@ const CURRICULUM = [
       "v": "17:35"
      }
     ],
-"links": [
-{"t":"당뇨병 한방치료(2) — 변증과 처방들(옥녀전·수풍순기환)","u":"https://www.youtube.com/watch?v=FL0LoLnMFNc","d":"18:09"}
-]
-},
+    "links": [
+     {
+      "t": "당뇨병 한방치료(2) — 변증과 처방들(옥녀전·수풍순기환)",
+      "u": "https://www.youtube.com/watch?v=FL0LoLnMFNc",
+      "d": "18:09"
+     },
+     {
+      "t": "귀비탕(Gui Pi Tang)",
+      "u": "https://drchoi2019.github.io/study/m_tcm.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "음허열의 특징",
+      "u": "https://drchoi2019.github.io/study/empty_heat_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "맥진·설진 기본",
+      "u": "https://drchoi2019.github.io/study/pulse_tongue_k.html?lang=ko",
+      "d": "노트"
+     }
+    ]
+   },
    {
     "id": "c6",
     "title": "F · 피부·탈모",
@@ -769,6 +1220,18 @@ const CURRICULUM = [
       "u": "https://www.youtube.com/watch?v=E7cs8dUpPcU",
       "v": "3:47"
      }
+    ],
+    "links": [
+     {
+      "t": "방풍 — 피부·해표",
+      "u": "https://drchoi2019.github.io/study/fangfeng_k.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "본초 정보 검색",
+      "u": "https://drchoi2019.github.io/study/herb_index.html?lang=ko",
+      "d": "표"
+     }
     ]
    },
    {
@@ -799,6 +1262,13 @@ const CURRICULUM = [
       "d": "청상견통탕·천궁다조산 등 처방.",
       "u": "https://www.youtube.com/watch?v=K8A-tD8ZLIk",
       "v": "47:37"
+     }
+    ],
+    "links": [
+     {
+      "t": "한의학의 간(肝) 치료법",
+      "u": "https://drchoi2019.github.io/study/3_tx_liver.html?lang=ko",
+      "d": "노트"
      }
     ]
    },
@@ -831,7 +1301,8 @@ const CURRICULUM = [
       "u": "https://www.youtube.com/watch?v=Tc_9uuzf5sU",
       "v": "10:02"
      }
-    ]
+    ],
+    "links": []
    }
   ]
  },
@@ -871,6 +1342,23 @@ const CURRICULUM = [
       "u": "https://www.youtube.com/watch?v=Ej25Y_l4CvE",
       "v": "6:13"
      }
+    ],
+    "links": [
+     {
+      "t": "평위산 변방",
+      "u": "https://drchoi2019.github.io/study/pws_var.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "이진탕",
+      "u": "https://drchoi2019.github.io/study/erchentang_v_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "처방 검색(TCM Formula Finder)",
+      "u": "https://drchoi2019.github.io/study/formula_search.html?lang=ko",
+      "d": "표"
+     }
     ]
    },
    {
@@ -908,6 +1396,23 @@ const CURRICULUM = [
       "u": "https://www.youtube.com/watch?v=5GvHMRGrwRQ",
       "v": "11:06"
      }
+    ],
+    "links": [
+     {
+      "t": "계지탕",
+      "u": "https://drchoi2019.github.io/study/guizhitang.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사군자탕",
+      "u": "https://drchoi2019.github.io/study/4gentle.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "사물탕",
+      "u": "https://drchoi2019.github.io/study/4wutang.html?lang=ko",
+      "d": "노트"
+     }
     ]
    },
    {
@@ -924,6 +1429,21 @@ const CURRICULUM = [
       "t": "한약과 양약의 병합요법과 상호작용의 위험성",
       "u": "https://www.youtube.com/watch?v=j08g1Cql4ak",
       "d": "39:19"
+     },
+     {
+      "t": "소시호탕 사건 — 상호작용·안전성",
+      "u": "https://drchoi2019.github.io/study/xiaochaihu.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "본초 정보 검색",
+      "u": "https://drchoi2019.github.io/study/herb_index.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "처방 검색",
+      "u": "https://drchoi2019.github.io/study/formula_search.html?lang=ko",
+      "d": "표"
      }
     ]
    },
@@ -957,10 +1477,14 @@ const CURRICULUM = [
       "v": "6:09"
      }
     ],
-"links": [
-{"t":"위염·과민성대장증후군에 쓰는 이베로가스트","u":"https://www.youtube.com/watch?v=Nc7D4QvuvTM","d":"8:49"}
-]
-}
+    "links": [
+     {
+      "t": "위염·과민성대장증후군에 쓰는 이베로가스트",
+      "u": "https://www.youtube.com/watch?v=Nc7D4QvuvTM",
+      "d": "8:49"
+     }
+    ]
+   }
   ]
  },
  {
@@ -989,6 +1513,11 @@ const CURRICULUM = [
       "t": "히포크라테스 선서 번역과 해설, 한글과 영어",
       "u": "https://www.youtube.com/watch?v=qOF8MzvMp10",
       "d": "25:46"
+     },
+     {
+      "t": "의료윤리 퀴즈",
+      "u": "https://drchoi2019.github.io/study/ethics_quiz.html?lang=ko",
+      "d": "퀴즈"
      }
     ]
    },
@@ -1011,6 +1540,16 @@ const CURRICULUM = [
       "t": "의료윤리 8강 히포크라테스 선서와 의료윤리의 4원칙",
       "u": "https://www.youtube.com/watch?v=xrAS1kQUZtA",
       "d": "1:16:04"
+     },
+     {
+      "t": "의료윤리 법률과 규정",
+      "u": "https://drchoi2019.github.io/study/ethics_regulations.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "의료윤리 퀴즈",
+      "u": "https://drchoi2019.github.io/study/ethics_quiz.html?lang=ko",
+      "d": "퀴즈"
      }
     ]
    },
@@ -1033,6 +1572,16 @@ const CURRICULUM = [
       "t": "의료윤리 10강 현대 시대의 윤리적 한의사상",
       "u": "https://www.youtube.com/watch?v=e0xGTD-JnFk",
       "d": "47:11"
+     },
+     {
+      "t": "치(治) — 치유의 개념",
+      "u": "https://drchoi2019.github.io/study/treatment_tcm.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "의료윤리 퀴즈",
+      "u": "https://drchoi2019.github.io/study/ethics_quiz.html?lang=ko",
+      "d": "퀴즈"
      }
     ]
    },
@@ -1060,6 +1609,16 @@ const CURRICULUM = [
       "t": "무서운 가위눌림, 알면 안무섭다!",
       "u": "https://www.youtube.com/watch?v=j3dN4g4GIuA",
       "d": "5:19"
+     },
+     {
+      "t": "의학용어 허브",
+      "u": "https://drchoi2019.github.io/study/terms/index.html?lang=ko",
+      "d": "표"
+     },
+     {
+      "t": "의학 용어 목록",
+      "u": "https://drchoi2019.github.io/study/terms/list.html?lang=ko",
+      "d": "표"
      }
     ]
    },
@@ -1087,6 +1646,21 @@ const CURRICULUM = [
       "t": "미토콘드리아, 대충 쉽게 이해하기",
       "u": "https://www.youtube.com/watch?v=DsbotkbCm90",
       "d": "6:48"
+     },
+     {
+      "t": "음허열의 특징",
+      "u": "https://drchoi2019.github.io/study/empty_heat_k.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "맥진 기초",
+      "u": "https://drchoi2019.github.io/study/pulse101.html?lang=ko",
+      "d": "노트"
+     },
+     {
+      "t": "설진 기초",
+      "u": "https://drchoi2019.github.io/study/tongue101.html?lang=ko",
+      "d": "노트"
      }
     ]
    }
