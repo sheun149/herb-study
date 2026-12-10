@@ -291,6 +291,130 @@ function viewHerbs(){
     '<div style="height:6px"></div></div>';
 }
 
+/* ---------- 본초 상세 · '들어가는 처방' 역할별 묶음 ---------- */
+/* 감초 전용 다듬은 묶음 — 1안 시안 그대로 */
+const HGRP_GC = {
+  '중을 조화하고 급한 통증을 푼다':'A', '중을 조화하고 통증을 푼다':'A', '완급지통하고 약을 조화한다':'A',
+  '중을 조화한다':'B', '약을 조화하고 중을 지킨다':'B',
+  '약을 조화한다':'C', '영위를 조화하고 약을 묶는다':'C',
+  '보기하고 약을 조화한다':'D', '군 — 급한 긴장을 풀고 중을 보한다':'D', '중을 조화하고 진액을 보호한다':'D',
+  '보기·청열해독·완급지통·조화제약':'E'
+};
+const HGRP_GC_META = {
+  A:{name:'완급지통', tag:'통증·긴장', quote:'중을 조화하고 급한 통증을 푼다', gloss:'근육의 긴장과 경련을 풀어 급한 통증을 줄인다.'},
+  B:{name:'중초 조화', tag:'비위 보호', quote:'중을 조화한다', gloss:'약이 위(중초)를 상하지 않게 받쳐 준다.'},
+  C:{name:'제약', tag:'약 묶기', quote:'약을 조화한다', gloss:'여러 약의 성질을 맞추고 독성을 눌러 묶는다.'},
+  D:{name:'보기·진액 보호', tag:'기운·진액', quote:'보기하고 약을 조화한다', gloss:'기운을 돕고 진액을 지켜 군약을 받친다.'},
+  E:{name:'기본 효능', tag:'역할 미수록', quote:'보기·청열해독·완급지통·조화제약', gloss:'완제품 정보만 있어 처방별 역할이 아직 수록되지 않았다.'}
+};
+/* 일반 본초 — 역할 문장의 낱말로 묶음 */
+const HGRP_RULES = [
+  ['군약','군약','대표 약', /군\s*—|군약/],
+  ['조화','조화·제약','약 묶기', /(중|약)을?\s*조화|조화하고\s*(중|약)|중을 지킨|완급지통하고 약을|약을 묶/],
+  ['보익','보익','기혈·정', /보기|보혈|보음|보양|보중|보신|대보|익기|익정|익폐|자보|자음|온보|보해|보한다/],
+  ['수렴','수렴·고삽','새는 것', /수렴|고삽|지사|지혈|삽정|거두|굳게/],
+  ['청열','청열·해독','열·독', /청열|사열|열을|량혈|해독|열독/],
+  ['거담','거담·평천','담·기침', /거담|화담|담을|기침|평천|가래|인후|천식/],
+  ['이수','이수·거습','습·수', /이수|삼습|습을|수습|부종|소변|통림|림/],
+  ['행기','행기·소적','기 체', /행기|기를|소적|소식|체기|복만|완복/],
+  ['활혈','활혈·거어','혈 흐름', /활혈|어혈|혈을|통경|축어/],
+  ['해표','해표·거풍','표·풍', /발한|해표|표를|거풍|풍을|산풍|해기/],
+  ['온리','온리','찬 기운', /온중|온리|온양|온폐|데우|회양|산한|한을/],
+  ['안신','안신','마음', /안신|진정|불면|번조|신을 안정/]
+];
+function hgrpKey(role){
+  for(const r of HGRP_RULES){ if(r[3].test(role)) return r[0]; }
+  return '기타';
+}
+function hgrpSort(list){
+  const tier = x => x.f.m30 ? 0 : ((x.f.kind||[]).includes('기초·핵심') ? 1 : ((x.f.kind||[]).includes('100처방') ? 2 : 3));
+  return list.slice().sort((a,b)=> tier(a)-tier(b) || a.f.name.localeCompare(b.f.name,'ko'));
+}
+function hgrpGcKey(role){
+  if(HGRP_GC[role]) return HGRP_GC[role];
+  if(/통증|긴장|완급|경련/.test(role)) return 'A';
+  if(/진액|보기하고|보음을|보호/.test(role)) return 'D';
+  if(/청열해독|약을 조화|약을 묶|묶는다|독을 줄여|인후를 조화|폐를 조화/.test(role)) return 'C';
+  if(role.indexOf('조화')>=0) return 'B';
+  return 'E';
+}
+function hgrpGroups(herbName, links){
+  if(herbName==='감초'){
+    const order=['A','B','C','D','E'];
+    return order.map(k=>{
+      const items=links.filter(x=>hgrpGcKey(x.role||'')===k);
+      if(!items.length) return null;
+      const meta=HGRP_GC_META[k];
+      const seen={}, alts=[];
+      items.forEach(x=>{ if(x.role!==meta.quote){ (seen[x.role]=seen[x.role]||[]).push(x.f.name); } });
+      Object.keys(seen).forEach(r=>alts.push({role:r, names:seen[r]}));
+      return Object.assign({key:k, items:hgrpSort(items), alts}, meta);
+    }).filter(Boolean);
+  }
+  const buckets={}, order=[];
+  links.forEach(x=>{
+    const k=hgrpKey(x.role||'');
+    if(!buckets[k]){ buckets[k]={key:k, items:[], roles:{}}; order.push(k); }
+    buckets[k].items.push(x);
+    buckets[k].roles[x.role||'']=(buckets[k].roles[x.role||'']||0)+1;
+  });
+  const meta={};
+  HGRP_RULES.forEach(r=>meta[r[0]]={name:r[1], tag:r[2]});
+  meta['기타']={name:'그 밖의 역할', tag:'기타'};
+  const groups = order.map(k=>{
+    const b=buckets[k];
+    const quote=Object.keys(b.roles).sort((a,b2)=>b.roles[b2]-b.roles[a])[0]||'';
+    const alts=Object.keys(b.roles).filter(r=>r!==quote).map(r=>({role:r, names:b.items.filter(x=>x.role===r).map(x=>x.f.name)}));
+    return Object.assign({key:k, items:hgrpSort(b.items), alts, quote, gloss:''}, meta[k]);
+  });
+  groups.sort((a,b)=> b.items.length-a.items.length);
+  return groups;
+}
+function hgrpChip(x){
+  return '<button class="hgrp-chip'+(x.f.m30?' core':'')+'" data-act="go" data-to="f/'+x.f.id+'">'+esc(x.f.name)+(x.g?'<i>'+esc(x.g)+'</i>':'')+'</button>';
+}
+function hgrpAlt(g){
+  if(!g.alts.length) return '';
+  return '<div class="hgrp-alt"><b>표기가 다른 방</b><span>'+g.alts.map(a=>'“'+esc(a.role)+'” — '+a.names.map(esc).join(', ')).join('<br>')+'</span></div>';
+}
+function herbSec3(links, herbName){
+  if(!links.length) return '<p class="hint">아직 연결된 처방이 없어요.</p>';
+  const anyNote = links.some(x=>x.f.m30);
+  const key = anyNote? '<div class="hgrp-key"><span><i class="sw"></i>30처방 노트</span><span class="r">이름을 누르면 그 처방으로</span></div>' : '';
+  /* 처방이 적으면 묶지 않고 한 카드에 그대로 */
+  if(links.length<=8){
+    return '<div id="hgrpgroups">'+key+'<div class="hgrp-card flat"><div class="hgrp-chips">'+hgrpSort(links).map(hgrpChip).join('')+'</div></div></div>'+
+      '<p class="hint" style="margin-top:8px">적힌 용량은 그 처방에서 이 약재의 1회(1일) 분량입니다.</p>';
+  }
+  const groups = hgrpGroups(herbName, links);
+  return '<div id="hgrpgroups">'+key + groups.map(g=>
+    '<section class="hgrp-card'+(g.key==='E'?' soft':'')+'" data-g="'+g.key+'">'+
+      '<div class="hgrp-gh"><span class="hgrp-gn">'+esc(g.name)+'</span>'+(g.tag?'<span class="hgrp-gt">'+esc(g.tag)+'</span>':'')+
+        '<span class="hgrp-gc"><b>'+g.items.length+'</b><i>방</i></span></div>'+
+      (g.quote? '<p class="hgrp-gq">“'+esc(g.quote)+'”</p>':'')+
+      (g.gloss? '<p class="hgrp-gd">'+esc(g.gloss)+'</p>':'')+
+      '<div class="hgrp-chips">'+g.items.map(hgrpChip).join('')+'</div>'+
+      hgrpAlt(g)+
+      '<button class="hgrp-more" data-act="hgrp"><span data-lbl="closed">더 보기</span><span data-lbl="open">접기</span>'+ic('down',14)+'</button>'+
+    '</section>').join('')+'</div>'+
+    '<p class="hint" style="margin-top:9px">역할은 처방 안에서 이 약재가 맡는 몫입니다. 용량은 처방 구성(완제는 허가사항 1회분 × 1일 복용 횟수) 기준입니다.</p>';
+}
+function bindHerbGroups(){
+  const root=document.getElementById('hgrpgroups');
+  root.querySelectorAll('.hgrp-card').forEach(card=>{
+    const wrap=card.querySelector('.hgrp-chips'), btn=card.querySelector('.hgrp-more');
+    if(!btn) return;
+    const H=108;
+    const wr=wrap.getBoundingClientRect();
+    const hidden=[].slice.call(wrap.querySelectorAll('.hgrp-chip'))
+      .filter(c=>c.getBoundingClientRect().bottom > wr.top + H + 1).length;
+    if(hidden<1){ wrap.style.maxHeight='none'; btn.remove(); return; }
+    btn.dataset.hidden=hidden;
+    const lbl=btn.querySelector('[data-lbl="closed"]');
+    if(lbl) lbl.textContent='나머지 '+hidden+'방 보기';
+  });
+}
+
 /* ---------- 본초 상세 ---------- */
 function viewHerb(name){
   const key=canonHerb(name);
@@ -312,13 +436,7 @@ function viewHerb(name){
       '<p><b>작용</b> — '+esc(h.effect)+'</p>'+
       (h.pair? '<p style="margin-top:7px"><b>대약</b> — '+esc(h.pair)+'</p>':'')+
       '<p class="hint" style="margin-top:7px">같은 약도 어느 처방에 들어가느냐로 역할이 달라집니다. 아래 처방별 역할을 함께 보세요.</p>')+
-    sec(3,'들어가는 처방 <span class="sub">'+links.length+'개</span>',
-      links.length? '<div class="hlinks">'+links.map(x=>
-        '<button class="hlink" data-act="go" data-to="f/'+x.f.id+'">'+
-          '<span class="hl-top"><b>'+esc(x.f.name)+'</b>'+(x.g?'<span class="hg">'+esc(x.g)+'</span>':'')+
-            '<span class="hl-b">'+kindBadges(x.f)+'</span>'+ic('chev',13)+'</span>'+
-          '<span class="hl-role">'+esc(x.role)+'</span></button>').join('')+'</div>'
-        : '<p class="hint">아직 연결된 처방이 없어요.</p>')+
+    sec(3,'들어가는 처방 <span class="sub">'+links.length+'개</span>', herbSec3(links, h.name))+
     sec(4,'용량 · 주의',
       '<p><b>용량</b> — '+esc(h.dose||'원문 확인')+'</p>'+(h.caution?'<p style="margin-top:6px">'+esc(h.caution)+'</p>':''))+
     studyBox('h:'+h.name, 'h:'+h.name, '약징을 읽기만 해서는 진도·오늘 완료·복습에 들어가지 않습니다. 이 본초를 외웠을 때 직접 표시해 주세요.')+

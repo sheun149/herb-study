@@ -305,6 +305,7 @@ function route(){
   else if(v==='channels'){ html=viewChannels(); nav='channels'; title='채널 · 기록'; }
   else { html=viewHome(); nav='home'; }
   mainEl().innerHTML = html;
+  if(v==='h' && typeof bindHerbGroups==='function') bindHerbGroups();
   { const pv=document.getElementById('pvbar'); if(pv) pv.innerHTML = renderPvBar(); }
   renderNav(nav);
   if(!ui.keepScroll) window.scrollTo({top:0});

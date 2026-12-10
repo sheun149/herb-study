@@ -79,6 +79,11 @@ document.addEventListener('click', function(e){
   }
   if(act==='fmclearq'){ fm.q=''; ui.keepScroll=true; route(); return; }
   if(act==='hmcat'){ hm2.cat=id; ui.keepScroll=true; route(); return; }
+  if(act==='hgrp'){
+    const card=t.closest('.hgrp-card');
+    if(card) card.classList.toggle('open');
+    return;
+  }
   if(act==='hmclearq'){ hm2.q=''; ui.keepScroll=true; route(); return; }
   if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(el2.dataset.nohead==='1'); }
     document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }

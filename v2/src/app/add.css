@@ -146,3 +146,43 @@ html.theme-2 .studybox{background:#fff;box-shadow:var(--shadow)}
 .sbstat{display:flex;gap:5px;flex-wrap:wrap;margin-top:9px}
 .sbstat span{font-size:11px;font-weight:800;color:var(--muted);background:#f1f5f9;border-radius:8px;padding:4px 8px}
 
+
+/* ---------- 본초 상세 · 들어가는 처방 역할별 묶음 (1안) ---------- */
+.hgrp-key{display:flex;align-items:center;gap:10px;margin:0 2px 10px}
+.hgrp-key span{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--muted)}
+.hgrp-key .r{margin-left:auto;font-weight:750;color:#aab3c0;letter-spacing:-.1px;font-size:10.5px}
+.hgrp-key .sw{width:22px;height:13px;border-radius:4px;background:#f0fdfa;box-shadow:inset 0 0 0 1.5px #5eead4}
+.hgrp-card{display:block;background:#fff;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.03),0 10px 22px -20px rgba(15,23,42,.45);padding:13px 13px 11px;margin-bottom:9px}
+.hgrp-card:last-of-type{margin-bottom:0}
+.hgrp-card.soft{background:#fbfcfd;box-shadow:inset 0 0 0 1px var(--soft2)}
+.hgrp-card.flat{padding:11px 11px 9px}
+.hgrp-card.flat .hgrp-chips{margin-top:0}
+.hgrp-gh{display:flex;align-items:center;gap:7px}
+.hgrp-gn{font-size:14.5px;font-weight:850;letter-spacing:-.45px;color:var(--ink)}
+.hgrp-card.soft .hgrp-gn{color:var(--ink2)}
+.hgrp-gt{font-size:10px;font-weight:800;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:2.5px 7px;letter-spacing:-.2px}
+.hgrp-card.soft .hgrp-gt{color:var(--muted);background:var(--soft2)}
+.hgrp-gc{margin-left:auto;display:flex;align-items:baseline;gap:1px;font-variant-numeric:tabular-nums}
+.hgrp-gc b{font-size:15px;font-weight:850;color:var(--teal);letter-spacing:-.4px}
+.hgrp-gc i{font-style:normal;font-size:10px;font-weight:800;color:var(--muted2);margin-left:1px}
+.hgrp-card.soft .hgrp-gc b{color:var(--muted)}
+.f-sec p.hgrp-gq,p.hgrp-gq{margin:5px 0 0;font-size:11.5px;font-weight:750;color:#7e8798;letter-spacing:-.15px;line-height:1.45}
+.f-sec p.hgrp-gd,p.hgrp-gd{margin:4px 0 0;font-size:12.5px;line-height:1.5;color:var(--ink2);letter-spacing:-.2px}
+.hgrp-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;position:relative;overflow:hidden;max-height:108px;transition:max-height .26s cubic-bezier(.2,.7,.3,1)}
+.hgrp-card.open .hgrp-chips{max-height:none;overflow:visible}
+.hgrp-chip{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:11px;background:#fff;box-shadow:inset 0 0 0 1px var(--line);font-size:12.5px;font-weight:800;letter-spacing:-.35px;color:var(--ink);transition:background .12s;max-width:100%}
+.hgrp-card.soft .hgrp-chip{background:#fff}
+.hgrp-chip:active{background:var(--teal-soft2)}
+.hgrp-chip i{font-style:normal;font-size:10.5px;font-weight:750;color:var(--muted2);font-variant-numeric:tabular-nums;flex:none}
+.hgrp-chip.core{background:#f0fdfa;box-shadow:inset 0 0 0 1px #ccfbf1;color:var(--teal-ink)}
+.hgrp-chip.core i{color:#5e8b79}
+.hgrp-more{margin-top:9px;width:100%;height:33px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;gap:4px;font-size:11.5px;font-weight:850;letter-spacing:-.2px;color:var(--ink2)}
+.hgrp-more:active{background:var(--soft2)}
+.hgrp-more svg{color:var(--muted2)}
+.hgrp-card.open .hgrp-more svg{transform:rotate(180deg)}
+.hgrp-more [data-lbl="open"]{display:none}
+.hgrp-card.open .hgrp-more [data-lbl="closed"]{display:none}
+.hgrp-card.open .hgrp-more [data-lbl="open"]{display:inline}
+.hgrp-alt{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.55;color:var(--muted);display:none;gap:5px}
+.hgrp-alt b{font-weight:800;color:var(--muted2);flex:none}
+.hgrp-card.open .hgrp-alt{display:flex}
