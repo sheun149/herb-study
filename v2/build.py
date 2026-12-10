@@ -44,7 +44,7 @@ JS = [
 
 data = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in DATA)
 js   = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in JS)
-css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css')
+css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css') + '\n' + read(P, 'app', 'tablet.css')
 
 html = read(P, 'shell.html').replace('{{CSS}}', css).replace('{{DATA}}', data).replace('{{JS}}', js)
 out = os.path.join(BASE, 'index.html')

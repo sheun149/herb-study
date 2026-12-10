@@ -1,0 +1,57 @@
+/* ===== 아이패드·태블릿(min-width:768px) 전용 — 글씨·레이아웃 =====
+   ※ 아래 "수동 보정" 구역만 손으로 고친다. 그 아래 생성 구역은
+      gen_tablet.py 가 app.css·add.css 의 font-size 를 읽어 자동으로 만든다.
+      (모바일 390px 화면은 이 미디어쿼리를 읽지 않으므로 영향 없음) */
+
+@media (min-width:768px){
+  /* ---------- 수동 보정: 판 폭·여백 ---------- */
+  /* 480px(폰)에 묶인 본문을 태블릿에서 720px 한 단으로 — 좌우 여백 균형 */
+  .app{max-width:720px}
+  .nav{max-width:720px}
+  .main{padding:18px 26px 14px}
+  .topbar-in{height:60px;padding:0 14px}
+  /* 상단바·탭바 겹침 정리 — 760px 규칙의 남은 top:40px 을 되돌리고,
+     탭바가 상단바 바로 아래(60+1px)에 붙어 본문을 가리지 않게 한다 */
+  .topbar{top:0}
+  .tabbar{top:61px}
+  .nav a{gap:2px}
+  .nav a .nicon{width:25px;height:25px}
+  .nav a .nicon svg{width:25px;height:25px}
+  /* 긴 글 읽기 — 줄간격 1.7 */
+  p.ls-p,.ls-quote p,.lec-block p,.f-sec p,.f-sec > p,.points li,.dotlist li,
+  .ls-ana p,.ls-note p,.memo,.matrix-one{line-height:1.7}
+  body{line-height:1.55}
+  /* 라벨 폭·도식 박스도 글씨에 맞춰 조금 넓힌다 */
+  .ls-tile-a{flex-basis:118px;width:118px;line-height:1.45}
+  .ls-fig{padding:13px 13px 11px}
+  .ls-map,.ls-duo,.ls-grid,.ls-cols{gap:10px}
+  .ls-tbl td,.ls-tbl th{padding-top:11px;padding-bottom:11px}
+  .sheet{max-width:720px;padding:10px 22px 26px}
+
+  /* ---------- 생성 구역: 글씨 한 단계(×1.17) ---------- */
+  .gopt .gol,.hw-ring em{font-size:10px}
+  .ft-done,.blk-n,.mol,.rtag,.ct-live,.co .gol,.pc-today .lbl,.bc-today .lbl,.hw-lab,.hg-chip{font-size:10.5px}
+  .nt-k,.rv-kind,.rv-stage,.ft-lab,.ri-kind,.ri-stage,.trcard-k,.gq-k,.gq-n,.lh-k,.ph-p span,.bc-k,.bc-cell span,.bc-done,.st-k,.st3 i,.hw-state,.hw-min,.hg-stats span,.recb-k,html.theme-1 .pillarhead .eyebrow,html.theme-1 .tcd-k,html.theme-1 .tcd-sp,html.theme-1 .trg-b span,.cq i{font-size:11px}
+  .pvbar .pv-demo,.herb-line .hg,.opt .ol,.stage-note span,.points li .dot,.t4 thead th,.herb-chip i,.rec-cell span,.refnote,.nav a,.rv-more,.mp-num,.ft-meta,.tr-k,.lh-n,.model-k span,.say-k,.pc-state,.st3 span,.tool .d,.hw-date,.hw-streak,.hw-k,.hw-legal,.hg-pill,.hg-left,.hg-legal,.tcd-sp,.axrow-t i,.trg-b span,.trg-n,html.theme-1 .section-t span,html.theme-1 .axrow-s,html.theme-2 .trg-n,.ls-mapk,.lb-k,.hl-top .hg{font-size:11.5px}
+  .badge,.li .num,.li .tt .han,.saferow .hint,.qa li:before,.safe-table th,.memo-foot,.yt-thead .tno,.yt-thead span,.yt-fcard .v,.qn,.train-card span:not(.ti):not(.n),.train-card .n,.flash-k,.sym-group .gh span,.rev-kind,.pair-vs i,.act-no,.act-time,.act-lesson,.fh-k,.fh-m,.focus-f,.blk-h span:last-child,.mini-seg button,.mini-exp b,.mini-link,.gate-h span,.gate-cnt,.ct-who,.lh-prog,.dh-cap,.lp,.pc-min,.ph-streak,.sect-t span,.st-h .sp,.st-name .han,.trackn,.hw-nums,.hw-go,.hw-note,.hg-t span,.hg-note,.tcd-min,.axrow-s,.axrow-n i,.cblk-b span,.curch-b span,html.theme-1 .pillarhead .hint,html.theme-2 .cblk-n,html.theme-2 .axrow-s,.ls-ana-k,.ls-tbl th,.ls-tile-a,.ls-duok,.cq-l,.ht-head{font-size:12.5px}
+  .pvbar,.pvbar .pv-opt,.rev-strip .rs-t,.chip b,.saferow .cnt,.listcount span,.f-src,.yt-desc,.yt-step .ss,.yt-note-body .hint,.yt-note-body .warn-line,.sym,.score-row .sl,.score-row .sv,.cand .why,.callout strong,.t4 tbody th,.ch-s,.notice,.pairrow .ps,.ds-cap,.act-kick,.act-title .han,.mp-lab,.mp-pct,.qk,.revnone span,.mini-k,.mini-stem,.tr-go,.trcard-d,.gate-lead,.model-h,.say-score,.dh-count i,.pc-no,.ph-date,.hw-cap,.hw-no,.hg-streak,.hg-count i,.hg-pct em,.tcd-k,.tcd-name .han,.cblk-n,.recb-d,.recb-go,.trg-note b,html.theme-1 .tcd-sub,html.theme-1 .tcd-link,html.theme-1 .ri-b,html.theme-1 .trg-note,html.theme-2 .pillarhead .eyebrow,html.theme-2 .tcd-k,.ls-mapc-c,.nb-h,.ob-h,.hr-d,.ab-h,.cb-h,.lticks a,.sblab,.sbstat span{font-size:13px}
+  .eyebrow,.btn-xs,.chipstat,.li .ss,.f-sec h4 .n,.herb-line .hr,.yt-fcard p,.exp .eh,.flash-hint,.sym-group .gh,.t4,.herb-chip,.nt-go,.act-sub,.act-empty,.act-link,.ri-ans,.ri-b,.mini-exp,.tr-desc,.model p,.say-q,.pc-kick,.pc-nums,.ph-p b,.ph-sum,.bc-today,.psub button,.st-sub,.st-link,.hw-tx,.hg-today,.tcd-sub,.tcd-link,.trg-note,html.theme-1 .trg-n,html.theme-1 .chip,html.theme-2 .chip,.f-sec h4 .sub,.ls-q-k,.ls-quote cite,.ls-fig figcaption,.ls-mapc p,.ls-tile-b span,.ls-duoc p,.afchip,.cq,.lb-h,.hr-r,.signchip,.hl-role{font-size:13.5px}
+  .section-t .link,.tiny,.hint,.rev-strip .rs-go,.chip,.saferow,.safe-table,.yt-note summary,.yt-note-body,.yt-note-body h5,.exp,.ch-ico,.kv,.cond,.toast,.ds-num span,.act-foot .btn-sm,.mo,.gate-h,.brick,.pc-today,.pc-go,.hg-date,html.theme-1 .tabs button,html.theme-1 .tcd-go,html.theme-1 .btn-sm,html.theme-1 .cblk-n,html.theme-1 .trg-b b,.ls-tbl td,.ls-reason-k,.ls-reason p,.gq-ex,.fmbar .chip,.fmfilter,.fmgroup-t,.fmgroup .chip,.lbrick,.gq-why,.empty .btn-sm,.lticks.all,html.theme-2 .fmgroup .chip,.syncline{font-size:14px}
+  .btn-sm,.greet .g-sub,.subnav button,.f-hj,.f-sb,.herb-line .hn,.qa li,.yt-step .tt,.yt-links a,.yt-fcard b,.stem,.opt,.empty,.done-card p,.l-lead,.callout,.dotlist li,.matrix-one,.rv-name,.gopt,.co,.pc-pct,.bc-cell b,.tool b,.hg-cta,.tabs button,.tcd-go,.axrow-n,.trg-b b,html.theme-1 .section-t h2,html.theme-1 .listcount h3,html.theme-1 .yt-step .tt,html.theme-2 .tabs button,.ls-note b,.ls-note p,.ls-tbl .ls-td-name,.ls-duoc b,.ls-reason b,.ob-p,.askbox ul,.cautbox p,.lec-block h5.lec-sub,.study-act .btn,.sbtoggle{font-size:14.5px}
+  .h1 small,.small,.listcount h3,.memo textarea,.train-card b,.rev-a,.blk h3,.blk p,.nt-t,.pairrow .pt,.revnone b,.bc-t,.hg-stats b,.curch-b b,html.theme-1 .btn,html.theme-1 .ri-name,html.theme-1 .li .tt,html.theme-1 .axrow-t,html.theme-1 .axrow-n,html.theme-2 .axrow-n,p.ls-q-by,.ls-ana-h b,p.ls-cap,p.ls-tiles-t,.ls-tile-b b,.nb-x,.hr-n,.hl-top b,.sbin{font-size:15px}
+  .btn,.li .tt,.search input,.yt-thead b,.flash-a,.cand .ct,.points li,.ch-t,.ri-name,.mini-q,.gq-q,.ct-line,.axrow-t,.cblk-b b,.ls-ana p,.ls-mapc b,.ltie-t,.points.three li{font-size:16px}
+  .rev-strip.empty .rs-n,.trcard-b b,.lh-cell b,.hw-ring > i,.hg-t b,html.theme-2 .pc-pct,html.theme-2 .axrow-t,.ls-quote p,.legobase b,.lec-block h5{font-size:16.5px}
+  .f-sec p,.ft-name,.blk-h h2,.sect-t h2,html.theme-1 .tb-title,p.ls-p,.ls-h,.lec-block p{font-size:17px}
+  body,.section-t h2,.f-sec h4,.qtext,.pair-vs,.dh-count,.hw-count i,.hg-count,html.theme-2 .section-t h2,p.ls-q-t,.nb-t,.nb-x{font-size:17.5px}
+  .topbar .tb-title,.rev-strip .rs-n,.rec-cell b,.sheet-h .st,.act-title,.tr-name,.recb-t,html.theme-1 .pc-pct,html.theme-1 .recb-t{font-size:18.5px}
+  .pc-title{font-size:19.5px}
+  .done-card h3,.say-t,.st3 b,.hw-title,html.theme-2 .tb-title{font-size:20px}
+  .flash-q,.st-name{font-size:21px}
+  .rev-q,.ph-title,.bc-pct,.hg-pct{font-size:22px}
+  .ds-num b,html.theme-1 .pillarhead .h1{font-size:23.5px}
+  .l-title,.tcd-name{font-size:24.5px}
+  .hg-title,html.theme-1 .tcd-name,html.theme-2 .pillarhead .h1,html.theme-2 .tcd-name{font-size:25.5px}
+  .hw-count{font-size:27px}
+  .h1,.f-nm{font-size:28px}
+  .hw-title-lg{font-size:29px}
+}
