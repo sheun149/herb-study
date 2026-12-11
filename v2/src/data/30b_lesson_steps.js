@@ -1606,7 +1606,7 @@ const LESSON_STEPS = {
 },
 {
 "t": "p",
-"text": "트랙 0의 마지막 보충입니다. 두 편이 묶여 있는 데는 이유가 있습니다. 명문은 확인되지 않는 구조로 병리를 설명하려는 습관을, 면역은 한 가지 약으로 몸의 방어력을 올린다는 생각을 다룹니다. 둘 다 이름과 개념이 실제보다 앞서 나간 경우입니다. 교수님은 두 편 모두 같은 결론으로 갑니다 — 개념을 외우지 말고, 실제로 확인되는 본초·방제·증상에서 출발하라고."
+"text": "트랙 1의 마지막 보충입니다. 두 편이 묶여 있는 데는 이유가 있습니다. 명문은 확인되지 않는 구조로 병리를 설명하려는 습관을, 면역은 한 가지 약으로 몸의 방어력을 올린다는 생각을 다룹니다. 둘 다 이름과 개념이 실제보다 앞서 나간 경우입니다. 교수님은 두 편 모두 같은 결론으로 갑니다 — 개념을 외우지 말고, 실제로 확인되는 본초·방제·증상에서 출발하라고."
 },
 {
 "t": "h",
@@ -1751,7 +1751,7 @@ const LESSON_STEPS = {
 },
 {
 "t": "p",
-"text": "생활로 돌아오면 결국 원론입니다. 골고루 먹고, 앉아 있는 시간을 줄이고, 운동하고, 잠을 충분히 자고, 대변을 잘 보는 것. 교수님은 이 원론이 면역을 조절하는 가장 확실한 방법이라고 말합니다. 트랙 0은 여기서 닫힙니다 — 음양·오행에서 시작해 정기신혈, 변증, 장부, 진단을 지나, 이름에 매달리지 않고 균형을 보는 자리까지 왔습니다."
+"text": "생활로 돌아오면 결국 원론입니다. 골고루 먹고, 앉아 있는 시간을 줄이고, 운동하고, 잠을 충분히 자고, 대변을 잘 보는 것. 교수님은 이 원론이 면역을 조절하는 가장 확실한 방법이라고 말합니다. 트랙 1은 여기서 닫힙니다 — 음양·오행에서 시작해 정기신혈, 변증, 장부, 진단을 지나, 이름에 매달리지 않고 균형을 보는 자리까지 왔습니다."
 }
 ],
 "keyTakeaways": [
@@ -2802,7 +2802,7 @@ const LESSON_STEPS = {
 },
 {
 "t": "p",
-"text": "트랙 1의 마지막 스텝입니다. 앞 네 스텝에서 관점·기운·단미·방제 속 역할을 봤다면, 여기서는 본초가 어떻게 생겨났는지(역사)와 집에서 이미 먹고 있는 단미 셋(방아잎·깻잎·시나몬)을 봅니다. 본초는 특별한 것이 아니라 우리가 먹고 쓰는 것에서 출발했습니다."
+"text": "트랙 2의 마지막 스텝입니다. 앞 네 스텝에서 관점·기운·단미·방제 속 역할을 봤다면, 여기서는 본초가 어떻게 생겨났는지(역사)와 집에서 이미 먹고 있는 단미 셋(방아잎·깻잎·시나몬)을 봅니다. 본초는 특별한 것이 아니라 우리가 먹고 쓰는 것에서 출발했습니다."
 },
 {
 "t": "h",
@@ -3030,7 +3030,7 @@ const LESSON_STEPS = {
 },
 {
 "t": "p",
-"text": "트랙 1을 한 문장으로 닫습니다. 약을 효능표로 외우지 말고, 처방이 실제로 치료하는 사실에서 출발해 그 안에서 약이 하는 일을 읽으라. 시나몬 한 뿌리에도 종이 다르고 쿠마린이 다르듯, 이름이 같다고 같은 약이 아닙니다. 다음 트랙(방제학)은 이 읽기법으로 처방을 조립하는 훈련입니다."
+"text": "트랙 2를 한 문장으로 닫습니다. 약을 효능표로 외우지 말고, 처방이 실제로 치료하는 사실에서 출발해 그 안에서 약이 하는 일을 읽으라. 시나몬 한 뿌리에도 종이 다르고 쿠마린이 다르듯, 이름이 같다고 같은 약이 아닙니다. 다음 트랙(방제학)은 이 읽기법으로 처방을 조립하는 훈련입니다."
 },
 {
 "t": "p",
@@ -7337,7 +7337,7 @@ const LESSON_STEPS = {
 "blocks": [
 {
 "t": "p",
-"text": "트랙 3은 병명을 외우는 구간이 아니라, 증상 앞에서 무엇을 먼저 확인하고 어디로 갈라야 하는지를 몸에 익히는 구간입니다. 그 문을 여는 두 단어가 양진한치(兩診韓治)와 폐의존약(廢醫存藥)입니다. 하나는 우리가 실제로 하는 진료의 순서이고, 다른 하나는 그 순서를 포기하게 만든 역사입니다. 이 둘을 갈라 놓고 나면, 왜 감기 한 편을 읽는 데도 검사 결과와 변증이 같이 필요한지가 자연스러워집니다."
+"text": "트랙 4는 병명을 외우는 구간이 아니라, 증상 앞에서 무엇을 먼저 확인하고 어디로 갈라야 하는지를 몸에 익히는 구간입니다. 그 문을 여는 두 단어가 양진한치(兩診韓治)와 폐의존약(廢醫存藥)입니다. 하나는 우리가 실제로 하는 진료의 순서이고, 다른 하나는 그 순서를 포기하게 만든 역사입니다. 이 둘을 갈라 놓고 나면, 왜 감기 한 편을 읽는 데도 검사 결과와 변증이 같이 필요한지가 자연스러워집니다."
 },
 {
 "t": "q",
@@ -7469,21 +7469,21 @@ const LESSON_STEPS = {
 },
 {
 "t": "h",
-"text": "④ 트랙 3을 읽는 순서 — 문에서 지도까지"
+"text": "④ 트랙 4를 읽는 순서 — 문에서 지도까지"
 },
 {
 "t": "p",
-"text": "이 스텝을 지나면 트랙 3의 나머지 11스텝이 이어집니다. 감기(c1)와 기침·가래(c2)는 표와 폐의 층, 소화기(c3)는 중초, 통증은 진단(c4)과 처방(c4b)으로 나뉘고, 부인과(c5)·마음과 수면(c6)·대사와 당뇨(c6b)·피부와 탈모(c7)·두통(c8)·소아와 성장(c9)으로 내려갑니다. 각 스텝의 첫 강의가 진료 플로우인 이유는 같습니다 — 처방보다 먼저 ‘어디로 갈라야 하는가’를 세워 두려는 것입니다."
+"text": "이 스텝을 지나면 트랙 4의 나머지 11스텝이 이어집니다. 감기(c1)와 기침·가래(c2)는 표와 폐의 층, 소화기(c3)는 중초, 통증은 진단(c4)과 처방(c4b)으로 나뉘고, 부인과(c5)·마음과 수면(c6)·대사와 당뇨(c6b)·피부와 탈모(c7)·두통(c8)·소아와 성장(c9)으로 내려갑니다. 각 스텝의 첫 강의가 진료 플로우인 이유는 같습니다 — 처방보다 먼저 ‘어디로 갈라야 하는가’를 세워 두려는 것입니다."
 },
 {
 "t": "svg",
-"title": "트랙 3 · 질환·증상별 12스텝",
-"svg": "<svg class=\"ls-svg\" viewBox=\"0 0 360 158\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"트랙 3의 12스텝을 3열 4행으로 늘어놓은 지도\"><text x=\"8\" y=\"13\" font-size=\"9.6\" font-weight=\"800\" fill=\"#64748B\">트랙 3 · 질환·증상별 12스텝 87편</text><rect x=\"4\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F0FDFA\" stroke=\"#5EEAD4\" stroke-width=\"1\"/><text x=\"10\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c0 · 진료의 기본</text><rect x=\"125\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c1 · 감기</text><rect x=\"246\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c2 · 기침·가래</text><rect x=\"4\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c3 · 소화기</text><rect x=\"125\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c4 · 통증 진단</text><rect x=\"246\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c4b · 통증 처방</text><rect x=\"4\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c5 · 부인과</text><rect x=\"125\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c6 · 마음·수면</text><rect x=\"246\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c6b · 대사·당뇨</text><rect x=\"4\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c7 · 피부·탈모</text><rect x=\"125\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c8 · 두통</text><rect x=\"246\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c9 · 소아·성장</text></svg>",
+"title": "트랙 4 · 질환·증상별 12스텝",
+"svg": "<svg class=\"ls-svg\" viewBox=\"0 0 360 158\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"트랙 4의 12스텝을 3열 4행으로 늘어놓은 지도\"><text x=\"8\" y=\"13\" font-size=\"9.6\" font-weight=\"800\" fill=\"#64748B\">트랙 4 · 질환·증상별 12스텝 87편</text><rect x=\"4\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F0FDFA\" stroke=\"#5EEAD4\" stroke-width=\"1\"/><text x=\"10\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c0 · 진료의 기본</text><rect x=\"125\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c1 · 감기</text><rect x=\"246\" y=\"22\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"40\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c2 · 기침·가래</text><rect x=\"4\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c3 · 소화기</text><rect x=\"125\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c4 · 통증 진단</text><rect x=\"246\" y=\"56\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"74\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c4b · 통증 처방</text><rect x=\"4\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c5 · 부인과</text><rect x=\"125\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c6 · 마음·수면</text><rect x=\"246\" y=\"90\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"108\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c6b · 대사·당뇨</text><rect x=\"4\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"10\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c7 · 피부·탈모</text><rect x=\"125\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"131\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c8 · 두통</text><rect x=\"246\" y=\"124\" width=\"110\" height=\"28\" rx=\"7\" fill=\"#F8FAFC\" stroke=\"#CBD5E1\" stroke-width=\"1\"/><text x=\"252\" y=\"142\" font-size=\"8.6\" font-weight=\"800\" fill=\"#0F172A\">c9 · 소아·성장</text></svg>",
 "cap": "c4·c4b, c6·c6b는 진단과 처방, 마음과 대사로 나눠 두었습니다. 한 스텝에 다 담으면 어느 쪽도 손에 안 잡힙니다."
 },
 {
 "t": "p",
-"text": "정리하면 이 스텝의 결론은 두 줄입니다. 양진한치는 ‘진단을 양방에 맡긴다’가 아니라 ‘진단을 건너뛰지 않는다’이고, 존의존약은 ‘이론을 지킨다’가 아니라 ‘이론을 계속 고친다’입니다. 이 두 줄을 들고 나면, 트랙 3의 87편이 병명 목록이 아니라 같은 환자를 여러 각도에서 보는 지도로 읽힙니다."
+"text": "정리하면 이 스텝의 결론은 두 줄입니다. 양진한치는 ‘진단을 양방에 맡긴다’가 아니라 ‘진단을 건너뛰지 않는다’이고, 존의존약은 ‘이론을 지킨다’가 아니라 ‘이론을 계속 고친다’입니다. 이 두 줄을 들고 나면, 트랙 4의 87편이 병명 목록이 아니라 같은 환자를 여러 각도에서 보는 지도로 읽힙니다."
 },
 {
 "t": "note",
