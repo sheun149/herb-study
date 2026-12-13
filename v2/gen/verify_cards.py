@@ -81,9 +81,15 @@ def card_text(c):
             if b.get(k):
                 out.append(str(b[k]))
         for row in b.get('items', []):
-            out.extend([str(x) for x in row])
+            if isinstance(row, (list, tuple)):
+                out.extend([str(x) for x in row])
+            else:
+                out.append(str(row))       # 각주형 불릿(bul)은 문자열 하나가 한 항목
         for row in b.get('rows', []):
-            out.extend([str(x) for x in row])
+            if isinstance(row, (list, tuple)):
+                out.extend([str(x) for x in row])
+            else:
+                out.append(str(row))
         out.extend([str(x) for x in b.get('head', [])])
     for p in c.get('pairs', []):
         out.extend([str(x) for x in p])
@@ -94,10 +100,26 @@ def card_text(c):
 
 
 def atoms(b):
-    """원문 블록에서 ‘카드에 남아 있어야 하는 문자열’ 목록"""
+    """원문 블록에서 ‘카드에 남아 있어야 하는 문자열’ 목록
+       문단은 카드에서 문장 단위 불릿으로 나뉘므로 문장 하나하나를 본다(문장은 그대로)."""
     t = b['t']
-    if t in ('p', 'note', 'analogy', 'h'):
-        return [('본문', b.get('text', ''))]
+
+    def sents(text):
+        out = []
+        for part in re.split(r'(?<=[.!?])\s+', str(text or '')):
+            part = part.strip()
+            if part:
+                out.append(part)
+        return out
+
+    if t in ('p', 'note', 'analogy'):
+        return [('본문', x) for x in sents(b.get('text', ''))]
+    if t == 'h':
+        h = str(b.get('text', ''))
+        if ' — ' in h:
+            a, x = h.split(' — ', 1)
+            return [('소제목', a), ('소제목', x)]
+        return [('소제목', h)]
     if t == 'quote':
         return [('인용', b.get('text', '')), ('출처', b.get('by', ''))]
     if t == 'q':
@@ -116,6 +138,19 @@ def atoms(b):
     return [('본문', b.get('text', ''))]
 
 
+CONNECTOR = ('그래서', '그런데', '그리고', '그러나', '그러면', '그러므로', '따라서', '하지만',
+             '여기서', '이때', '즉', '결국', '예를들어', '실제로', '다만', '먼저', '정리하면', '이렇게', '이는')
+
+
+def strip_connector(n):
+    """카드 제목에서는 앞의 접속어·인용부호를 떼는 경우가 있다 — 그것만 빼고 다시 찾아본다"""
+    n = n.strip('“”\'‘’"')
+    for c in CONNECTOR:
+        if n.startswith(c) and len(n) > len(c) + 6:
+            return n[len(c):]
+    return n
+
+
 def check_step(sid):
     s = lessons[sid]
     cs = cards_all.get(sid)
@@ -131,6 +166,8 @@ def check_step(sid):
             if not n:
                 continue
             if n not in full:
+                if strip_connector(n) in full:
+                    continue
                 miss.append('블록 %d %s/%s: %s' % (bi, b['t'], label, str(text)[:50]))
     if miss:
         if sid == 'b0-1':

@@ -128,9 +128,15 @@ function ycChipsHTML(b){
   return '<div class="yc-chips">' + b.items.map(c =>
     '<span class="yc-chip '+(c[2]||'')+'"><b>'+c[0]+'</b>'+c[1]+'</span>').join('') + '</div>';
 }
+function ycBulletsHTML(b){
+  return '<ul class="yc-bul">' + b.items.map(x =>
+    '<li>' + x + '</li>').join('') + '</ul>';
+}
 function ycBlockHTML(b){
   if(!b) return '';
   if(b.t === 'p')      return '<p class="yc-p">'+b.text+'</p>';
+  if(b.t === 'bul')    return ycBulletsHTML(b);
+  if(b.t === 'lead')   return '<p class="yc-lead">'+b.text+'</p>';
   if(b.t === 'h')      return '<span class="yc-h">'+b.text+'</span>';
   if(b.t === 'rows')   return '<div class="yc-box"><div class="yc-bt"><b>'+(b.title||'한눈에')+'</b><span>'+(b.k||'')+'</span></div>'+ycRowsHTML(b)+'</div>';
   if(b.t === 'table')  return '<div class="yc-box"><div class="yc-bt"><b>'+b.head.filter(Boolean).join(' · ')+'</b><span>표</span></div>'+ycTableHTML(b)+'</div>';

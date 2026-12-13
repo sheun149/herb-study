@@ -1,24 +1,23 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""한약 공부방 v2 — 7트랙 46스텝 전체 카드 모드 데이터 생성기.
+"""한약 공부방 v2 — 7트랙 46스텝 카드 모드 데이터 생성기 (쇼츠형).
 
-입력
-  src/data/30b_lesson_steps.js   스텝 본문 블록(표·도식·콜아웃) 46스텝
-  src/app/curriculum.js          7트랙 커리큘럼(스텝 제목·영상·노트 링크)
-  src/data/20_herbs.js · 10_formulas.js   본초·처방 이름(빈칸 보기 만들 때)
-  gen/track1_cards_extras.json   스텝별 직접 쓴 OX·빈칸 (46스텝 공통 경로)
-  gen/track1_b01_cards.json      b0-1 수제 21장(쇼츠형) — 트랙 1 경로(build_track1_cards.py)가 쓴다
+1강(b0-1)은 수제 21장(gen/track1_b01_cards.json)을 그대로 쓴다 — 트랙 1 경로(build_track1_cards.py).
+나머지 45스텝은 이 파일이 만든다.
 
-출력
-  src/data/30c_cards.js          const CARD_STEPS = {...}  — 46스텝 전체
+설계 원칙 — 1강 수제 21장에서 뽑아낸 것
+  1. 한 장 = 한 생각. 훅 제목(h2) + 요약 불릿 2~3줄 + 콜아웃. 화면 한 장을 넘기지 않는다.
+  2. 표·도식·묶음은 자기 카드로 분리한다. 긴 문단과 큰 표를 한 장에 겹쳐 넣지 않는다.
+  3. 긴 문단은 문장 단위 불릿으로 쪼개고 핵심어를 굵게. raw <p>를 줄줄이 싣지 않는다.
+  4. 제목은 섹션명 복사가 아니라 그 카드가 전하는 결론 문장 — 핵심어에 <em> 강조.
+     ‘(이어서)’ 같은 기계적 제목은 쓰지 않는다.
+  5. 확인 카드는 개념 확인 2지선다 · 스피드 매칭 · 핵심어 빈칸 · OX(문장 한 군데를 바꿔서).
+     ‘앞 카드 표에서, 이 칸이 맞을까요?’ 같은 어색한 확인은 쓰지 않는다.
+  6. 개념 1장 ↔ 확인 1장 교대(연속 개념 최대 2장). 확인문제 3문항은 원문 그대로 src='quiz'.
 
-규칙 (트랙 1에서 검증한 것 그대로)
-  · 본문 블록은 하나도 버리지 않는다. 모든 블록이 개념 카드 어딘가에 실린다.
-  · 개념 1장 ↔ 확인 1장 교대. 연속 개념 카드는 최대 2장.
-  · 확인 카드 = 스텝 확인문제 3문항(그대로) + 표·묶음 매칭/빈칸 + 사례 4지선다 + OX.
-    표·묶음·문장에서 만드는 확인 카드는 모두 원문 셀·문장을 그대로 잘라 만든다(값 변형 없음).
-  · 카드 한 장이 한 화면을 넘지 않도록 블록 무게를 재서 나눈다(기준은 b0-1 검증 카드의 무게).
-  · b0-1 은 수제 21장 쇼츠형 카드를 그대로 쓴다(연속 개념 규칙 예외) — 2026-12-13 복구.
+입력  src/data/30b_lesson_steps.js · src/app/curriculum.js · gen/track1_cards_extras.json ·
+      gen/all_cards_extras.json · gen/track1_b01_cards.json(1강)
+출력  src/data/30c_cards.js   const CARD_STEPS = {...}
 """
 import importlib.util
 import json
@@ -30,13 +29,27 @@ BASE = os.path.dirname(HERE)                     # v2/
 SRC  = os.path.join(BASE, 'src')
 OUT  = os.path.join(SRC, 'data', '30c_cards.js')
 
-# 트랙 1 생성기(검증된 카드)를 그대로 불러 쓴다
 _spec = importlib.util.spec_from_file_location('t1', os.path.join(HERE, 'build_track1_cards.py'))
 t1 = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(t1)
 
 lessons = t1.lessons
 CUR = t1.CUR
+
+
+def _escape_literal_angles(node, key=None):
+    """본문 속 꺾쇠는 제목 표기다(<미이라>·<더 바디>) — 엔티티로 바꿔 글자로 보이게.
+       도식(svg) 문자열은 실제 마크업이라 건드리지 않는다."""
+    if isinstance(node, dict):
+        return {k: _escape_literal_angles(v, k) for k, v in node.items()}
+    if isinstance(node, list):
+        return [_escape_literal_angles(v, key) for v in node]
+    if isinstance(node, str) and key != 'svg':
+        return re.sub(r'<([^<>]*[가-힣][^<>]*)>', lambda m: '&lt;' + m.group(1) + '&gt;', node)
+    return node
+
+
+lessons = {k: _escape_literal_angles(v) for k, v in lessons.items()}
 
 TRACK1 = ['b0-1', 'b0-2', 'b0-3', 'b0-4', 'b0-5', 'b0-6', 'b1', 'b2', 'b3', 'b4', 'b5']
 NEW = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm8b', 'm9',
@@ -67,21 +80,23 @@ STOP = set('''그래서 그러나 그리고 이것 저것 그것 우리 사람 �
 스텝 처방 본초 약재 증상 치료 정도 기준 내용 설명 첫째 둘째 셋째 이제 여기 저기 지금
 교수님 여러분 본문 표 도식 강의 수업 시간 정도 부분 다음 먼저 나중 마지막 처음
 아니라 아니다 것이다 것을 것이 위해 위한 통해 대해 따라 대개 서로 아주 조금
+모두 대부분 가장 매우 정말 사실 각각 직접 함께 다시 동시 그때 이때 요즘 최근
 '''.split())
 
 MAX_CONCEPT_RUN = 2
+BUDGET = 3.15          # 카드 한 장 무게 상한 — 1강 수제 카드 2.1~3.6 에 맞춤
 
 
 # ── 공통 유틸 ────────────────────────────────────────────────────────────────
 def strip(t):
     t = re.sub(r'<[^>]+>', ' ', str(t or ''))
-    t = t.replace('&nbsp;', ' ').replace('·', '·')
+    t = t.replace('&nbsp;', ' ')
     return re.sub(r'\s+', ' ', t).strip()
 
 
 def sentences(text):
     out = []
-    for part in re.split(r'(?<=[.!?])\s+', text):
+    for part in re.split(r'(?<=[.!?])\s+', strip(text)):
         part = part.strip()
         if part:
             out.append(part)
@@ -109,16 +124,53 @@ def step_text(s):
     return ' '.join(strip(b.get('text', '')) for b in s['blocks'])
 
 
-# ── 스텝 어휘 — 표·묶음의 ‘이름’만 + 본문에 나오는 본초·처방명 ────────────────
+def plain(txt):
+    return re.sub(r'<[^>]+>', '', str(txt or ''))
+
+
+# ── 카드 무게 ────────────────────────────────────────────────────────────────
+def wb(b):
+    """출력 블록 무게 — ycFit 배율이 0.8 아래로 내려가지 않는 선"""
+    t = b['t']
+    tx = strip(b.get('text', ''))
+    if t == 'bul':
+        return 0.26 + sum(len(strip(x)) for x in b['items']) / 210.0
+    if t == 'lead':
+        return 0.30 + len(tx) / 240.0
+    if t == 'note':
+        return 0.46 + len(tx) / 330.0
+    if t == 'quote':
+        return 0.40 + len(tx) / 380.0
+    if t == 'fig':
+        return 2.0
+    if t == 'table':
+        return 0.75 + 0.20 * len(b['rows'])
+    if t in ('tiles', 'duo', 'reasons'):
+        return 0.55 + 0.30 * len(b['items'])
+    if t == 'p':
+        return 0.20 + len(tx) / 235.0
+    return 0.4
+
+
+def card_w(card):
+    return 0.62 + sum(wb(b) for b in card.get('blocks', []))
+
+
+# ── 어휘 — 빈칸·OX 보기를 만들 때 쓰는 ‘이름’ ───────────────────────────────
+JUNK = set('''번째 다섯 여섯 일곱 이유 보조 종류 방향 부분 내용 설명 기준 다음 처음 마지막
+사람 환자 때로 우리 저것 이것 그것 모든 어떤 같은 하나 둘 셋 넷 열 가지 편
+'''.split())
+
+
 def _namelike(tok):
     tok = strip(tok).strip('“”\'‘’·、,.')
     if not (2 <= len(tok) <= 14):
         return False
     if not re.search(r'[가-힣]', tok):
         return False
-    if tok in STOP:
+    if tok in STOP or tok in JUNK:
         return False
-    if tok in HERBS or tok in FORMS:          # 본초·처방명은 모양과 상관없이 이름이다
+    if tok in HERBS or tok in FORMS:
         return True
     if re.search(r'(습니다|합니다|입니다|였다|된다|하는|있는|없는|되는|으로|에서|부터|까지)$', tok):
         return False
@@ -131,27 +183,8 @@ def _namelike(tok):
     return True
 
 
-def match_from_items(b, idx):
-    """tiles·duo·reasons·map 에서 매칭 카드 — 왼쪽 이름이 겹치면 뺀다"""
-    pairs = t1.item_pairs(b)
-    if not pairs:
-        return None
-    seen = set()
-    ded = []
-    for left, right in pairs:
-        if left in seen:
-            continue
-        seen.add(left)
-        ded.append([left, right])
-    if len(ded) < 3:
-        return None
-    if sum(len(p[1]) for p in ded) / float(len(ded)) > 42:
-        return None
-    return t1.mk_match(ded, '왼쪽', '오른쪽', '확인 · 짝', '⇄', idx)
-
-
 def step_vocab(s):
-    """빈칸으로 가릴 만한 ‘이름’ — 표의 첫 열·짧은 칸, 묶음의 이름, 소제목·요약의 핵심어, 본초·처방명"""
+    """빈칸·OX 보기로 쓸 ‘이름’ — 표의 첫 열·짧은 칸, 묶음의 이름, 소제목, 본초·처방명"""
     vocab = {}
 
     def add(tok, cls='name'):
@@ -184,8 +217,7 @@ def step_vocab(s):
         if b['t'] == 'h':
             for seg in re.split(r'—|·', b['text']):
                 for tok in re.split(r'\s+', seg):
-                    add(re.sub(r'[(\[{][^)\]}]*[)\]}]', ' ', tok))
-    # 스텝 요약은 손으로 고른 핵심어 — 마지막에 더해 우선순위를 높인다
+                    add(re.sub(r'[(\\[{][^)\\]}]*[)\\]}]', ' ', tok))
     for line in (s.get('takeaways') or s.get('keyTakeaways') or []):
         head = line.split('—')[0]
         for tok in re.split(r'[·,、/()\[\]\s]+', head):
@@ -193,27 +225,147 @@ def step_vocab(s):
             if _namelike(tok) and len(tok) >= 2:
                 vocab[tok] = 'key'
     text = step_text(s)
-    for name in sorted(HERBS | FORMS):        # 정렬해 돌린다 — 빌드마다 같은 보기가 나오도록
+    for name in sorted(HERBS | FORMS):
         if name in text:
             vocab[name] = 'herb' if name in HERBS else 'form'
-    for k, v in list(vocab.items()):
+    for k in list(vocab):
         if k in HERBS:
             vocab[k] = 'herb'
         elif k in FORMS:
             vocab[k] = 'form'
-    # 본문에 실제로 나오는 것만
+        elif vocab[k] == 'name' and text.count(k) >= 3 and len(k) >= 2:
+            vocab[k] = 'key'          # 스텝 안에서 여러 번 나오는 말 = 그 스텝의 핵심어
     return {k: v for k, v in vocab.items() if k in text}
 
 
-# ── 빈칸·사례·OX — 표에서 ────────────────────────────────────────────────────
+# ── 제목(훅) 만들기 ──────────────────────────────────────────────────────────
+CONNECT = ('그래서 ', '그런데 ', '그리고 ', '또 ', '즉 ', '결국 ', '예를 들어 ', '그러므로 ',
+           '따라서 ', '하지만 ', '그러나 ', '이때 ', '그러면 ', '여기서 ', '이는 ', '이렇게 ',
+           '실제로 ', '다만 ', '먼저 ', '그 뒤 ', '결과적으로 ', '정리하면 ')
+
+
+def delead(s):
+    s = strip(s)
+    s = re.sub(r'^[“”"\'‘’(（]\s*', '', s)
+    for c in CONNECT:
+        if s.startswith(c):
+            s = s[len(c):]
+            break
+    return s.strip()
+
+
+def em_span(txt, term):
+    i = txt.find(term)
+    if i < 0:
+        return txt
+    return txt[:i] + '<em>' + term + '</em>' + txt[i + len(term):]
+
+
+CLS_RANK = {'key': 0, 'form': 1, 'herb': 2, 'name': 3}
+
+
+def em_best(txt, vocab, limit=26):
+    """제목 속 핵심어에 <em> — 낱말 경계가 깨끗한 것만, 없으면 마지막 마디를 강조한다"""
+    if '<em>' in txt:
+        return txt
+    cands = []
+    for t in vocab:
+        if len(t) < 2 or t not in txt:
+            continue
+        i = txt.find(t)
+        a = txt[i - 1] if i > 0 else ' '
+        b2 = txt[i + len(t)] if i + len(t) < len(txt) else ' '
+        if re.match(r'[\uac00-\ud7a3A-Za-z0-9]', a) or re.match(r'[\uac00-\ud7a3A-Za-z0-9]', b2):
+            continue
+        cands.append(t)
+    cands.sort(key=lambda t: (CLS_RANK.get(vocab[t], 9), -len(t)))
+    for t in cands:
+        if len(t) >= 3 or vocab[t] in ('key', 'form', 'herb'):
+            return em_span(txt, t)
+    i = txt.rfind(', ')
+    if i > 6 and len(txt) - i - 2 <= limit:
+        return txt[:i + 2] + '<em>' + txt[i + 2:] + '</em>'
+    return txt
+
+
+def label_of(sent, vocab):
+    """문장을 제목으로 쓸 수 없을 만치 길 때 — 주어구/핵심어만 떼어 라벨로"""
+    s = delead(sent)
+    m = re.match(r'^(.{2,24}?)(?:은|는|이|가|을|를|에서|에게|으로|로)\s', s)
+    if m and len(m.group(1).strip()) >= 2:
+        return em_best(m.group(1).strip(), vocab)
+    cands = [t for t in vocab if t in s and len(t) >= 2]
+    cands.sort(key=lambda t: (CLS_RANK.get(vocab[t], 9), -len(t)))
+    if cands:
+        return em_best(cands[0], vocab)
+    return em_best(hook_of(s, vocab, 30), vocab)
+
+
+def hook_of(sent, vocab, limit=58):
+    """카드 제목 — 그 카드가 전하는 결론 문장(자르지 않는다. 길면 호출부가 라벨을 쓴다)"""
+    s = delead(sent)
+    s = re.sub(r'[”"\'’]+$', '', s).strip()
+    return em_best(s, vocab)
+
+
+def tail_hook(tail, vocab):
+    """소제목의 ‘— 뒤’ 문장을 그대로 훅으로"""
+    s = strip(tail)
+    return em_best(s, vocab) if s else ''
+
+
+# ── 본문 블록 → 카드 블록 ────────────────────────────────────────────────────
+def to_block(b, drop_title=False):
+    t = b['t']
+    if t == 'p':
+        return {'t': 'p', 'text': b['text']}
+    if t == 'h':
+        return {'t': 'h', 'text': b['text']}
+    if t == 'q':
+        by = ' · '.join([x for x in [b.get('label'), b.get('by')] if x])
+        if len(by) > 90:
+            by = by[:88] + '…'
+        return {'t': 'quote', 'text': b['text'], 'by': by}
+    if t == 'quote':
+        return {'t': 'quote', 'text': b['text'], 'by': b.get('by', '')}
+    if t == 'analogy':
+        return {'t': 'note', 'title': '' if drop_title else '비유 · ' + b.get('title', ''),
+                'text': b['text']}
+    if t == 'note':
+        return {'t': 'note', 'title': '' if drop_title else b.get('title', ''),
+                'text': b['text'], 'kind': b.get('kind', '')}
+    if t == 'svg':
+        return {'t': 'fig', 'svg': b['svg'], 'title': '' if drop_title else b.get('title', ''),
+                'cap': b.get('cap', '')}
+    if t == 'tbl':
+        return {'t': 'table', 'head': b['head'], 'w': b.get('widths') or [], 'rows': b['rows']}
+    if t == 'tiles':
+        return {'t': 'tiles', 'title': '' if drop_title else b.get('title', ''),
+                'items': [[i['a'], i['n'], i.get('d', '')] for i in b['items']]}
+    if t == 'duo':
+        return {'t': 'duo', 'title': '' if drop_title else b.get('title', ''),
+                'items': [[i['k'], i['h'], i.get('d', '')] for i in b['items']]}
+    if t == 'reasons':
+        return {'t': 'reasons', 'title': '' if drop_title else b.get('title', ''),
+                'items': [[i['k'], i['h'], i.get('d', '')] for i in b['items']]}
+    if t == 'map':
+        items = []
+        for it in b['items']:
+            d = it.get('d', '')
+            c = it.get('c', '')
+            items.append([it['k'], it['n'], (c + ' — ' + d) if c else d])
+        return {'t': 'tiles', 'title': '' if drop_title else b.get('title', ''), 'items': items}
+    return {'t': 'p', 'text': b.get('text', '')}
+
+
+# ── 표·묶음 다루기 ───────────────────────────────────────────────────────────
 def col_pairs(b, ci):
-    """표의 왼쪽 열 ↔ ci 열 — 값이 겹치지 않는 짝만"""
     vals = []
     for r in b['rows']:
         v = strip(r[ci]) if ci < len(r) else ''
         if v:
             vals.append(v)
-    if len(set(vals)) != len(vals):      # 같은 값이 두 줄에 있으면 OX·사례에 쓰지 않는다
+    if len(set(vals)) != len(vals):
         return None
     pairs = []
     seen_left = set()
@@ -221,29 +373,11 @@ def col_pairs(b, ci):
         if ci >= len(r):
             continue
         left, right = strip(r[0]), strip(r[ci])
-        if not right or left in seen_left:   # 왼쪽 이름이 두 번 나오면 카드가 겹친다
+        if not right or left in seen_left:
             continue
         seen_left.add(left)
         pairs.append((left, right))
     return pairs
-
-
-def match_from_table(b, idx):
-    """표에서 매칭 카드 — 양쪽 이름이 모두 겹치지 않을 때만"""
-    best = None
-    for ci in range(1, len(b['head'])):
-        pairs = col_pairs(b, ci)
-        if not pairs or len(pairs) < 3:
-            continue
-        avg = sum(len(p[1]) for p in pairs) / float(len(pairs))
-        if best is None or avg < best[0]:
-            best = (avg, ci, pairs)
-    if not best:
-        return None
-    avg, ci, pairs = best
-    if avg > 46:
-        return None
-    return t1.mk_match(pairs, b['head'][0] or '구분', b['head'][ci], '확인 · 표', '⇄', idx)
 
 
 def short_cols(b):
@@ -252,34 +386,207 @@ def short_cols(b):
         pairs = col_pairs(b, ci)
         if not pairs or len(pairs) < 3:
             continue
-        avg = sum(len(p[1]) for p in pairs) / float(len(pairs))
-        out.append((ci, avg, pairs))
+        out.append((ci, sum(len(p[1]) for p in pairs) / float(len(pairs)), pairs))
     return out
 
 
-def blank_tbl(b, seed):
+def tbl_cols(b):
+    head = [strip(h) for h in b['head']]
+    return [h for h in head if h]
+
+
+def tbl_title(b, vocab):
+    """표 카드 제목 — 열 이름에서 뽑는다 (‘갈래별 표지’ 처럼)"""
+    head = [strip(h) for h in b['head']]
+    generic = {'구분', '처방', '단계', '갈래', '종류', '항목', '시대·단위', '층위', '분류'}
+    named = [(i, h) for i, h in enumerate(head) if h]
+    if len(head) >= 3 and head[1] and head[2]:
+        if not head[0] or head[0] in generic:
+            return '<em>%s</em> ↔ %s' % (head[1], head[2])
+        return em_best('%s별 %s' % (head[0], head[1]), vocab)
+    if len(named) >= 2:
+        return '%s별 <em>%s</em>' % (named[0][1], named[1][1])
+    if named:
+        return '<em>%s</em>' % named[0][1]
+    return '한 표로 정리'
+
+
+def tbl_foot(b):
+    c = [strip(x) for x in b['head'] if strip(x)]
+    return '표로 한 번에 — %s.' % ' · '.join(c[:3]) if c else ''
+
+
+def split_wide_table(b):
+    """열이 다섯 이상인 표는 폭을 나눠 여러 장으로 — 좁은 화면에서 다섯 열은 읽기 어렵다"""
+    head = b['head']
+    rows = b['rows']
+    if len(head) <= 4:
+        return [b]
+    cols = list(range(1, len(head)))
+    step = 2 if len(cols) > 3 else 3
+    out = []
+    for i in range(0, len(cols), step):
+        pick = cols[i:i + step]
+        out.append({'t': 'tbl', 'head': [head[0]] + [head[c] for c in pick],
+                    'widths': [],
+                    'rows': [[r[0]] + [r[c] if c < len(r) else '' for c in pick] for r in rows]})
+    return out
+
+
+def fig_title(b, vocab):
+    ti = strip(b.get('title', ''))
+    if ' — ' in ti:
+        a, x = ti.split(' — ', 1)
+        return '%s — <em>%s</em>' % (a, x)
+    if ti:
+        return em_best(ti, vocab)
+    cap = sentences(b.get('cap', ''))
+    return hook_of(cap[0], vocab) if cap else '그림으로 보기'
+
+
+def grp_title(b, vocab):
+    ti = strip(b.get('title', ''))
+    if ti:
+        return em_best(ti, vocab)
+    pairs = t1.item_pairs(b) or []
+    if pairs:
+        return em_best('%s · %s' % (pairs[0][0], pairs[0][1]), vocab)
+    return '묶어서 보기'
+
+
+def mk_match(pairs, left_h, right_h, tag, glyph, h2, sub, hint):
+    if len(pairs) < 3:
+        return None
+    pick = pairs[:4]
+    return {'t': 'match', 'glyph': glyph, 'tag': tag, 'h2': h2, 'sub': sub,
+            'pairs': pick, 'hint': hint,
+            'why': '정답 — ' + ' · '.join('%s: %s' % (a, x) for a, x in pick)}
+
+
+# ── 문장 하나로 만드는 확인 카드 ─────────────────────────────────────────────
+def pick_distractors(term, vocab, sentence, seed):
+    if term in FORMS:
+        pool = [x for x in vocab if x in FORMS]
+    elif term in HERBS:
+        pool = [x for x in vocab if x in HERBS]
+    else:
+        pool = [x for x in vocab if x not in FORMS and x not in HERBS
+                and abs(len(x) - len(term)) <= 4]
+    pool = uniq([x for x in pool
+                 if x != term and x in vocab and x not in sentence and term not in x and x not in term
+                 and x not in STOP and 2 <= len(x) <= 14
+                 and (' ' in x) == (' ' in term)
+                 and (x in HERBS or x in FORMS or abs(len(x) - len(term)) <= 4)])
+    if len(pool) < 3:
+        return None
+    return rotate(pool, seed)[:3]
+
+
+def key_term(sent, vocab):
+    """문장에서 빈칸으로 가릴 핵심어 — 본초·처방명 > 키워드 > 긴 이름, 낱말 경계가 깨끗한 것만"""
+    cands = [t for t in vocab if len(t) >= 2 and t not in STOP and len(t) <= 12
+             and (vocab[t] in ('key', 'form', 'herb') or len(t) >= 3)
+             and free_standing(sent, t, vocab)]
+    if not cands:
+        return None
+    cands.sort(key=lambda t: (CLS_RANK.get(vocab[t], 9), -len(t)))
+    return cands[0]
+
+
+def free_standing(sent, term, vocab=None):
+    """문장 안에서 그 낱말이 다른 낱말의 일부가 아니고, 문장에 한 번만 나오는지"""
+    if sent.count(term) != 1:
+        return False
+    i = sent.find(term)
+    a = sent[i - 1] if i > 0 else ' '
+    b = sent[i + len(term)] if i + len(term) < len(sent) else ' '
+    if re.match(r'[\uac00-\ud7a3A-Za-z0-9]', a) or re.match(r'[\uac00-\ud7a3A-Za-z0-9]', b):
+        return False
+    if vocab:
+        for other in vocab:
+            if other != term and term in other and other in sent:
+                return False
+    return True
+
+
+BLANK_T = ['빈칸 하나 — 방금 문장의 열쇠',
+           '빈칸 — 카드에서 읽은 문장 그대로',
+           '한 단어만 채우면 됩니다',
+           '빈칸 채우기 — 어느 말이 들어갈까요?']
+BLANK_S = ['카드에서 읽은 문장 그대로입니다.',
+           '방금 카드의 문장 하나에서 한 단어를 가렸습니다.',
+           '앞 카드의 결론 문장입니다.']
+OX_T = ['이 문장, 카드에 그대로 있었을까요?',
+        '맞을까요? — 방금 카드에서 나온 문장',
+        '카드 문장 그대로인가요?',
+        '한 군데 바뀌었을 수도 있습니다']
+
+
+def blank_sent(sent, vocab, seed):
+    term = key_term(sent, vocab)
+    if not term:
+        return None
+    ds = pick_distractors(term, vocab, sent, seed)
+    if not ds:
+        return None
+    opts = rotate([term] + ds, seed % 4)
+    return {'t': 'blank', 'glyph': '?', 'tag': '확인 · 빈칸',
+            'h2': BLANK_T[seed % len(BLANK_T)],
+            'sub': BLANK_S[seed % len(BLANK_S)],
+            'line': t1.esc(sent).replace(t1.esc(term), '<span class="blank">?</span>'),
+            'opts': [t1.esc(o) for o in opts], 'ans': opts.index(term),
+            'why': '정답 — %s. 본문: “%s”' % (term, sent)}
+
+
+def ox_sent(sent, vocab, seed):
+    """카드 문장 그대로(⭕) 또는 핵심약 이름 한 군데만 바꾼 문장(❌) — 어느 쪽인지는 말하지 않는다"""
+    swap = None
+    if seed % 2 == 1:
+        cands = [t for t in vocab
+                 if (t in HERBS or t in FORMS or (vocab[t] == 'key' and len(t) >= 3))
+                 and free_standing(sent, t, vocab)]
+        cands.sort(key=lambda t: (CLS_RANK.get(vocab[t], 9), -len(t)))
+        for term in cands[:3]:
+            ds = pick_distractors(term, vocab, sent, seed)
+            if ds:
+                swap = (term, ds[seed % len(ds)])
+                break
+    if not swap:
+        return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
+                'h2': OX_T[seed % len(OX_T)],
+                'sub': '방금 카드에서 나온 문장 — 그대로인지, 한 군데 바뀌었는지.',
+                'claim': t1.esc(sent), 'ans': True,
+                'why': '맞습니다 — 카드에 이 문장 그대로 있었습니다.'}
+    term, other = swap
+    claim = sent.replace(term, other, 1)
+    return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
+            'h2': OX_T[seed % len(OX_T)],
+            'sub': '방금 카드에서 나온 문장 — 그대로인지, 한 군데 바뀌었는지.',
+            'claim': t1.esc(claim), 'ans': False,
+            'why': '아닙니다 — 카드에는 ‘%s’였습니다. 본문: “%s”' % (term, sent)}
+
+
+def qa2_tbl(b, seed):
     cols = [c for c in short_cols(b) if c[1] <= 30]
     if not cols:
         return None
-    ci, avg, pairs = min(cols, key=lambda c: c[1])
-    if len(pairs) > 4:
-        pairs = pairs[:4]
-    left, right = pairs[seed % len(pairs)]
-    opts = rotate([p[1] for p in pairs], seed * 3 + 1)
-    if right not in opts:
+    ci, avg, pairs = cols[seed % len(cols)]
+    i = seed % len(pairs)
+    left, right = pairs[i]
+    others = [p[1] for j, p in enumerate(pairs) if j != i and p[1] != right]
+    if not others:
         return None
-    return {'t': 'blank', 'glyph': '表', 'tag': '확인 · 표',
-            'h2': '방금 표에서 — ‘%s’의 ‘%s’' % (left, b['head'][ci]),
-            'sub': '앞 카드 표의 ‘%s’ 칸을 떠올려 보세요.' % b['head'][ci],
-            'line': '%s · %s → <span class="blank">?</span>' % (t1.esc(left), t1.esc(b['head'][ci])),
+    other = others[(seed * 3) % len(others)]
+    opts = rotate([right, other], seed % 2)
+    head = strip(b['head'][ci]) or '값'
+    return {'t': 'qa', 'glyph': '表', 'tag': '확인 · 표', 'n': 2,
+            'h2': '‘%s’의 ‘%s’는 <em>어느 쪽</em>일까요?' % (t1.esc(left), t1.esc(head)),
+            'sub': '방금 표의 두 줄을 나란히 놓았습니다.',
             'opts': [t1.esc(o) for o in opts], 'ans': opts.index(right),
-            'why': '정답 — 표에서 ‘%s’의 ‘%s’은 ‘%s’입니다.' % (left, b['head'][ci], right),
-            '_kind': 'tblblank'}
+            'why': '정답 — ‘%s’의 ‘%s’은 ‘%s’입니다.' % (left, head, right)}
 
 
-def qa_case_tbl(b, seed):
-    if len(b['head']) < 2:
-        return None
+def qa4_tbl(b, seed):
     cols = short_cols(b)
     if not cols:
         return None
@@ -295,16 +602,15 @@ def qa_case_tbl(b, seed):
     opts = rotate([p[0] for p in pairs], seed * 2 + 1)
     if len(set(opts)) != len(opts) or left not in opts:
         return None
+    head0 = strip(b['head'][0]) or '것'
     return {'t': 'qa', 'glyph': '?', 'tag': '확인 · 사례', 'n': 4,
-            'h2': '‘%s’ — 어느 %s일까요?' % (t1.esc(right), b['head'][0] or '것'),
-            'sub': '앞 카드 표의 ‘%s’·‘%s’ 줄에서.' % (b['head'][0], b['head'][ci]),
+            'h2': '‘%s’ — 어느 <em>%s</em>일까요?' % (t1.esc(right), t1.esc(head0)),
+            'sub': '방금 표에서 한 줄을 가져왔습니다.',
             'opts': [t1.esc(o) for o in opts], 'ans': opts.index(left),
-            'why': '정답 — %s. ‘%s’ 칸이 ‘%s’인 줄입니다.' % (left, b['head'][ci], right),
-            '_kind': 'case'}
+            'why': '정답 — %s. ‘%s’ 칸이 ‘%s’인 줄입니다.' % (left, strip(b['head'][ci]), right)}
 
 
-def ox_tbl(b, seed, allow_false=True):
-    """앞 카드 표의 한 칸을 옳게/바꿔서 말한다 — 표를 그대로 읽는 문제라 값이 틀릴 수 없다"""
+def ox_tbl(b, seed):
     cols = []
     for ci in range(1, len(b['head'])):
         h = strip(b['head'][ci]) or ('%d열' % (ci + 1))
@@ -320,26 +626,59 @@ def ox_tbl(b, seed, allow_false=True):
     ci, h, pairs = cols[seed % len(cols)]
     i = (seed // 3) % len(pairs)
     left, right = pairs[i]
-    false = allow_false and (seed % 3 == 1)
-    if false:
+    if seed % 2 == 1:
         others = [p[1] for j, p in enumerate(pairs) if p[1] != right]
         if others:
             other = others[(seed * 5) % len(others)]
             return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
-                    'h2': '앞 카드 표에서, 이 칸이 맞을까요?', 'sub': '표의 ‘%s’ 칸.' % h,
-                    'claim': '‘%s’의 ‘%s’ 칸은 ‘%s’입니다' % (t1.esc(left), t1.esc(h), t1.esc(other)),
+                    'h2': '이 설명, 맞을까요?', 'sub': '방금 표에서 한 줄을 가져왔습니다.',
+                    'claim': '‘%s’의 ‘%s’는 <b>%s</b>입니다' % (t1.esc(left), t1.esc(h), t1.esc(other)),
                     'ans': False,
-                    'why': '아닙니다 — 표에서 ‘%s’의 ‘%s’은 ‘%s’입니다.' % (left, h, right),
-                    '_kind': 'oxtbl'}
+                    'why': '아닙니다 — ‘%s’의 ‘%s’는 ‘%s’입니다.' % (left, h, right)}
     return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
-            'h2': '앞 카드 표에서, 이 칸이 맞을까요?', 'sub': '표의 ‘%s’ 칸 그대로.' % h,
-            'claim': '‘%s’의 ‘%s’ 칸은 ‘%s’입니다' % (t1.esc(left), t1.esc(h), t1.esc(right)),
+            'h2': '이 설명, 맞을까요?', 'sub': '방금 표에서 한 줄을 가져왔습니다.',
+            'claim': '‘%s’의 ‘%s’는 <b>%s</b>입니다' % (t1.esc(left), t1.esc(h), t1.esc(right)),
             'ans': True,
-            'why': '맞습니다 — 표에서 ‘%s’의 ‘%s’은 ‘%s’입니다.' % (left, h, right),
-            '_kind': 'oxtbl'}
+            'why': '맞습니다 — 표에서 ‘%s’의 ‘%s’는 ‘%s’입니다.' % (left, h, right)}
 
 
-# ── 빈칸·OX — 묶음(tiles·duo·reasons·map)에서 ────────────────────────────────
+def blank_cell(b, seed):
+    cols = [c for c in short_cols(b) if c[1] <= 22]
+    if not cols:
+        return None
+    ci, avg, pairs = min(cols, key=lambda c: c[1])
+    pairs = [p for p in pairs if ' ' not in p[1]][:4]
+    if len(pairs) < 3:
+        return None
+    left, right = pairs[seed % len(pairs)]
+    opts = rotate([p[1] for p in pairs], seed * 3 + 1)
+    head = strip(b['head'][ci]) or '값'
+    return {'t': 'blank', 'glyph': '表', 'tag': '확인 · 빈칸',
+            'h2': '빈칸 하나 — 표의 한 칸',
+            'sub': '방금 표의 ‘%s’ 칸입니다.' % t1.esc(head),
+            'line': '%s의 %s — <span class="blank">?</span>' % (t1.esc(left), t1.esc(head)),
+            'opts': [t1.esc(o) for o in opts], 'ans': opts.index(right),
+            'why': '정답 — %s의 %s는 ‘%s’입니다.' % (left, head, right)}
+
+
+def qa2_items(b, seed):
+    pairs = t1.item_pairs(b)
+    if not pairs or len(pairs) < 3:
+        return None
+    i = seed % len(pairs)
+    left, right = pairs[i]
+    others = [p[1] for j, p in enumerate(pairs) if j != i and p[1] != right]
+    if not others:
+        return None
+    other = others[(seed * 3) % len(others)]
+    opts = rotate([right, other], seed % 2)
+    return {'t': 'qa', 'glyph': '⇄', 'tag': '확인 · 짝', 'n': 2,
+            'h2': '‘%s’ — <em>어느 쪽</em>일까요?' % t1.esc(left),
+            'sub': '방금 카드의 묶음에서 두 개를 나란히 놓았습니다.',
+            'opts': [t1.esc(o) for o in opts], 'ans': opts.index(right),
+            'why': '정답 — %s: %s' % (left, right)}
+
+
 def blank_items(b, seed):
     pairs = t1.item_pairs(b)
     if not pairs:
@@ -350,470 +689,501 @@ def blank_items(b, seed):
     opts = rotate([p[1] for p in pairs], seed * 3 + 1)
     if right not in opts:
         return None
-    label = '약' if b['t'] == 'tiles' else '짝'
-    return {'t': 'blank', 'glyph': '?', 'tag': '확인 · 짝',
-            'h2': '방금 본 묶음에서 — %s' % t1.esc(left),
-            'sub': '앞 카드에서 짝지어 본 내용입니다.',
+    return {'t': 'blank', 'glyph': '?', 'tag': '확인 · 빈칸',
+            'h2': '빈칸 하나 — 방금 묶음에서',
+            'sub': '카드에서 짝지어 본 내용입니다.',
             'line': '%s — <span class="blank">?</span>' % t1.esc(left),
             'opts': [t1.esc(o) for o in opts], 'ans': opts.index(right),
-            'why': '정답 — %s: %s' % (left, right),
-            '_kind': 'itemb'}
+            'why': '정답 — %s: %s' % (left, right)}
 
 
-def ox_items(b, seed):
-    if b['t'] == 'tiles':
-        pairs = [(strip(it['n']), strip(it['a'])) for it in b['items'] if it.get('n') and it.get('a')]
-        tmpl = '{L}은 {V}를 더한 처방이다'
-        col = '더한 약재'
-    elif b['t'] in ('duo', 'reasons'):
-        pairs = [(strip(it['k']), strip(it['h'])) for it in b['items'] if it.get('k') and it.get('h')]
-        tmpl = '{L} — {V}'
-        col = '짝'
-    elif b['t'] == 'map':
-        pairs = [(strip(it['k']), strip(it['n'])) for it in b['items'] if it.get('k') and it.get('n')]
-        tmpl = '{V}는 {L}에 속한다'
-        col = '갈래'
-    else:
+def match_tbl(b, seed):
+    cols = [c for c in short_cols(b) if c[1] <= 46]
+    if not cols:
         return None
-    pairs = uniq(pairs)
-    if len(pairs) < 3 or len(set(p[1] for p in pairs)) != len(pairs):
-        return None
-    if any(len(p[1]) > 24 for p in pairs):
-        return None
-    i = seed % len(pairs)
-    left, right = pairs[i]
-    if seed % 3 == 2:
-        others = [p[1] for j, p in enumerate(pairs) if j != i]
-        other = others[(seed * 5) % len(others)]
-        return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
-                'h2': '다음 설명, 맞을까요?', 'sub': '앞 카드의 %s 그대로.' % col,
-                'claim': tmpl.format(L=t1.esc(left), V=t1.esc(other)), 'ans': False,
-                'why': '아닙니다 — %s: %s' % (left, right), '_kind': 'oxitem'}
-    return {'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
-            'h2': '다음 설명, 맞을까요?', 'sub': '앞 카드의 %s 그대로.' % col,
-            'claim': tmpl.format(L=t1.esc(left), V=t1.esc(right)), 'ans': True,
-            'why': '맞습니다 — %s: %s' % (left, right), '_kind': 'oxitem'}
+    ci, avg, pairs = min(cols, key=lambda c: c[1])
+    head0 = strip(b['head'][0]) or '구분'
+    headc = strip(b['head'][ci]) or '값'
+    pairs = pairs[:4]
+    return mk_match(pairs, head0, headc, '확인 · 표',
+                    '⇄',
+                    '‘%s’ · ‘%s’ — <em>짝</em>을 맞춰 보세요' % (t1.esc(head0), t1.esc(headc)),
+                    '%d쌍 — 왼쪽 하나, 오른쪽 하나.' % len(pairs),
+                    '방금 표의 ‘%s’·‘%s’ 칸 그대로입니다.' % (head0, headc))
 
 
-# ── OX — 본문 문장 그대로 (보기가 필요 없는 확인 카드) ─────────────
-def text_ox(s):
-    """개념 카드 하나에 표·묶음이 없어 확인 카드를 만들 재료가 없을 때 쓸 카드.
-       본문 문장 하나를 그대로 가져와 ‘본문 그대로인가’를 묻는다 — 값 변형이 없어 틀릴 수 없다."""
+def match_grp(b, seed):
+    pairs = t1.item_pairs(b)
+    if not pairs or len(pairs) < 3:
+        return None
+    if sum(len(p[1]) for p in pairs) / float(len(pairs)) > 42:
+        return None
+    h2 = grp_title(b, {})
+    return mk_match(pairs[:4], '왼쪽', '오른쪽', '확인 · 짝', '⇄',
+                    h2 + ' — <em>짝</em>을 이어 보세요',
+                    '%d쌍 — 왼쪽 하나, 오른쪽 하나.' % min(len(pairs), 4),
+                    '방금 카드의 묶음 그대로입니다.')
+
+
+# ── 스텝 → 섹션 나누기 ───────────────────────────────────────────────────────
+def sections(s):
     out = []
-    seen = set()
+    cur = {'tag': '훅 · 여는 질문', 'tail': '', 'blocks': []}
     for bi, b in enumerate(s['blocks']):
-        if b['t'] not in ('p', 'note', 'quote', 'analogy'):
+        if b['t'] in ('p', 'note', 'quote', 'analogy', 'svg', 'tbl', 'q', 'tiles', 'duo',
+                      'reasons', 'map'):
+            cur['blocks'].append((bi, b))
+        elif b['t'] == 'h':
+            if cur['blocks'] or cur['tail']:
+                out.append(cur)
+            tag, tail = t1.head_split(b['text'])
+            cur = {'tag': tag, 'tail': tail or tag, 'blocks': []}
+    if cur['blocks'] or cur['tail']:
+        out.append(cur)
+    return [x for x in out if x['blocks']]
+
+
+def text_units(sec):
+    """섹션 안에서 문단은 문장으로 쪼개고, 콜아웃·표·도식은 제자리에 둔다"""
+    units = []
+    pend = []
+    for bi, b in sec['blocks']:
+        if b['t'] == 'p':
+            for sent in sentences(b['text']):
+                pend.append((bi, sent))
             continue
-        for sent in sentences(strip(b.get('text', ''))):
-            if not (24 <= len(sent) <= 110):
-                continue
-            if sent in seen:
-                continue
-            seen.add(sent)
-            out.append({'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
-                        'h2': '앞 카드의 문장, 그대로일까요?', 'sub': '본문 문장 하나를 그대로 가져왔습니다.',
-                        'claim': t1.esc(sent), 'ans': True,
-                        'why': '맞습니다 — 본문: “%s”' % sent,
-                        '_kind': 'oxtxt', '_bi': bi})
-            break                     # 블록 하나에서 한 장만
+        if pend:
+            units.append(('text', pend))
+            pend = []
+        if b['t'] in ('note', 'analogy', 'quote', 'q'):
+            units.append(('call', bi, b))
+        elif b['t'] == 'svg':
+            units.append(('fig', bi, b))
+        elif b['t'] == 'tbl':
+            units.append(('tbl', bi, b))
+        elif b['t'] in ('tiles', 'duo', 'reasons', 'map'):
+            units.append(('grp', bi, b))
+    if pend:
+        units.append(('text', pend))
+    return units
+
+
+def chunk_sents(sents, max_n=4, max_chars=340):
+    out = []
+    cur = []
+    for bi, sent in sents:
+        if cur and (len(cur) >= max_n or sum(len(x[1]) for x in cur) + len(sent) > max_chars):
+            out.append(cur)
+            cur = []
+        cur.append((bi, sent))
+    if cur:
+        out.append(cur)
     return out
 
 
-# ── 빈칸 — 문장에서 (원문 문장을 그대로 잘라 만든다) ─────────────────────────
-def pick_distractors(term, vocab, sentence, seed):
-    """보기 — 같은 종류(본초/처방/그 밖의 이름)에서, 모양이 비슷하고 문장에 없는 것만"""
-    if term in FORMS:
-        pool = [x for x in vocab if x in FORMS]
-    elif term in HERBS:
-        pool = [x for x in vocab if x in HERBS]
-    else:
-        pool = [x for x in vocab if x not in FORMS and x not in HERBS
-                and abs(len(x) - len(term)) <= 4]
+BAD_TEND = re.compile(r'(때문입니다|때문이다|것입니다|것이다|수 있습니다|줄 압니다|봅니다|보십시오|말합니다)[.!?]?$')
+BAD_START = ('이 ', '그 ', '저 ', '여기 ', '이것', '그것', '저것', '그런', '이런', '저런', '그리고 ', '또 ')
 
-    pool = uniq([x for x in pool
-                 if x != term and x in vocab and x not in sentence and term not in x and x not in term
-                 and x not in STOP and 2 <= len(x) <= 14
-                 and (' ' in x) == (' ' in term)
-                 and (x in HERBS or x in FORMS or abs(len(x) - len(term)) <= 4)])
-    if len(pool) < 3:
+
+def title_score(sent, vocab):
+    s = delead(sent)
+    if len(s) < 14:
+        return -99
+    sc = 0
+    if BAD_TEND.search(s):
+        sc -= 7
+    if s.startswith(BAD_START):
+        sc -= 5
+    if 24 <= len(s) <= 58:
+        sc += 3
+    elif len(s) > 74:
+        sc -= 3
+    if re.search(r'(입니다|됩니다|습니다|이다|한다)[.!?]?$', s):
+        sc += 2
+    if '‘' in s or '“' in s:
+        sc += 1
+    sc += min(3, sum(1 for t in vocab if t in s and len(t) >= 3))
+    return sc
+
+
+def best_sentence(chunk, vocab):
+    """카드 제목으로 쓸 문장 — 결론다운 문장을 고른다"""
+    ranked = sorted(chunk, key=lambda it: -title_score(it[1], vocab))
+    best = ranked[0]
+    if title_score(best[1], vocab) < 0:
         return None
-    return rotate(pool, seed)[:3]
+    return best
 
 
-def text_blanks(s, vocab, seed_base=0):
-    """본문 문장 하나에서 이름 하나를 가린 빈칸 카드 후보들 — 블록 번호와 함께 돌려준다
-       같은 이름은 스텝 안에서 한 번만 가린다. 문장 첫머리에서 가리는 것은 _weak 로 뒤에 둔다."""
-    out = []
-    terms = sorted([t for t in vocab if len(t) >= 2], key=lambda x: (-len(x), x))
-    used_terms = set()
-    for pret in (False, True):                 # 1회차: 문장 중간 , 2회차: 문장 첫머리도
-        for bi, b in enumerate(s['blocks']):
-            if b['t'] not in ('p', 'note', 'quote', 'analogy'):
-                continue
-            text = strip(b.get('text', ''))
-            for si, sent in enumerate(sentences(text)):
-                if not (28 <= len(sent) <= 128):
-                    continue
-                best = None
-                for term in terms:
-                    if term in used_terms or len(term) > 12 or term in STOP:
-                        continue
-                    if sent.count(term) != 1:
-                        continue
-                    at = sent.index(term)
-                    if at == 0 and not pret:
-                        continue
-                    if at == 0 and len(sent) < 42:
-                        continue
-                    cls = 2 if (term in FORMS or term in HERBS) else 1
-                    if cls == 1 and len(term) < 3:
-                        continue
-                    score = cls * 100 + len(term)
-                    if best is None or score > best[0]:
-                        best = (score, term)
-                if not best:
-                    continue
-                term = best[1]
-                ds = pick_distractors(term, vocab, sent, seed_base + bi * 7 + si)
-                if not ds:
-                    continue
-                used_terms.add(term)
-                opts = rotate([term] + ds, (bi * 3 + si * 5) % 4)
-                masked = sent.replace(term, '<span class="blank">?</span>')
-                out.append({'t': 'blank', 'glyph': '?', 'tag': '확인 · 문장',
-                            'h2': '빈칸을 채워 보세요',
-                            'sub': '앞 카드의 문장 그대로입니다.',
-                            'line': t1.esc(masked).replace('&lt;span class="blank"&gt;?&lt;/span&gt;',
-                                                           '<span class="blank">?</span>'),
-                            'opts': [t1.esc(o) for o in opts], 'ans': opts.index(term),
-                            'why': '정답 — %s. 본문: “%s”' % (term, sent),
-                            '_kind': 'txtblank', '_bi': bi, '_weak': pret})
-    return out
-
-
-# ── 스텝 하나 → 카드 배열 ───────────────────────────────────────────────────
-def blk(b):
-    """본문 블록 → 카드 블록. map 은 구성(c)까지 합쳐 한 칸도 버리지 않는다."""
-    if b['t'] == 'map':
-        items = []
-        for it in b['items']:
-            d = it.get('d', '')
-            c = it.get('c', '')
-            items.append([it['k'], it['n'], (c + ' — ' + d) if c else d])
-        return {'t': 'tiles', 'title': b.get('title', ''), 'items': items}
-    return t1.blk(b)
-
-
-def concept_cards(s, sid):
-    cur = CUR[sid]
-    title = re.sub(r'^Step\s*\d+\s*·\s*', '', cur['title'])
-    groups = []
-    hook = {'tag': 'Step · 여는 질문', 'h2': title, 'blocks': [], 'src': [], 'w': 0.0}
-    for bi, b in enumerate(s['blocks']):
-        if b['t'] == 'h':
-            tag, _ = t1.head_split(b['text'])
-            groups.append({'tag': tag, 'h2': t1.h2_of(b['text']), 'blocks': [], 'src': [], 'w': 0.0})
+def bold_terms(sent, vocab):
+    txt = sent
+    cands = [t for t in vocab if t in txt and len(t) >= 3 and t not in STOP]
+    cands.sort(key=lambda t: (CLS_RANK.get(vocab[t], 9), -len(t)))
+    used = []
+    for t in cands[:2]:
+        if any(t in u or u in t for u in used):
             continue
-        target = groups[-1] if groups else hook
-        target['blocks'].append(blk(b))
-        target['src'].append(bi)
-        target['w'] += t1.weight(b)
+        used.append(t)
+    for t in used:
+        txt = txt.replace(t, '<b>' + t + '</b>', 1)
+    return txt
 
+
+# ── 개념 카드 만들기 ─────────────────────────────────────────────────────────
+def build_concepts(s, sid):
+    s['blocks'] = s['blocks']
+    vocab = step_vocab(s)
+    title = re.sub(r'^Step\s*\d+\s*·\s*', '', CUR[sid]['title'])
     cards = []
-    for g in ([hook] if hook['blocks'] else []) + groups:
-        if not g['blocks']:
+    secs = sections(s)
+    for si, sec in enumerate(secs):
+        units = text_units(sec)
+        first_in_sec = True
+        for unit in units:
+            if unit[0] == 'text':
+                for ci, chunk in enumerate(chunk_sents(unit[1])):
+                    have_tail = bool(sec['tail']) and first_in_sec
+                    claim = None if have_tail else best_sentence(chunk, vocab)
+                    sub = ''
+                    if have_tail:
+                        h2 = tail_hook(sec['tail'], vocab)
+                        bullets = [(bi, bold_terms(sent, vocab)) for bi, sent in chunk]
+                    elif claim and len(delead(claim[1])) <= 60:
+                        h2 = hook_of(claim[1], vocab)
+                        rest = [x for x in chunk if x is not claim]
+                        if rest and len(rest[0][1]) <= 92:
+                            sub = bold_terms(rest[0][1], vocab)
+                            rest = rest[1:]
+                        bullets = [(bi, bold_terms(sent, vocab)) for bi, sent in rest]
+                    else:
+                        # 제목으로 쓰기엔 문장이 길다 — 주어구만 라벨로 하고 문장은 불릿에 그대로 남긴다
+                        h2 = label_of((claim or chunk[0])[1], vocab)
+                        bullets = [(bi, bold_terms(sent, vocab)) for bi, sent in chunk]
+                    blocks = []
+                    if bullets:
+                        blocks.append({'t': 'bul', 'items': [x[1] for x in bullets]})
+                    elif chunk:
+                        blocks.append({'t': 'lead', 'text': bold_terms(chunk[0][1], vocab)})
+                    src = uniq([bi for bi, _ in chunk])
+                    card = {'t': 'concept', 'tag': sec['tag'] if first_in_sec else sec['tag'],
+                            'h2': h2, 'sub': sub, 'blocks': blocks, 'glyph': '藥',
+                            '_src': src, '_sec': si}
+                    cards.append(card)
+                    first_in_sec = False
+            elif unit[0] == 'call':
+                bi, b = unit[1], unit[2]
+                ti = strip(b.get('title', ''))
+                use_tail = bool(first_in_sec and sec['tail'])
+                block = to_block(b, drop_title=not (use_tail and ti))
+                if block['t'] == 'quote':
+                    q = sentences(b['text'])
+                    h2 = tail_hook(sec['tail'], vocab) if use_tail \
+                        else (hook_of(q[0], vocab) if q else '말 그대로')
+                    sub = b.get('by') or b.get('label') or ''
+                elif len(strip(b.get('text', ''))) > 130:
+                    # 긴 메모는 주황 박스 한 덩어리로 두면 벽이 된다 — 제목을 훅으로, 본문은 불릿으로
+                    block = {'t': 'bul', 'items': [bold_terms(x, vocab) for x in sentences(b['text'])]}
+                    h2 = tail_hook(sec['tail'], vocab) if use_tail else (
+                        em_best(ti, vocab) if ti else
+                        (hook_of(sentences(b['text'])[0], vocab) if sentences(b['text']) else '한 가지 더'))
+                    sub = ''
+                else:
+                    h2 = tail_hook(sec['tail'], vocab) if use_tail else (
+                        em_best(ti, vocab) if ti else
+                        (hook_of(sentences(b['text'])[0], vocab) if sentences(b['text']) else '한 가지 더'))
+                    sub = ''
+                card = {'t': 'concept', 'tag': sec['tag'], 'h2': h2, 'sub': sub,
+                        'blocks': [block], 'glyph': '藥', '_src': [bi], '_sec': si}
+                # 바로 앞 카드(같은 섹션·문단)에 붙일 수 있으면 붙인다 — 글이 짧은 콜아웃은 한 장에
+                prev = cards[-1] if cards else None
+                if (prev and prev['_sec'] == si and prev['blocks']
+                        and prev['blocks'][-1]['t'] in ('bul', 'p')
+                        and card_w(prev) + wb(block) <= BUDGET):
+                    prev['blocks'].append(block)
+                    prev['_src'].append(bi)
+                else:
+                    cards.append(card)
+                first_in_sec = False
+            elif unit[0] == 'tbl':
+                bi, b = unit[1], unit[2]
+                use_tail = bool(first_in_sec and sec['tail'])
+                parts = split_wide_table(b)
+                for pi, pb in enumerate(parts):
+                    if use_tail and pi == 0:
+                        h2 = tail_hook(sec['tail'], vocab)
+                    else:
+                        h2 = tbl_title(pb, vocab)
+                    card = {'t': 'concept', 'tag': sec['tag'], 'h2': h2, 'sub': '',
+                            'blocks': [to_block(pb)], 'glyph': '表', '_src': [bi], '_sec': si}
+                    card['_heavy'] = 'tbl'
+                    cards.append(card)
+                first_in_sec = False
+            elif unit[0] == 'fig':
+                bi, b = unit[1], unit[2]
+                use_tail = bool(first_in_sec and sec['tail'])
+                h2 = tail_hook(sec['tail'], vocab) if use_tail else fig_title(b, vocab)
+                card = {'t': 'concept', 'tag': sec['tag'], 'h2': h2, 'sub': '',
+                        'blocks': [to_block(b, drop_title=not use_tail)], 'glyph': '圖', '_src': [bi],
+                        '_sec': si}
+                card['_heavy'] = 'fig'
+                cards.append(card)
+                first_in_sec = False
+            elif unit[0] == 'grp':
+                bi, b = unit[1], unit[2]
+                use_tail = bool(first_in_sec and sec['tail'])
+                h2 = tail_hook(sec['tail'], vocab) if use_tail else grp_title(b, vocab)
+                card = {'t': 'concept', 'tag': sec['tag'], 'h2': h2, 'sub': '',
+                        'blocks': [to_block(b, drop_title=not use_tail)], 'glyph': '薬', '_src': [bi],
+                        '_sec': si}
+                cards.append(card)
+                first_in_sec = False
+    # 콜아웃만 있는 카드(메모·인용)는 앞 카드에 붙일 수 있으면 붙인다 — 카드 수를 줄이고 한 흐름으로
+    merged = []
+    for c in cards:
+        prev = merged[-1] if merged else None
+        kinds = set(b['t'] for b in c['blocks'])
+        lone = kinds and kinds <= set(['note', 'quote'])
+        if (prev and lone and prev.get('_sec') == c.get('_sec') and prev['blocks']
+                and card_w(prev) + sum(wb(b) for b in c['blocks']) <= 3.35):
+            prev['blocks'] += c['blocks']
+            prev['_src'] += c['_src']
             continue
-        cards.append({'t': 'concept', 'tag': g['tag'], 'h2': g['h2'], 'sub': '',
-                      'blocks': g['blocks'], 'glyph': '藥',
-                      '_w': round(g['w'], 2), '_src': list(g['src'])})
+        merged.append(c)
+    return merged, vocab
 
-    def split_card(c):
-        bs = c['blocks']
-        if len(bs) < 2:
-            return None
-        best, cut = None, 1
-        for k in range(1, len(bs)):
-            left = sum(t1.w_cb(x) for x in bs[:k])
-            right = sum(t1.w_cb(x) for x in bs[k:])
-            if best is None or abs(left - right) < best:
-                best, cut = abs(left - right), k
-        a, b2 = dict(c), dict(c)
-        a['blocks'] = bs[:cut]
-        b2['blocks'] = bs[cut:]
-        a['_src'] = c['_src'][:cut]
-        b2['_src'] = c['_src'][cut:]
-        a['_w'] = round(sum(t1.w_cb(y) for y in a['blocks']), 2)
-        b2['_w'] = round(sum(t1.w_cb(y) for y in b2['blocks']), 2)
-        b2['tag'] = c['tag'] + (' · 이어서' if '이어서' not in c['tag'] else '')
-        b2['h2'] = c['h2'] if 'yc-cont' in c['h2'] else c['h2'] + ' <span class="yc-cont">(이어서)</span>'
-        return [a, b2]
 
-    i = 0
-    while i < len(cards):
-        c = cards[i]
-        if c['_w'] > t1.SPLIT_AT and len(c['blocks']) >= 2:
-            parts = split_card(c)
-            if parts and min(p['_w'] for p in parts) > 0.8:
-                cards[i:i + 1] = parts
-                continue
-        i += 1
-    return cards, title
+# ── 확인 카드 후보 ───────────────────────────────────────────────────────────
+def candidates_for(card, s, vocab, n):
+    """카드 하나에서 만들 수 있는 확인 카드 — 카드 종류마다 다른 방식"""
+    out = []
+    blocks = card['blocks']
+    kinds = set()
+    for bi, b in [(bi, s['blocks'][bi]) for bi in card['_src']]:
+        kinds.add(b['t'])
+    for bi, b in [(bi, s['blocks'][bi]) for bi in card['_src']]:
+        if b['t'] == 'tbl':
+            for mk, seed in ((match_tbl, bi), (qa2_tbl, bi + 1), (qa4_tbl, bi + 2),
+                             (ox_tbl, bi + 3), (blank_cell, bi + 4)):
+                c = mk(b, seed + n)
+                if c:
+                    out.append(c)
+        elif b['t'] in ('tiles', 'duo', 'reasons', 'map'):
+            for mk, seed in ((match_grp, bi), (qa2_items, bi + 1), (blank_items, bi + 2)):
+                c = mk(b, seed + n)
+                if c:
+                    out.append(c)
+    # 문장에서 — 불릿·콜아웃·도식 설명·제목
+    sents = []
+    for bl in blocks:
+        if bl['t'] == 'bul':
+            sents += [plain(x) for x in bl['items']]
+        elif bl['t'] in ('note', 'quote', 'p', 'lead'):
+            sents += sentences(plain(bl.get('text', '')))
+        elif bl['t'] == 'fig':
+            sents += sentences(plain(bl.get('cap', '')))
+    subp = plain(card.get('sub', ''))
+    if subp:
+        sents.insert(0, subp)
+    h2p = plain(card['h2'])
+    if h2p:
+        sents.append(h2p)
+    sents = uniq([x for x in sents if 16 <= len(x) <= 150])
+    fills = []
+    nblank = nox = 0
+    for si, sent in enumerate(sents[:5]):
+        if nblank < 2:
+            c = blank_sent(sent, vocab, n + si)
+            if c:
+                fills.append(c)
+                nblank += 1
+        if nox < 2:
+            c = ox_sent(sent, vocab, n + si)
+            if c:
+                fills.append(c)
+                nox += 1
+        if nblank >= 2 and nox >= 2:
+            break
+    out.extend(fills)
+    return [c for c in out if c]
+
+
+KIND_ORDER = ['match', 'qa', 'blank', 'ox']
 
 
 def build_step(sid):
     s = lessons[sid]
     cur = CUR[sid]
-    cards, title = concept_cards(s, sid)
+    cards, vocab = build_concepts(s, sid)
+    title = re.sub(r'^Step\s*\d+\s*·\s*', '', cur['title'])
     m = re.search(r'^Step\s*(\d+)', cur['title'])
     code = ('Step ' + m.group(1)) if m else ''
 
-    # 1) 기본 확인 카드 — 스텝 확인문제 + 트랙 1에서 직접 쓴 OX·빈칸
-    base = []
+    # 1) 카드마다 확인 카드 하나 — 카드의 재료를 먼저 쓰고, 재료가 없으면 가까운 앞 카드에서 빌린다
+    cands_by_card = [candidates_for(card, s, vocab, k) for k, card in enumerate(cards)]
+    per_card = [None] * len(cards)
+    used = {}          # (카드, 후보번호) -> True
+    used_kinds = {}
+    total_slots = len(cards)
+
+    def pick_from(k, exclude=()):
+        lst = [(i, c) for i, c in enumerate(cands_by_card[k])
+               if (k, i) not in used and c['t'] not in exclude]
+        if not lst:
+            return None
+        def rank(item):
+            i, c = item
+            t = c['t']
+            n = used_kinds.get(t, 0)
+            return (n / float(max(1, total_slots)) > 0.42, n, i)
+        lst.sort(key=rank)
+        i, c = lst[0]
+        used[(k, i)] = True
+        used_kinds[c['t']] = used_kinds.get(c['t'], 0) + 1
+        return c
+
+    for k in range(len(cards)):
+        per_card[k] = pick_from(k)
+    # 재료가 없는 카드는 가까운 앞 카드(없으면 뒤 카드)에서 하나 빌려 온다
+    for k in range(len(cards)):
+        if per_card[k]:
+            continue
+        got = None
+        for src in list(range(k - 1, -1, -1)) + list(range(k + 1, len(cards))):
+            c = pick_from(src, exclude=('match',))
+            if c:
+                got = c
+                break
+        per_card[k] = got
+
+    # 2) 확인문제 3문항 + 직접 쓴 OX·빈칸 — 가장 잘 맞는 카드 뒤에
+    extra_checks = []
     for qn, q in enumerate(s.get('quiz', [])):
-        base.append({'t': 'qa', 'glyph': '?', 'tag': '확인 · ' + q.get('k', ''),
-                     'n': 4 if len(q['opts']) >= 4 else 2, 'h2': t1.esc(q['q']),
-                     'sub': '정답 +20 XP · 틀리면 해설로 마무리',
-                     'opts': [t1.esc(o) for o in q['opts']], 'ans': q['ans'],
-                     'why': t1.esc(q.get('explain', '')),
-                     'src': 'quiz', 'q': qn,
-                     '_qtext': ' '.join([q.get('k', ''), q['q'], q.get('explain', '')] + q['opts']),
-                     '_order': qn})
+        extra_checks.append({'t': 'qa', 'glyph': '?', 'tag': '확인 · ' + q.get('k', ''),
+                             'n': 4 if len(q['opts']) >= 4 else 2, 'h2': t1.esc(q['q']),
+                             'sub': '확인 문제 · 정답 +20 XP · 틀리면 해설로 마무리',
+                             'opts': [t1.esc(o) for o in q['opts']], 'ans': q['ans'],
+                             'why': t1.esc(q.get('explain', '')),
+                             'src': 'quiz', 'q': qn,
+                             '_qtext': ' '.join([q.get('k', ''), q['q'], q.get('explain', '')] + q['opts'])})
     for xn, x in enumerate(extras.get(sid, [])):
         c = dict(x)
         c.pop('_anchor', None)
-        base.append(dict(c, src='custom',
-                         _qtext=' '.join([str(c.get(k2, '')) for k2 in ('tag', 'h2', 'claim', 'line', 'why')]),
-                         _anchor=x.get('_anchor'),
-                         _order=10 + xn))
-    tbl_n = item_n = 0
-    used_tbl = set()
-    for bi, b in enumerate(s['blocks']):
-        if b['t'] == 'tbl' and tbl_n < 2:
-            mm = match_from_table(b, bi)
-            if mm:
-                base.append(dict(mm, src='custom', _order=100 + bi))
-                used_tbl.add(bi)
-                tbl_n += 1
-        elif b['t'] in ('tiles', 'duo', 'reasons', 'map') and item_n < 2:
-            mm = match_from_items(b, bi)
-            if mm:
-                base.append(dict(mm, src='custom', _order=100 + bi))
-                item_n += 1
+        c['src'] = 'custom'
+        c['_qtext'] = ' '.join(str(c.get(k2, '')) for k2 in ('tag', 'h2', 'claim', 'line', 'why'))
+        c['_anchor'] = x.get('_anchor')
+        extra_checks.append(c)
 
-    card_texts = [t1.plain(c['blocks']) for c in cards]
-    for ch in base:
-        ch['_cands'] = None
+    card_texts = [' '.join([plain(c['h2'])] + [plain(b.get('text', '')) + ' ' +
+                   ' '.join(plain(i) for i in b.get('items', [])) for b in c['blocks']]) for c in cards]
+
+    placed = {}
+    for ch in extra_checks:
         anchor = ch.get('_anchor')
         if anchor:
-            hit = [k for k, c in enumerate(cards) if anchor in t1.plain(c['blocks'])]
-            ch['_cands'] = hit + [k for k in range(len(cards)) if k not in hit]
-            continue
-        if ch['t'] == 'match':
-            pos = 0
-            for k, c in enumerate(cards):
-                if ch['_src'] in c['_src']:
-                    pos = k
-            ch['_cands'] = [pos] + [pos + i for i in range(1, len(cards) - pos)]
+            hit = [k for k, ct in enumerate(card_texts) if plain(anchor) in ct]
+            pos = hit[0] if hit else 0
         else:
-            scored = []
-            for k, ct in enumerate(card_texts):
-                sc = t1.overlap(ch['_qtext'], ct)
-                if sc > 0:
-                    scored.append((sc, k))
+            scored = [(t1.overlap(ch['_qtext'], ct), k) for k, ct in enumerate(card_texts)]
+            scored = [x for x in scored if x[0] > 0]
             scored.sort(key=lambda x: (-x[0], x[1]))
-            ch['_cands'] = [k for _, k in scored] + [
-                k for k in range(len(cards)) if k not in [x for _, x in scored]]
-
-    # 2) 카드마다 만들 수 있는 확인 카드 후보(그 카드의 블록에서만)
-    vocab = step_vocab(s)
-    txt = text_blanks(s, vocab)
-    oxs = text_ox(s)
-    derived = [[] for _ in cards]
-
-    def owner(bi):
-        for k, c in enumerate(cards):
-            if bi in c['_src']:
-                return k
-        return None
-
-    for bi, b in enumerate(s['blocks']):
-        k = owner(bi)
-        if k is None:
-            continue
-        if b['t'] == 'tbl':
-            got = 0
-            for maker, seed in ((blank_tbl, bi), (ox_tbl, bi + 2), (qa_case_tbl, bi + 1)):
-                c = maker(b, seed)
-                if c and got < 3:
-                    derived[k].append(c)
-                    got += 1
-        elif b['t'] in ('tiles', 'duo', 'reasons', 'map'):
-            got = 0
-            for maker, seed in ((blank_items, bi), (ox_items, bi + 1)):
-                c = maker(b, seed)
-                if c and got < 2:
-                    derived[k].append(c)
-                    got += 1
-    for c in txt:
-        k = owner(c['_bi'])
-        if k is not None:
-            derived[k].append(c)
-    for c in oxs:
-        k = owner(c['_bi'])
-        if k is not None:
-            derived[k].append(c)
-
-    used_ids = set()
-    placed_kind = {}
-    KIND_CYCLE = ['oxtbl', 'oxitem', 'case', 'tblblank', 'itemb', 'txtblank', 'oxtxt']
-    KIND_CAP = {'oxtbl': 3, 'oxitem': 2, 'case': 3, 'oxtxt': 2}
-
-    def take(k, prefer=None, skip=()):
-        """k번 카드의 후보 중 안 쓴 것 하나 — 스텝 안에서 종류가 고르게 돌아가도록"""
-        cand = [c for c in derived[k] if id(c) not in used_ids and c['_kind'] not in skip]
-        if not cand:
-            return None
-        if prefer:
-            hit = [c for c in cand if c['_kind'] in prefer]
-            if hit:
-                cand = hit
-        under = [c for c in cand if placed_kind.get(c['_kind'], 0) < KIND_CAP.get(c['_kind'], 99)]
-        if under:
-            cand = under
-        rank = {k2: i for i, k2 in enumerate(KIND_CYCLE)}
-        cand.sort(key=lambda c: (placed_kind.get(c['_kind'], 0),
-                                 1 if c.get('_weak') else 0,
-                                 rank.get(c['_kind'], 99), c['_kind']))
-        c = cand[0]
-        used_ids.add(id(c))
-        return c
-
-    buckets = [[] for _ in cards]
-
-    # _anchor 가 있는 확인 카드는 그 문장이 실린 카드 뒤에 그대로 붙인다
-    anchored = [ch for ch in base if ch.get('_anchor')]
-    rest = [ch for ch in base if not ch.get('_anchor')]
-    for ch in anchored:
-        hits = [k for k, c in enumerate(cards) if ch['_anchor'] in t1.plain(c['blocks'])]
-        pos = hits[-1] if hits else 0
-        buckets[pos].append(ch)
-        kind = ch['_kind'] if '_kind' in ch else ch['t']
-        placed_kind[kind] = placed_kind.get(kind, 0) + 1
-
-    # 나머지 기본 확인문제(퀴즈·매칭) — 겹치는 카드 순으로, 한 카드에 2장이 넘지 않게
-    for ch in rest:
-        cands = ch['_cands'] or []
-        pos = None
-        for want in (0, 1):
-            for k in cands:
-                if len(buckets[k]) <= want:
-                    pos = k
-                    break
-            if pos is not None:
-                break
-        if pos is None:
-            pos = cands[0] if cands else None
-        if pos is None:
-            continue
-        buckets[pos].append(ch)
-        kind = ch['_kind'] if '_kind' in ch else ch['t']
-        placed_kind[kind] = placed_kind.get(kind, 0) + 1
-
-    # 빈 카드에 후보를 하나씩 (본문 문장 OX는 연속 개념을 끊을 때만 쓴다 — 다른 스텝의 카드 구성을 바꾸지 않도록)
-    for k in range(len(cards)):
-        if buckets[k]:
-            continue
-        c = take(k, skip=('oxtxt',))
-        if c:
-            buckets[k].append(c)
-            placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
-
-    # 3) 연속 개념 카드가 2장을 넘지 않게 — 이어진 개념 카드가 3장째가 되면 앞 카드 뒤에 확인 카드를 붙인다
-    #    (카드 k에 확인 카드를 달면 그 카드 뒤에 확인 카드가 오므로, k까지 3장이 이어지면 이미 늦다 — k-1 뒤에 붙인다)
-    run = 0
-    for k in range(len(cards)):
-        if cards[k]['t'] != 'concept':
-            run = 0
-            continue
-        if run >= MAX_CONCEPT_RUN:
-            placed = False
-            for j in (k - 1, k - 2):
-                if j < 0 or buckets[j]:
-                    continue
-                c = take(j)
-                if c:
-                    buckets[j].append(c)
-                    placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
-                    placed = True
-                    break
-            if placed:
-                run = 1                     # 이 카드 앞에 확인 카드가 섰다 — 이어진 것은 이 카드 하나
-            else:
-                c = take(k)                 # 앞 카드에 붙일 재료가 없으면 이 카드 뒤로
-                if c:
-                    buckets[k].append(c)
-                    placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
-                    run = 0
-                else:
-                    run += 1
-            if buckets[k]:
-                run = 0
-            continue
-        run += 1
-        if buckets[k]:
-            run = 0
-
-    # 4) 스텝마다 OX·사례형 객관식이 최소 2장은 섞이게 — 쓰이지 않은 후보를 제자리에 붙인다
-    def n_placed(kinds):
-        return sum(placed_kind.get(x, 0) for x in kinds)
-
-    for kinds in (('oxtbl', 'oxitem'), ('case',)):
-        if n_placed(('oxtbl', 'oxitem', 'case')) >= 2:
-            break
-        for k in range(len(cards)):
-            spare = [c for c in derived[k] if id(c) not in used_ids and c['_kind'] in kinds]
-            if not spare:
-                continue
-            c = take(k, prefer=kinds)
-            if not c:
-                continue
-            buckets[k].append(c)
-            placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
-            if n_placed(('oxtbl', 'oxitem', 'case')) >= 2:
-                break
+            pos = scored[0][1] if scored else 0
+        if ch['t'] == 'match':
+            # 매칭은 이미 확인 카드가 있으면 뒤 카드로
+            pos = min(len(cards) - 1, pos + 1) if per_card[pos] else pos
+        if per_card[pos] is None and ch['t'] in ('qa', 'ox', 'blank'):
+            per_card[pos] = ch
+        else:
+            placed.setdefault(pos, []).append(ch)
 
     out = []
-    for k, c in enumerate(cards):
-        out.append(c)
-        out.extend(sorted(buckets[k], key=lambda x: x.get('_order', 500)))
+    for k, card in enumerate(cards):
+        out.append(card)
+        chk = per_card[k]
+        if chk:
+            out.append(chk)
+        for ch in placed.get(k, []):
+            out.append(ch)
 
-    # 4) 마지막 장 — 정리 + 링크
+    # 3) 연속 개념 카드가 2장을 넘지 않게 — 확인 카드가 없는 카드에 하나 만들어 끼운다
+    run = 0
+    for k in range(len(out)):
+        if out[k]['t'] != 'concept':
+            run = 0
+            continue
+        run += 1
+        if run > MAX_CONCEPT_RUN:
+            prev = out[k]
+            sents = []
+            for bl in prev['blocks']:
+                if bl['t'] == 'bul':
+                    sents += [plain(x) for x in bl['items']]
+                elif bl['t'] in ('note', 'quote'):
+                    sents += sentences(plain(bl.get('text', '')))
+                elif bl['t'] == 'fig':
+                    sents += sentences(plain(bl.get('cap', '')))
+            sents = [x for x in sents if 20 <= len(x) <= 130]
+            made = None
+            if sents:
+                made = blank_sent(sents[0], vocab, k) or ox_sent(sents[0], vocab, k + 1)
+            if made:
+                out.insert(k, made)
+                run = 1
+
+    # 4) 마지막 두 장 — 정리 + 이어 볼 것
     take_ = s.get('takeaways') or s.get('keyTakeaways') or []
     vids = [l for l in (cur.get('links') or []) if 'youtu' in l['u']]
     notes = [l for l in (cur.get('links') or []) if 'youtu' not in l['u']]
-    links = [[l['t'] + ((' (' + l['d'] + ')') if l.get('d') else ''), l['u']] for l in vids[:2] + notes[:2]]
+    links = [[l['t'] + ((' (' + l['d'] + ')') if l.get('d') else ''), l['u']]
+             for l in vids[:2] + notes[:2]]
     short = title.split('—')[0].strip()
     out.append({'t': 'final', 'tag': '마지막 장',
                 'h2': '%s 정리 — <em>%s</em>' % (code or '이 스텝', short),
-                'sub': '이 네 줄이 다음 스텝의 바탕이 됩니다.',
-                'blocks': [{'t': 'rows', 'title': '이 네 줄만 남으면 됩니다', 'k': '요약',
-                            'items': [[str(n + 1), x] for n, x in enumerate(take_)]}] if take_ else [],
-                'foot': '카드로 한 번, 교재로 한 번 보면 표와 도식이 함께 남습니다.'})
+                'sub': '이 네 줄만 남으면 다음 스텝의 바탕이 됩니다.',
+                'blocks': ([{'t': 'rows', 'title': '이 네 줄만 남으면 됩니다', 'k': '요약',
+                             'items': [[str(n + 1), x] for n, x in enumerate(take_)]}]
+                           if take_ else [])})
     out.append({'t': 'close', 'tag': '마무리',
                 'h2': '이어 볼 것 — <em>영상과 기록</em>',
                 'sub': '카드 확인 문제를 모두 맞히면 교재 화면의 학습 완료와도 이어집니다.',
                 'links': links, 'app': '#/y/' + sid})
 
+    # 5) 카드마다 발(foot) — 스텝 요약 한 줄 중 그 카드에 가장 가까운 것
+    take_ = s.get('takeaways') or s.get('keyTakeaways') or []
+    used = set()
     for c in out:
-        for k2 in ('_w', '_src', '_kind', '_order', '_qtext', '_pos', '_bi', '_cands', '_weak', '_anchor'):
+        if c['t'] not in ('concept', 'final'):
+            continue
+        if c['t'] == 'final':
+            c['foot'] = '카드로 한 번, 교재로 한 번 보면 표와 도식이 함께 남습니다.'
+            continue
+        ctext = plain(c['h2']) + ' ' + ' '.join(plain(str(x)) for b in c['blocks']
+                                                for x in (b.get('items') or [b.get('text', '')]))
+        best, bi = 0, None
+        for i, line in enumerate(take_):
+            if i in used:
+                continue
+            sc = t1.overlap(line, ctext)
+            if sc > best:
+                best, bi = sc, i
+        if bi is not None and best >= 6:
+            used.add(bi)
+            c['foot'] = take_[bi]
+        else:
+            sents = [plain(x) for b in c['blocks'] if b['t'] == 'bul' for x in b['items']]
+            if sents:
+                f = min(sents, key=lambda x: abs(len(x) - 34))
+                if 18 <= len(f) <= 60:
+                    c['foot'] = f
+
+    for c in out:
+        for k2 in ('_w', '_src', '_kind', '_order', '_qtext', '_pos', '_bi', '_cands',
+                   '_weak', '_anchor', '_sec', '_heavy'):
             c.pop(k2, None)
     return out
 
 
 def track1_step(sid):
-    """트랙 1은 검증된 생성기 결과를 그대로 쓰고, 확인문제 카드에는 순번만 박느다
-       h2가 원문 문제와 같으면 확정, 아니면 정답 보기 문장이 같은 문제로 잉어 준다
-       (보기 순서가 다른 카드도 완료 연동이 맞게 되도록 ycQuizResults는 보기 문장으로 비교한다)."""
+    """1강(b0-1)은 수제 21장 — 수제 카드에 박아 둔 src='quiz' 순번을 그대로 쓴다"""
     cards = t1.build_step(sid)
     quiz = lessons[sid].get('quiz', [])
     by_q = {t1.esc(q['q']): qn for qn, q in enumerate(quiz)}
@@ -824,7 +1194,7 @@ def track1_step(sid):
     for c in cards:
         if c['t'] != 'qa':
             continue
-        if c.get('src') == 'quiz' and c.get('q') is not None:   # 수제 카드에 이미 박아 둔 순번
+        if c.get('src') == 'quiz' and c.get('q') is not None:
             taken.add(c['q'])
             continue
         qn = by_q.get(c['h2'])
@@ -847,20 +1217,21 @@ def track1_step(sid):
 def main():
     data = {}
     for sid in ALL_STEPS:
-        # b0-1 은 수제 21장 그대로(트랙 1 경로 안에서 처리한다) — 2026-12-13 사용자 요청으로 복구
-        data[sid] = track1_step(sid) if sid in TRACK1 else build_step(sid)
+        data[sid] = track1_step(sid) if sid == 'b0-1' else build_step(sid)
     js = ('/* 한약 공부방 v2 — 7트랙 46스텝 카드 모드 데이터 (자동 생성)\n'
           '   build: python3 gen/build_all_cards.py  ← src/data/30b_lesson_steps.js · src/app/curriculum.js\n'
-          '          gen/track1_cards_extras.json · gen/all_cards_extras.json (트랙 1 나머지는 gen/build_track1_cards.py)\n'
-          '   카드 한 장 = 한 화면. 개념 1장 ↔ 확인 1장 교대(연속 개념 최대 2장). 본문 블록은 버리지 않고 모두 싣는다.\n'
-          '   확인 카드의 표·묶음·문장 빈칸과 OX는 본문 셀·문장을 그대로 잘라 만들었다. */\n'
+          '          gen/track1_b01_cards.json(1강 수제 21장) · gen/track1_cards_extras.json · gen/all_cards_extras.json\n'
+          '   한 장 = 한 생각. 훅 제목 + 요약 불릿 2~3줄 + 콜아웃, 표·도식은 자기 카드로 분리.\n'
+          '   개념 1장 ↔ 확인 1장 교대(연속 개념 최대 2장). 확인문제 3문항은 원문 그대로 src=\'quiz\'. */\n'
           'const CARD_STEPS = ' + json.dumps(data, ensure_ascii=False, indent=0) + ';\n')
     with open(OUT, 'w', encoding='utf-8') as f:
         f.write(js)
     print('written', OUT, len(js), 'chars')
     bad = 0
+    total = 0
     for sid in ALL_STEPS:
         cs = data[sid]
+        total += len(cs)
         kinds = {}
         for c in cs:
             kinds[c['t']] = kinds.get(c['t'], 0) + 1
@@ -875,7 +1246,7 @@ def main():
         if mx > MAX_CONCEPT_RUN:
             bad += 1
         print(' ', sid, len(cs), '장', kinds, 'maxRun', mx, flag)
-    print('maxRun>%d: %d steps' % (MAX_CONCEPT_RUN, bad))
+    print('카드 %d장 · maxRun>%d: %d steps' % (total, MAX_CONCEPT_RUN, bad))
 
 
 if __name__ == '__main__':

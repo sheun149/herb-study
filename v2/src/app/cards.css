@@ -110,6 +110,15 @@ body.yc-mode .topbar{display:none}
 .yc-tx b{color:var(--y-ink);font-weight:900}
 .yc-p{margin:7px 0 0;font-size:12px;line-height:1.58;color:var(--y-ink2);font-weight:600;word-break:keep-all}
 .yc-p:first-of-type{margin-top:8px}
+/* 요약 불릿 — 긴 문단 대신 문장 한 줄씩, 핵심어는 굵게 */
+.yc-bul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.yc-bul li{position:relative;padding-left:13px;font-size:11.6px;line-height:1.54;font-weight:600;
+  color:var(--y-ink2);word-break:keep-all;letter-spacing:-0.01em}
+.yc-bul li::before{content:"";position:absolute;left:2px;top:5px;width:5px;height:5px;border-radius:2px;
+  background:var(--y-mint);transform:rotate(45deg)}
+.yc-bul li b{color:var(--y-ink);font-weight:900}
+.yc-lead{margin:8px 0 0;font-size:12.6px;line-height:1.5;font-weight:800;color:var(--y-ink);
+  word-break:keep-all;letter-spacing:-0.02em}
 .yc-h{display:block;margin:10px 0 2px;font-size:10.6px;font-weight:900;color:#0B6B4C;letter-spacing:-0.02em}
 
 /* 공통 박스 */
@@ -308,6 +317,7 @@ body.yc-mode .topbar{display:none}
 @media (max-width:374px){
   .yc-h2{font-size:17.4px}
   .yc-tx,.yc-p{font-size:11.2px}
+  .yc-bul li{font-size:10.8px}
   .yc-qopt{font-size:10.8px}
   .yc-ti{grid-template-columns:64px 54px 1fr}
 }
@@ -319,6 +329,8 @@ body.yc-mode .topbar{display:none}
   .yc-h2{font-size:23px}
   .yc-tx{font-size:14px}
   .yc-p{font-size:13.8px;line-height:1.66}
+  .yc-bul li{font-size:13.2px;line-height:1.62}
+  .yc-lead{font-size:14.4px}
   .yc-note p,.yc-q p{font-size:11.6px}
   .yc-note b{font-size:11.4px}
   .yc-tbl .yc-td{font-size:11.4px}
