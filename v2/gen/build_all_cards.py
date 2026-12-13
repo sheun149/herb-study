@@ -285,6 +285,15 @@ def em_best(txt, vocab, limit=26):
     i = txt.rfind(', ')
     if i > 6 and len(txt) - i - 2 <= limit:
         return txt[:i + 2] + '<em>' + txt[i + 2:] + '</em>'
+    m = re.search(r'(아니라\s+.+)$', txt)
+    if m and len(m.group(1)) <= limit:
+        k = m.start(1)
+        return txt[:k] + '<em>' + txt[k:] + '</em>'
+    for suf in ('에서는 ', '에게는 ', '은 ', '는 ', '이 ', '가 '):
+        k = txt.find(suf)
+        rest = len(txt) - k - len(suf)
+        if k > 0 and 8 <= rest <= limit:
+            return txt[:k + len(suf)] + '<em>' + txt[k + len(suf):] + '</em>'
     return txt
 
 
