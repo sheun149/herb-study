@@ -177,7 +177,9 @@ function viewYtStep(id){
   if(notes.length) secs.push({title:'교수님 노트', sub:notes.length+'개', body:
     '<div class="yt-links">'+notes.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener"><span>'+esc(l.t)+(l.d?' <span class="hint">· '+esc(l.d)+'</span>':'')+'</span>'+ic('chev',14)+'</a>').join('')+'</div>'});
   let no=0;
+  const cardMode = (typeof ycHas==='function') && ycHas(st.id);
   return topbar('트랙 '+(t.no+1), true)+'<div class="main">'+
+    (cardMode ? ycModeBar(st.id,'book') : '')+
     '<div class="f-hero"><p class="eyebrow">트랙 '+(t.no+1)+' · '+esc(t.title)+'</p>'+
       '<h1 class="l-title" style="margin-top:5px">'+esc(st.title)+'</h1>'+
       '<div class="f-tags"><span class="badge gray">영상 '+vids.length+'편</span>'+(notes.length?'<span class="badge gray">노트 '+notes.length+'</span>':'')+

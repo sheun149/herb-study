@@ -291,6 +291,7 @@ function route(){
   else if(v==='l'){ html=viewLesson(sub); nav='home'; title='강의'; back=true; }
   else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }
   else if(v==='y'){ html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
+  else if(v==='yc'){ html=viewCardStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
   else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
   else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='처방'; ui.revPillar=null; }
   else if(v==='rx30'){ html=viewRx30(); nav='home'; title='3권 · 30처방 심화'; back=true; ui.revPillar=null; }
@@ -305,6 +306,8 @@ function route(){
   else if(v==='channels'){ html=viewChannels(); nav='channels'; title='채널 · 기록'; }
   else { html=viewHome(); nav='home'; }
   mainEl().innerHTML = html;
+  document.body.classList.toggle('yc-mode', v==='yc');
+  if(v==='yc' && typeof mountCardStep==='function') mountCardStep(sub);
   if(v==='h' && typeof bindHerbGroups==='function') bindHerbGroups();
   { const pv=document.getElementById('pvbar'); if(pv) pv.innerHTML = renderPvBar(); }
   renderNav(nav);
