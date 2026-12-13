@@ -268,15 +268,15 @@ body.yc-mode .topbar{display:none}
 @keyframes yc-npulse{0%{box-shadow:0 4px 0 #0B7C57,0 0 0 0 rgba(18,185,129,.45)}70%{box-shadow:0 4px 0 #0B7C57,0 0 0 12px rgba(18,185,129,0)}100%{box-shadow:0 4px 0 #0B7C57,0 0 0 0 rgba(18,185,129,0)}}
 
 /* 토스트 */
-.yc-toast{position:absolute;z-index:30;left:50%;bottom:86px;pointer-events:none;opacity:0;
-  transform:translate(-50%,10px) scale(.96);display:flex;align-items:center;gap:6px;padding:7px 13px 7px 8px;border-radius:99px;
+.yc-toast{position:absolute;z-index:30;left:50%;top:78px;pointer-events:none;opacity:0;
+  transform:translate(-50%,-10px) scale(.96);display:flex;align-items:center;gap:6px;padding:7px 13px 7px 8px;border-radius:99px;
   background:#0F241C;color:#E9FFF6;font-size:11.2px;font-weight:900;letter-spacing:-0.01em;white-space:nowrap;
   box-shadow:0 16px 32px -16px rgba(15,36,28,.8)}
 .yc-toast.show{animation:yc-toast 1.6s cubic-bezier(.2,1.1,.3,1) forwards}
-@keyframes yc-toast{0%{opacity:0;transform:translate(-50%,10px) scale(.94)}
+@keyframes yc-toast{0%{opacity:0;transform:translate(-50%,-10px) scale(.94)}
   14%{opacity:1;transform:translate(-50%,0) scale(1)}
   76%{opacity:1;transform:translate(-50%,0) scale(1)}
-  100%{opacity:0;transform:translate(-50%,6px) scale(.98)}}
+  100%{opacity:0;transform:translate(-50%,-6px) scale(.98)}}
 .yc-toast .yc-ti2{width:21px;height:21px;border-radius:50%;display:grid;place-items:center;font-size:11px;
   background:linear-gradient(140deg,#4BE0AE,#10B981);color:#03301F}
 
