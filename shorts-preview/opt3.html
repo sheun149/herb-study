@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0A0F">
+<title>한약 공부방 쇼츠 3안 · 1강 음양·오행·오장 (15장)</title>
+<style>
+:root{
+  --bg:#08080C;
+  --ink:#FAF8F4;
+  --dim:#A6A2B4;
+  --mint:#37E0A6;
+  --amber:#FFC24B;
+  --rose:#FF7A8A;
+  --violet:#9C8CFF;
+  --sky:#5EB8FF;
+  --line:rgba(255,255,255,.12);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+.app,.stack{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-feature-settings:"tnum" on;letter-spacing:-0.01em}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;overflow:hidden;display:flex;flex-direction:column;
+  background:radial-gradient(120% 70% at 50% -10%,#1B1730 0,#0B0B12 46%,#07070A 100%)}
+
+/* ── 배경 오라 ────────────────────────── */
+.bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.bg i{position:absolute;border-radius:50%;filter:blur(58px);opacity:.5;transition:background 1s}
+.bg i:nth-child(1){width:340px;height:340px;left:-90px;top:-60px;background:rgba(156,140,255,.55)}
+.bg i:nth-child(2){width:300px;height:300px;right:-100px;top:180px;background:rgba(255,122,138,.32)}
+.bg i:nth-child(3){width:360px;height:300px;left:-40px;bottom:-120px;background:rgba(55,224,166,.3)}
+
+/* ── 스토리 상단 ──────────────────────── */
+.storybar{position:relative;z-index:8;padding:10px 14px 0}
+.segs{display:flex;gap:3px}
+.seg{flex:1;height:2.5px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;position:relative}
+.seg.done{background:rgba(255,255,255,.92)}
+.seg.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:seg 18s linear forwards}
+@keyframes seg{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.seg.hard{background:rgba(255,194,75,.45)}
+.seg.hard.done{background:var(--amber)}
+
+.who{display:flex;align-items:center;gap:9px;margin-top:11px}
+.who .ava{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-size:13.5px;font-weight:900;color:#2A1300;
+  background:linear-gradient(140deg,#FFE1A3,#FFC24B 55%,#F08A3C);box-shadow:0 0 0 2px rgba(255,255,255,.12),0 8px 18px -10px #F08A3C}
+.who .nm{min-width:0;flex:1}
+.who .nm b{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:900;letter-spacing:-0.02em}
+.who .nm b i{font-style:normal;font-size:9px;font-weight:900;color:#0A2B22;background:var(--mint);border-radius:4px;padding:1px 4px}
+.who .nm span{display:block;font-size:9.5px;font-weight:700;color:#9E9AB0;margin-top:1px}
+.who .x{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.09);
+  border:1px solid var(--line);color:#E6E2F0;font-size:14px;font-weight:700;cursor:pointer;line-height:1}
+
+/* ── 카드 덱 ──────────────────────────── */
+.deck{position:relative;z-index:4;flex:1;display:flex;align-items:center;justify-content:center;
+  padding:8px 18px 0;min-height:0}
+.stack{position:relative;width:100%;height:100%;max-height:468px;perspective:1400px}
+.cardwrap{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.cardwrap.behind1{transform:translateY(14px) scale(.945);opacity:.55;filter:blur(.4px)}
+.cardwrap.behind2{transform:translateY(27px) scale(.895);opacity:.28;filter:blur(1px)}
+.cardwrap.top{transform:none;z-index:3;transition:transform .3s cubic-bezier(.2,1,.3,1)}
+.cardwrap.gone-l{transition:transform .42s cubic-bezier(.4,0,.7,1),opacity .42s;transform:translate(-120%,-6%) rotate(-13deg);opacity:0}
+.cardwrap.gone-r{transition:transform .42s cubic-bezier(.4,0,.7,1),opacity .42s;transform:translate(120%,-6%) rotate(13deg);opacity:0}
+.cardwrap.drag{transition:none}
+
+.card{position:absolute;inset:0;transform-style:preserve-3d;cursor:pointer}
+.face{position:absolute;inset:0;border-radius:26px;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  overflow:hidden;border:1px solid rgba(255,255,255,.13);
+  box-shadow:0 30px 60px -30px rgba(0,0,0,.95),0 2px 0 rgba(255,255,255,.05) inset}
+.face.back{transform:rotateY(180deg)}
+.card:not(.flipped) .face.back{pointer-events:none}
+.card.flipped .face.front{pointer-events:none}
+.card.flipped{transform:rotateY(180deg);transition:transform .62s cubic-bezier(.3,.9,.2,1)}
+.card:not(.flipped){transition:transform .62s cubic-bezier(.3,.9,.2,1)}
+
+/* 앞면 */
+.front{background:
+  radial-gradient(120% 90% at 100% 0%,rgba(156,140,255,.30),transparent 60%),
+  radial-gradient(100% 80% at 0% 100%,rgba(55,224,166,.16),transparent 62%),
+  linear-gradient(170deg,#15131F,#0E0D15 70%)}
+.front .inner{position:absolute;inset:0;padding:17px 17px 15px;display:flex;flex-direction:column}
+.qblock{position:relative;margin:auto 0;padding:4px 0}
+.qblock > *{position:relative;z-index:1}
+.snap{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.snap span{display:inline-flex;align-items:center;height:23px;padding:0 8px;border-radius:8px;font-size:10px;font-weight:800;
+  color:#C9C4DC;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);letter-spacing:-0.01em}
+.fbadges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.fb{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:7px;font-size:9.5px;font-weight:900;
+  letter-spacing:-0.005em;background:rgba(255,255,255,.09);border:1px solid var(--line);color:#E5E1F2}
+.fb.v{color:#D9D1FF;background:rgba(156,140,255,.16);border-color:rgba(156,140,255,.34)}
+.fb.m{color:#A8F5D8;background:rgba(55,224,166,.14);border-color:rgba(55,224,166,.3)}
+.fb.a{color:#FFE0A3;background:rgba(255,194,75,.14);border-color:rgba(255,194,75,.3)}
+.fb .n{margin-left:auto}
+.qmark{font-family:Georgia,serif;font-size:52px;line-height:.7;color:rgba(255,255,255,.10);margin:0 0 -4px}
+
+.qtitle{margin:0;font-size:24px;line-height:1.36;font-weight:900;letter-spacing:-0.05em;word-break:keep-all;color:#FCFAF6}
+.qtitle em{font-style:normal;color:var(--mint)}
+.qtitle em.a{color:var(--amber)}
+.qsub{margin:11px 0 0;font-size:11.5px;line-height:1.55;color:#A6A2B4;font-weight:600;word-break:keep-all}
+.dots{display:flex;align-items:center;gap:3px;margin-top:14px}
+.dots i{width:4px;height:4px;border-radius:50%;background:rgba(255,255,255,.18)}
+.dots i.on{width:14px;border-radius:9px;background:rgba(255,255,255,.65)}
+.flipcue{margin-top:auto;display:flex;align-items:center;gap:7px;height:38px;padding:0 12px;border-radius:12px;
+  background:rgba(255,255,255,.055);border:1px dashed rgba(255,255,255,.2);color:#CFCBDD;font-size:10.5px;font-weight:800}
+.flipcue .tap{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);
+  font-size:10px;animation:tap 1.9s infinite}
+@keyframes tap{0%,100%{transform:translateY(0);opacity:.65}45%{transform:translateY(-3px);opacity:1}}
+.flipcue b{color:#fff}
+
+/* 뒷면 */
+.backface{background:
+  radial-gradient(120% 80% at 0% 0%,rgba(55,224,166,.18),transparent 55%),
+  radial-gradient(110% 80% at 100% 100%,rgba(255,194,75,.12),transparent 60%),
+  linear-gradient(170deg,#11131A,#0C0D12 72%)}
+.bwrap{position:absolute;inset:0;padding:15px 15px 13px;display:flex;flex-direction:column;overflow-y:auto;scrollbar-width:none}
+.bbody{margin:auto 0;min-height:0}
+.bwrap::-webkit-scrollbar{display:none}
+.bhead{display:flex;align-items:center;gap:6px;margin-bottom:9px}
+.bhead .lbl{font-size:9.5px;font-weight:900;letter-spacing:.04em;color:#8FE9C9}
+.bhead .xbtn{margin-left:auto;font-size:9px;font-weight:800;color:#8E8AA2;background:none;border:0;font-family:inherit;
+  display:inline-flex;align-items:center;gap:3px;padding:2px 4px}
+.btitle{margin:0 0 9px;font-size:14.5px;line-height:1.4;font-weight:900;letter-spacing:-0.04em;color:#FBF9F5;word-break:keep-all}
+.brows{display:flex;flex-direction:column;gap:1px;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.07)}
+.brow{display:flex;align-items:flex-start;gap:8px;padding:8px 9px;background:rgba(12,13,18,.62)}
+.brow .k{flex:0 0 auto;font-size:10.5px;font-weight:900;letter-spacing:-0.02em;color:#EFECF8}
+.brow .k.m{color:#8FE9C9}
+.brow .k.a{color:#FFD98F}
+.brow .v{flex:1;font-size:9.5px;line-height:1.5;color:#B4B0C4;font-weight:600;text-align:right;word-break:keep-all}
+.brow .v b{color:#F1EEF9;font-weight:800}
+.bnote{margin:9px 0 0;padding:9px 10px;border-radius:11px;background:rgba(156,140,255,.10);border-left:2px solid rgba(156,140,255,.55);
+  font-size:9.5px;line-height:1.55;color:#CFC9E4;font-weight:600;word-break:keep-all}
+.bnote b{color:#EFEAFB;font-weight:900}
+.bsrc{margin-top:12px;padding-top:9px;display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:#8C88A0}
+.bsrc a{color:#8FE9C9;text-decoration:none;border-bottom:1px solid rgba(143,233,201,.35)}
+.bsay{margin-top:9px;padding:9px 10px;border-radius:11px;background:rgba(55,224,166,.08);border-left:2px solid rgba(55,224,166,.55);
+  font-size:9.5px;line-height:1.55;color:#BDEBD9;font-weight:600;word-break:keep-all}
+.bsay span{display:block;font-size:8.5px;font-weight:900;letter-spacing:.08em;color:#6FD9B4;margin-bottom:3px}
+
+/* ── 하단 판단 바 ─────────────────────── */
+.actions{position:relative;z-index:8;padding:12px 18px 22px;display:flex;flex-direction:column;gap:9px}
+.actrows{display:flex;align-items:center;gap:9px}
+.abtn{flex:1;height:54px;border-radius:17px;border:1.5px solid;font-family:inherit;font-size:13px;font-weight:900;
+  letter-spacing:-0.03em;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+  transition:transform .14s,box-shadow .14s,background .2s}
+.abtn:active{transform:translateY(2px)}
+.abtn.again{background:rgba(255,194,75,.07);border-color:rgba(255,194,75,.42);color:#FFD98F;box-shadow:0 4px 0 rgba(255,194,75,.16)}
+.abtn.again:active{box-shadow:0 1px 0 rgba(255,194,75,.16)}
+.abtn.keep{background:linear-gradient(180deg,#49E9B2,#22C68F);border-color:#49E9B2;color:#04241A;
+  box-shadow:0 4px 0 #12966A,0 16px 30px -16px rgba(55,224,166,.85)}
+.abtn.keep:active{box-shadow:0 1px 0 #12966A}
+.abtn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hintline{display:flex;align-items:center;justify-content:center;gap:6px;font-size:9.5px;font-weight:800;color:#77738A;letter-spacing:.01em}
+.hintline i{font-style:normal;font-size:11px;color:#9C98AE}
+
+/* 스와이프 판정 스탬프 */
+.stamp{position:absolute;z-index:6;top:52%;font-size:13px;font-weight:900;letter-spacing:.02em;padding:7px 12px;border-radius:12px;
+  opacity:0;transform:scale(.9);transition:.16s;pointer-events:none;border:2px solid}
+.stamp.keep{right:26px;color:#49E9B2;border-color:#49E9B2;background:rgba(10,40,30,.55);transform:rotate(-7deg)}
+.stamp.again{left:26px;color:#FFC24B;border-color:#FFC24B;background:rgba(40,30,8,.55);transform:rotate(7deg)}
+.stamp.show{opacity:1}
+
+/* ── 완료 화면 ────────────────────────── */
+.done{position:absolute;inset:0;z-index:15;display:none;flex-direction:column;align-items:center;justify-content:center;
+  padding:40px 26px;text-align:center;background:radial-gradient(90% 60% at 50% 30%,#151427,#08080C 70%)}
+.done.show{display:flex;animation:fade .4s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.done .big{width:78px;height:78px;border-radius:26px;display:grid;place-items:center;font-size:34px;
+  background:linear-gradient(140deg,#49E9B2,#22C68F);color:#04241A;box-shadow:0 18px 40px -18px rgba(55,224,166,.9)}
+.done h2{margin:18px 0 6px;font-size:24px;font-weight:900;letter-spacing:-0.05em}
+.done p{margin:0;font-size:11.5px;line-height:1.6;color:#A6A2B4;font-weight:600;word-break:keep-all}
+.done .stat{display:flex;gap:8px;margin-top:18px}
+.done .sbox{min-width:96px;padding:11px 13px;border-radius:15px;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.done .sbox b{display:block;font-size:20px;font-weight:900;letter-spacing:-0.04em}
+.done .sbox span{display:block;font-size:9.5px;font-weight:800;color:#8C88A0;margin-top:2px}
+.done .sbox.k b{color:#49E9B2}
+.done .sbox.a b{color:#FFC24B}
+.done .again2{margin-top:22px;height:50px;padding:0 22px;border-radius:16px;border:0;font-family:inherit;
+  font-size:12.5px;font-weight:900;color:#04241A;background:linear-gradient(180deg,#49E9B2,#22C68F);
+  box-shadow:0 4px 0 #12966A;cursor:pointer}
+
+/* ── 1강 15장 추가 ─────────────────────── */
+.pcount{display:inline-flex;align-items:center;height:18px;padding:0 7px;border-radius:6px;margin-left:7px;flex:0 0 auto;
+  font-size:8.5px;font-weight:900;color:#9BF0D0;background:rgba(55,224,166,.14);border:1px solid rgba(55,224,166,.34);
+  letter-spacing:-0.01em;white-space:nowrap}
+
+.bquote{margin:9px 0 0;padding:9px 10px 9px 24px;position:relative;border-radius:11px;background:rgba(156,140,255,.10);border-left:2px solid rgba(156,140,255,.55)}
+.bquote:before{content:"“";position:absolute;left:8px;top:1px;font-size:18px;font-weight:900;color:rgba(200,190,255,.7)}
+.bquote p{margin:0;font-size:9.6px;line-height:1.5;color:#C7C2DA;font-weight:600;word-break:keep-all}
+.bquote span{display:block;margin-top:3px;font-size:8.5px;color:#8E8AA2;font-weight:800}
+
+.bfig{margin:9px 0 0;border-radius:12px;background:#F7FBFA;padding:6px}
+.bfig svg{display:block;width:100%;height:auto}
+.bfig p{margin:5px 2px 0;font-size:8.8px;line-height:1.45;color:#5B6B7C;font-weight:600;word-break:keep-all}
+
+.broad{display:flex;gap:5px;margin:9px 0 0}
+.broad div{flex:1;border-radius:10px;padding:6px 4px;text-align:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1)}
+.broad b{display:block;font-size:10.5px;font-weight:900;color:#F1EEF9}
+.broad span{display:block;font-size:8.5px;font-weight:800;color:#8FE9C9}
+
+.blinks{display:flex;flex-direction:column;gap:5px;margin:9px 0 0}
+.blinks a{display:flex;align-items:center;gap:6px;padding:7px 9px;border-radius:10px;text-decoration:none;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.11);color:#E9E6F3;font-size:9.8px;font-weight:800}
+.blinks a .ic{width:17px;height:17px;border-radius:5px;display:grid;place-items:center;background:rgba(255,122,138,.18);color:#FFB3BC;font-size:8px;font-weight:900}
+.blinks a .ar{margin-left:auto;color:#7C7791}
+.blinks a.step{background:rgba(55,224,166,.10);border-color:rgba(55,224,166,.32);color:#9BF0D0}
+.blinks a.step .ic{background:rgba(55,224,166,.2);color:#9BF0D0}
+
+.btable{display:flex;flex-direction:column;gap:1px;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.07)}
+.btable .tr{display:flex;gap:7px;padding:7px 8px;background:rgba(12,13,18,.6);align-items:flex-start}
+.btable .tr b{flex:0 0 34px;font-size:9.5px;font-weight:900;color:#EFECF8;line-height:1.45}
+.btable .tr span{flex:1;font-size:9px;line-height:1.5;color:#B4B0C4;font-weight:600;word-break:keep-all}
+
+.resumete{position:absolute;left:50%;top:96px;transform:translate(-50%,-10px);z-index:22;pointer-events:none;opacity:0;
+  padding:7px 12px;border-radius:99px;background:rgba(55,224,166,.16);border:1px solid rgba(55,224,166,.5);
+  color:#9BF0D0;font-size:10px;font-weight:900;letter-spacing:-0.01em;backdrop-filter:blur(8px);white-space:nowrap}
+.resumete.show{animation:rte 2.6s cubic-bezier(.2,1.1,.3,1) forwards}
+@keyframes rte{0%{opacity:0;transform:translate(-50%,-10px)}12%{opacity:1;transform:translate(-50%,0)}80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-6px)}}
+</style></head>
+<body>
+<div class="app" id="app">
+  <div class="bg"><i></i><i></i><i></i></div>
+
+  <div class="storybar">
+    <div class="segs" id="segs"></div>
+    <div class="who">
+      <div class="ava">최</div>
+      <div class="nm">
+        <b>최형석 교수 <i>한약</i> <span class="pcount" id="pcount">0/15 완료</span></b>
+        <span id="whoSub">한의학 강의 232편 · 트랙 1 Step 1</span>
+      </div>
+      <button class="x" id="closeBtn" aria-label="처음부터">↺</button>
+    </div>
+  </div>
+
+  <div class="deck">
+    <div class="stack" id="stack">
+      <div class="stamp keep" id="stampKeep">🧠 박힘</div>
+      <div class="stamp again" id="stampAgain">🔁 다시</div>
+    </div>
+  </div>
+
+  <div class="actions">
+    <div class="actrows">
+      <button class="abtn again" id="btnAgain">
+        <svg viewBox="0 0 24 24"><path d="M4 9h9a5 5 0 0 1 0 10H8"/><path d="M8 5 4 9l4 4"/></svg>
+        한 번 더
+      </button>
+      <button class="abtn keep" id="btnKeep">
+        머리에 박힘
+        <svg viewBox="0 0 24 24"><path d="M5 12h13"/><path d="M13 6l6 6-6 6"/></svg>
+      </button>
+    </div>
+    <div class="hintline"><i>↔</i> 카드를 좌우로 밀어도 판단됩니다 · 탭하면 뒤집기</div>
+  </div>
+
+  <div class="done" id="doneScreen">
+    <div class="big">🧠</div>
+    <h2>1강 <span id="doneN">15</span>장 완료</h2>
+    <p>박힌 카드는 내일 복기로,<br>다시 카드는 이어서 한 번 더 나옵니다.</p>
+    <div class="stat">
+      <div class="sbox k"><b id="keepN">0</b><span>머리에 박힘</span></div>
+      <div class="sbox a"><b id="againN">0</b><span>한 번 더</span></div>
+    </div>
+    <button class="again2" id="restart">처음부터 다시 회독</button>
+  </div>
+
+  <div class="resumete" id="resumeTe"></div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   3안 · 인스타 스토리 + 플립 카드덱 — 트랙 1 Step 1(1강) 15장
+   탭 = 질문 ↔ 교수님 해설 플립 · 좌우 스와이프 = 🔁 한 번 더 / 🧠 박힘
+   진도: localStorage (카드 위치 · 큐 · 박힘/다시 점수 · 완료 장수)
+   ───────────────────────────────────────────────────────────── */
+const DATA = [{"id": 1, "chapter": "① 훅", "tag": "트랙 1 · Step 1", "hook": ["병명을 외우면,", "처음 보는 병 앞에서", "<em>손을 놓는다</em>"], "sub": "수업 첫머리의 학생 질문 — “족저근막염에 침은 어디에 넣어야 돼요?”", "title": "병명 대신 틀 — 음양·오행·오장", "blocks": [{"t": "quote", "text": "생전 처음 보는 질환이 오면 뭘 할지 모르는 거예요. 그런데 모든 환자에게는 음양오행이 있습니다.", "by": "최형석 교수 · 1강 첫머리"}, {"t": "road", "title": "이 스텝은 약재가 아니라 보는 틀을 잡는 시간", "items": [["음양", "정도"], ["오행", "관계"], ["오장", "기능 묶음"]]}, {"t": "note", "kind": "tip", "title": "허준이 그 증거입니다", "text": "족저근막염도, COPD도 모른 채 치료했습니다. 틀이 있으면 처음 보는 병도 어디서 흔들렸는지가 보입니다. “전통적인 방법에 소홀하면 안 됩니다.”"}], "snap": ["병명 말고 틀", "음양 → 오행 → 오장", "처음 보는 병"], "front_q": "처음 보는 병이 왔습니다.<br>약재부터 떠올릴까요, <em>틀</em>부터 세울까요?", "front_sub": "수업 첫머리에 교수님이 꺼내는 학생 질문에서 시작합니다.", "back_note": "병명 중심으로 공부하면 그 병을 모르는 순간 손을 놓게 됩니다. 환자를 음양오행 좌표 위에 한 번 올려 보는 습관 — 이 스텝의 전부입니다.", "say": "“어디가 아프세요”보다 “몸이 어느 쪽으로 기울었나”를 먼저 묻는 것이 처방의 시작입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 2, "chapter": "② 음양", "tag": "음양 — 정도", "hook": ["음양은 실체가 아니라", "지금 기울기를 재는", "<em>자</em>"], "sub": "대립되는 두 속성으로 천지 만물을 이해하는 인식 체계 — 옛사람의 자연과학입니다.", "title": "음양은 ‘언덕의 그늘’ — 이름표가 아니라 기울기", "blocks": [{"t": "rows", "title": "음양이라는 말 자체가", "items": [["언덕", "해가 드는 쪽과 그늘 쪽 — 기준을 어디에 두느냐"], ["왼쪽", "양이라고 부르든 음이라고 부르든 상관없다"], ["지금", "어느 쪽으로 얼마나 기울었나를 보는 자", 1]]}, {"t": "quote", "text": "음양은 대립되는 속성, 그 반대되는 속성으로 천지 만물을 이해하려는 시스템입니다.", "by": "자연계를 자연과학으로 이해하듯, 옛사람은 음양오행으로"}, {"t": "note", "kind": "tip", "title": "동양은 정의부터 하지 않습니다", "text": "예를 수백 개 늘어놓다가 개념이 잡힙니다 — 개, 고양이, 거미, 새, 소… 하다 보면 ‘동물’이 잡히는 식입니다. 독서백편의자현(讀書百遍義自見). 어려운 정의는 몰라도 리스트를 골똘히 보면 압니다."}], "snap": ["언덕의 그늘", "기준이 바뀌면", "이름표 아님"], "front_q": "같은 언덕의 왼쪽과 오른쪽.<br>어느 쪽이 <em>음</em>일까요?", "front_sub": "음양은 무엇이 음이고 양인지 딱 정해 두지 않습니다.", "back_note": "음양은 눈에 보이는 실체가 아니라 인식 체계입니다. 기준을 어디에 두느냐에 따라 왼쪽이 양도, 음도 됩니다.", "say": "환자에게 “몸이 어느 쪽으로 기울었나”를 묻는 자 — 그게 음양입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 3, "chapter": "② 음양", "tag": "음양 — 태극", "hook": ["태극은 붙잡는 게 아니라", "<em>미는</em> 것"], "sub": "반듯하게 반으로 가른 그림은 균형이 아니라 정지 — 무극, 곧 죽은 상태입니다.", "title": "태극은 운동이 시작된 순간 — 치료는 반대쪽으로 미는 일", "blocks": [{"t": "fig", "svg": "<svg viewBox=\"0 0 360 152\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"음양 태극과 반대쪽으로 미는 치료의 도식\"><circle cx=\"80\" cy=\"76\" r=\"44\" fill=\"#F0FDFA\" stroke=\"#5EEAD4\" stroke-width=\"1.6\"/><path d=\"M80 32 C 106 50, 54 102, 80 120\" stroke=\"#0D9488\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"52\" y=\"66\" font-size=\"13\" font-weight=\"800\" fill=\"#0F766E\" text-anchor=\"middle\">양</text><text x=\"108\" y=\"92\" font-size=\"13\" font-weight=\"800\" fill=\"#115E59\" text-anchor=\"middle\">음</text><circle cx=\"62\" cy=\"46\" r=\"3.4\" fill=\"#0D9488\"/><circle cx=\"94\" cy=\"106\" r=\"3.4\" fill=\"#115E59\"/><text x=\"8\" y=\"144\" font-size=\"10.2\" font-weight=\"700\" fill=\"#94A3B8\">점 = 순수한 음도, 순수한 양도 없다</text><text x=\"140\" y=\"34\" font-size=\"11.4\" font-weight=\"800\" fill=\"#0F172A\">기준이 바뀌면</text><text x=\"140\" y=\"50\" font-size=\"11.4\" font-weight=\"700\" fill=\"#64748B\">왼쪽이 양도, 음도 된다</text><text x=\"140\" y=\"72\" font-size=\"10.4\" font-weight=\"700\" fill=\"#64748B\">지금 기울어진 쪽</text><path d=\"M140 80 H282\" stroke=\"#0D9488\" stroke-width=\"2\" fill=\"none\"/><path d=\"M276 75 L290 80 L276 85 Z\" fill=\"#0D9488\"/><text x=\"140\" y=\"102\" font-size=\"10.6\" font-weight=\"800\" fill=\"#0F766E\">반대쪽으로 민다 = 치료</text><text x=\"140\" y=\"124\" font-size=\"10.2\" font-weight=\"700\" fill=\"#94A3B8\">끊임없이 흔들리며 되돌아오는 것</text></svg>", "cap": "완전히 반으로 가른 상태는 균형이 아니라 정지입니다. 태극은 운동이 시작된 순간이고, 그때부터 계속 변합니다."}, {"t": "note", "kind": "tip", "title": "점을 왜 찍었나", "text": "순수한 음도, 순수한 양도 없다는 표시입니다. 아무리 내성적인 사람도 사람 만나고 싶은 마음은 있습니다 — 상처받는 게 겁나는 게 음이고, 만나고 싶은 게 양입니다. 그 크기로 결정됩니다."}, {"t": "quote", "text": "왼쪽에 있으면 오른쪽으로 밀면 되고, 오른쪽에 있으면 왼쪽으로 밀면 됩니다. 그게 치료예요.", "by": "최형석 교수"}], "snap": ["태극 = 운동", "반으로 가르면 죽음", "반대쪽으로 민다"], "front_q": "태극도를 왜<br><em>물결</em>로 그렸을까요?", "front_sub": "반듯하게 반으로 가른 그림은 이상적이지만 ‘죽은 상태’입니다.", "back_note": "사랑니 뽑고 나면 반대쪽으로 씹게 되고, 그 반복이 회복입니다. 태극은 멈춘 균형이 아니라 계속 미는 운동입니다.", "say": "치료는 균형을 붙잡는 일이 아니라 기울어진 반대쪽으로 미는 일입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 4, "chapter": "② 음양", "tag": "음양 — 동적 평형", "hook": ["건강은 평형이 아니라", "계속 흔들리며", "<em>되돌아오는</em> 것"], "sub": "태양 주위를 도는 행성처럼 — 밤과 낮의 중간도 실재하지 않고 서로 견제하는 힘만 있습니다.", "title": "동적 평형 — 병은 ‘되돌림’이 한쪽으로 무너진 상태", "blocks": [{"t": "rows", "title": "세 가지만 구분하면", "items": [["동적 평형", "흔들려도 스스로 균형을 되찾는 상태", 1], ["병", "그 되돌림이 한쪽으로 무너진 상태"], ["완전한 정지", "무극 — 균형이 아니라 죽음에 가깝다"]]}, {"t": "note", "kind": "tip", "title": "가장 대표적인 음양은 숨입니다", "text": "긴장되고 두려우면 누구나 한숨을 ‘내쉽니다’ — 날숨(음)으로 요동치는 심박을 안정시킵니다. 졸리면 하품, 곧 큰 들숨(양)으로 깨어나려 합니다. “현대인은 다 날숨을 더 많이 쉬어야 돼요.”"}], "snap": ["동적 평형", "되돌아오는 힘", "숨 = 날숨/들숨"], "front_q": "건강한 사람의 음양은<br><em>완전히 같은</em> 상태일까요?", "front_sub": "태양 주위를 도는 행성은 원심력과 인력이 팽팽하게 맞서며 돕니다.", "back_note": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 너무 더우면 다음에 시원해지고, 그 되돌림이 한쪽으로 무너진 것이 병입니다.", "say": "약을 쓰고 나서는 증상 하나보다 ‘추위·더위를 스스로 조절하는 힘’이 돌아오는지를 봅니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 5, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 동적 평형", "hook": ["‘동적 평형’", "정확히 무슨 뜻일까요?"], "sub": "1분 체크 — 여기서 갈리면 뒤의 오행·오장도 흔들립니다.", "title": "동적 평형 = 계속 흔들리며 스스로 되찾는 상태", "blocks": [{"t": "rows", "title": "앞 카드에서 확인한 것", "items": [["동적 평형", "계속 흔들리면서 스스로 균형을 되찾는 상태", 1], ["무극", "완전히 정지한 균형 — 삶이 아니라 죽음"]]}], "quiz": {"q": "교수님이 말한 ‘동적 평형’의 의미로 가장 맞는 것은?", "opts": ["음과 양이 완전히 같아져 움직이지 않는 상태", "계속 흔들리면서 스스로 균형을 되찾는 상태", "양이 음보다 항상 많은 상태", "병이 완전히 사라져 무극에 이른 상태"], "ans": 1, "why": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 건강은 계속 흔들리며 되돌아오는 상태이고, 그 되돌림이 한쪽으로 무너진 것이 병입니다."}, "snap": ["동적 평형", "무극 ≠ 건강", "되돌림"], "front_q": "‘동적 평형’의 의미로<br>가장 맞는 것은?", "front_sub": "정지한 균형과 흔들리며 되찾는 균형 — 무엇이 건강일까요.", "back_note": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 건강은 계속 흔들리며 되돌아오는 상태이고, 그 되돌림이 한쪽으로 무너진 것이 병입니다.", "say": "환자가 스스로 균형을 되찾아 오는지가 회복의 지표입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 6, "chapter": "③ 오행", "tag": "오행 — 관계", "hook": ["오행은 음양에", "<em>다른 말</em>이다"], "sub": "자석을 부러뜨리면 북극은 북극, 남극은 남극 — 음을 둘로 나누면 넷이 되고, 그게 오행입니다.", "title": "오행 = 음양을 다시 나눈 것 + 조절자 하나", "blocks": [{"t": "rows", "title": "자석 비유", "items": [["음", "둘로 나누면 → 큰음 · 작은음"], ["양", "둘로 나누면 → 큰양 · 작은양"], ["＋하나", "중간에서 조절하는 힘을 가정 — 토(土)", 1]]}, {"t": "tiles", "title": "목화토금수는 그냥 이름 붙인 것", "items": [["화 火", "큰 양", "여름 · 남 · 심"], ["목 木", "작은 양", "봄 · 동 · 간"], ["토 土", "평(平)", "계절의 끝 · 중앙 · 비"], ["금 金", "작은 음", "가을 · 서 · 폐"], ["수 水", "큰 음", "겨울 · 북 · 신"]]}, {"t": "note", "kind": "tip", "title": "토는 성질이 없습니다", "text": "밥이 몸이 차든 덥든 다 먹을 수 있는 이유가 비(脾)의 성질이 평(平)하기 때문입니다. 나무·불·금속·물은 성질이 있어 몸의 상태에 따라 가립니다."}], "snap": ["자석 비유", "큰음·작은음", "이름일 뿐"], "front_q": "오행은 다섯 가지<br><em>구성 요소</em>일까요?", "front_sub": "음양을 다시 나눈 것이라면, 오행은 무엇으로 이루어져 있을까요.", "back_note": "목화토금수는 그냥 이름 붙인 것입니다. 원래 있던 음은 큰음, 나뉘어 새로 생긴 음은 작은음 — 그 넷에 조절자 토를 더한 것이 오행입니다.", "say": "‘오행 = 다섯 원소’로 외우면 관계(상생·상극)가 안 보입니다. 음양의 재분할로 잡으세요.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 7, "chapter": "③ 오행", "tag": "오행 — 자리와 성질", "hook": ["목·화는 양,", "금·수는 음,", "<em>토는 평</em>"], "sub": "배속은 거꾸로 읽습니다 — 간을 나무라고 한 게 아니라, 나무의 속성을 간이라고 부른 것입니다.", "title": "오행의 자리와 성질 — 배속은 거꾸로 읽는다", "blocks": [{"t": "table", "head": ["오행", "성질", "계절·방위", "장부", "음양"], "rows": [["목 木", "쑥쑥 자라 오르고, 구부러진 것이 튀어나옴", "봄 · 동", "간 · 담", "작은 양"], ["화 火", "뜨겁게 번성함", "여름 · 남", "심 · 소장", "큰 양"], ["토 土", "성질이 평(平) — 조절자", "계절의 끝 · 중앙", "비 · 위", "중간"], ["금 金", "숨고 단단하고 차가움", "가을 · 서", "폐 · 대장", "작은 음"], ["수 水", "늘 아래로 내려감", "겨울 · 북", "신 · 방광", "큰 음"]], "cap": "목·화가 양, 금·수가 음입니다. 그 사이를 조절하는 힘 하나를 가정한 것이 토입니다.", "widths": ["13%", "31%", "22%", "18%", "16%"]}, {"t": "note", "kind": "tip", "title": "배속은 거꾸로 읽으세요", "text": "“간을 나무라고 표현한 게 아니라, 나무의 속성을 간이라고 부른 거예요.” 중요한 것은 목이라는 에너지이고 간이라는 이름이 아닙니다. 옛 책에서도 배속은 제각각이었습니다 — 여씨춘추는 폐를 불, 회남자는 간을 불. 배속은 외우되, 왜인지는 증상으로 확인합니다."}], "snap": ["목화=양", "금수=음", "토=조절자"], "front_q": "‘간은 목(木)’이라는 배속,<br>어느 쪽이 <em>원본</em>일까요?", "front_sub": "나무를 간이라고 한 걸까요, 간을 나무라고 한 걸까요.", "back_note": "중요한 것은 목이라는 에너지이고 간이라는 이름이 아닙니다. 배속은 증상을 해석하는 좌표이고, 결정은 증상 묶음이 합니다.", "say": "배속 암기로 병리를 다 설명하려 들면 막힙니다. 계절·방위까지 함께 외워 두면 임상에서 빨리 떠오릅니다.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 8, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 오행", "hook": ["토(土)는", "성질이 <em>없다</em>?"], "sub": "왜 밥은 몸이 차든 덥든 먹을 수 있을까요 — 그 답이 토에 있습니다.", "title": "토는 성질이 평(平) — 그래서 조절자", "blocks": [{"t": "rows", "title": "토를 이해하는 한 줄", "items": [["성질", "평(平) — 차지도 덥지도 않다"], ["그래서", "몸의 한열과 무관하게 밥처럼 쓸 수 있다", 1]]}], "quiz": {"q": "오행에서 토(土)에 대한 교수님 설명으로 맞는 것은?", "opts": ["가장 양적인 성질을 가진 에너지다", "성질이 없어(평) 몸이 차든 덥든 쓸 수 있는 조절자다", "물처럼 아래로 내려가는 성질이다", "음양을 나누기 전의 상태다"], "ans": 1, "why": "토는 네 가지 힘을 조절하는 것으로 가정한 것이고, 성질이 평하기에 밥처럼 몸의 한열과 무관하게 쓸 수 있습니다. 가장 양적인 것은 화, 가장 음적인 것은 수입니다."}, "snap": ["토 = 평", "밥의 비유", "조절자"], "front_q": "오행에서 <em>토(土)</em>는<br>어떤 성질일까요?", "front_sub": "가장 양적인 것도, 가장 음적인 것도 아닙니다.", "back_note": "토는 네 가지 힘을 조절하는 것으로 가정한 것이고, 성질이 평하기에 밥처럼 몸의 한열과 무관하게 쓸 수 있습니다. 가장 양적인 것은 화, 가장 음적인 것은 수입니다.", "say": "비위(脾胃)를 ‘난로·믹서기’로 잡으면 토가 왜 조절자인지 이해가 됩니다.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 9, "chapter": "④ 오장", "tag": "오장 — 기능 묶음", "hook": ["장부는 장기가 아니라", "<em>기능의 묶음</em>"], "sub": "폐는 폐 두 쪽이 아니라 기도·점막·면역까지, 신은 콩팥 두 개가 아니라 비뇨생식기·자궁·호르몬까지입니다.", "title": "오장은 구조가 아니라 기능의 묶음", "blocks": [{"t": "rows", "title": "구조로 읽으면 놓치는 것", "items": [["폐", "기도·점막·면역(흉선·아데노이드·편도)까지"], ["신", "비뇨생식기·자궁·호르몬까지"], ["간", "오른쪽 갈비 밑 그 핏덩이가 아니라 목기운"], ["심", "뇌의 일부 기능까지 — 중풍은 뇌 질환인데 한방은 심을 치료", 1]]}, {"t": "note", "kind": "tip", "title": "그래서 허준은 뇌를 모른 채 치매를 치료했습니다", "text": "“중풍은 뇌 질환인데 한방은 왜 심장을 치료하냐”는 물음에, 한방의 심장에는 뇌의 일부 기능이 들어 있다고 답합니다."}], "snap": ["구조 아님", "기능 묶음", "심에 뇌가"], "front_q": "‘간이 안 좋다’는 말,<br>해부학적 간일까요?", "front_sub": "한방의 오장은 장기가 아니라 기능을 묶은 이름입니다.", "back_note": "폐가 허하면 피부와 코가 먼저 흔들리는 이유도, 심을 치료해 중풍을 잡는 이유도 여기에 있습니다.", "say": "환자가 말하는 장부 이름을 해부학으로 먼저 읽으면 처방이 어긋납니다.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 10, "chapter": "④ 오장", "tag": "오장 — 두 가지 일", "hook": ["다섯 장부,", "각각 <em>두 가지</em>만", "붙잡으면 정리됩니다"], "sub": "하는 일 두 가지와, 그것이 허해지면 드러나는 증상 — 이 짝으로 외웁니다.", "title": "오장 — 하는 일 두 가지 · 허해지면 드러나는 것", "blocks": [{"t": "table", "head": ["장부", "하는 일 두 가지", "허해지면"], "rows": [["간 肝", "소설(기를 퍼뜨려 순환)·장혈(혈 저장)", "옆구리 결림·짜증 / 눈 침침·생리 감소·손톱 갈라짐"], ["심 心", "주혈맥(혈과 혈관)·장신(정신)", "가슴 두근거림·불면·건망·불안"], ["비 脾", "운화(소화·운반)·통혈(혈이 새지 않게)", "무겁고 붓고 묽은 변 / 자반·과다 출혈"], ["폐 肺", "주기·사호흡, 선발·숙강, 통조수도, 피모", "기침·땀 새는 것·피부가 약해짐"], ["신 腎", "장정·주수·납기", "허리 시림·야뇨·들숨이 얕음"]], "cap": "간염 환자에게 실제로 소화기 약을 쓰는 일이 많고, 정신과 문제는 간과 심에서 갈라 봅니다.", "widths": ["12%", "40%", "48%"]}, {"t": "note", "kind": "tip", "title": "회사 비유로 외우면 한 번에 붙습니다", "text": "심은 군주(경영자), 간은 장군(영업·행동), 폐는 재상(내무·회계), 신은 근원(타고난 자본), 비는 감사팀입니다. 비는 ‘난로’, 위는 ‘믹서기’ — 위가 내리지 못하면 구역·신물·딸꾹질이 옵니다."}], "snap": ["소설·장혈", "주혈맥·장신", "운화·통혈"], "front_q": "간·심·비·폐·신,<br>각각 <em>두 가지</em> 일만 꼽으면?", "front_sub": "다섯 장부를 정리하는 가장 빠른 방법입니다.", "back_note": "하는 일 두 가지와 허해졌을 때의 증상을 짝으로 외우면, 증상 묶음에서 장부가 바로 떠오릅니다.", "say": "‘난로가 꺼지면 몸이 무겁고 붓고 설사한다’ — 비(脾)의 허증을 한 줄로 기억하세요.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 11, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 장부", "hook": ["“간이 안 좋다”는 말,", "한방에서는", "<em>무슨 뜻</em>일까요?"], "sub": "같은 말을 해부학으로 읽으면 처방이 어긋납니다.", "title": "한방의 간 = 목기운의 기능 묶음", "blocks": [{"t": "rows", "title": "두 가지 읽기", "items": [["해부학", "간의 염증·기능 저하 — 그것만 뜻하지 않는다"], ["한방", "자유로운 이동·소설·장혈·근육, 곧 목기운", 1]]}], "quiz": {"q": "‘간이 안 좋다’는 환자의 말을 한방에서 어떻게 읽어야 하는가?", "opts": ["해부학적 간의 염증·기능 저하만을 뜻한다", "몸속 목기운(자유로운 이동·소설·장혈·근육)의 상태를 뜻한다", "반드시 간경변을 확인해야 한다", "폐 기능 저하와 같은 뜻이다"], "ans": 1, "why": "한방의 간은 오른쪽 갈비 밑의 장기가 아니라 목기운을 하는 기능 묶음입니다. 그래서 간염 환자에게 소화기 약을 쓰는 일도 흔합니다."}, "snap": ["목기운", "기능 묶음", "핏덩이 아님"], "front_q": "‘간이 안 좋다’는 환자의 말,<br>한방에서는?", "front_sub": "구조가 아니라 기능으로 읽습니다.", "back_note": "한방의 간은 오른쪽 갈비 밑의 장기가 아니라 목기운을 하는 기능 묶음입니다. 그래서 간염 환자에게 소화기 약을 쓰는 일도 흔합니다.", "say": "환자가 어느 쪽 뜻으로 말하는지 먼저 확인해야 처방이 어긋나지 않습니다.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 12, "chapter": "⑤ 처방", "tag": "처방 — 기울기", "hook": ["“어디가 불편한가”보다", "“<em>어느 쪽으로 기울었나</em>”를", "먼저 묻습니다"], "sub": "음양이 재는 자라면, 처방은 그 자를 보고 반대쪽으로 미는 일입니다.", "title": "카운터에서 먼저 묻는 것 — 어느 쪽으로 기울었나", "blocks": [{"t": "rows", "title": "기울기를 읽으면 약이 빨리 좁혀집니다", "items": [["열로 기움", "얼굴 붉고 맥이 삭 — 청열·양음"], ["한으로 기움", "손발 차고 맥이 침 — 온리·보기"], ["겉은 열, 속은 찬", "상열하한 — 한쪽만 밀면 반드시 반동이 온다", 1], ["회복의 지표", "증상 하나가 아니라 추위·더위를 스스로 조절하는 힘"]]}, {"t": "note", "kind": "tip", "title": "약도, 침도 음양을 벗어나지 않습니다", "text": "인삼은 양(들숨)이라 기운 없을 때, 우황청심환은 음이라 열이 올라갈 때 씁니다. 침도 기를 내리거나 올리는 방향으로 놓습니다."}], "snap": ["카운터 질문", "반대로 민다", "되돌아오는 힘"], "front_q": "카운터에서 첫 질문,<br>“어디가 불편한가”로 충분할까요?", "front_sub": "음양이 재는 자라면 처방은 그 자를 보고 미는 일입니다.", "back_note": "“몸이 어느 쪽으로 기울었나”를 먼저 물으면 약이 훨씬 빨리 좁혀집니다. 한쪽만 밀면 반동이 오는 상열하한을 특히 조심합니다.", "say": "약을 쓰고 나서 다시 균형 쪽으로 돌아오는지 — 그 ‘되돌아오는 힘’을 봅니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 13, "chapter": "⑤ 처방", "tag": "처방 — 기울기별 약", "hook": ["기울기마다", "미는 약이", "다릅니다"], "sub": "열이면 식히고, 한이면 데우고, 막혔으면 풀고 — 상열하한은 위를 내리고 아래를 데웁니다.", "title": "기울기별로 미는 약", "blocks": [{"t": "tiles", "title": "네 갈래로 먼저 잡기", "items": [["열로 기움", "청열·양음", "석고·지모·맥문동·생지황 — 얼굴 붉고 맥이 삭"], ["한으로 기움", "온리·보기", "부자·건강·황기·계지 — 손발 차고 맥이 침"], ["위는 열, 아래는 찬", "상열하한", "오수유탕 — 위로 뜬 열을 내리고 아래를 데움"], ["기가 막힘", "행기·소간", "진피·지실·시호 — 울체를 풀어 순환을 되돌림"]]}], "match": [["열로 기움", "석고·지모·맥문동"], ["한으로 기움", "부자·건강·황기"], ["상열하한", "오수유탕"], ["기가 막힘", "진피·지실·시호"]], "snap": ["석고·지모", "부자·건강", "오수유탕"], "front_q": "열로 기운 사람에게<br>무엇을 밀까요?", "front_sub": "네 갈래 기울기마다 미는 방향과 약이 다릅니다.", "back_note": "열이면 청열·양음(석고·지모·맥문동·생지황), 한이면 온리·보기(부자·건강·황기·계지). 상열하한은 오수유탕, 기가 막히면 행기·소간(진피·지실·시호).", "say": "얼굴이 붉고 맥이 삭으면 열, 손발이 차고 맥이 침이면 한 — 손끝에서 먼저 갈립니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 14, "chapter": "⚠ 함정", "tag": "함정 — 이분법", "hook": ["‘음 체질·양 체질’로", "<em>자르지</em> 마세요"], "sub": "음양은 이름표가 아니라 지금 어느 쪽으로 얼마나 기울었나를 재는 자입니다.", "title": "이분법의 함정 — 같은 사람도 아침과 저녁이 다릅니다", "blocks": [{"t": "rows", "title": "빠지기 쉬운 세 함정", "items": [["딱 나누면", "태극도의 움직임을 버리게 된다", 1], ["무극을 목표로", "완전한 정지는 삶이 아니라 죽음"], ["배속 암기", "외우되, 그것으로 병리를 다 설명하려 들면 막힌다"]]}, {"t": "note", "kind": "tip", "title": "구조로 읽는 함정도 함께", "text": "‘간이 안 좋다’는 말은 한방에서 목기운이 안 좋다는 뜻입니다. 환자가 어느 쪽 뜻으로 말하는지 먼저 확인해야 처방이 어긋나지 않습니다."}], "ox": {"claim": "‘몸이 찬 사람은 평생 음 체질’ — 이렇게 딱 정해 두면 치료가 쉬워진다.", "answer": false, "explain": "음양은 이름표가 아니라 지금 기울었나를 재는 자입니다. 같은 사람도 아침과 저녁의 기울기가 다르고, 딱 나누는 순간 태극도의 움직임을 버리게 됩니다."}, "snap": ["이름표 아님", "무극 = 죽음", "아침저녁 다름"], "front_q": "‘음 체질·양 체질’,<br>딱 나눠 두면 편할까요?", "front_sub": "같은 사람도 아침과 저녁의 기울기가 다릅니다.", "back_note": "음양은 이름표가 아니라 지금 어느 쪽으로 얼마나 기울었나를 재는 자입니다. 딱 나누는 순간 태극도의 움직임을 버리게 됩니다.", "say": "체질로 단정해 두면 약을 바꿔야 할 때 놓칩니다. 그날의 기울기를 다시 보세요.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 15, "chapter": "★ 1강 정리", "tag": "복습 · 본편", "hook": ["1강 정리 —", "세 개의 자", "<em>음양 · 오행 · 오장</em>"], "sub": "병명이 아니라 좌표에 올려 보는 습관. 이 세 줄이 2강 이후 모든 처방의 바탕이 됩니다.", "title": "1강 복습 — 음양·오행·오장, 세 개의 자", "blocks": [{"t": "rows", "title": "이 네 줄만 남으면 됩니다", "items": [["음양", "고정된 실체가 아니라 기준 따라 바뀌는 대립 속성 — 치료는 반대쪽으로 미는 일"], ["건강", "완전한 평형이 아니라 계속 흔들리며 맞추는 동적 평형", 1], ["오행", "음양을 다시 나눈 것 — 목화는 양, 금수는 음, 토는 조절자"], ["오장", "구조가 아니라 기능 묶음 — 간은 목기운, 심에는 뇌의 일부"]]}, {"t": "note", "kind": "tip", "title": "여기까지 왔으면 1강은 끝났습니다", "text": "다음은 이 틀로 실제 처방을 읽습니다. 아래 ‘본편’에서 1강 영상 3편을 이어 보거나, 앱에서 같은 스텝을 열 수 있습니다."}], "links": [["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"], ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"], ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]], "app": "../v2/#/y/b0-1", "snap": ["세 개의 자", "동적 평형", "본편 3편"], "front_q": "1강에서 남아야 할<br>네 줄은?", "front_sub": "음양·오행·오장을 한 번에 정리합니다.", "back_note": "음양은 미는 자, 건강은 동적 평형, 오행은 음양의 재분할, 오장은 기능 묶음 — 이 네 줄이 2강 이후의 바탕입니다.", "say": "막히면 다시 1강 영상 3편으로 돌아오세요. 순서는 음양 → 오행 → 오장입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}];
+const KEY = 'hs-shorts-opt3-b0-1-v1';
+const TOTAL = DATA.length;
+const HAD = (() => { try { return !!localStorage.getItem(KEY); } catch(e){ return false; } })();
+const $ = id => document.getElementById(id);
+
+const DEF = { i:0, keep:0, again:0, queue:DATA.map((_, k) => k), done:{}, finished:false };
+let state = load();
+function load(){
+  try {
+    const r = JSON.parse(localStorage.getItem(KEY) || '{}');
+    const s = Object.assign({}, DEF, r);
+    s.queue = Array.isArray(r.queue) && r.queue.length ? r.queue : DEF.queue.slice();
+    s.done = r.done || {};
+    return s;
+  } catch(e){ return Object.assign({}, DEF, { queue: DEF.queue.slice() }); }
+}
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} }
+function doneCount(){ return Object.keys(state.done).length; }
+
+/* ── 블록 → 뒤면 ──────────────────────── */
+function backBlocks(c){
+  let rows = [], extra = '', quote = null, note = null, fig = null, road = null;
+  c.blocks.forEach(b => {
+    if (b.t === 'rows') rows = rows.concat(b.items.map(it => [it[0], it[1]]));
+    else if (b.t === 'tiles') rows = rows.concat(b.items.map(t => [t[0], `<b>${t[1]}</b> · ${t[2]}`]));
+    else if (b.t === 'table') rows = rows.concat(b.rows.map(r => [r[0], [r[1]].concat(r.slice(2)).join(' · ')]));
+    else if (b.t === 'quote') quote = b;
+    else if (b.t === 'note') note = b;
+    else if (b.t === 'fig') fig = b;
+    else if (b.t === 'road') road = b;
+  });
+  let out = '';
+  if (rows.length) out += `<div class="brows">` + rows.map(r =>
+    `<div class="brow"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('') + `</div>`;
+  if (fig) out += `<div class="bfig">${fig.svg}<p>${fig.cap}</p></div>`;
+  if (road) out += `<div class="broad">` + road.items.map(it => `<div><b>${it[0]}</b><span>${it[1]}</span></div>`).join('') + `</div>`;
+  if (quote) out += `<div class="bquote"><p>${quote.text}</p><span>${quote.by}</span></div>`;
+  if (note) out += `<div class="bnote"><b>${note.title}</b> ${note.text}</div>`;
+  return out;
+}
+function backLinks(c){
+  let out = '';
+  if (c.links) out += `<div class="blinks">` + c.links.map(l =>
+    `<a href="${l[1]}" target="_blank" rel="noopener"><span class="ic">▶</span><span>${l[0]}</span><span class="ar">↗</span></a>`).join('') + `</div>`;
+  if (c.app) out += `<div class="blinks"><a class="step" href="${c.app}"><span class="ic">藥</span><span>앱에서 이 스텝 열기</span><span class="ar">↗</span></a></div>`;
+  return out;
+}
+
+/* ── 카드 마크업 ──────────────────────── */
+function faceMarkup(c, idx){
+  return `
+  <div class="card" data-idx="${idx}">
+    <div class="face front">
+      <div class="inner">
+        <div class="fbadges">
+          <span class="fb m">트랙 1 · Step 1</span>
+          <span class="fb">${c.chapter}</span>
+          <span class="fb" style="margin-left:auto;background:none;border-color:transparent;color:#6E6A80">${idx+1}/${TOTAL}</span>
+        </div>
+        <div class="qblock">
+          <div class="qmark">?</div>
+          <h2 class="qtitle">${c.front_q}</h2>
+          <p class="qsub">${c.front_sub}</p>
+          <div class="snap">${c.snap.map(t => `<span>${t}</span>`).join('')}</div>
+          <div class="dots">${DATA.map((_, k) => `<i class="${k === idx ? 'on' : ''}"></i>`).join('')}</div>
+        </div>
+        <div class="flipcue"><span class="tap">↻</span><span>탭해서 <b>교수님 해설</b> 보기</span></div>
+      </div>
+    </div>
+    <div class="face back backface">
+      <div class="bwrap">
+        <div class="bhead"><span class="lbl">교수님 핵심 해설 · ${idx+1}/${TOTAL}</span>
+          <button class="xbtn" data-flip>← 질문으로</button></div>
+        <div class="bbody">
+          <p class="btitle">${c.title}</p>
+          ${backBlocks(c)}
+          <div class="bsay"><span>한 줄 정리</span>${c.say}</div>
+          ${backLinks(c)}
+        </div>
+        <div class="bsrc">본편 · <a href="${c.video[1]}" target="_blank" rel="noopener">${c.video[0]} ↗</a></div>
+      </div>
+    </div>
+  </div>`;
+}
+
+const stack = $('stack');
+const segs = $('segs');
+segs.innerHTML = DATA.map(() => '<div class="seg"></div>').join('');
+
+function paintSegs(){
+  [...segs.children].forEach((el, k) => {
+    const id = state.queue[k];
+    el.className = 'seg' + (k === state.i ? ' on' : '') + (state.done[id] ? ' done' : '');
+  });
+}
+function paintCount(){
+  $('pcount').textContent = `${doneCount()}/${TOTAL} 완료`;
+  if (state.queue[state.i] === 0 || state.queue[state.i]) {
+    const c = DATA[state.queue[state.i]] || DATA[0];
+    $('whoSub').textContent = `트랙 1 · Step 1 · ${c.chapter}`;
+  }
+}
+
+function buildStack(){
+  [...stack.querySelectorAll('.cardwrap')].forEach(n => n.remove());
+  for (let d = 2; d >= 1; d--) {
+    const k = state.i + d;
+    if (k >= state.queue.length) continue;
+    const w = document.createElement('div');
+    w.className = 'cardwrap behind' + d;
+    w.innerHTML = faceMarkup(DATA[state.queue[k]], state.queue[k]);
+    stack.appendChild(w);
+  }
+  if (state.i >= state.queue.length) { finish(); return; }
+  const w = document.createElement('div');
+  w.className = 'cardwrap top';
+  w.dataset.pos = 'top';
+  w.innerHTML = faceMarkup(DATA[state.queue[state.i]], state.queue[state.i]);
+  stack.appendChild(w);
+  bindTop(w);
+  paintSegs(); paintCount();
+}
+
+/* ── 뒤집기 ───────────────────────────── */
+let topCard = null;
+function bindTop(w){
+  topCard = w;
+  const card = w.querySelector('.card');
+  w.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return;
+    if (e.target.closest('[data-flip]')) { card.classList.remove('flipped'); return; }
+    if (dragged) return;
+    card.classList.toggle('flipped');
+  });
+}
+
+/* ── 스와이프 ─────────────────────────── */
+let sx = 0, sy = 0, dx = 0, dragged = false, down = false;
+const stKeep = $('stampKeep'), stAgain = $('stampAgain');
+
+stack.addEventListener('pointerdown', e => {
+  if (!topCard || e.target.closest('a')) return;
+  down = true; dragged = false; sx = e.clientX; sy = e.clientY; dx = 0;
+  topCard.classList.add('drag');
+});
+stack.addEventListener('pointermove', e => {
+  if (!down || !topCard) return;
+  dx = e.clientX - sx;
+  const dy = e.clientY - sy;
+  if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) dragged = true;
+  if (!dragged) return;
+  topCard.style.transform = `translate(${dx}px,${Math.abs(dx)*0.05}px) rotate(${dx*0.05}deg)`;
+  stKeep.classList.toggle('show', dx > 30);
+  stAgain.classList.toggle('show', dx < -30);
+});
+function endDrag(){
+  if (!down || !topCard) { down = false; return; }
+  down = false;
+  topCard.classList.remove('drag');
+  stKeep.classList.remove('show'); stAgain.classList.remove('show');
+  const w = topCard;
+  if (dragged && dx > 84) decide('keep', w);
+  else if (dragged && dx < -84) decide('again', w);
+  else { w.style.transform = ''; setTimeout(() => { dragged = false; }, 30); }
+  if (!dragged) w.style.transform = '';
+}
+stack.addEventListener('pointerup', endDrag);
+stack.addEventListener('pointercancel', endDrag);
+stack.addEventListener('pointerleave', () => { if (down) endDrag(); });
+
+/* ── 판단 ─────────────────────────────── */
+let busy = false;
+function decide(kind, wrap){
+  if (busy) return;
+  busy = true;
+  const w = wrap || topCard;
+  const id = state.queue[state.i];
+  state.done[id] = kind;
+  if (kind === 'keep') state.keep++;
+  else { state.again++; state.queue.push(id); }
+  save();
+  w.classList.add(kind === 'keep' ? 'gone-r' : 'gone-l');
+  setTimeout(() => {
+    state.i++;
+    if (state.i >= state.queue.length) { finish(); }
+    else { buildStack(); }
+    busy = false;
+  }, 330);
+}
+function finish(){
+  state.finished = true; save();
+  $('doneN').textContent = doneCount();
+  $('keepN').textContent = state.keep;
+  $('againN').textContent = state.again;
+  $('doneScreen').classList.add('show');
+  [...segs.children].forEach(el => el.className = 'seg done');
+  paintCount();
+}
+$('btnKeep').addEventListener('click', () => decide('keep'));
+$('btnAgain').addEventListener('click', () => decide('again'));
+function reset(){
+  state = { i:0, keep:0, again:0, queue: DATA.map((_, k) => k), done:{}, finished:false };
+  try { localStorage.removeItem(KEY); } catch(e){}
+  $('doneScreen').classList.remove('show');
+  buildStack();
+}
+$('restart').addEventListener('click', reset);
+$('closeBtn').addEventListener('click', reset);
+
+/* ── 시작 · 복원 ──────────────────────── */
+if (state.finished){ finish(); }
+else {
+  buildStack();
+  if (HAD && (doneCount() > 0 || state.i > 0)){
+    const te = $('resumeTe');
+    te.textContent = `이어보기 — ${doneCount()}/${TOTAL}장 완료 · ${state.queue[state.i] + 1}번째 카드부터`;
+    te.classList.add('show');
+  }
+}
+</script>
+</body>
+</html>

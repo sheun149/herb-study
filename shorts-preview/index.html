@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08080C">
+<title>한약 공부방 쇼츠 시안 3종 · 1강 음양·오행·오장</title>
+<style>
+:root{
+  --bg:#08080C; --ink:#FAF8F4; --dim:#A6A2B4;
+  --mint:#37E0A6; --amber:#FFC24B; --violet:#9C8CFF; --sky:#5EB8FF; --rose:#FF7A8A;
+  --line:rgba(255,255,255,.11);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  letter-spacing:-0.02em;-webkit-font-smoothing:antialiased}
+body{min-height:100vh;background:
+  radial-gradient(520px 340px at 88% -6%,rgba(55,224,166,.16),transparent 70%),
+  radial-gradient(460px 320px at 4% 12%,rgba(156,140,255,.16),transparent 72%),
+  radial-gradient(520px 360px at 50% 108%,rgba(255,122,138,.10),transparent 70%),
+  var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:26px 18px 40px}
+
+/* 헤더 */
+.brand{display:flex;align-items:center;gap:9px}
+.logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;font-weight:900;
+  background:linear-gradient(145deg,#6EE7B7,#37E0A6 45%,#0EA5E9);color:#04231A;box-shadow:0 10px 24px -10px rgba(55,224,166,.9)}
+.brand b{font-size:13px;font-weight:900;letter-spacing:-0.02em}
+.brand span{display:block;font-size:10px;color:var(--dim);font-weight:700;margin-top:1px}
+
+h1{margin:20px 0 0;font-size:27px;line-height:1.28;font-weight:900;letter-spacing:-0.05em;word-break:keep-all}
+h1 em{font-style:normal;color:var(--mint)}
+.lead{margin:9px 0 0;font-size:12.5px;line-height:1.62;color:var(--dim);font-weight:600;word-break:keep-all}
+.lead b{color:#E7E4F2;font-weight:800}
+
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px;border-radius:99px;
+  font-size:10.5px;font-weight:800;color:#D9D5E6;background:rgba(255,255,255,.05);border:1px solid var(--line)}
+.chip i{font-style:normal;color:var(--mint)}
+.chip.am i{color:var(--amber)}
+.chip.vi i{color:var(--violet)}
+
+.sect{margin:26px 0 0;font-size:11px;font-weight:900;letter-spacing:.06em;color:#7E7994;text-transform:uppercase}
+
+/* 시안 카드 */
+.opt{position:relative;display:block;margin-top:12px;padding:16px 16px 15px;border-radius:20px;text-decoration:none;color:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border:1px solid var(--line);box-shadow:0 24px 44px -34px rgba(0,0,0,.95);overflow:hidden;transition:transform .16s,border-color .2s}
+.opt:active{transform:scale(.994)}
+.opt::after{content:"";position:absolute;inset:-40% -30% auto auto;width:220px;height:220px;border-radius:50%;filter:blur(48px);opacity:.5;pointer-events:none}
+.opt.o1::after{background:radial-gradient(circle,rgba(55,224,166,.55),transparent 70%)}
+.opt.o2::after{background:radial-gradient(circle,rgba(255,194,75,.42),transparent 70%)}
+.opt.o3::after{background:radial-gradient(circle,rgba(156,140,255,.5),transparent 70%)}
+.ohead{display:flex;align-items:center;gap:8px;position:relative;z-index:2}
+.num{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto}
+.o1 .num{background:rgba(55,224,166,.16);color:#9BF0D0;border:1px solid rgba(55,224,166,.35)}
+.o2 .num{background:rgba(255,194,75,.16);color:#FFDE9E;border:1px solid rgba(255,194,75,.35)}
+.o3 .num{background:rgba(156,140,255,.18);color:#CFC6FF;border:1px solid rgba(156,140,255,.38)}
+.oname{min-width:0;flex:1}
+.oname b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-0.03em}
+.oname span{display:block;font-size:10.5px;color:var(--dim);font-weight:700;margin-top:2px}
+.go{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:10px;
+  font-size:11px;font-weight:900;color:#04231A}
+.o1 .go{background:linear-gradient(180deg,#49E9B2,#22C68F);box-shadow:0 3px 0 #12966A}
+.o2 .go{background:linear-gradient(180deg,#FFD079,#F5A524);box-shadow:0 3px 0 #C77E0C}
+.o3 .go{background:linear-gradient(180deg,#B7A9FF,#8877F0);color:#170E33;box-shadow:0 3px 0 #6350CF}
+
+.oviz{position:relative;z-index:2;display:flex;gap:7px;margin-top:13px}
+.oviz>div{flex:1;min-width:0;border-radius:12px;padding:8px 7px;text-align:center;
+  background:rgba(10,10,16,.45);border:1px solid rgba(255,255,255,.08)}
+.oviz b{display:block;font-size:10px;font-weight:900;color:#EDEAF6;letter-spacing:-0.02em}
+.oviz span{display:block;margin-top:2px;font-size:8.5px;font-weight:800;color:#8E8AA2}
+.oviz .key{background:rgba(55,224,166,.12);border-color:rgba(55,224,166,.3)}
+.oviz .key span{color:#8FE9C9}
+
+.pts{position:relative;z-index:2;margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.pts li{display:flex;align-items:flex-start;gap:6px;font-size:10.8px;line-height:1.5;color:#BDB9CC;font-weight:700;word-break:keep-all}
+.pts li i{font-style:normal;font-size:9px;margin-top:2px;flex:0 0 auto}
+.o1 .pts li i{color:var(--mint)}.o2 .pts li i{color:var(--amber)}.o3 .pts li i{color:var(--violet)}
+
+.openline{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;
+  padding-top:11px;border-top:1px dashed rgba(255,255,255,.12);font-size:10px;font-weight:800;color:#8E8AA2}
+.openline b{color:#DCD8E8;font-weight:900}
+
+/* 안내 */
+.note{margin-top:22px;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.note b{display:block;font-size:10.5px;font-weight:900;color:#EDEAF6;margin-bottom:4px}
+.note p{margin:0;font-size:10.5px;line-height:1.6;color:var(--dim);font-weight:600;word-break:keep-all}
+.note p+p{margin-top:6px}
+.foot{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+.foot button,.foot a{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 12px;border-radius:11px;
+  font-family:inherit;font-size:10.5px;font-weight:900;text-decoration:none;cursor:pointer;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:#C9C5D8}
+.foot a{background:rgba(55,224,166,.12);border-color:rgba(55,224,166,.32);color:#9BF0D0}
+.copy{margin-top:16px;font-size:9.5px;color:#6B667E;font-weight:700;text-align:center;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <div class="logo">藥</div>
+    <div><b>한약 공부방 · 쇼츠 시안</b><span>최형석 교수 232편 · 트랙 1 Step 1</span></div>
+  </div>
+
+  <h1>1강 <em>음양·오행·오장</em>을<br>15장으로 쪼개 봤습니다</h1>
+  <p class="lead">
+    그림만으로는 어느 시안이 손에 붙는지 알기 어려워서, <b>직접 눌러 볼 수 있는 웹</b>으로 만들었습니다.
+    세 시안 모두 <b>같은 15장</b>을 담고 있고, <b>3장만 봐도 진도가 저장</b>됩니다.
+  </p>
+  <div class="chips">
+    <span class="chip"><i>✓</i> 1강 15장 (내용 누락 없이)</span>
+    <span class="chip am"><i>✓</i> 3/15장 완료 표시</span>
+    <span class="chip vi"><i>✓</i> 새로고침해도 이어보기</span>
+  </div>
+
+  <div class="sect">시안 3종 — 눌러서 바로 비교</div>
+
+  <a class="opt o1" href="opt1.html">
+    <div class="ohead">
+      <div class="num">1</div>
+      <div class="oname"><b>풀스크린 세로 릴스형</b><span>숏폼에 가장 가까운 — 한 장씩 꽉 차게</span></div>
+      <span class="go">열기 →</span>
+    </div>
+    <div class="oviz">
+      <div class="key"><b>한 장 = 한 화면</b><span>세로 스와이프</span></div>
+      <div><b>퀴즈 3장</b><span>정답 +20 XP</span></div>
+      <div><b>저장 · 오답</b><span>오른쪽 레일</span></div>
+    </div>
+    <ul class="pts">
+      <li><i>●</i> 스와이프로만 넘어가고, 상단에 15칸 스토리 진행 막대</li>
+      <li><i>●</i> 상단 <b>‘3/15장 완료’</b> 칩 — 본 만큼 바로 올라갑니다</li>
+      <li><i>●</i> 새로고침하면 마지막 본 카드로 자동 복귀 + 정답·저장·오답 유지</li>
+    </ul>
+    <div class="openline"><span>추천 — <b>짧게 자주</b> 볼 때</span><span>shorts-preview/opt1.html</span></div>
+  </a>
+
+  <a class="opt o2" href="opt2.html">
+    <div class="ohead">
+      <div class="num">2</div>
+      <div class="oname"><b>듀오링고 콤보 배틀형</b><span>개념 한 입 → 바로 게임으로 확인</span></div>
+      <span class="go">열기 →</span>
+    </div>
+    <div class="oviz">
+      <div class="key"><b>개념 카드</b><span>+5 XP</span></div>
+      <div><b>스피드 매칭</b><span>4쌍</span></div>
+      <div><b>OX · 4지선다</b><span>콤보</span></div>
+    </div>
+    <ul class="pts">
+      <li><i>●</i> 개념 10장 사이에 매칭 1장 · OX 1장 · 4지선다 3장이 섞입니다</li>
+      <li><i>●</i> 콤보·XP·진행 바가 계속 쌓여서 ‘오늘 몇 장 했는지’가 보입니다</li>
+      <li><i>●</i> 하단 <b>‘n/15장 완료’</b> — 새로고침해도 XP·콤보·정답 상태 그대로</li>
+    </ul>
+    <div class="openline"><span>추천 — <b>문제 풀며</b> 외울 때</span><span>shorts-preview/opt2.html</span></div>
+  </a>
+
+  <a class="opt o3" href="opt3.html">
+    <div class="ohead">
+      <div class="num">3</div>
+      <div class="oname"><b>스토리 + 플립 카드덱형</b><span>질문을 보고 뒤집어 해설 확인</span></div>
+      <span class="go">열기 →</span>
+    </div>
+    <div class="oviz">
+      <div class="key"><b>탭 = 플립</b><span>질문 ↔ 해설</span></div>
+      <div><b>좌우 스와이프</b><span>박힘 / 다시</span></div>
+      <div><b>회독 큐</b><span>다시는 뒤에</span></div>
+    </div>
+    <ul class="pts">
+      <li><i>●</i> 앞면은 임상 질문, 탭하면 교수님 해설·표·도식이 뒤집혀 나옵니다</li>
+      <li><i>●</i> ‘머리에 박힘’은 넘기고, ‘한 번 더’는 큐 뒤로 다시 붙습니다</li>
+      <li><i>●</i> 어디까지 봤는지·박힘/다시 개수가 저장돼 다음 날 이어집니다</li>
+    </ul>
+    <div class="openline"><span>추천 — <b>한 장을 깊게</b> 볼 때</span><span>shorts-preview/opt3.html</span></div>
+  </a>
+
+  <div class="note">
+    <b>진도 저장은 이 기기의 브라우저에만 됩니다 (localStorage)</b>
+    <p>시안마다 따로 저장됩니다(opt1 / opt2 / opt3). 3장이나 5장만 보고 창을 닫아도, 다시 열면 그 자리에서 이어집니다. 아래 버튼으로 초기화할 수 있습니다.</p>
+    <p>세 시안 모두 <b>트랙 1 Step 1(1강)</b>의 실제 강의 내용을 15장으로 나눈 것이고, 각 카드의 ‘본편’은 그 내용이 나온 유튜브 강의로 연결됩니다.</p>
+  </div>
+
+  <div class="foot">
+    <button id="resetAll">이 페이지 시안 진도 모두 초기화</button>
+    <a href="../v2/#/y/b0-1">본편 앱에서 1강 열기 ↗</a>
+  </div>
+  <div class="copy">한약 공부방 · 쇼츠 시안 미리보기<br>수현님 확인용 — 2026-12-13</div>
+</div>
+<script>
+document.getElementById('resetAll').addEventListener('click', () => {
+  ['hs-shorts-opt1-b0-1-v1','hs-shorts-opt2-b0-1-v1','hs-shorts-opt3-b0-1-v1'].forEach(k => {
+    try { localStorage.removeItem(k); } catch(e){}
+  });
+  const b = document.getElementById('resetAll');
+  b.textContent = '초기화 완료 — 시안을 다시 열어 보세요';
+  setTimeout(() => { b.textContent = '이 페이지 시안 진도 모두 초기화'; }, 2200);
+});
+</script>
+</body>
+</html>

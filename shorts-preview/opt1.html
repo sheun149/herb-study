@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07070B">
+<title>한약 공부방 쇼츠 1안 · 1강 음양·오행·오장 (15장)</title>
+<style>
+:root{
+  --bg:#07070B;
+  --ink:#F6F5FF;
+  --dim:#9AA0B4;
+  --mint:#34D399;
+  --amber:#FBBF24;
+  --rose:#FB7185;
+  --violet:#A78BFA;
+  --sky:#60A5FA;
+  --card:rgba(255,255,255,.055);
+  --card2:rgba(255,255,255,.085);
+  --line:rgba(255,255,255,.105);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#000;color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+  font-feature-settings:"tnum" on;letter-spacing:-0.01em;overflow:hidden}
+.app{position:relative;width:100%;max-width:430px;height:100%;margin:0 auto;display:flex;flex-direction:column;
+  background:var(--bg);overflow:hidden}
+
+/* ── 상단 바 ───────────────────────────── */
+.topbar{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px;position:relative;z-index:5}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.logo{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:13px;font-weight:900;
+  background:linear-gradient(145deg,#6EE7B7,#34D399 45%,#0EA5E9);color:#04231A;box-shadow:0 6px 18px -6px rgba(52,211,153,.8)}
+.brand b{font-size:13.5px;font-weight:800;letter-spacing:-0.02em}
+.brand span{font-size:10.5px;color:var(--dim);font-weight:600}
+.chips{display:flex;align-items:center;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 9px;border-radius:99px;
+  font-size:11px;font-weight:800;background:var(--card);border:1px solid var(--line);color:#DCDCF2}
+.chip.xp{color:#FDE68A;border-color:rgba(251,191,36,.28);background:rgba(251,191,36,.10)}
+.chip.xp.bump{animation:bump .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{0%{transform:scale(1)}40%{transform:scale(1.16)}100%{transform:scale(1)}}
+
+/* ── 스토리형 진행 세그먼트 ─────────────── */
+.segs{display:flex;gap:4px;padding:0 16px 8px;position:relative;z-index:5}
+.seg{position:relative;flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.seg.done{background:rgba(255,255,255,.55)}
+.seg.on::after{content:"";position:absolute;inset:0;border-radius:99px;transform-origin:left;
+  background:linear-gradient(90deg,var(--mint),#A7F3D0);animation:fill 15s linear forwards}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.seg.flag::before{content:"";position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;
+  background:var(--rose);box-shadow:0 0 0 2px var(--bg);z-index:2}
+
+/* ── 피드 / 슬라이드 ───────────────────── */
+.feed{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-snap-type:y mandatory;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.feed::-webkit-scrollbar{display:none}
+.slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;
+  display:flex;flex-direction:column;padding:6px 16px 12px;overflow:hidden}
+.aura{position:absolute;inset:-20% -30% auto -30%;height:62%;pointer-events:none;filter:blur(46px);opacity:.55}
+.aura i{position:absolute;display:block;border-radius:50%}
+.aura i:nth-child(1){width:240px;height:240px;left:-30px;top:20px;background:radial-gradient(circle,rgba(52,211,153,.55),transparent 70%)}
+.aura i:nth-child(2){width:220px;height:220px;right:-20px;top:90px;background:radial-gradient(circle,rgba(167,139,250,.45),transparent 70%)}
+.slide.s2 .aura i:nth-child(1){background:radial-gradient(circle,rgba(96,165,250,.5),transparent 70%)}
+.slide.s3 .aura i:nth-child(1){background:radial-gradient(circle,rgba(251,191,36,.42),transparent 70%)}
+.slide.s4 .aura i:nth-child(1){background:radial-gradient(circle,rgba(251,113,133,.42),transparent 70%)}
+.slide.s5 .aura i:nth-child(1){background:radial-gradient(circle,rgba(167,139,250,.5),transparent 70%)}
+.slide.s6 .aura i:nth-child(1){background:radial-gradient(circle,rgba(52,211,153,.48),transparent 70%)}
+
+.slide-body{position:relative;z-index:2;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;
+  padding-right:46px;scrollbar-width:none;display:flex;flex-direction:column;gap:13px}
+.slide-body::-webkit-scrollbar{display:none}
+
+.eyebrow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:2px}
+.pill{display:inline-flex;align-items:center;height:21px;padding:0 8px;border-radius:7px;font-size:10px;font-weight:800;
+  letter-spacing:-0.005em;background:rgba(255,255,255,.08);border:1px solid var(--line);color:#D9D9EE}
+.pill.t1{color:#A7F3D0;background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.26)}
+.pill.t2{color:#BFDBFE;background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.26)}
+.pill.t3{color:#FDE68A;background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.26)}
+.eyebrow .dot{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.3)}
+
+/* 후킹 타이틀 */
+.hook{margin:0;font-size:25px;line-height:1.34;font-weight:900;letter-spacing:-0.05em;word-break:keep-all}
+.hook .l{display:block}
+.hook .hl{display:inline;background:linear-gradient(180deg,transparent 58%,rgba(52,211,153,.30) 58%);
+  box-shadow:inset 0 -1px 0 rgba(52,211,153,0)} 
+.slide.s2 .hook .hl,.slide.s3 .hook .hl{background:linear-gradient(180deg,transparent 58%,rgba(96,165,250,.30) 58%)}
+.slide.s4 .hook .hl,.slide.s5 .hook .hl{background:linear-gradient(180deg,transparent 58%,rgba(251,191,36,.30) 58%)}
+.hook em{font-style:normal;color:var(--mint)}
+.slide.s2 .hook em,.slide.s3 .hook em{color:#7DD3FC}
+.slide.s4 .hook em,.slide.s5 .hook em{color:var(--amber)}
+.slide.s6 .hook em{color:#6EE7B7}
+.sub{margin:0;font-size:12.5px;line-height:1.5;color:var(--dim);font-weight:600;letter-spacing:-0.02em;word-break:keep-all}
+
+/* 도식 패널 */
+.panel{border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
+  border:1px solid var(--line);padding:13px;box-shadow:0 18px 40px -30px rgba(0,0,0,.9)}
+.ptitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.ptitle b{font-size:11px;font-weight:900;letter-spacing:.02em;color:#E6E6F7}
+.ptitle span{font-size:9.5px;font-weight:800;color:#8F94AA;letter-spacing:.04em;text-transform:uppercase}
+
+/* 흐름 도식 */
+.flow{display:flex;align-items:center;gap:6px}
+.fnode{flex:1;min-width:0;border-radius:13px;padding:9px 10px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.09)}
+.fnode b{display:block;font-size:13px;font-weight:900;letter-spacing:-0.03em;margin-bottom:3px}
+.fnode span{display:block;font-size:9.5px;line-height:1.45;color:#A9AEC2;font-weight:600;word-break:keep-all}
+.fnode.hot{background:linear-gradient(180deg,rgba(52,211,153,.16),rgba(52,211,153,.05));border-color:rgba(52,211,153,.35);box-shadow:0 0 0 1px rgba(52,211,153,.08) inset}
+.fnode.hot b{color:#9BF6CF}
+.s2 .fnode.hot,.s3 .fnode.hot{background:linear-gradient(180deg,rgba(96,165,250,.16),rgba(96,165,250,.05));border-color:rgba(96,165,250,.35)}
+.s2 .fnode.hot b,.s3 .fnode.hot b{color:#BFDBFE}
+.s4 .fnode.hot,.s5 .fnode.hot{background:linear-gradient(180deg,rgba(251,191,36,.15),rgba(251,191,36,.04));border-color:rgba(251,191,36,.32)}
+.s4 .fnode.hot b,.s5 .fnode.hot b{color:#FDE68A}
+.farrow{flex:0 0 44px;text-align:center;font-size:9px;font-weight:900;color:#8F94AA;line-height:1.3}
+.farrow i{display:block;font-style:normal;font-size:15px;color:rgba(255,255,255,.45);margin-bottom:1px}
+.farrow.down{flex:0 0 auto}
+
+/* 2열 비교 */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:9px}
+.tcol{border-radius:13px;padding:9px 10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.08)}
+.tcol h4{margin:0 0 4px;font-size:10.5px;font-weight:900;letter-spacing:-0.02em;color:#E9E9F8}
+.tcol p{margin:0 0 6px;font-size:9.5px;line-height:1.45;color:#A9AEC2;font-weight:600;word-break:keep-all}
+.tcol b{font-size:11px;font-weight:900;color:var(--mint)}
+.tcol.cold b{color:#93C5FD}
+.tcol.warm b{color:#FCD34D}
+
+/* 약재 칩 */
+.herbs{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.hb{display:inline-flex;align-items:center;height:21px;padding:0 7px;border-radius:6px;font-size:10px;font-weight:800;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#E4E4F2}
+.hb.g{color:#A7F3D0;background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.28)}
+.hb.b{color:#BFDBFE;background:rgba(96,165,250,.13);border-color:rgba(96,165,250,.28)}
+.hb.y{color:#FDE68A;background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.28)}
+.hb.r{color:#FECDD3;background:rgba(251,113,133,.13);border-color:rgba(251,113,133,.28)}
+.hb.minus{text-decoration:line-through;opacity:.55}
+.hb .eq{font-size:9px;opacity:.8;margin-right:2px}
+
+/* 목록형 표 */
+.rows{display:flex;flex-direction:column;gap:1px;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.06)}
+.row{display:flex;align-items:center;gap:8px;padding:8px 10px;background:rgba(10,10,16,.55)}
+.row .k{flex:0 0 auto;font-size:11px;font-weight:900;letter-spacing:-0.02em;color:#F0F0FA;min-width:0}
+.row .arw{flex:0 0 auto;font-size:10px;color:#7C8199;font-weight:900}
+.row .v{flex:1;font-size:10px;line-height:1.4;color:#AEB3C6;font-weight:600;text-align:right;word-break:keep-all}
+.row .v b{color:#E9E9F8;font-weight:800}
+.row.key{background:rgba(52,211,153,.10)}
+.row.key .k{color:#9BF6CF}
+.s4 .row.key,.s5 .row.key{background:rgba(251,191,36,.10)}
+.s4 .row.key .k,.s5 .row.key .k{color:#FDE68A}
+
+/* 인용 */
+.quote{position:relative;padding:10px 12px 10px 30px;border-radius:13px;background:rgba(255,255,255,.035);
+  border-left:2px solid rgba(167,139,250,.55)}
+.quote:before{content:"“";position:absolute;left:10px;top:4px;font-size:22px;font-weight:900;color:rgba(167,139,250,.75);line-height:1}
+.quote p{margin:0;font-size:10.5px;line-height:1.55;color:#C9C9DE;font-weight:600;word-break:keep-all}
+.quote span{display:block;margin-top:4px;font-size:9px;color:#8287A0;font-weight:800}
+
+/* ── 우측 액션바 ──────────────────────── */
+.rail{position:absolute;right:9px;top:52%;transform:translateY(-50%);z-index:6;display:flex;flex-direction:column;gap:12px}
+.act{width:38px;display:flex;flex-direction:column;align-items:center;gap:4px;background:none;border:0;padding:0;cursor:pointer;text-decoration:none}
+.act .circle{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:#E3E3F2;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px);
+  transition:transform .2s cubic-bezier(.2,1.5,.4,1),background .2s,border-color .2s,color .2s}
+.act .circle svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.act:active .circle{transform:scale(.9)}
+.act .lbl{font-size:8px;font-weight:800;color:#9AA0B4;letter-spacing:-0.01em}
+.act.on .circle{background:rgba(52,211,153,.22);border-color:rgba(52,211,153,.45);color:#9BF6CF;box-shadow:0 0 18px -6px rgba(52,211,153,.7)}
+.act.on .lbl{color:#9BF6CF}
+.act.warn.on .circle{background:rgba(251,113,133,.2);border-color:rgba(251,113,133,.45);color:#FECDD3;box-shadow:0 0 18px -6px rgba(251,113,133,.7)}
+.act.warn.on .lbl{color:#FECDD3}
+
+/* ── 퀴즈 ─────────────────────────────── */
+.quiz{position:relative;z-index:4;margin-top:10px;border-radius:20px;padding:12px 13px 13px;
+  background:linear-gradient(180deg,rgba(20,20,30,.94),rgba(12,12,20,.96));
+  border:1px solid rgba(255,255,255,.11);box-shadow:0 -10px 40px -20px rgba(0,0,0,.9),0 20px 40px -30px #000}
+.qhead{display:flex;align-items:center;gap:6px;margin-bottom:7px}
+.qhead .tag{display:inline-flex;align-items:center;gap:4px;height:19px;padding:0 7px;border-radius:6px;
+  font-size:9px;font-weight:900;letter-spacing:.02em;background:rgba(251,191,36,.14);border:1px solid rgba(251,191,36,.3);color:#FDE68A}
+.qhead .timer{margin-left:auto;display:flex;align-items:center;gap:4px;font-size:9px;font-weight:800;color:#8F94AA}
+.qhead .timer i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--amber);animation:pulse 1.4s infinite}
+@keyframes pulse{0%,100%{opacity:.35;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.qtext{margin:0 0 9px;font-size:13.5px;line-height:1.45;font-weight:800;letter-spacing:-0.03em;word-break:keep-all}
+.opts{display:grid;gap:6px}
+.opt{position:relative;display:flex;align-items:center;gap:8px;width:100%;min-height:42px;padding:8px 10px;
+  border-radius:13px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.11);
+  color:#EDEDF8;font-family:inherit;font-size:11.5px;font-weight:700;line-height:1.35;text-align:left;
+  letter-spacing:-0.02em;word-break:keep-all;cursor:pointer;
+  transition:transform .16s cubic-bezier(.2,1.5,.4,1),background .2s,border-color .2s}
+.opt:active{transform:scale(.985)}
+.opt .mk{flex:0 0 20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:10px;font-weight:900;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);color:#C7CBE0}
+.opt.right{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.5);color:#D1FAE5}
+.opt.right .mk{background:var(--mint);border-color:var(--mint);color:#04231A}
+.opt.wrong{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.42);color:#FFE4E6}
+.opt.wrong .mk{background:var(--rose);border-color:var(--rose);color:#2A0710}
+.opt:disabled{cursor:default}
+.why{display:none;margin-top:8px;padding:9px 10px;border-radius:11px;background:rgba(255,255,255,.045);
+  border:1px dashed rgba(255,255,255,.14);font-size:10px;line-height:1.5;color:#B9BDD0;font-weight:600;word-break:keep-all}
+.why.on{display:block;animation:slideIn .3s cubic-bezier(.2,1,.3,1)}
+.why b{color:#E9E9F8;font-weight:800}
+@keyframes slideIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.src{display:flex;align-items:center;gap:5px;margin-top:8px;font-size:9px;color:#7B8098;font-weight:700}
+.src a{color:#9BF6CF;text-decoration:none;font-weight:800;border-bottom:1px solid rgba(52,211,153,.35)}
+.s4 .src a,.s5 .src a{color:#FDE68A;border-bottom-color:rgba(251,191,36,.35)}
+
+/* ── 콤보 버스트 ──────────────────────── */
+.burst{position:absolute;inset:0;z-index:20;display:none;place-items:center;pointer-events:none}
+.burst.go{display:grid;background:radial-gradient(circle at 50% 58%,rgba(4,4,8,.88) 0,rgba(4,4,8,.55) 32%,rgba(4,4,8,0) 66%)}
+.burst-inner{text-align:center;transform:translateY(64px);animation:pop .95s cubic-bezier(.16,1.2,.3,1) forwards}
+@keyframes pop{0%{opacity:0;transform:translateY(80px) scale(.72)}20%{opacity:1;transform:translateY(64px) scale(1.04)}68%{opacity:1;transform:translateY(64px) scale(1)}100%{opacity:0;transform:translateY(44px) scale(1.02)}}
+.burst .stamp{display:block;font-size:11px;font-weight:900;letter-spacing:.18em;color:#6EE7B7;margin:0 0 15px;line-height:1}
+.burst .combo{font-size:37px;font-weight:900;letter-spacing:-0.06em;line-height:1.12;color:#FDE68A;
+  text-shadow:0 2px 0 rgba(180,83,9,.3),0 12px 34px rgba(251,191,36,.45)}
+.burst .combo small{font-size:18px;letter-spacing:-0.02em;color:#FCD34D;font-weight:900}
+.burst .xpline{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:5px 13px;border-radius:99px;
+  font-size:13px;font-weight:900;color:#04231A;background:linear-gradient(135deg,#A7F3D0,#34D399);
+  box-shadow:0 8px 26px -8px rgba(52,211,153,.85)}
+.burst .badge{margin-top:9px;font-size:10px;font-weight:800;color:#C7C7DB;letter-spacing:-0.01em}
+.cf{position:absolute;left:50%;top:58%;width:7px;height:7px;border-radius:2px;opacity:0;
+  animation:cf 1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes cf{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}100%{opacity:0;
+  transform:translate(calc(var(--dx) * 1px),calc(var(--dy) * 1px)) scale(1) rotate(var(--rot))}}
+.haptic{position:absolute;inset:0;pointer-events:none;z-index:19;border-radius:0;box-shadow:inset 0 0 0 2px rgba(52,211,153,0)}
+.haptic.flash{animation:flash .5s ease-out}
+@keyframes flash{0%{box-shadow:inset 0 0 60px rgba(52,211,153,.35)}100%{box-shadow:inset 0 0 0 rgba(52,211,153,0)}}
+
+/* ── 1강 15장 · 추가 컴포넌트 ───────────────── */
+.chip.done{color:#A7F3D0;border-color:rgba(52,211,153,.30);background:rgba(52,211,153,.12);font-variant-numeric:tabular-nums}
+.chip.resume{cursor:pointer;color:#FDE68A;border-color:rgba(251,191,36,.30);background:rgba(251,191,36,.10)}
+.chips{flex-wrap:nowrap}
+.brand b{font-size:12.5px}
+.brand span{font-size:9.5px}
+
+.resumebar{display:none;margin:0 16px 8px;padding:7px 11px;border-radius:11px;align-items:center;gap:7px;
+  background:rgba(251,191,36,.10);border:1px solid rgba(251,191,36,.26);color:#FDE68A;
+  font-size:10.5px;font-weight:800;letter-spacing:-0.02em;cursor:pointer;position:relative;z-index:5}
+.resumebar.on{display:flex}
+.resumebar i{font-style:normal;font-size:12px}
+.resumebar em{font-style:normal;margin-left:auto;font-size:9.5px;color:#B7A16A;font-weight:700}
+
+.blk{display:flex;flex-direction:column;gap:7px}
+.bh{display:flex;align-items:center;gap:6px;font-size:9.5px;font-weight:900;color:#8F94AA;letter-spacing:.03em;text-transform:uppercase}
+.bh::before{content:"";width:10px;height:2px;border-radius:2px;background:rgba(167,139,250,.75)}
+
+table.tbl{width:100%;border-collapse:separate;border-spacing:0 1px;font-size:9.2px;table-layout:fixed}
+table.tbl th{font-size:8.6px;font-weight:900;color:#8F94AA;letter-spacing:.02em;padding:0 5px 4px;text-align:left;font-weight:800}
+table.tbl td{padding:6px 5px;background:rgba(10,10,16,.55);color:#AEB3C6;font-weight:600;line-height:1.4;vertical-align:top;word-break:keep-all}
+table.tbl tr:nth-child(2) td:first-child{border-radius:9px 0 0 9px}
+table.tbl tr:last-child td:first-child{border-radius:9px 0 0 9px}
+table.tbl tr:last-child td:last-child{border-radius:0 9px 9px 0}
+table.tbl td:first-child{color:#F0F0FA;font-weight:900}
+table.tbl td:nth-child(5){color:#9BF6CF;font-weight:800}
+.tcap{margin:6px 1px 0;font-size:9.2px;line-height:1.5;color:#8F94AA;font-weight:600;word-break:keep-all}
+.tcap b{color:#C9C9DE}
+
+.tiles{display:flex;flex-direction:column;gap:1px;border-radius:11px;overflow:hidden;background:rgba(255,255,255,.06)}
+.tile{padding:7px 10px;background:rgba(10,10,16,.55)}
+.tile .tt{display:flex;align-items:baseline;gap:6px}
+.tile .ta{font-size:11px;font-weight:900;color:#F0F0FA;letter-spacing:-0.02em}
+.tile .tn{margin-left:auto;font-size:9.5px;font-weight:900;color:#9BF6CF}
+.tile .td{margin-top:2px;font-size:9.3px;line-height:1.45;color:#AEB3C6;font-weight:600;word-break:keep-all}
+
+.road{display:flex;align-items:stretch;gap:5px}
+.rd{flex:1;min-width:0;border-radius:12px;padding:8px 5px;text-align:center;
+  background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.10)}
+.rd b{display:block;font-size:12px;font-weight:900;letter-spacing:-0.03em;color:#F0F0FA}
+.rd span{display:block;margin-top:1px;font-size:9px;font-weight:800;color:#9BF6CF}
+.rd.a b{color:#A7F3D0}.rd.b b{color:#BFDBFE}.rd.b span{color:#93C5FD}.rd.c b{color:#FDE68A}.rd.c span{color:#FCD34D}
+
+.fig{background:#F7FBFA;border-radius:14px;padding:8px 8px 7px;border:1px solid rgba(255,255,255,.12)}
+.fig svg{display:block;width:100%;height:auto}
+.fig p{margin:6px 2px 0;font-size:9.3px;line-height:1.45;color:#5B6B7C;font-weight:600;word-break:keep-all}
+
+.bn{border-radius:12px;padding:9px 10px 10px;background:rgba(167,139,250,.10);border-left:2px solid rgba(167,139,250,.55)}
+.bn b{display:block;font-size:10.5px;font-weight:900;color:#DDD6FE;letter-spacing:-0.02em;margin-bottom:3px}
+.bn p{margin:0;font-size:9.6px;line-height:1.52;color:#B9B6CC;font-weight:600;word-break:keep-all}
+.bn.warn{background:rgba(251,113,133,.10);border-left-color:rgba(251,113,133,.6)}
+.bn.warn b{color:#FECDD3}
+
+.links{display:flex;flex-direction:column;gap:5px;margin-top:2px}
+.link{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:11px;text-decoration:none;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#E3E3F2;font-size:10.5px;font-weight:800}
+.link .ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;background:rgba(251,113,133,.18);color:#FECDD3;font-size:9px;font-weight:900}
+.link .arw{margin-left:auto;color:#7C8199;font-size:11px}
+.link.applink{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.3);color:#A7F3D0}
+.link.applink .ic{background:rgba(52,211,153,.2);color:#A7F3D0}
+.link:active{transform:scale(.99)}
+
+.slide:not(.hasq) .slide-body{padding-bottom:26px}
+.slide-body{gap:12px}
+.hintbar{position:absolute;left:0;right:0;bottom:14px;z-index:3;display:flex;align-items:center;justify-content:center;gap:5px;
+  font-size:10px;font-weight:800;color:#6E7385;letter-spacing:-0.01em;cursor:pointer}
+.hintbar b{color:#9BF6CF;font-weight:900}
+.hintbar::before{content:"";width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.22)}
+
+.scrollhint{position:absolute;right:16px;bottom:14px;font-size:9px;color:#5A5F72;font-weight:700}
+.quiz.done .qhead .timer{opacity:.45}
+.quiz.solved{background:rgba(52,211,153,.07);border-color:rgba(52,211,153,.22)}
+.qdone{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:9.5px;font-weight:800;color:#9BF6CF}
+</style></head>
+<body>
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo">藥</div>
+      <div><b>한약 공부방</b> <span>· 쇼츠 1안</span></div>
+    </div>
+    <div class="chips">
+      <span class="chip done" id="doneChip">0/15장 완료</span>
+      <span class="chip xp" id="xpChip">0 XP</span>
+      <span class="chip" id="comboChip">🔥 <b id="comboNum">0</b></span>
+    </div>
+  </div>
+  <div class="segs" id="segs"></div>
+  <div class="resumebar" id="resumeBar"><i>↺</i><span id="resumeText">이어보기</span><em>진도는 이 기기에 저장됩니다</em></div>
+  <main class="feed" id="feed"></main>
+  <div class="haptic" id="haptic"></div>
+  <div class="burst" id="burst"></div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────
+   1안 · 풀스크린 세로 릴스 — 트랙 1 Step 1(1강) 15장
+   진도: localStorage (마지막 카드 위치 · 완료 장수 · 퀴즈 점수 · 저장/오답)
+   ───────────────────────────────────────────────────────────── */
+const DATA = [{"id": 1, "chapter": "① 훅", "tag": "트랙 1 · Step 1", "hook": ["병명을 외우면,", "처음 보는 병 앞에서", "<em>손을 놓는다</em>"], "sub": "수업 첫머리의 학생 질문 — “족저근막염에 침은 어디에 넣어야 돼요?”", "title": "병명 대신 틀 — 음양·오행·오장", "blocks": [{"t": "quote", "text": "생전 처음 보는 질환이 오면 뭘 할지 모르는 거예요. 그런데 모든 환자에게는 음양오행이 있습니다.", "by": "최형석 교수 · 1강 첫머리"}, {"t": "road", "title": "이 스텝은 약재가 아니라 보는 틀을 잡는 시간", "items": [["음양", "정도"], ["오행", "관계"], ["오장", "기능 묶음"]]}, {"t": "note", "kind": "tip", "title": "허준이 그 증거입니다", "text": "족저근막염도, COPD도 모른 채 치료했습니다. 틀이 있으면 처음 보는 병도 어디서 흔들렸는지가 보입니다. “전통적인 방법에 소홀하면 안 됩니다.”"}], "snap": ["병명 말고 틀", "음양 → 오행 → 오장", "처음 보는 병"], "front_q": "처음 보는 병이 왔습니다.<br>약재부터 떠올릴까요, <em>틀</em>부터 세울까요?", "front_sub": "수업 첫머리에 교수님이 꺼내는 학생 질문에서 시작합니다.", "back_note": "병명 중심으로 공부하면 그 병을 모르는 순간 손을 놓게 됩니다. 환자를 음양오행 좌표 위에 한 번 올려 보는 습관 — 이 스텝의 전부입니다.", "say": "“어디가 아프세요”보다 “몸이 어느 쪽으로 기울었나”를 먼저 묻는 것이 처방의 시작입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 2, "chapter": "② 음양", "tag": "음양 — 정도", "hook": ["음양은 실체가 아니라", "지금 기울기를 재는", "<em>자</em>"], "sub": "대립되는 두 속성으로 천지 만물을 이해하는 인식 체계 — 옛사람의 자연과학입니다.", "title": "음양은 ‘언덕의 그늘’ — 이름표가 아니라 기울기", "blocks": [{"t": "rows", "title": "음양이라는 말 자체가", "items": [["언덕", "해가 드는 쪽과 그늘 쪽 — 기준을 어디에 두느냐"], ["왼쪽", "양이라고 부르든 음이라고 부르든 상관없다"], ["지금", "어느 쪽으로 얼마나 기울었나를 보는 자", 1]]}, {"t": "quote", "text": "음양은 대립되는 속성, 그 반대되는 속성으로 천지 만물을 이해하려는 시스템입니다.", "by": "자연계를 자연과학으로 이해하듯, 옛사람은 음양오행으로"}, {"t": "note", "kind": "tip", "title": "동양은 정의부터 하지 않습니다", "text": "예를 수백 개 늘어놓다가 개념이 잡힙니다 — 개, 고양이, 거미, 새, 소… 하다 보면 ‘동물’이 잡히는 식입니다. 독서백편의자현(讀書百遍義自見). 어려운 정의는 몰라도 리스트를 골똘히 보면 압니다."}], "snap": ["언덕의 그늘", "기준이 바뀌면", "이름표 아님"], "front_q": "같은 언덕의 왼쪽과 오른쪽.<br>어느 쪽이 <em>음</em>일까요?", "front_sub": "음양은 무엇이 음이고 양인지 딱 정해 두지 않습니다.", "back_note": "음양은 눈에 보이는 실체가 아니라 인식 체계입니다. 기준을 어디에 두느냐에 따라 왼쪽이 양도, 음도 됩니다.", "say": "환자에게 “몸이 어느 쪽으로 기울었나”를 묻는 자 — 그게 음양입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 3, "chapter": "② 음양", "tag": "음양 — 태극", "hook": ["태극은 붙잡는 게 아니라", "<em>미는</em> 것"], "sub": "반듯하게 반으로 가른 그림은 균형이 아니라 정지 — 무극, 곧 죽은 상태입니다.", "title": "태극은 운동이 시작된 순간 — 치료는 반대쪽으로 미는 일", "blocks": [{"t": "fig", "svg": "<svg viewBox=\"0 0 360 152\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"음양 태극과 반대쪽으로 미는 치료의 도식\"><circle cx=\"80\" cy=\"76\" r=\"44\" fill=\"#F0FDFA\" stroke=\"#5EEAD4\" stroke-width=\"1.6\"/><path d=\"M80 32 C 106 50, 54 102, 80 120\" stroke=\"#0D9488\" stroke-width=\"1.8\" fill=\"none\"/><text x=\"52\" y=\"66\" font-size=\"13\" font-weight=\"800\" fill=\"#0F766E\" text-anchor=\"middle\">양</text><text x=\"108\" y=\"92\" font-size=\"13\" font-weight=\"800\" fill=\"#115E59\" text-anchor=\"middle\">음</text><circle cx=\"62\" cy=\"46\" r=\"3.4\" fill=\"#0D9488\"/><circle cx=\"94\" cy=\"106\" r=\"3.4\" fill=\"#115E59\"/><text x=\"8\" y=\"144\" font-size=\"10.2\" font-weight=\"700\" fill=\"#94A3B8\">점 = 순수한 음도, 순수한 양도 없다</text><text x=\"140\" y=\"34\" font-size=\"11.4\" font-weight=\"800\" fill=\"#0F172A\">기준이 바뀌면</text><text x=\"140\" y=\"50\" font-size=\"11.4\" font-weight=\"700\" fill=\"#64748B\">왼쪽이 양도, 음도 된다</text><text x=\"140\" y=\"72\" font-size=\"10.4\" font-weight=\"700\" fill=\"#64748B\">지금 기울어진 쪽</text><path d=\"M140 80 H282\" stroke=\"#0D9488\" stroke-width=\"2\" fill=\"none\"/><path d=\"M276 75 L290 80 L276 85 Z\" fill=\"#0D9488\"/><text x=\"140\" y=\"102\" font-size=\"10.6\" font-weight=\"800\" fill=\"#0F766E\">반대쪽으로 민다 = 치료</text><text x=\"140\" y=\"124\" font-size=\"10.2\" font-weight=\"700\" fill=\"#94A3B8\">끊임없이 흔들리며 되돌아오는 것</text></svg>", "cap": "완전히 반으로 가른 상태는 균형이 아니라 정지입니다. 태극은 운동이 시작된 순간이고, 그때부터 계속 변합니다."}, {"t": "note", "kind": "tip", "title": "점을 왜 찍었나", "text": "순수한 음도, 순수한 양도 없다는 표시입니다. 아무리 내성적인 사람도 사람 만나고 싶은 마음은 있습니다 — 상처받는 게 겁나는 게 음이고, 만나고 싶은 게 양입니다. 그 크기로 결정됩니다."}, {"t": "quote", "text": "왼쪽에 있으면 오른쪽으로 밀면 되고, 오른쪽에 있으면 왼쪽으로 밀면 됩니다. 그게 치료예요.", "by": "최형석 교수"}], "snap": ["태극 = 운동", "반으로 가르면 죽음", "반대쪽으로 민다"], "front_q": "태극도를 왜<br><em>물결</em>로 그렸을까요?", "front_sub": "반듯하게 반으로 가른 그림은 이상적이지만 ‘죽은 상태’입니다.", "back_note": "사랑니 뽑고 나면 반대쪽으로 씹게 되고, 그 반복이 회복입니다. 태극은 멈춘 균형이 아니라 계속 미는 운동입니다.", "say": "치료는 균형을 붙잡는 일이 아니라 기울어진 반대쪽으로 미는 일입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 4, "chapter": "② 음양", "tag": "음양 — 동적 평형", "hook": ["건강은 평형이 아니라", "계속 흔들리며", "<em>되돌아오는</em> 것"], "sub": "태양 주위를 도는 행성처럼 — 밤과 낮의 중간도 실재하지 않고 서로 견제하는 힘만 있습니다.", "title": "동적 평형 — 병은 ‘되돌림’이 한쪽으로 무너진 상태", "blocks": [{"t": "rows", "title": "세 가지만 구분하면", "items": [["동적 평형", "흔들려도 스스로 균형을 되찾는 상태", 1], ["병", "그 되돌림이 한쪽으로 무너진 상태"], ["완전한 정지", "무극 — 균형이 아니라 죽음에 가깝다"]]}, {"t": "note", "kind": "tip", "title": "가장 대표적인 음양은 숨입니다", "text": "긴장되고 두려우면 누구나 한숨을 ‘내쉽니다’ — 날숨(음)으로 요동치는 심박을 안정시킵니다. 졸리면 하품, 곧 큰 들숨(양)으로 깨어나려 합니다. “현대인은 다 날숨을 더 많이 쉬어야 돼요.”"}], "snap": ["동적 평형", "되돌아오는 힘", "숨 = 날숨/들숨"], "front_q": "건강한 사람의 음양은<br><em>완전히 같은</em> 상태일까요?", "front_sub": "태양 주위를 도는 행성은 원심력과 인력이 팽팽하게 맞서며 돕니다.", "back_note": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 너무 더우면 다음에 시원해지고, 그 되돌림이 한쪽으로 무너진 것이 병입니다.", "say": "약을 쓰고 나서는 증상 하나보다 ‘추위·더위를 스스로 조절하는 힘’이 돌아오는지를 봅니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 5, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 동적 평형", "hook": ["‘동적 평형’", "정확히 무슨 뜻일까요?"], "sub": "1분 체크 — 여기서 갈리면 뒤의 오행·오장도 흔들립니다.", "title": "동적 평형 = 계속 흔들리며 스스로 되찾는 상태", "blocks": [{"t": "rows", "title": "앞 카드에서 확인한 것", "items": [["동적 평형", "계속 흔들리면서 스스로 균형을 되찾는 상태", 1], ["무극", "완전히 정지한 균형 — 삶이 아니라 죽음"]]}], "quiz": {"q": "교수님이 말한 ‘동적 평형’의 의미로 가장 맞는 것은?", "opts": ["음과 양이 완전히 같아져 움직이지 않는 상태", "계속 흔들리면서 스스로 균형을 되찾는 상태", "양이 음보다 항상 많은 상태", "병이 완전히 사라져 무극에 이른 상태"], "ans": 1, "why": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 건강은 계속 흔들리며 되돌아오는 상태이고, 그 되돌림이 한쪽으로 무너진 것이 병입니다."}, "snap": ["동적 평형", "무극 ≠ 건강", "되돌림"], "front_q": "‘동적 평형’의 의미로<br>가장 맞는 것은?", "front_sub": "정지한 균형과 흔들리며 되찾는 균형 — 무엇이 건강일까요.", "back_note": "완전히 정지한 균형은 무극, 곧 죽음에 가깝습니다. 건강은 계속 흔들리며 되돌아오는 상태이고, 그 되돌림이 한쪽으로 무너진 것이 병입니다.", "say": "환자가 스스로 균형을 되찾아 오는지가 회복의 지표입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 6, "chapter": "③ 오행", "tag": "오행 — 관계", "hook": ["오행은 음양에", "<em>다른 말</em>이다"], "sub": "자석을 부러뜨리면 북극은 북극, 남극은 남극 — 음을 둘로 나누면 넷이 되고, 그게 오행입니다.", "title": "오행 = 음양을 다시 나눈 것 + 조절자 하나", "blocks": [{"t": "rows", "title": "자석 비유", "items": [["음", "둘로 나누면 → 큰음 · 작은음"], ["양", "둘로 나누면 → 큰양 · 작은양"], ["＋하나", "중간에서 조절하는 힘을 가정 — 토(土)", 1]]}, {"t": "tiles", "title": "목화토금수는 그냥 이름 붙인 것", "items": [["화 火", "큰 양", "여름 · 남 · 심"], ["목 木", "작은 양", "봄 · 동 · 간"], ["토 土", "평(平)", "계절의 끝 · 중앙 · 비"], ["금 金", "작은 음", "가을 · 서 · 폐"], ["수 水", "큰 음", "겨울 · 북 · 신"]]}, {"t": "note", "kind": "tip", "title": "토는 성질이 없습니다", "text": "밥이 몸이 차든 덥든 다 먹을 수 있는 이유가 비(脾)의 성질이 평(平)하기 때문입니다. 나무·불·금속·물은 성질이 있어 몸의 상태에 따라 가립니다."}], "snap": ["자석 비유", "큰음·작은음", "이름일 뿐"], "front_q": "오행은 다섯 가지<br><em>구성 요소</em>일까요?", "front_sub": "음양을 다시 나눈 것이라면, 오행은 무엇으로 이루어져 있을까요.", "back_note": "목화토금수는 그냥 이름 붙인 것입니다. 원래 있던 음은 큰음, 나뉘어 새로 생긴 음은 작은음 — 그 넷에 조절자 토를 더한 것이 오행입니다.", "say": "‘오행 = 다섯 원소’로 외우면 관계(상생·상극)가 안 보입니다. 음양의 재분할로 잡으세요.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 7, "chapter": "③ 오행", "tag": "오행 — 자리와 성질", "hook": ["목·화는 양,", "금·수는 음,", "<em>토는 평</em>"], "sub": "배속은 거꾸로 읽습니다 — 간을 나무라고 한 게 아니라, 나무의 속성을 간이라고 부른 것입니다.", "title": "오행의 자리와 성질 — 배속은 거꾸로 읽는다", "blocks": [{"t": "table", "head": ["오행", "성질", "계절·방위", "장부", "음양"], "rows": [["목 木", "쑥쑥 자라 오르고, 구부러진 것이 튀어나옴", "봄 · 동", "간 · 담", "작은 양"], ["화 火", "뜨겁게 번성함", "여름 · 남", "심 · 소장", "큰 양"], ["토 土", "성질이 평(平) — 조절자", "계절의 끝 · 중앙", "비 · 위", "중간"], ["금 金", "숨고 단단하고 차가움", "가을 · 서", "폐 · 대장", "작은 음"], ["수 水", "늘 아래로 내려감", "겨울 · 북", "신 · 방광", "큰 음"]], "cap": "목·화가 양, 금·수가 음입니다. 그 사이를 조절하는 힘 하나를 가정한 것이 토입니다.", "widths": ["13%", "31%", "22%", "18%", "16%"]}, {"t": "note", "kind": "tip", "title": "배속은 거꾸로 읽으세요", "text": "“간을 나무라고 표현한 게 아니라, 나무의 속성을 간이라고 부른 거예요.” 중요한 것은 목이라는 에너지이고 간이라는 이름이 아닙니다. 옛 책에서도 배속은 제각각이었습니다 — 여씨춘추는 폐를 불, 회남자는 간을 불. 배속은 외우되, 왜인지는 증상으로 확인합니다."}], "snap": ["목화=양", "금수=음", "토=조절자"], "front_q": "‘간은 목(木)’이라는 배속,<br>어느 쪽이 <em>원본</em>일까요?", "front_sub": "나무를 간이라고 한 걸까요, 간을 나무라고 한 걸까요.", "back_note": "중요한 것은 목이라는 에너지이고 간이라는 이름이 아닙니다. 배속은 증상을 해석하는 좌표이고, 결정은 증상 묶음이 합니다.", "say": "배속 암기로 병리를 다 설명하려 들면 막힙니다. 계절·방위까지 함께 외워 두면 임상에서 빨리 떠오릅니다.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 8, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 오행", "hook": ["토(土)는", "성질이 <em>없다</em>?"], "sub": "왜 밥은 몸이 차든 덥든 먹을 수 있을까요 — 그 답이 토에 있습니다.", "title": "토는 성질이 평(平) — 그래서 조절자", "blocks": [{"t": "rows", "title": "토를 이해하는 한 줄", "items": [["성질", "평(平) — 차지도 덥지도 않다"], ["그래서", "몸의 한열과 무관하게 밥처럼 쓸 수 있다", 1]]}], "quiz": {"q": "오행에서 토(土)에 대한 교수님 설명으로 맞는 것은?", "opts": ["가장 양적인 성질을 가진 에너지다", "성질이 없어(평) 몸이 차든 덥든 쓸 수 있는 조절자다", "물처럼 아래로 내려가는 성질이다", "음양을 나누기 전의 상태다"], "ans": 1, "why": "토는 네 가지 힘을 조절하는 것으로 가정한 것이고, 성질이 평하기에 밥처럼 몸의 한열과 무관하게 쓸 수 있습니다. 가장 양적인 것은 화, 가장 음적인 것은 수입니다."}, "snap": ["토 = 평", "밥의 비유", "조절자"], "front_q": "오행에서 <em>토(土)</em>는<br>어떤 성질일까요?", "front_sub": "가장 양적인 것도, 가장 음적인 것도 아닙니다.", "back_note": "토는 네 가지 힘을 조절하는 것으로 가정한 것이고, 성질이 평하기에 밥처럼 몸의 한열과 무관하게 쓸 수 있습니다. 가장 양적인 것은 화, 가장 음적인 것은 수입니다.", "say": "비위(脾胃)를 ‘난로·믹서기’로 잡으면 토가 왜 조절자인지 이해가 됩니다.", "video": ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"]}, {"id": 9, "chapter": "④ 오장", "tag": "오장 — 기능 묶음", "hook": ["장부는 장기가 아니라", "<em>기능의 묶음</em>"], "sub": "폐는 폐 두 쪽이 아니라 기도·점막·면역까지, 신은 콩팥 두 개가 아니라 비뇨생식기·자궁·호르몬까지입니다.", "title": "오장은 구조가 아니라 기능의 묶음", "blocks": [{"t": "rows", "title": "구조로 읽으면 놓치는 것", "items": [["폐", "기도·점막·면역(흉선·아데노이드·편도)까지"], ["신", "비뇨생식기·자궁·호르몬까지"], ["간", "오른쪽 갈비 밑 그 핏덩이가 아니라 목기운"], ["심", "뇌의 일부 기능까지 — 중풍은 뇌 질환인데 한방은 심을 치료", 1]]}, {"t": "note", "kind": "tip", "title": "그래서 허준은 뇌를 모른 채 치매를 치료했습니다", "text": "“중풍은 뇌 질환인데 한방은 왜 심장을 치료하냐”는 물음에, 한방의 심장에는 뇌의 일부 기능이 들어 있다고 답합니다."}], "snap": ["구조 아님", "기능 묶음", "심에 뇌가"], "front_q": "‘간이 안 좋다’는 말,<br>해부학적 간일까요?", "front_sub": "한방의 오장은 장기가 아니라 기능을 묶은 이름입니다.", "back_note": "폐가 허하면 피부와 코가 먼저 흔들리는 이유도, 심을 치료해 중풍을 잡는 이유도 여기에 있습니다.", "say": "환자가 말하는 장부 이름을 해부학으로 먼저 읽으면 처방이 어긋납니다.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 10, "chapter": "④ 오장", "tag": "오장 — 두 가지 일", "hook": ["다섯 장부,", "각각 <em>두 가지</em>만", "붙잡으면 정리됩니다"], "sub": "하는 일 두 가지와, 그것이 허해지면 드러나는 증상 — 이 짝으로 외웁니다.", "title": "오장 — 하는 일 두 가지 · 허해지면 드러나는 것", "blocks": [{"t": "table", "head": ["장부", "하는 일 두 가지", "허해지면"], "rows": [["간 肝", "소설(기를 퍼뜨려 순환)·장혈(혈 저장)", "옆구리 결림·짜증 / 눈 침침·생리 감소·손톱 갈라짐"], ["심 心", "주혈맥(혈과 혈관)·장신(정신)", "가슴 두근거림·불면·건망·불안"], ["비 脾", "운화(소화·운반)·통혈(혈이 새지 않게)", "무겁고 붓고 묽은 변 / 자반·과다 출혈"], ["폐 肺", "주기·사호흡, 선발·숙강, 통조수도, 피모", "기침·땀 새는 것·피부가 약해짐"], ["신 腎", "장정·주수·납기", "허리 시림·야뇨·들숨이 얕음"]], "cap": "간염 환자에게 실제로 소화기 약을 쓰는 일이 많고, 정신과 문제는 간과 심에서 갈라 봅니다.", "widths": ["12%", "40%", "48%"]}, {"t": "note", "kind": "tip", "title": "회사 비유로 외우면 한 번에 붙습니다", "text": "심은 군주(경영자), 간은 장군(영업·행동), 폐는 재상(내무·회계), 신은 근원(타고난 자본), 비는 감사팀입니다. 비는 ‘난로’, 위는 ‘믹서기’ — 위가 내리지 못하면 구역·신물·딸꾹질이 옵니다."}], "snap": ["소설·장혈", "주혈맥·장신", "운화·통혈"], "front_q": "간·심·비·폐·신,<br>각각 <em>두 가지</em> 일만 꼽으면?", "front_sub": "다섯 장부를 정리하는 가장 빠른 방법입니다.", "back_note": "하는 일 두 가지와 허해졌을 때의 증상을 짝으로 외우면, 증상 묶음에서 장부가 바로 떠오릅니다.", "say": "‘난로가 꺼지면 몸이 무겁고 붓고 설사한다’ — 비(脾)의 허증을 한 줄로 기억하세요.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 11, "chapter": "✔ 확인 퀴즈", "tag": "퀴즈 · 장부", "hook": ["“간이 안 좋다”는 말,", "한방에서는", "<em>무슨 뜻</em>일까요?"], "sub": "같은 말을 해부학으로 읽으면 처방이 어긋납니다.", "title": "한방의 간 = 목기운의 기능 묶음", "blocks": [{"t": "rows", "title": "두 가지 읽기", "items": [["해부학", "간의 염증·기능 저하 — 그것만 뜻하지 않는다"], ["한방", "자유로운 이동·소설·장혈·근육, 곧 목기운", 1]]}], "quiz": {"q": "‘간이 안 좋다’는 환자의 말을 한방에서 어떻게 읽어야 하는가?", "opts": ["해부학적 간의 염증·기능 저하만을 뜻한다", "몸속 목기운(자유로운 이동·소설·장혈·근육)의 상태를 뜻한다", "반드시 간경변을 확인해야 한다", "폐 기능 저하와 같은 뜻이다"], "ans": 1, "why": "한방의 간은 오른쪽 갈비 밑의 장기가 아니라 목기운을 하는 기능 묶음입니다. 그래서 간염 환자에게 소화기 약을 쓰는 일도 흔합니다."}, "snap": ["목기운", "기능 묶음", "핏덩이 아님"], "front_q": "‘간이 안 좋다’는 환자의 말,<br>한방에서는?", "front_sub": "구조가 아니라 기능으로 읽습니다.", "back_note": "한방의 간은 오른쪽 갈비 밑의 장기가 아니라 목기운을 하는 기능 묶음입니다. 그래서 간염 환자에게 소화기 약을 쓰는 일도 흔합니다.", "say": "환자가 어느 쪽 뜻으로 말하는지 먼저 확인해야 처방이 어긋나지 않습니다.", "video": ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]}, {"id": 12, "chapter": "⑤ 처방", "tag": "처방 — 기울기", "hook": ["“어디가 불편한가”보다", "“<em>어느 쪽으로 기울었나</em>”를", "먼저 묻습니다"], "sub": "음양이 재는 자라면, 처방은 그 자를 보고 반대쪽으로 미는 일입니다.", "title": "카운터에서 먼저 묻는 것 — 어느 쪽으로 기울었나", "blocks": [{"t": "rows", "title": "기울기를 읽으면 약이 빨리 좁혀집니다", "items": [["열로 기움", "얼굴 붉고 맥이 삭 — 청열·양음"], ["한으로 기움", "손발 차고 맥이 침 — 온리·보기"], ["겉은 열, 속은 찬", "상열하한 — 한쪽만 밀면 반드시 반동이 온다", 1], ["회복의 지표", "증상 하나가 아니라 추위·더위를 스스로 조절하는 힘"]]}, {"t": "note", "kind": "tip", "title": "약도, 침도 음양을 벗어나지 않습니다", "text": "인삼은 양(들숨)이라 기운 없을 때, 우황청심환은 음이라 열이 올라갈 때 씁니다. 침도 기를 내리거나 올리는 방향으로 놓습니다."}], "snap": ["카운터 질문", "반대로 민다", "되돌아오는 힘"], "front_q": "카운터에서 첫 질문,<br>“어디가 불편한가”로 충분할까요?", "front_sub": "음양이 재는 자라면 처방은 그 자를 보고 미는 일입니다.", "back_note": "“몸이 어느 쪽으로 기울었나”를 먼저 물으면 약이 훨씬 빨리 좁혀집니다. 한쪽만 밀면 반동이 오는 상열하한을 특히 조심합니다.", "say": "약을 쓰고 나서 다시 균형 쪽으로 돌아오는지 — 그 ‘되돌아오는 힘’을 봅니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 13, "chapter": "⑤ 처방", "tag": "처방 — 기울기별 약", "hook": ["기울기마다", "미는 약이", "다릅니다"], "sub": "열이면 식히고, 한이면 데우고, 막혔으면 풀고 — 상열하한은 위를 내리고 아래를 데웁니다.", "title": "기울기별로 미는 약", "blocks": [{"t": "tiles", "title": "네 갈래로 먼저 잡기", "items": [["열로 기움", "청열·양음", "석고·지모·맥문동·생지황 — 얼굴 붉고 맥이 삭"], ["한으로 기움", "온리·보기", "부자·건강·황기·계지 — 손발 차고 맥이 침"], ["위는 열, 아래는 찬", "상열하한", "오수유탕 — 위로 뜬 열을 내리고 아래를 데움"], ["기가 막힘", "행기·소간", "진피·지실·시호 — 울체를 풀어 순환을 되돌림"]]}], "match": [["열로 기움", "석고·지모·맥문동"], ["한으로 기움", "부자·건강·황기"], ["상열하한", "오수유탕"], ["기가 막힘", "진피·지실·시호"]], "snap": ["석고·지모", "부자·건강", "오수유탕"], "front_q": "열로 기운 사람에게<br>무엇을 밀까요?", "front_sub": "네 갈래 기울기마다 미는 방향과 약이 다릅니다.", "back_note": "열이면 청열·양음(석고·지모·맥문동·생지황), 한이면 온리·보기(부자·건강·황기·계지). 상열하한은 오수유탕, 기가 막히면 행기·소간(진피·지실·시호).", "say": "얼굴이 붉고 맥이 삭으면 열, 손발이 차고 맥이 침이면 한 — 손끝에서 먼저 갈립니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 14, "chapter": "⚠ 함정", "tag": "함정 — 이분법", "hook": ["‘음 체질·양 체질’로", "<em>자르지</em> 마세요"], "sub": "음양은 이름표가 아니라 지금 어느 쪽으로 얼마나 기울었나를 재는 자입니다.", "title": "이분법의 함정 — 같은 사람도 아침과 저녁이 다릅니다", "blocks": [{"t": "rows", "title": "빠지기 쉬운 세 함정", "items": [["딱 나누면", "태극도의 움직임을 버리게 된다", 1], ["무극을 목표로", "완전한 정지는 삶이 아니라 죽음"], ["배속 암기", "외우되, 그것으로 병리를 다 설명하려 들면 막힌다"]]}, {"t": "note", "kind": "tip", "title": "구조로 읽는 함정도 함께", "text": "‘간이 안 좋다’는 말은 한방에서 목기운이 안 좋다는 뜻입니다. 환자가 어느 쪽 뜻으로 말하는지 먼저 확인해야 처방이 어긋나지 않습니다."}], "ox": {"claim": "‘몸이 찬 사람은 평생 음 체질’ — 이렇게 딱 정해 두면 치료가 쉬워진다.", "answer": false, "explain": "음양은 이름표가 아니라 지금 기울었나를 재는 자입니다. 같은 사람도 아침과 저녁의 기울기가 다르고, 딱 나누는 순간 태극도의 움직임을 버리게 됩니다."}, "snap": ["이름표 아님", "무극 = 죽음", "아침저녁 다름"], "front_q": "‘음 체질·양 체질’,<br>딱 나눠 두면 편할까요?", "front_sub": "같은 사람도 아침과 저녁의 기울기가 다릅니다.", "back_note": "음양은 이름표가 아니라 지금 어느 쪽으로 얼마나 기울었나를 재는 자입니다. 딱 나누는 순간 태극도의 움직임을 버리게 됩니다.", "say": "체질로 단정해 두면 약을 바꿔야 할 때 놓칩니다. 그날의 기울기를 다시 보세요.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}, {"id": 15, "chapter": "★ 1강 정리", "tag": "복습 · 본편", "hook": ["1강 정리 —", "세 개의 자", "<em>음양 · 오행 · 오장</em>"], "sub": "병명이 아니라 좌표에 올려 보는 습관. 이 세 줄이 2강 이후 모든 처방의 바탕이 됩니다.", "title": "1강 복습 — 음양·오행·오장, 세 개의 자", "blocks": [{"t": "rows", "title": "이 네 줄만 남으면 됩니다", "items": [["음양", "고정된 실체가 아니라 기준 따라 바뀌는 대립 속성 — 치료는 반대쪽으로 미는 일"], ["건강", "완전한 평형이 아니라 계속 흔들리며 맞추는 동적 평형", 1], ["오행", "음양을 다시 나눈 것 — 목화는 양, 금수는 음, 토는 조절자"], ["오장", "구조가 아니라 기능 묶음 — 간은 목기운, 심에는 뇌의 일부"]]}, {"t": "note", "kind": "tip", "title": "여기까지 왔으면 1강은 끝났습니다", "text": "다음은 이 틀로 실제 처방을 읽습니다. 아래 ‘본편’에서 1강 영상 3편을 이어 보거나, 앱에서 같은 스텝을 열 수 있습니다."}], "links": [["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"], ["10분 한의학 기초 — 오행과 오장 (18:36)", "https://www.youtube.com/watch?v=znm02zbFy9k"], ["오장의 기능 — 임상적으로 중요한 것만 (23:52)", "https://www.youtube.com/watch?v=UlX4VtMI0os"]], "app": "../v2/#/y/b0-1", "snap": ["세 개의 자", "동적 평형", "본편 3편"], "front_q": "1강에서 남아야 할<br>네 줄은?", "front_sub": "음양·오행·오장을 한 번에 정리합니다.", "back_note": "음양은 미는 자, 건강은 동적 평형, 오행은 음양의 재분할, 오장은 기능 묶음 — 이 네 줄이 2강 이후의 바탕입니다.", "say": "막히면 다시 1강 영상 3편으로 돌아오세요. 순서는 음양 → 오행 → 오장입니다.", "video": ["10분간 기초 리뷰 — 음양 (16:18)", "https://www.youtube.com/watch?v=HuGWNEdcLm0"]}];
+
+const KEY = 'hs-shorts-opt1-b0-1-v1';
+const TOTAL = DATA.length;
+const $ = s => document.querySelector(s);
+const DEF = { pos:0, done:{}, xp:0, combo:0, best:0, flags:[], saved:[], ans:{} };
+
+function load(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
+    return Object.assign({}, DEF, raw, {
+      done: raw.done || {}, ans: raw.ans || {},
+      flags: raw.flags || [], saved: raw.saved || []
+    });
+  } catch(e) { return Object.assign({}, DEF); }
+}
+let S = load();
+let flags = new Set(S.flags), saved = new Set(S.saved);
+const BOOT = { pos: S.pos | 0, done: Object.keys(S.done).length };
+function save(){
+  S.flags = [...flags]; S.saved = [...saved];
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){}
+}
+
+/* ── 블록 렌더 ─────────────────────────── */
+function blk(b){
+  const head = b.title ? `<div class="bh">${b.title}</div>` : '';
+  if (b.t === 'rows') {
+    return `<div class="blk">${head}<div class="rows">` + b.items.map(it =>
+      `<div class="row${it[2] ? ' key' : ''}"><span class="k">${it[0]}</span><span class="v">${it[1]}</span></div>`).join('') + `</div></div>`;
+  }
+  if (b.t === 'table') {
+    const w = (b.widths || []).map(x => `width:${x}`).join(';');
+    return `<div class="blk">${head}<table class="tbl"><thead><tr>` +
+      b.head.map((h, j) => `<th${b.widths ? ` style="width:${b.widths[j]}"` : ''}>${h}</th>`).join('') +
+      `</tr></thead><tbody>` + b.rows.map(r => `<tr>` + r.map(c => `<td>${c}</td>`).join('') + `</tr>`).join('') +
+      `</tbody></table>${b.cap ? `<p class="tcap">${b.cap}</p>` : ''}</div>`;
+  }
+  if (b.t === 'tiles') {
+    return `<div class="blk">${head}<div class="tiles">` + b.items.map(t =>
+      `<div class="tile"><div class="tt"><span class="ta">${t[0]}</span><span class="tn">${t[1]}</span></div><div class="td">${t[2]}</div></div>`).join('') + `</div></div>`;
+  }
+  if (b.t === 'quote') return `<div class="quote"><p>${b.text}</p><span>${b.by}</span></div>`;
+  if (b.t === 'note') return `<div class="bn ${b.kind || 'tip'}"><b>${b.title}</b><p>${b.text}</p></div>`;
+  if (b.t === 'fig') return `<div class="fig">${b.svg}<p>${b.cap}</p></div>`;
+  if (b.t === 'road') {
+    const cls = ['a','b','c'];
+    return `<div class="blk">${head}<div class="road">` + b.items.map((it, j) =>
+      `<div class="rd ${cls[j] || ''}"><b>${it[0]}</b><span>${it[1]}</span></div>`).join('') + `</div></div>`;
+  }
+  if (b.t === 'links') {
+    return `<div class="links">` + b.items.map(l =>
+      `<a class="link" href="${l[1]}" target="_blank" rel="noopener"><span class="ic">▶</span><span>${l[0]}</span><span class="arw">↗</span></a>`).join('') + `</div>`;
+  }
+  return '';
+}
+
+function quizMarkup(c, i){
+  if (!c.quiz) return '';
+  const q = c.quiz;
+  return `<div class="quiz" data-quiz="${i}" id="quiz-${i}">
+    <div class="qhead"><span class="tag">⚡ 1분 체크</span><span class="timer"><i></i>정답 +20 XP</span></div>
+    <p class="qtext">${q.q}</p>
+    <div class="opts">` + q.opts.map((o, j) =>
+      `<button class="opt" data-q="${i}" data-o="${j}"><span class="mk">${String.fromCharCode(65+j)}</span><span class="t">${o}</span></button>`).join('') + `</div>
+    <div class="why" id="why-${i}"></div>
+    <div class="src">본편 · <a href="${c.video[1]}" target="_blank" rel="noopener">${c.video[0]} ↗</a></div>
+  </div>`;
+}
+
+const feed = $('#feed');
+feed.innerHTML = DATA.map((c, i) => {
+  const extra = c.links ? `<div class="links">` + c.links.map(l =>
+      `<a class="link" href="${l[1]}" target="_blank" rel="noopener"><span class="ic">▶</span><span>${l[0]}</span><span class="arw">↗</span></a>`).join('') +
+      (c.app ? `<a class="link applink" href="${c.app}"><span class="ic">藥</span><span>앱에서 이 스텝 열기</span><span class="arw">↗</span></a>` : '') +
+      `</div>` : '';
+  return `
+  <section class="slide s${(i % 6) + 1}${c.quiz ? ' hasq' : ''}" data-i="${i}">
+    <div class="aura"><i></i><i></i></div>
+    <div class="rail">
+      <button class="act save" data-save="${i}" aria-label="저장">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M6 3.6h9.2a2 2 0 0 1 2 2V21l-6.6-4.2L4 21V5.6a2 2 0 0 1 2-2Z"/></svg></span><span class="lbl">저장</span>
+      </button>
+      <button class="act warn flag" data-flag="${i}" aria-label="오답 체크">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4.8h9.6l-1.4 3.1 1.4 3.1H5"/></svg></span><span class="lbl">오답</span>
+      </button>
+      <a class="act" href="${c.video[1]}" target="_blank" rel="noopener" aria-label="본편 강의 열기">
+        <span class="circle"><svg viewBox="0 0 24 24"><path d="M8 5.6v12.8L19 12 8 5.6Z" fill="currentColor" stroke="none"/></svg></span><span class="lbl">본편</span>
+      </a>
+    </div>
+    <div class="slide-body">
+      <div class="eyebrow">
+        <span class="pill t1">트랙 1 · Step 1</span><span class="dot"></span>
+        <span class="pill">${c.chapter}</span>
+        <span class="pill" style="margin-left:auto;background:none;border-color:transparent;color:#6E7385">${i+1}/${TOTAL}</span>
+      </div>
+      <h1 class="hook">${c.hook.map(l => `<span class="l">${l}</span>`).join('')}</h1>
+      <p class="sub">${c.sub}</p>
+      <div class="panel">${c.blocks.map(blk).join('')}${extra}</div>
+    </div>
+    ${quizMarkup(c, i)}
+    ${c.quiz ? '' : `<div class="hintbar" data-hint="${i}">${i === TOTAL-1 ? '<b>1강 완료</b> · 처음부터 다시' : '↓ 다음 카드'}</div>`}
+  </section>`;
+}).join('');
+
+/* ── 진행 세그먼트 ────────────────────── */
+const segs = $('#segs');
+segs.innerHTML = DATA.map((_, i) => `<div class="seg" data-seg="${i}"></div>`).join('');
+let cur = 0;
+
+function doneCount(){ return Object.keys(S.done).length; }
+function paintChips(){
+  $('#doneChip').textContent = `${doneCount()}/${TOTAL}장 완료`;
+  $('#xpChip').textContent = S.xp.toLocaleString('ko-KR') + ' XP';
+  $('#comboNum').textContent = S.combo;
+}
+function paintSegs(){
+  [...segs.children].forEach((el, i) => {
+    el.className = 'seg' + (i === cur ? ' on' : i < cur ? ' done' : '') + (flags.has(i) ? ' flag' : '');
+  });
+}
+function markDone(i){
+  if (S.done[i]) return;
+  S.done[i] = 1; save(); paintChips();
+}
+
+/* ── XP · 콤보 burst ──────────────────── */
+const COLORS = ['#34D399','#FBBF24','#A78BFA','#60A5FA','#FB7185','#F9FAFB'];
+function burst(){
+  const b = $('#burst');
+  const comboTxt = S.combo >= 2 ? `COMBO <small>×${S.combo}</small>` : '콤보 <small>×1</small>';
+  const parts = Array.from({length: 20}).map(() => {
+    const a = Math.random() * Math.PI * 2, d = 60 + Math.random() * 150;
+    return `<span class="cf" style="--dx:${Math.cos(a)*d};--dy:${Math.sin(a)*d};--rot:${Math.random()*360}deg;
+      background:${COLORS[Math.floor(Math.random()*COLORS.length)]};border-radius:${Math.random()>.5?'50%':'2px'};
+      width:${5+Math.random()*5}px;height:${5+Math.random()*5}px"></span>`;
+  }).join('');
+  b.innerHTML = `<div class="burst-inner"><div class="stamp">정답</div><div class="combo">${comboTxt}</div>
+      <div><span class="xpline">＋20 XP</span></div>
+      <div class="badge">${S.combo >= 3 ? '3연속 — 오늘의 대약이 붙고 있습니다' : '한 장 더 밀어 보세요'}</div></div>${parts}`;
+  b.classList.remove('go'); void b.offsetWidth; b.classList.add('go');
+  clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove('go'), 1000);
+  const h = $('#haptic'); h.classList.remove('flash'); void h.offsetWidth; h.classList.add('flash');
+  const chip = $('#comboChip'); chip.classList.remove('bump'); void chip.offsetWidth; chip.classList.add('bump');
+}
+
+/* ── 퀴즈 ────────────────────────────── */
+function applyAnswer(i, oi, restore){
+  const c = DATA[i], q = c.quiz;
+  const quizEl = document.querySelector(`[data-quiz="${i}"]`);
+  if (!quizEl) return;
+  const right = q.ans;
+  [...quizEl.querySelectorAll('.opt')].forEach((o, j) => {
+    o.disabled = true;
+    o.classList.remove('right','wrong');
+    if (j === right) o.classList.add('right');
+    if (j === oi && oi !== right) o.classList.add('wrong');
+    o.querySelector('.mk').textContent = j === right ? '✓' : (j === oi && oi !== right ? '✕' : String.fromCharCode(65+j));
+  });
+  const why = document.getElementById('why-' + i);
+  why.innerHTML = (oi === right ? '✅ ' : '❌ ') + q.why;
+  why.classList.add('on');
+  quizEl.classList.add('solved');
+  if (restore) return;
+  S.ans[i] = oi;
+  if (oi === right){
+    S.combo++; S.best = Math.max(S.best, S.combo); S.xp += 20;
+    burst();
+  } else {
+    S.combo = 0; flags.add(i);
+  }
+  markDone(i); save(); paintChips(); paintSegs();
+}
+feed.querySelectorAll('.opt').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const qi = +btn.dataset.q, oi = +btn.dataset.o;
+    if (S.ans[qi] !== undefined) return;
+    applyAnswer(qi, oi, false);
+  });
+});
+
+/* ── 저장 · 오답 ──────────────────────── */
+feed.querySelectorAll('[data-save]').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.save;
+  if (saved.has(i)) { saved.delete(i); b.classList.remove('on'); b.querySelector('.lbl').textContent = '저장'; }
+  else { saved.add(i); b.classList.add('on'); b.querySelector('.lbl').textContent = '저장됨'; }
+  save();
+}));
+feed.querySelectorAll('[data-flag]').forEach(b => b.addEventListener('click', () => {
+  const i = +b.dataset.flag;
+  if (flags.has(i)) { flags.delete(i); b.classList.remove('on'); }
+  else { flags.add(i); b.classList.add('on'); }
+  save(); paintSegs();
+}));
+
+/* ── 보던 자리 추적 · 완료 표시 ───────── */
+const slides = [...document.querySelectorAll('.slide')];
+const io = new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (!e.isIntersecting || e.intersectionRatio < .6) return;
+    const i = +e.target.dataset.i;
+    cur = i; paintSegs();
+    if (!ready) return;
+    S.pos = i; markDone(i); save();
+    $('#resumeText').textContent = `${i + 1}장부터 이어보기`;
+  });
+}, { root: feed, threshold: [.6] });
+slides.forEach(s => io.observe(s));
+
+/* ── 복원 ────────────────────────────── */
+let ready = false;
+function restore(){
+  const pos = Math.max(0, Math.min(TOTAL - 1, BOOT.pos));
+  feed.scrollTop = pos * feed.clientHeight;
+  cur = pos;
+  // 저장 · 오답 · 퀴즈 상태 복원
+  saved.forEach(i => { const b = feed.querySelector(`[data-save="${i}"]`); if (b){ b.classList.add('on'); b.querySelector('.lbl').textContent = '저장됨'; } });
+  flags.forEach(i => { const b = feed.querySelector(`[data-flag="${i}"]`); if (b) b.classList.add('on'); });
+  for (const k in S.ans) applyAnswer(+k, S.ans[k], true);
+  paintChips(); paintSegs();
+  $('#resumeText').textContent = `${pos + 1}장부터 이어보기`;
+  if (doneCount() > 0 || pos > 0){
+    $('#resumeBar').classList.add('on');
+    $('#resumeBar').dataset.jump = pos;
+    $('#resumeText').textContent = `이어보기 — ${pos + 1}장 (${doneCount()}/${TOTAL}장 완료)`;
+    S.pos = pos;
+  }
+  setTimeout(() => {
+    ready = true;
+    // 첫 화면에 떠 있는 카드도 '본 카드'로 (새로 열어 1장만 봐도 1/15)
+    const now = Math.round(feed.scrollTop / Math.max(1, feed.clientHeight));
+    const i = Math.max(0, Math.min(TOTAL - 1, now));
+    cur = i; paintSegs(); S.pos = i; markDone(i); save();
+  }, 650);
+}
+$('#resumeBar').addEventListener('click', () => {
+  go(Math.max(0, Math.min(TOTAL - 1, S.pos | 0)));
+});
+
+/* ── 이동 ────────────────────────────── */
+function go(i){ slides[i].scrollIntoView({ behavior:'smooth', block:'start' }); }
+window.addEventListener('keydown', e => {
+  if (e.key === 'ArrowDown' || e.key === 'PageDown') { e.preventDefault(); go(Math.min(cur + 1, TOTAL - 1)); }
+  if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(Math.max(cur - 1, 0)); }
+});
+feed.querySelectorAll('[data-hint]').forEach(el => el.addEventListener('click', () => {
+  const i = +el.dataset.hint;
+  go(i === TOTAL - 1 ? 0 : i + 1);
+}));
+window.addEventListener('pagehide', save);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') save(); });
+
+requestAnimationFrame(() => requestAnimationFrame(restore));
+</script>
+</body>
+</html>
