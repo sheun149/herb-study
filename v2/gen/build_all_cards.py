@@ -6,7 +6,8 @@
   src/data/30b_lesson_steps.js   스텝 본문 블록(표·도식·콜아웃) 46스텝
   src/app/curriculum.js          7트랙 커리큘럼(스텝 제목·영상·노트 링크)
   src/data/20_herbs.js · 10_formulas.js   본초·처방 이름(빈칸 보기 만들 때)
-  gen/track1_cards_extras.json   스텝별 직접 쓴 OX·빈칸 (b0-1 포함 46스텝 공통 경로)
+  gen/track1_cards_extras.json   스텝별 직접 쓴 OX·빈칸 (46스텝 공통 경로)
+  gen/track1_b01_cards.json      b0-1 수제 21장(쇼츠형) — 트랙 1 경로(build_track1_cards.py)가 쓴다
 
 출력
   src/data/30c_cards.js          const CARD_STEPS = {...}  — 46스텝 전체
@@ -17,7 +18,7 @@
   · 확인 카드 = 스텝 확인문제 3문항(그대로) + 표·묶음 매칭/빈칸 + 사례 4지선다 + OX.
     표·묶음·문장에서 만드는 확인 카드는 모두 원문 셀·문장을 그대로 잘라 만든다(값 변형 없음).
   · 카드 한 장이 한 화면을 넘지 않도록 블록 무게를 재서 나눈다(기준은 b0-1 검증 카드의 무게).
-  · b0-1 도 예외 없이 같은 자동 생성으로 만든다 — 2026-12-13, 수제 21장 오버라이드 제거.
+  · b0-1 은 수제 21장 쇼츠형 카드를 그대로 쓴다(연속 개념 규칙 예외) — 2026-12-13 복구.
 """
 import importlib.util
 import json
@@ -823,6 +824,9 @@ def track1_step(sid):
     for c in cards:
         if c['t'] != 'qa':
             continue
+        if c.get('src') == 'quiz' and c.get('q') is not None:   # 수제 카드에 이미 박아 둔 순번
+            taken.add(c['q'])
+            continue
         qn = by_q.get(c['h2'])
         if qn is not None and qn not in taken:
             c['src'] = 'quiz'
@@ -843,8 +847,8 @@ def track1_step(sid):
 def main():
     data = {}
     for sid in ALL_STEPS:
-        # b0-1 은 수제 카드 대신 다른 스텝과 같은 경로로 만든다(2026-12-13)
-        data[sid] = track1_step(sid) if (sid in TRACK1 and sid != 'b0-1') else build_step(sid)
+        # b0-1 은 수제 21장 그대로(트랙 1 경로 안에서 처리한다) — 2026-12-13 사용자 요청으로 복구
+        data[sid] = track1_step(sid) if sid in TRACK1 else build_step(sid)
     js = ('/* 한약 공부방 v2 — 7트랙 46스텝 카드 모드 데이터 (자동 생성)\n'
           '   build: python3 gen/build_all_cards.py  ← src/data/30b_lesson_steps.js · src/app/curriculum.js\n'
           '          gen/track1_cards_extras.json · gen/all_cards_extras.json (트랙 1 나머지는 gen/build_track1_cards.py)\n'
