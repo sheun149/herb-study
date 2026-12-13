@@ -1,4 +1,4 @@
-/* ===== 한약 공부방 v2 · 카드 모드 (트랙 1, 11스텝) =====
+/* ===== 한약 공부방 v2 · 카드 모드 (7트랙 46스텝) =====
    강의 상세(#/y/<stepId>) 상단의 `카드 | 교재` 토글에서 들어온다. 라우트는 #/yc/<stepId>.
    · 한 장 = 한 화면, scroll-snap 세로 스냅
    · 개념 1장 ↔ 확인(퀴즈·매칭·OX·빈칸) 1장 교대, 정답 즉시 피드백
@@ -19,7 +19,7 @@ const YC_BADGE = {
 };
 
 function ycCards(id){
-  return (typeof TRACK1_CARDS !== 'undefined' && TRACK1_CARDS) ? (TRACK1_CARDS[id] || null) : null;
+  return (typeof CARD_STEPS !== 'undefined' && CARD_STEPS) ? (CARD_STEPS[id] || null) : null;
 }
 function ycHas(id){ return !!ycCards(id); }
 
@@ -496,10 +496,19 @@ function ycRetry(card){
 }
 
 /* ── v2 학습 완료 연동 ───────────────────── */
-function ycQuizResults(){
-  /* 카드의 qa 카드 순서 = 스텝 확인문제 순서. 맞힌 문항만 돌려준다 */
-  const out = [];
-  YC.data.forEach((c,i) => { if(c.t === 'qa' && YC.S.ans[i] != null) out.push(YC.S.ans[i]); });
+function ycUnesc(s){
+  return String(s == null ? '' : s).replace(/<[^>]*>/g,' ')
+    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')
+    .replace(/\s+/g,'').trim();
+}
+function ycQuizPicks(){
+  /* 확인문제 카드(src:'quiz', q:원문 문항 순번)에서 고른 보기 문장만 돌려준다.
+     보기 순서가 원문과 달라도 되도록 인덱스가 아니라 문장으로 맞춘다. */
+  const out = {};
+  YC.data.forEach((c,i) => {
+    if(c.t === 'qa' && c.src === 'quiz' && c.q != null && YC.S.ans[i] != null && c.opts[YC.S.ans[i]] != null)
+      out[c.q] = c.opts[YC.S.ans[i]];
+  });
   return out;
 }
 function ycMarkDone(id){
@@ -507,11 +516,16 @@ function ycMarkDone(id){
   const qs = gateQuestions(hit.step);
   const rec = Object.assign({}, S.cur[id]||{});
   const g = Array.isArray(rec.gate) ? rec.gate.slice() : [];
-  const answers = ycQuizResults();
+  const picks = ycQuizPicks();
   let correct = 0;
   qs.forEach((q,qi) => {
-    const a = answers[qi];
-    if(a != null && a === q.ans){ g[qi] = a; correct++; }
+    const pick = picks[qi];
+    if(pick == null) return;
+    const want = ycUnesc(q.opts[q.ans]);
+    const idx = q.opts.findIndex(o => ycUnesc(o) === ycUnesc(pick));
+    if(idx < 0) return;
+    g[qi] = idx;
+    if(ycUnesc(pick) === want) correct++;
   });
   rec.gate = g;
   S.cur[id] = rec;
