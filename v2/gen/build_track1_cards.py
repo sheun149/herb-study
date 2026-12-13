@@ -5,8 +5,9 @@
 입력
   src/data/30b_lesson_steps.js   스텝 본문 블록(표·도식·콜아웃)
   src/app/curriculum.js          7트랙 커리큘럼(스텝 제목·영상·노트 링크)
-  gen/track1_b01_cards.json      b0-1 21장 — shorts-preview/opt2.html 에서 검증된 카드 그대로
-  gen/track1_cards_extras.json   나머지 스텝의 OX·빈칸 확인 카드(직접 작성)
+  gen/track1_cards_extras.json   스텝별 OX·빈칸 확인 카드(직접 작성)
+  (b0-1 은 2026-12-13 부로 수제 카드 예외를 없애고 다른 스텝과 같은 자동 생성으로 만든다 —
+   실제 배포 데이터는 gen/build_all_cards.py 가 만든다.)
 
 출력
   src/data/30c_track1_cards.js   const TRACK1_CARDS = {...}
@@ -60,7 +61,6 @@ CUR = {}
 for tr in curriculum:
     for st in tr['steps']:
         CUR[st['id']] = dict(st, track=tr['no'], trackTitle=tr['title'])
-b01 = json.load(open(os.path.join(HERE, 'track1_b01_cards.json'), encoding='utf-8'))
 extras = json.load(open(os.path.join(HERE, 'track1_cards_extras.json'), encoding='utf-8'))
 
 # ── 무게 (b0-1 검증 카드 2.1~3.6 을 기준으로 맞춤) ──────────────────────────
@@ -234,17 +234,6 @@ def esc(t):
 
 # ── 스텝 하나 → 카드 배열 ───────────────────────────────────────────────────
 def build_step(sid):
-    if sid == 'b0-1':
-        cards = json.loads(json.dumps(b01))
-        fin = cards[-1]
-        links = fin.pop('links', [])
-        fin.pop('app', '')
-        app = '#/y/b0-1'
-        cards.append({'t': 'close', 'tag': '마무리',
-                      'h2': '이어 볼 것 — <em>영상과 기록</em>',
-                      'sub': '카드 확인 문제를 모두 맞히면 교재 화면의 학습 완료와도 이어집니다.',
-                      'links': links, 'app': app})
-        return cards
     s = lessons[sid]; cur = CUR[sid]
     title = re.sub(r'^Step\s*\d+\s*·\s*', '', cur['title'])
     m = re.search(r'^Step\s*(\d+)', cur['title'])
@@ -403,7 +392,7 @@ def main():
     for sid in STEPS:
         data[sid] = build_step(sid)
     js = ('/* 한약 공부방 v2 — 트랙 1(11스텝) 카드 모드 데이터 (자동 생성)\n'
-          '   build: python3 gen/build_track1_cards.py  ← gen/track1_b01_cards.json · gen/track1_cards_extras.json\n'
+          '   build: python3 gen/build_track1_cards.py  ← gen/track1_cards_extras.json\n'
           '   카드 한 장 = 한 화면. 개념 1장 ↔ 확인 1장 교대. 본문 블록은 버리지 않고 모두 싣는다. */\n'
           'const TRACK1_CARDS = ' + json.dumps(data, ensure_ascii=False, indent=0) + ';\n')
     with open(OUT, 'w', encoding='utf-8') as f:

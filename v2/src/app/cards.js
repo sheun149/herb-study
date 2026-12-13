@@ -1,5 +1,7 @@
 /* ===== 한약 공부방 v2 · 카드 모드 (7트랙 46스텝) =====
-   강의 상세(#/y/<stepId>) 상단의 `카드 | 교재` 토글에서 들어온다. 라우트는 #/yc/<stepId>.
+   강의를 열면 카드 모드가 기본이다. 라우트는 #/yc/<stepId>, 교재는 #/y/<stepId>.
+   · 상단 `카드 | 교재` 토글에서 교재를 고르면 그 선택을 기기에 저장한다(hs-lecture-mode) —
+     다음에 강의를 열 때는 고른 모드로 열린다. 저장된 선택이 없으면 카드가 기본.
    · 한 장 = 한 화면, scroll-snap 세로 스냅
    · 개념 1장 ↔ 확인(퀴즈·매칭·OX·빈칸) 1장 교대, 정답 즉시 피드백
    · 진도는 이 기기(localStorage hs-card-v2-<stepId>)에 저장 — 3장만 보고 나가도 이어보기
@@ -7,6 +9,24 @@
    · Supabase 동기화는 건드리지 않는다. 완료 연동을 누를 때만 기존 save() 경로로 기록된다. */
 
 const YC_KEY = id => 'hs-card-v2-' + id;
+
+/* ── 강의 기본 보기 (카드 · 교재) ─────────── */
+const YC_MODE_KEY = 'hs-lecture-mode';
+function ycLectureMode(){
+  try{ const v = localStorage.getItem(YC_MODE_KEY); return (v === 'book' || v === 'card') ? v : 'card'; }
+  catch(e){ return 'card'; }
+}
+function ycSetView(v){
+  try{ if(v === 'book' || v === 'card') localStorage.setItem(YC_MODE_KEY, v); }catch(e){}
+}
+/* 카드 화면의 `교재` / 교재 화면의 `카드` 를 직접 누를 때만 그 선택을 기억한다 */
+document.addEventListener('click', e => {
+  const t = e.target; if(!t || !t.closest) return;
+  const a = t.closest('a[href^="#/y/"]');
+  if(a && (a.closest('.yc-mode-seg') || a.closest('.yc-links') || a.classList.contains('yc-sync-link'))) ycSetView('book');
+  const b = t.closest('a[href^="#/yc/"]');
+  if(b) ycSetView('card');
+}, true);
 const YC_NAMES = {concept: '개념', qa: '퀴즈', ox: 'OX', match: '매칭', blank: '빈칸', final: '정리'};
 const YC_BADGE = {
   concept: ['✦ 개념 카드', 'yc-b1'],

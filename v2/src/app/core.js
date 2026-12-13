@@ -290,7 +290,12 @@ function route(){
   else if(v==='h'){ html=viewHerb(sub); nav='herbs'; title='약징'; back=true; }
   else if(v==='l'){ html=viewLesson(sub); nav='home'; title='강의'; back=true; }
   else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }
-  else if(v==='y'){ html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
+  else if(v==='y'){
+    /* 강의를 열면 카드 모드가 기본 — 교재를 직접 고른 기록이 있을 때만 교재로 연다 */
+    if(typeof ycHas==='function' && ycHas(sub) && ycLectureMode()==='card'){
+      location.replace('#/yc/'+sub); return;
+    }
+    html=viewYtStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
   else if(v==='yc'){ html=viewCardStep(sub); nav='home'; title='한의학강의 스텝'; back=true; }
   else if(v==='herbs'){ html=viewHerbs(); nav='herbs'; title='본초'; ui.revPillar=null; }
   else if(v==='formulas'){ html=viewFormulas(); nav='formulas'; title='처방'; ui.revPillar=null; }

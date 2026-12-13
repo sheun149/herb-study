@@ -6,8 +6,7 @@
   src/data/30b_lesson_steps.js   스텝 본문 블록(표·도식·콜아웃) 46스텝
   src/app/curriculum.js          7트랙 커리큘럼(스텝 제목·영상·노트 링크)
   src/data/20_herbs.js · 10_formulas.js   본초·처방 이름(빈칸 보기 만들 때)
-  gen/track1_b01_cards.json      b0-1 21장 — shorts-preview/opt2.html 에서 검증된 카드
-  gen/track1_cards_extras.json   트랙 1 나머지 스텝의 직접 쓴 OX·빈칸
+  gen/track1_cards_extras.json   스텝별 직접 쓴 OX·빈칸 (b0-1 포함 46스텝 공통 경로)
 
 출력
   src/data/30c_cards.js          const CARD_STEPS = {...}  — 46스텝 전체
@@ -18,6 +17,7 @@
   · 확인 카드 = 스텝 확인문제 3문항(그대로) + 표·묶음 매칭/빈칸 + 사례 4지선다 + OX.
     표·묶음·문장에서 만드는 확인 카드는 모두 원문 셀·문장을 그대로 잘라 만든다(값 변형 없음).
   · 카드 한 장이 한 화면을 넘지 않도록 블록 무게를 재서 나눈다(기준은 b0-1 검증 카드의 무게).
+  · b0-1 도 예외 없이 같은 자동 생성으로 만든다 — 2026-12-13, 수제 21장 오버라이드 제거.
 """
 import importlib.util
 import json
@@ -192,7 +192,7 @@ def step_vocab(s):
             if _namelike(tok) and len(tok) >= 2:
                 vocab[tok] = 'key'
     text = step_text(s)
-    for name in HERBS | FORMS:
+    for name in sorted(HERBS | FORMS):        # 정렬해 돌린다 — 빌드마다 같은 보기가 나오도록
         if name in text:
             vocab[name] = 'herb' if name in HERBS else 'form'
     for k, v in list(vocab.items()):
@@ -392,6 +392,30 @@ def ox_items(b, seed):
             'h2': '다음 설명, 맞을까요?', 'sub': '앞 카드의 %s 그대로.' % col,
             'claim': tmpl.format(L=t1.esc(left), V=t1.esc(right)), 'ans': True,
             'why': '맞습니다 — %s: %s' % (left, right), '_kind': 'oxitem'}
+
+
+# ── OX — 본문 문장 그대로 (보기가 필요 없는 확인 카드) ─────────────
+def text_ox(s):
+    """개념 카드 하나에 표·묶음이 없어 확인 카드를 만들 재료가 없을 때 쓸 카드.
+       본문 문장 하나를 그대로 가져와 ‘본문 그대로인가’를 묻는다 — 값 변형이 없어 틀릴 수 없다."""
+    out = []
+    seen = set()
+    for bi, b in enumerate(s['blocks']):
+        if b['t'] not in ('p', 'note', 'quote', 'analogy'):
+            continue
+        for sent in sentences(strip(b.get('text', ''))):
+            if not (24 <= len(sent) <= 110):
+                continue
+            if sent in seen:
+                continue
+            seen.add(sent)
+            out.append({'t': 'ox', 'glyph': '◉', 'tag': '확인 · OX',
+                        'h2': '앞 카드의 문장, 그대로일까요?', 'sub': '본문 문장 하나를 그대로 가져왔습니다.',
+                        'claim': t1.esc(sent), 'ans': True,
+                        'why': '맞습니다 — 본문: “%s”' % sent,
+                        '_kind': 'oxtxt', '_bi': bi})
+            break                     # 블록 하나에서 한 장만
+    return out
 
 
 # ── 빈칸 — 문장에서 (원문 문장을 그대로 잘라 만든다) ─────────────────────────
@@ -602,6 +626,7 @@ def build_step(sid):
     # 2) 카드마다 만들 수 있는 확인 카드 후보(그 카드의 블록에서만)
     vocab = step_vocab(s)
     txt = text_blanks(s, vocab)
+    oxs = text_ox(s)
     derived = [[] for _ in cards]
 
     def owner(bi):
@@ -632,15 +657,19 @@ def build_step(sid):
         k = owner(c['_bi'])
         if k is not None:
             derived[k].append(c)
+    for c in oxs:
+        k = owner(c['_bi'])
+        if k is not None:
+            derived[k].append(c)
 
     used_ids = set()
     placed_kind = {}
-    KIND_CYCLE = ['oxtbl', 'oxitem', 'case', 'tblblank', 'itemb', 'txtblank']
-    KIND_CAP = {'oxtbl': 3, 'oxitem': 2, 'case': 3}
+    KIND_CYCLE = ['oxtbl', 'oxitem', 'case', 'tblblank', 'itemb', 'txtblank', 'oxtxt']
+    KIND_CAP = {'oxtbl': 3, 'oxitem': 2, 'case': 3, 'oxtxt': 2}
 
-    def take(k, prefer=None):
+    def take(k, prefer=None, skip=()):
         """k번 카드의 후보 중 안 쓴 것 하나 — 스텝 안에서 종류가 고르게 돌아가도록"""
-        cand = [c for c in derived[k] if id(c) not in used_ids]
+        cand = [c for c in derived[k] if id(c) not in used_ids and c['_kind'] not in skip]
         if not cand:
             return None
         if prefer:
@@ -689,35 +718,48 @@ def build_step(sid):
         kind = ch['_kind'] if '_kind' in ch else ch['t']
         placed_kind[kind] = placed_kind.get(kind, 0) + 1
 
-    # 빈 카드에 후보를 하나씩
+    # 빈 카드에 후보를 하나씩 (본문 문장 OX는 연속 개념을 끊을 때만 쓴다 — 다른 스텝의 카드 구성을 바꾸지 않도록)
     for k in range(len(cards)):
         if buckets[k]:
             continue
-        c = take(k)
+        c = take(k, skip=('oxtxt',))
         if c:
             buckets[k].append(c)
             placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
 
-    # 3) 연속 개념 카드가 2장을 넘지 않게 — 확인 카드가 빈 카드가 3번째로 이어지면 하나 더 붙인다
+    # 3) 연속 개념 카드가 2장을 넘지 않게 — 이어진 개념 카드가 3장째가 되면 앞 카드 뒤에 확인 카드를 붙인다
+    #    (카드 k에 확인 카드를 달면 그 카드 뒤에 확인 카드가 오므로, k까지 3장이 이어지면 이미 늦다 — k-1 뒤에 붙인다)
     run = 0
     for k in range(len(cards)):
         if cards[k]['t'] != 'concept':
-            continue
-        if buckets[k]:
             run = 0
             continue
-        run += 1
-        if run <= MAX_CONCEPT_RUN:
-            continue
-        c = take(k)
-        if not c:
-            for j in range(k, -1, -1):
+        if run >= MAX_CONCEPT_RUN:
+            placed = False
+            for j in (k - 1, k - 2):
+                if j < 0 or buckets[j]:
+                    continue
                 c = take(j)
                 if c:
+                    buckets[j].append(c)
+                    placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
+                    placed = True
                     break
-        if c:
-            buckets[k].append(c)
-            placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
+            if placed:
+                run = 1                     # 이 카드 앞에 확인 카드가 섰다 — 이어진 것은 이 카드 하나
+            else:
+                c = take(k)                 # 앞 카드에 붙일 재료가 없으면 이 카드 뒤로
+                if c:
+                    buckets[k].append(c)
+                    placed_kind[c['_kind']] = placed_kind.get(c['_kind'], 0) + 1
+                    run = 0
+                else:
+                    run += 1
+            if buckets[k]:
+                run = 0
+            continue
+        run += 1
+        if buckets[k]:
             run = 0
 
     # 4) 스텝마다 OX·사례형 객관식이 최소 2장은 섞이게 — 쓰이지 않은 후보를 제자리에 붙인다
@@ -801,10 +843,11 @@ def track1_step(sid):
 def main():
     data = {}
     for sid in ALL_STEPS:
-        data[sid] = track1_step(sid) if sid in TRACK1 else build_step(sid)
+        # b0-1 은 수제 카드 대신 다른 스텝과 같은 경로로 만든다(2026-12-13)
+        data[sid] = track1_step(sid) if (sid in TRACK1 and sid != 'b0-1') else build_step(sid)
     js = ('/* 한약 공부방 v2 — 7트랙 46스텝 카드 모드 데이터 (자동 생성)\n'
           '   build: python3 gen/build_all_cards.py  ← src/data/30b_lesson_steps.js · src/app/curriculum.js\n'
-          '          gen/track1_b01_cards.json · gen/track1_cards_extras.json (트랙 1은 gen/build_track1_cards.py)\n'
+          '          gen/track1_cards_extras.json · gen/all_cards_extras.json (트랙 1 나머지는 gen/build_track1_cards.py)\n'
           '   카드 한 장 = 한 화면. 개념 1장 ↔ 확인 1장 교대(연속 개념 최대 2장). 본문 블록은 버리지 않고 모두 싣는다.\n'
           '   확인 카드의 표·묶음·문장 빈칸과 OX는 본문 셀·문장을 그대로 잘라 만들었다. */\n'
           'const CARD_STEPS = ' + json.dumps(data, ensure_ascii=False, indent=0) + ';\n')
