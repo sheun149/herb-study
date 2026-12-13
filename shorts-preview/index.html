@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08080C">
-<title>한약 공부방 쇼츠 시안 3종 · 1강 음양·오행·오장</title>
+<title>한약 공부방 쇼츠 시안 · 1강 음양·오행·오장</title>
 <style>
 :root{
   --bg:#08080C; --ink:#FAF8F4; --dim:#A6A2B4;
@@ -22,7 +22,6 @@ body{min-height:100vh;background:
   var(--bg)}
 .wrap{max-width:520px;margin:0 auto;padding:26px 18px 40px}
 
-/* 헤더 */
 .brand{display:flex;align-items:center;gap:9px}
 .logo{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:16px;font-weight:900;
   background:linear-gradient(145deg,#6EE7B7,#37E0A6 45%,#0EA5E9);color:#04231A;box-shadow:0 10px 24px -10px rgba(55,224,166,.9)}
@@ -43,7 +42,6 @@ h1 em{font-style:normal;color:var(--mint)}
 
 .sect{margin:26px 0 0;font-size:11px;font-weight:900;letter-spacing:.06em;color:#7E7994;text-transform:uppercase}
 
-/* 시안 카드 */
 .opt{position:relative;display:block;margin-top:12px;padding:16px 16px 15px;border-radius:20px;text-decoration:none;color:inherit;
   background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));
   border:1px solid var(--line);box-shadow:0 24px 44px -34px rgba(0,0,0,.95);overflow:hidden;transition:transform .16s,border-color .2s}
@@ -52,10 +50,12 @@ h1 em{font-style:normal;color:var(--mint)}
 .opt.o1::after{background:radial-gradient(circle,rgba(55,224,166,.55),transparent 70%)}
 .opt.o2::after{background:radial-gradient(circle,rgba(255,194,75,.42),transparent 70%)}
 .opt.o3::after{background:radial-gradient(circle,rgba(156,140,255,.5),transparent 70%)}
+.opt.main{border-color:rgba(55,224,166,.42);background:linear-gradient(180deg,rgba(55,224,166,.16),rgba(55,224,166,.05) 55%,rgba(255,255,255,.03))}
+.opt.main::after{background:radial-gradient(circle,rgba(55,224,166,.6),transparent 70%)}
 .ohead{display:flex;align-items:center;gap:8px;position:relative;z-index:2}
 .num{width:26px;height:26px;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:900;flex:0 0 auto}
 .o1 .num{background:rgba(55,224,166,.16);color:#9BF0D0;border:1px solid rgba(55,224,166,.35)}
-.o2 .num{background:rgba(255,194,75,.16);color:#FFDE9E;border:1px solid rgba(255,194,75,.35)}
+.o2 .num{background:rgba(55,224,166,.2);color:#B6F7DE;border:1px solid rgba(55,224,166,.5)}
 .o3 .num{background:rgba(156,140,255,.18);color:#CFC6FF;border:1px solid rgba(156,140,255,.38)}
 .oname{min-width:0;flex:1}
 .oname b{display:block;font-size:15.5px;font-weight:900;letter-spacing:-0.03em}
@@ -63,7 +63,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .go{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 11px;border-radius:10px;
   font-size:11px;font-weight:900;color:#04231A}
 .o1 .go{background:linear-gradient(180deg,#49E9B2,#22C68F);box-shadow:0 3px 0 #12966A}
-.o2 .go{background:linear-gradient(180deg,#FFD079,#F5A524);box-shadow:0 3px 0 #C77E0C}
+.o2 .go{background:linear-gradient(180deg,#49E9B2,#22C68F);box-shadow:0 3px 0 #12966A}
 .o3 .go{background:linear-gradient(180deg,#B7A9FF,#8877F0);color:#170E33;box-shadow:0 3px 0 #6350CF}
 
 .oviz{position:relative;z-index:2;display:flex;gap:7px;margin-top:13px}
@@ -77,13 +77,12 @@ h1 em{font-style:normal;color:var(--mint)}
 .pts{position:relative;z-index:2;margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
 .pts li{display:flex;align-items:flex-start;gap:6px;font-size:10.8px;line-height:1.5;color:#BDB9CC;font-weight:700;word-break:keep-all}
 .pts li i{font-style:normal;font-size:9px;margin-top:2px;flex:0 0 auto}
-.o1 .pts li i{color:var(--mint)}.o2 .pts li i{color:var(--amber)}.o3 .pts li i{color:var(--violet)}
+.o1 .pts li i{color:var(--mint)}.o2 .pts li i{color:var(--mint)}.o3 .pts li i{color:var(--violet)}
 
 .openline{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:13px;
   padding-top:11px;border-top:1px dashed rgba(255,255,255,.12);font-size:10px;font-weight:800;color:#8E8AA2}
 .openline b{color:#DCD8E8;font-weight:900}
 
-/* 안내 */
 .note{margin-top:22px;padding:13px 14px;border-radius:15px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
 .note b{display:block;font-size:10.5px;font-weight:900;color:#EDEAF6;margin-bottom:4px}
 .note p{margin:0;font-size:10.5px;line-height:1.6;color:var(--dim);font-weight:600;word-break:keep-all}
@@ -103,23 +102,45 @@ h1 em{font-style:normal;color:var(--mint)}
     <div><b>한약 공부방 · 쇼츠 시안</b><span>최형석 교수 232편 · 트랙 1 Step 1</span></div>
   </div>
 
-  <h1>1강 <em>음양·오행·오장</em>을<br>15장으로 쪼개 봤습니다</h1>
+  <h1>1안 + 2안 합친 <em>화이트 통합판</em><br>1강을 21장으로 다시 짰습니다</h1>
   <p class="lead">
-    그림만으로는 어느 시안이 손에 붙는지 알기 어려워서, <b>직접 눌러 볼 수 있는 웹</b>으로 만들었습니다.
-    세 시안 모두 <b>같은 15장</b>을 담고 있고, <b>3장만 봐도 진도가 저장</b>됩니다.
+    한 장이 화면에 <b>딱 맞게 스냅</b>되고, <b>개념 1장 다음엔 무조건 확인 1장</b>(OX·2지선다·4지선다·빈칸·4쌍 매칭)이 나옵니다.
+    맞히면 <b>⚡ 콤보 · +XP</b>가 쌓이고, 3장만 보고 닫아도 그 자리에서 이어집니다.
   </p>
   <div class="chips">
-    <span class="chip"><i>✓</i> 1강 15장 (내용 누락 없이)</span>
-    <span class="chip am"><i>✓</i> 3/15장 완료 표시</span>
-    <span class="chip vi"><i>✓</i> 새로고침해도 이어보기</span>
+    <span class="chip"><i>✓</i> 1강 21장 (내용 누락 없이)</span>
+    <span class="chip am"><i>✓</i> 개념 ↔ 확인 1:1 교대</span>
+    <span class="chip vi"><i>✓</i> 밝은 화이트·민트 톤</span>
   </div>
 
-  <div class="sect">시안 3종 — 눌러서 바로 비교</div>
+  <div class="sect">먼저 열어 볼 시안</div>
+
+  <a class="opt o2 main" href="opt2.html">
+    <div class="ohead">
+      <div class="num">★</div>
+      <div class="oname"><b>통합판 · 화이트 스냅 콤보</b><span>1안의 한 화면 스냅 + 2안의 1:1 퀴즈</span></div>
+      <span class="go">열기 →</span>
+    </div>
+    <div class="oviz">
+      <div class="key"><b>한 장 = 한 화면</b><span>세로 스냅</span></div>
+      <div><b>확인 10장</b><span>OX·매칭·빈칸</span></div>
+      <div><b>콤보 · XP</b><span>이어보기</span></div>
+    </div>
+    <ul class="pts">
+      <li><i>●</i> 개념 1장 → <b>바로 확인 1장</b> — 21장 전체가 1:1로 교대합니다</li>
+      <li><i>●</i> 상단 스토리 21칸 + <b>‘n/21장 완료’</b> · 🔥 콤보 · XP</li>
+      <li><i>●</i> 정답이면 <b>⚡ N COMBO · +20 XP</b> 토스트와 해설 시트, 다음 카드 버튼</li>
+      <li><i>●</i> 새로고침해도 마지막 장·완료 수·XP·콤보·정답/매칭 상태 그대로</li>
+    </ul>
+    <div class="openline"><span>추천 — <b>이번에 새로 만든 통합판</b></span><span>shorts-preview/opt2.html</span></div>
+  </a>
+
+  <div class="sect">이전 시안 2종 (참고)</div>
 
   <a class="opt o1" href="opt1.html">
     <div class="ohead">
       <div class="num">1</div>
-      <div class="oname"><b>풀스크린 세로 릴스형</b><span>숏폼에 가장 가까운 — 한 장씩 꽉 차게</span></div>
+      <div class="oname"><b>풀스크린 세로 릴스형</b><span>다크 톤 — 한 장씩 꽉 차게</span></div>
       <span class="go">열기 →</span>
     </div>
     <div class="oviz">
@@ -132,26 +153,7 @@ h1 em{font-style:normal;color:var(--mint)}
       <li><i>●</i> 상단 <b>‘3/15장 완료’</b> 칩 — 본 만큼 바로 올라갑니다</li>
       <li><i>●</i> 새로고침하면 마지막 본 카드로 자동 복귀 + 정답·저장·오답 유지</li>
     </ul>
-    <div class="openline"><span>추천 — <b>짧게 자주</b> 볼 때</span><span>shorts-preview/opt1.html</span></div>
-  </a>
-
-  <a class="opt o2" href="opt2.html">
-    <div class="ohead">
-      <div class="num">2</div>
-      <div class="oname"><b>듀오링고 콤보 배틀형</b><span>개념 한 입 → 바로 게임으로 확인</span></div>
-      <span class="go">열기 →</span>
-    </div>
-    <div class="oviz">
-      <div class="key"><b>개념 카드</b><span>+5 XP</span></div>
-      <div><b>스피드 매칭</b><span>4쌍</span></div>
-      <div><b>OX · 4지선다</b><span>콤보</span></div>
-    </div>
-    <ul class="pts">
-      <li><i>●</i> 개념 10장 사이에 매칭 1장 · OX 1장 · 4지선다 3장이 섞입니다</li>
-      <li><i>●</i> 콤보·XP·진행 바가 계속 쌓여서 ‘오늘 몇 장 했는지’가 보입니다</li>
-      <li><i>●</i> 하단 <b>‘n/15장 완료’</b> — 새로고침해도 XP·콤보·정답 상태 그대로</li>
-    </ul>
-    <div class="openline"><span>추천 — <b>문제 풀며</b> 외울 때</span><span>shorts-preview/opt2.html</span></div>
+    <div class="openline"><span>다크 톤 — <b>짧게 자주</b> 볼 때</span><span>shorts-preview/opt1.html</span></div>
   </a>
 
   <a class="opt o3" href="opt3.html">
@@ -175,8 +177,8 @@ h1 em{font-style:normal;color:var(--mint)}
 
   <div class="note">
     <b>진도 저장은 이 기기의 브라우저에만 됩니다 (localStorage)</b>
-    <p>시안마다 따로 저장됩니다(opt1 / opt2 / opt3). 3장이나 5장만 보고 창을 닫아도, 다시 열면 그 자리에서 이어집니다. 아래 버튼으로 초기화할 수 있습니다.</p>
-    <p>세 시안 모두 <b>트랙 1 Step 1(1강)</b>의 실제 강의 내용을 15장으로 나눈 것이고, 각 카드의 ‘본편’은 그 내용이 나온 유튜브 강의로 연결됩니다.</p>
+    <p>통합판은 <b>21장</b>, 1안·3안은 15장 기준입니다. 3장이나 5장만 보고 창을 닫아도 다시 열면 그 자리에서 이어집니다. 아래 버튼으로 초기화할 수 있습니다.</p>
+    <p>모두 <b>트랙 1 Step 1(1강)</b>의 실제 강의 내용을 나눈 것이고, 통합판 마지막 장에는 유튜브 본편 3편과 앱 스텝 링크가 있습니다.</p>
   </div>
 
   <div class="foot">
@@ -187,7 +189,7 @@ h1 em{font-style:normal;color:var(--mint)}
 </div>
 <script>
 document.getElementById('resetAll').addEventListener('click', () => {
-  ['hs-shorts-opt1-b0-1-v1','hs-shorts-opt2-b0-1-v1','hs-shorts-opt3-b0-1-v1'].forEach(k => {
+  ['hs-shorts-opt1-b0-1-v1','hs-shorts-opt2-b0-1-v1','hs-shorts-opt2-b0-1-v3','hs-shorts-opt3-b0-1-v1'].forEach(k => {
     try { localStorage.removeItem(k); } catch(e){}
   });
   const b = document.getElementById('resetAll');
