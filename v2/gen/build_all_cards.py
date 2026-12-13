@@ -130,6 +130,25 @@ def _namelike(tok):
     return True
 
 
+def match_from_items(b, idx):
+    """tiles·duo·reasons·map 에서 매칭 카드 — 왼쪽 이름이 겹치면 뺀다"""
+    pairs = t1.item_pairs(b)
+    if not pairs:
+        return None
+    seen = set()
+    ded = []
+    for left, right in pairs:
+        if left in seen:
+            continue
+        seen.add(left)
+        ded.append([left, right])
+    if len(ded) < 3:
+        return None
+    if sum(len(p[1]) for p in ded) / float(len(ded)) > 42:
+        return None
+    return t1.mk_match(ded, '왼쪽', '오른쪽', '확인 · 짝', '⇄', idx)
+
+
 def step_vocab(s):
     """빈칸으로 가릴 만한 ‘이름’ — 표의 첫 열·짧은 칸, 묶음의 이름, 소제목·요약의 핵심어, 본초·처방명"""
     vocab = {}
@@ -195,7 +214,35 @@ def col_pairs(b, ci):
             vals.append(v)
     if len(set(vals)) != len(vals):      # 같은 값이 두 줄에 있으면 OX·사례에 쓰지 않는다
         return None
-    return [(strip(r[0]), strip(r[ci])) for r in b['rows'] if ci < len(r) and strip(r[ci])]
+    pairs = []
+    seen_left = set()
+    for r in b['rows']:
+        if ci >= len(r):
+            continue
+        left, right = strip(r[0]), strip(r[ci])
+        if not right or left in seen_left:   # 왼쪽 이름이 두 번 나오면 카드가 겹친다
+            continue
+        seen_left.add(left)
+        pairs.append((left, right))
+    return pairs
+
+
+def match_from_table(b, idx):
+    """표에서 매칭 카드 — 양쪽 이름이 모두 겹치지 않을 때만"""
+    best = None
+    for ci in range(1, len(b['head'])):
+        pairs = col_pairs(b, ci)
+        if not pairs or len(pairs) < 3:
+            continue
+        avg = sum(len(p[1]) for p in pairs) / float(len(pairs))
+        if best is None or avg < best[0]:
+            best = (avg, ci, pairs)
+    if not best:
+        return None
+    avg, ci, pairs = best
+    if avg > 46:
+        return None
+    return t1.mk_match(pairs, b['head'][0] or '구분', b['head'][ci], '확인 · 표', '⇄', idx)
 
 
 def short_cols(b):
@@ -232,20 +279,20 @@ def blank_tbl(b, seed):
 def qa_case_tbl(b, seed):
     if len(b['head']) < 2:
         return None
-    names = col_pairs(b, 1)
     cols = short_cols(b)
     if not cols:
         return None
     ci, avg, pairs = max(cols, key=lambda c: c[1])
     if avg < 12:
         return None
+    pairs = [p for p in pairs if len(p[0]) <= 14]
+    if len(pairs) < 3:
+        return None
     if len(pairs) > 4:
         pairs = rotate(pairs, seed)[:4]
     left, right = pairs[seed % len(pairs)]
-    if len(left) > 14:
-        return None
     opts = rotate([p[0] for p in pairs], seed * 2 + 1)
-    if right not in [p[1] for p in pairs] or left not in opts:
+    if len(set(opts)) != len(opts) or left not in opts:
         return None
     return {'t': 'qa', 'glyph': '?', 'tag': '확인 · 사례', 'n': 4,
             'h2': '‘%s’ — 어느 %s일까요?' % (t1.esc(right), b['head'][0] or '것'),
@@ -517,13 +564,13 @@ def build_step(sid):
     used_tbl = set()
     for bi, b in enumerate(s['blocks']):
         if b['t'] == 'tbl' and tbl_n < 2:
-            mm = t1.match_from_table(b, bi)
+            mm = match_from_table(b, bi)
             if mm:
                 base.append(dict(mm, src='custom', _order=100 + bi))
                 used_tbl.add(bi)
                 tbl_n += 1
         elif b['t'] in ('tiles', 'duo', 'reasons', 'map') and item_n < 2:
-            mm = t1.match_from_items(b, bi)
+            mm = match_from_items(b, bi)
             if mm:
                 base.append(dict(mm, src='custom', _order=100 + bi))
                 item_n += 1
