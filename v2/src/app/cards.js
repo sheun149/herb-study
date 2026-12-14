@@ -221,8 +221,9 @@ function ycCardHTML(c, i, total){
   tpl.innerHTML = inner;
   const sh = tpl.content.querySelector('.yc-sheet');
   if(sh) sh.remove();
+  const hasFig = !!tpl.content.querySelector('.yc-fig');
   return '<section class="yc-slide" data-i="'+i+'"><article class="yc-card" data-t="'+c.t+'" data-i="'+i+'">'+
-    '<div class="yc-body"><div class="yc-fit"><div class="yc-in">'+tpl.innerHTML+'</div></div>'+(sh?sh.outerHTML:'')+'</div></article></section>';
+    '<div class="yc-body"><div class="yc-fit"><div class="yc-in'+(hasFig?' yc-in-fig':'')+'">'+tpl.innerHTML+'</div></div>'+(sh?sh.outerHTML:'')+'</div></article></section>';
 }
 
 /* 완료 연동 박스 (마지막 장) */
@@ -323,7 +324,8 @@ function ycFit(el){
     const avail = body.clientHeight, need = inner.offsetHeight;
     if(!avail || !need) break;
     let target = avail / need;
-    target = Math.min(1.28, Math.max(0.78, target));
+    const cap = el.querySelector('.yc-fig') ? 1.42 : 1.28;
+    target = Math.min(cap, Math.max(0.78, target));
     const next = k + 0.7*(target-k);
     if(Math.abs(next-k) < 0.0015){ k = next; break; }
     k = next; apply(k);
