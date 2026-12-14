@@ -321,9 +321,8 @@ function ycFit(el){
   fit.style.transform = ''; fit.style.width = '100%';
   let cap = 1.28;
   const fsvg = el.querySelector('.yc-fig svg');
-  if(fsvg){                              // 도식 카드 — 도식이 카드의 절반을 못 채우면 조금만 키운다
-    const fr = fsvg.getBoundingClientRect().height / (body.clientHeight || 1);
-    cap = fr < 0.55 ? 1.26 : 1.12;
+  if(fsvg){                              // 도식 카드 — 카드 배율을 키우지 않는다(상자·표가 커지고 제목이 카드마다 달라진다)
+    cap = 1.0;
   }
   let k = 1;
   for(let n=0;n<14;n++){
