@@ -74,7 +74,7 @@ function bkCaseRows(label, arr){
 }
 function bkCase(c){
   return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+c.id+'</span>'+
-      '<span class="bk-case-t">[용모]부터 [투약내역]까지 원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
+      '<span class="bk-case-t">원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
     '<div class="bk-case-b">'+
       '<p class="bk-case-sub">'+esc(c.sub)+'</p>'+
       '<p class="bk-case-who">'+esc(c.who)+(c.src?' · '+esc(c.src):'')+'</p>'+
