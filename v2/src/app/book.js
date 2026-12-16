@@ -74,11 +74,11 @@ function bkCaseRows(label, arr){
 }
 function bkCase(c){
   return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+c.id+'</span>'+
-      '<span class="bk-case-t">[모]부터 [투약내역]까지 원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
+      '<span class="bk-case-t">[용모]부터 [투약내역]까지 원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
     '<div class="bk-case-b">'+
       '<p class="bk-case-sub">'+esc(c.sub)+'</p>'+
       '<p class="bk-case-who">'+esc(c.who)+(c.src?' · '+esc(c.src):'')+'</p>'+
-      '<div class="bk-case-k">[모]</div><p class="bk-case-p">'+esc(c.mo)+'</p>'+
+      '<div class="bk-case-k">[용모]</div><p class="bk-case-p">'+esc(c.mo)+'</p>'+
       '<div class="bk-case-k">[주증상]</div><ul class="bk-bul bk-case-l">'+c.main.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+
       bkCaseRows('[부증상]', c.sub2)+bkCaseRows('[참고증상]', c.ref)+
       '<div class="bk-case-k">[변증]</div><p class="bk-case-p">'+esc(c.byun)+'</p>'+
