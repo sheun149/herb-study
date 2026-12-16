@@ -1,14 +1,14 @@
-/* ===== 한약 공부방 v2 · 카드 모드 (7트랙 46스텝) =====
-   강의를 열면 카드 모드가 기본이다. 라우트는 #/yc/<stepId>, 교재는 #/y/<stepId>.
+/* ===== 한약 공부방 · 카드(쇼츠) 모드 — 교재판 =====
+   카드는 #/bc/<단원 id>, 교재는 #/b/<단원 id>. 카드 데이터는 data/50_book.js 의 BOOK_CARDS.
    · 상단 `카드 | 교재` 토글에서 교재를 고르면 그 선택을 기기에 저장한다(hs-lecture-mode) —
      다음에 강의를 열 때는 고른 모드로 열린다. 저장된 선택이 없으면 카드가 기본.
    · 한 장 = 한 화면, scroll-snap 세로 스냅
    · 개념 1장 ↔ 확인(퀴즈·매칭·OX·빈칸) 1장 교대, 정답 즉시 피드백
-   · 진도는 이 기기(localStorage hs-card-v2-<stepId>)에 저장 — 3장만 보고 나가도 이어보기
-   · 마지막 장에서 v2 학습 완료 상태와 연동(선택) — 교재 화면의 확인 문제·완료 표시와 같은 기록(S.cur)을 쓴다
+   · 진도는 이 기기(localStorage hs-book-card-<단원 id>)에 저장 — 3장만 보고 나가도 이어보기
+   · 마지막 장에서 교재 화면의 확인 문제·완료 표시와 같은 기록(S.cur)으로 연동
    · Supabase 동기화는 건드리지 않는다. 완료 연동을 누를 때만 기존 save() 경로로 기록된다. */
 
-const YC_KEY = id => 'hs-card-v2-' + id;
+const YC_KEY = id => 'hs-book-card-' + id;
 
 /* ── 강의 기본 보기 (카드 · 교재) ─────────── */
 const YC_MODE_KEY = 'hs-lecture-mode';
@@ -22,9 +22,9 @@ function ycSetView(v){
 /* 카드 화면의 `교재` / 교재 화면의 `카드` 를 직접 누를 때만 그 선택을 기억한다 */
 document.addEventListener('click', e => {
   const t = e.target; if(!t || !t.closest) return;
-  const a = t.closest('a[href^="#/y/"]');
+  const a = t.closest('a[href^="#/b/"]');
   if(a && (a.closest('.yc-mode-seg') || a.closest('.yc-links') || a.classList.contains('yc-sync-link'))) ycSetView('book');
-  const b = t.closest('a[href^="#/yc/"]');
+  const b = t.closest('a[href^="#/bc/"]');
   if(b) ycSetView('card');
 }, true);
 const YC_NAMES = {concept: '개념', qa: '퀴즈', ox: 'OX', match: '매칭', blank: '빈칸', final: '정리'};
@@ -39,7 +39,7 @@ const YC_BADGE = {
 };
 
 function ycCards(id){
-  return (typeof CARD_STEPS !== 'undefined' && CARD_STEPS) ? (CARD_STEPS[id] || null) : null;
+  return (typeof BOOK_CARDS !== 'undefined' && BOOK_CARDS) ? (BOOK_CARDS[id] || null) : null;
 }
 function ycHas(id){ return !!ycCards(id); }
 
@@ -55,22 +55,22 @@ function ycLoad(id){
 /* ── 화면 ────────────────────────────────── */
 function viewCardStep(id){
   const data = ycCards(id);
-  const hit = ytStepById(id);
-  if(!data || !hit) return topbar('한의학강의', true) + '<div class="main"><p class="hint">카드로 볼 수 있는 스텝이 아니에요.</p></div>';
-  const st = hit.step, tr = hit.track;
+  const st = bookStepById(id);
+  if(!data || !st) return topbar('카드 학습', true) + '<div class="main"><p class="hint">카드로 볼 수 있는 단원이 아니에요.</p></div>';
+  const where = bookWhere(st);
   return '<div class="yc" id="ycRoot" data-step="'+esc(id)+'">'+
     '<div class="yc-inner">'+
       '<header class="yc-hud">'+
         '<div class="yc-top">'+
           '<button class="yc-back" data-act="back" aria-label="뒤로">'+ic('back',20)+'</button>'+
-          '<div class="yc-name"><b>'+esc(stepShort(st.title))+'</b>'+
-            '<span>트랙 '+(tr.no+1)+' · '+esc(tr.title)+' · 카드 '+data.length+'장</span></div>'+
-          '<span class="yc-mode-seg"><a href="#/y/'+esc(id)+'">교재</a><span class="on">카드</span></span>'+
+          '<div class="yc-name"><b>'+esc(st.title)+(st.hanja?' <i class="yc-hj">'+esc(st.hanja)+'</i>':'')+'</b>'+
+            '<span>'+esc(where)+' · 카드 '+data.length+'장</span></div>'+
+          '<span class="yc-mode-seg"><a href="#/b/'+esc(id)+'">교재</a><span class="on">카드</span></span>'+
           '<span class="yc-stat gem" id="ycDoneChip">0/'+data.length+'</span>'+
         '</div>'+
         '<div class="yc-segs" id="ycSegs"></div>'+
         '<div class="yc-xpwrap">'+
-          '<span class="yc-lvl">'+esc(stepCode(st.title)||'스텝')+'</span>'+
+          '<span class="yc-lvl">1강</span>'+
           '<div class="yc-xpbar"><i class="yc-xpfill" id="ycXpFill"></i></div>'+
           '<span class="yc-xpnum" id="ycXpNum">0 XP</span>'+
           '<span class="yc-combo" id="ycComboPill">⚡ <b id="ycCombo">0</b></span>'+
@@ -79,7 +79,7 @@ function viewCardStep(id){
       '<main class="yc-feed" id="ycFeed"></main>'+
       '<div class="yc-dock">'+
         '<div class="yc-prog">'+
-          '<div class="yc-plabel"><span>'+esc(stepCode(st.title)||'스텝')+' · '+data.length+'장</span><b><span id="ycDoneN">0</span>/<span id="ycTot">'+data.length+'</span>장 완료</b></div>'+
+          '<div class="yc-plabel"><span>'+esc(st.title)+' · '+data.length+'장</span><b><span id="ycDoneN">0</span>/<span id="ycTot">'+data.length+'</span>장 완료</b></div>'+
           '<div class="yc-track"><i id="ycProgFill"></i></div>'+
         '</div>'+
         '<button class="yc-next" id="ycNext">다음 카드 <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>'+
@@ -98,7 +98,7 @@ function ycTableHTML(b){
   const cells = [];
   b.head.forEach(h => cells.push('<div class="yc-th">'+h+'</div>'));
   b.rows.forEach(r => r.forEach((c,i) => cells.push('<div class="yc-td'+(i===0?' h':'')+'">'+c+'</div>')));
-  let w = (b.w && b.w.length) ? b.w.slice() : null;
+  let w = (b.w && b.w.length) ? b.w.slice() : (b.widths && b.widths.length ? b.widths.slice() : null);
   if(w){
     const pct = w.map(x => parseFloat(x) || 0);
     const min0 = 15;
@@ -139,7 +139,7 @@ function ycBlockHTML(b){
   if(b.t === 'lead')   return '<p class="yc-lead">'+b.text+'</p>';
   if(b.t === 'h')      return '<span class="yc-h">'+b.text+'</span>';
   if(b.t === 'rows')   return '<div class="yc-box"><div class="yc-bt"><b>'+(b.title||'한눈에')+'</b><span>'+(b.k||'')+'</span></div>'+ycRowsHTML(b)+'</div>';
-  if(b.t === 'table')  return '<div class="yc-box"><div class="yc-bt"><b>'+b.head.filter(Boolean).join(' · ')+'</b><span>표</span></div>'+ycTableHTML(b)+'</div>';
+  if(b.t === 'tbl')    return '<div class="yc-box"><div class="yc-bt"><b>'+b.head.filter(Boolean).join(' · ')+'</b><span>표</span></div>'+ycTableHTML(b)+'</div>';
   if(b.t === 'tiles')  return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>짝</span></div>':'')+ycTilesHTML(b)+'</div>';
   if(b.t === 'duo')    return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>비교</span></div>':'')+ycDuoHTML(b)+'</div>';
   if(b.t === 'reasons')return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>이유</span></div>':'')+ycReasonsHTML(b)+'</div>';
@@ -229,13 +229,13 @@ function ycCardHTML(c, i, total){
 /* 완료 연동 박스 (마지막 장) */
 function ycSyncHTML(){
   const id = YC.id; if(!id) return '';
-  const done = !!(S.cur[id] && S.cur[id].done);
-  const gs = (function(){ const hit = ytStepById(id); return hit ? gateState(hit.step) : null; })();
-  const label = done ? 'v2에 학습 완료로 표시됨 ✓' : 'v2 학습 완료로도 표시';
+  const done = bkDone(bookStepById(id));
+  const g = bkGate(id);
+  const label = done ? '학습 완료로 표시됨 ✓' : '학습 완료로도 표시';
   return '<div class="yc-sync" id="ycSyncBox">'+
-    '<div class="yc-sync-h">'+ic('checkc',13)+' v2 학습 기록과 연동</div>'+
-    '<p>'+(done ? '이 스텝은 교재 화면에서도 완료로 표시돼 있어요.' :
-      '카드에서 맞힌 확인 문제는 교재 화면의 확인 문제 기록과 같은 곳에 남습니다.')+'</p>'+
+    '<div class="yc-sync-h">'+ic('checkc',13)+' 교재 화면 학습 기록과 연동</div>'+
+    '<p>'+(done ? '이 강의는 교재 화면에서도 완료로 표시돼 있어요.' :
+      '카드에서 맞힌 확인 문제는 교재 화면의 확인 문제 기록과 같은 곳에 남습니다. ('+g.n+'/'+g.qs.length+' 통과)')+'</p>'+
     '<button class="'+(done?'done':'')+'" data-yc="sync">'+(done?'✓ ':'')+label+'</button>'+
   '</div>';
 }
@@ -545,28 +545,28 @@ function ycQuizPicks(){
   return out;
 }
 function ycMarkDone(id){
-  const hit = ytStepById(id); if(!hit) return;
-  const qs = gateQuestions(hit.step);
+  const st = bookStepById(id); if(!st) return;
+  const g = bkGate(id);
   const rec = Object.assign({}, S.cur[id]||{});
-  const g = Array.isArray(rec.gate) ? rec.gate.slice() : [];
   const picks = ycQuizPicks();
   let correct = 0;
-  qs.forEach((q,qi) => {
+  g.qs.forEach((q,qi) => {
     const pick = picks[qi];
     if(pick == null) return;
     const want = ycUnesc(q.opts[q.ans]);
     const idx = q.opts.findIndex(o => ycUnesc(o) === ycUnesc(pick));
     if(idx < 0) return;
-    g[qi] = idx;
+    const gate = Array.isArray(rec.gate) ? rec.gate.slice() : [];
+    gate[qi] = idx;
+    rec.gate = gate;
     if(ycUnesc(pick) === want) correct++;
   });
-  rec.gate = g;
   S.cur[id] = rec;
-  if(correct === qs.length && qs.length){
-    rec.done = true;
-    markStudy(); probeMark('y:'+id, true);
+  if(correct === g.qs.length && g.qs.length){
+    rec.done = true; rec.at = todayISO();
+    markStudy(); probeMark('b:'+id, true);
     save();
-    ycToast('v2에도 학습 완료로 표시했어요', 0);
+    ycToast('교재 화면에도 학습 완료로 표시했어요', 0);
     const box = document.querySelector('#ycSyncBox');
     if(box) box.outerHTML = ycSyncHTML();
     return;
@@ -574,11 +574,11 @@ function ycMarkDone(id){
   save();
   const box = document.querySelector('#ycSyncBox');
   if(box){
-    box.innerHTML = '<div class="yc-sync-h">'+ic('alert',13)+' 아직 '+correct+'/'+qs.length+'문항</div>'+
+    box.innerHTML = '<div class="yc-sync-h">'+ic('alert',13)+' 아직 '+correct+'/'+g.qs.length+'문항</div>'+
       '<p>카드에서 틀린 확인 문제는 해설을 읽고 <b>다시 풀기</b>로 한 번 더 풀 수 있어요. 교재 화면의 확인 문제에서도 이어서 풀 수 있습니다.</p>'+
-      '<a class="yc-sync-link" href="#/y/'+esc(id)+'">교재에서 확인 문제 풀기 →</a>';
+      '<a class="yc-sync-link" href="#/b/'+esc(id)+'">교재에서 확인 문제 풀기 →</a>';
   }
-  ycToast('확인 문제 '+correct+'/'+qs.length+' — 틀린 문항을 다시 풀어 보세요', 0);
+  ycToast('확인 문제 '+correct+'/'+g.qs.length+' — 틀린 문항을 다시 풀어 보세요', 0);
 }
 
 /* ── 복원 ────────────────────────────────── */
@@ -628,8 +628,8 @@ function ycModeBar(id, cur){
     '<div class="ymode-b"><b>카드로 한 장씩 볼까요?</b>'+
       '<span>개념 1장 · 확인 1장 교대 · 보던 자리에서 이어보기</span></div>'+
     '<div class="ymode-seg">'+
-      '<span class="'+(cur==='book'?'on':'')+'">교재</span>'+
-      '<a class="'+(cur==='card'?'on':'')+'" href="#/yc/'+esc(id)+'">카드</a>'+
+      '<a class="'+(cur==='book'?'on':'')+'" href="#/b/'+esc(id)+'">교재</a>'+
+      '<a class="'+(cur==='card'?'on':'')+'" href="#/bc/'+esc(id)+'">카드</a>'+
     '</div>'+
   '</div>';
 }

@@ -122,31 +122,14 @@ function studyBox(vkey, rkey, hint){
 }
 
 /* ---------- 처방 상세 (5단) ---------- */
-function ytStepsFor(name){
-  const out=[];
-  CURRICULUM.forEach(t=>t.steps.forEach(st=>{
-    let hit = (st.memo||'').includes(name) || (st.title||'').includes(name);
-    const links=(st.links||[]).filter(l=>String(l.t||'').includes(name));
-    const cards=(st.cards||[]).filter(c=>String(c.n||'').includes(name)||String(c.d||'').includes(name));
-    if(hit||links.length||cards.length) out.push({trackNo:t.no+1, track:t.title, step:st, links, cards});
-  }));
-  return out;
+/* 30처방(교재 1권) 안에 있는 처방이면 그 강의로, 아니면 3권 처방해설 목차를 안내한다 */
+function bookRxFor(name){
+  const hit = BOOK_STEPS.find(x=>x.vol===1 && x.title===name);
+  if(hit) return hit;
+  const hit3 = BOOK_STEPS.find(x=>x.vol===3 && x.title===name);
+  return hit3 || null;
 }
-const STEP_FALLBACK = {
-  '발한':'m4', '청열':'m4', '온리':'m7', '보익':'m8', '소도':'c3', '거담이수':'c2'
-};
-function fallbackStep(f){
-  let id=null;
-  if((f.matter||[]).includes('혈')) id='c4b';
-  if(!id) for(const m of (f.method||[])){ if(STEP_FALLBACK[m]){ id=STEP_FALLBACK[m]; break; } }
-  if(!id && (f.wei||[]).includes('하초')) id='m8b';
-  if(!id) id='m1';
-  for(const t of CURRICULUM){ const st=t.steps.find(x=>x.id===id); if(st) return {trackNo:t.no+1, track:t.title, step:st, links:[], cards:[], approx:true}; }
-  return null;
-}
-function lectureFor(name){
-  return LECTURES.find(l=>(l.reps||[]).some(r=>r.name===name)) || null;
-}
+
 function safeTable(f){
   const keys=Object.keys(COND).filter(c=>f.safety&&f.safety[c]);
   if(!keys.length) return '';
@@ -173,17 +156,14 @@ function viewFormula(id){
   const memo=S.memos[f.id]||'';
   const rec=S.review['f:'+f.id];
   const done=!!S.visited[f.id];
-  const lec=lectureFor(f.name);
-  let steps=ytStepsFor(f.name);
-  let stepApprox=false;
-  if(!steps.length){ const fb=fallbackStep(f); if(fb){ steps=[fb]; stepApprox=true; } }
+  const bx=bookRxFor(f.name);
   const sec=(n,t,body)=>'<div class="f-sec"><h4><span class="n">'+n+'</span>'+t+'</h4>'+body+'</div>';
 
   const hero='<div class="f-hero">'+
       '<div><span class="f-nm">'+esc(f.name)+'</span>'+(f.hanja?'<span class="f-hj">'+esc(f.hanja)+'</span>':'')+'</div>'+
       '<p class="f-sb">'+esc(f.sub||'')+'</p>'+
       '<p class="f-src">'+esc(f.src||'')+'</p>'+
-      '<div class="f-tags">'+kindBadges(f)+(f.axis&&AXIS_BY_ID[f.axis]?'<span class="badge gray">'+esc(AXIS_BY_ID[f.axis].label)+' 축</span>':'')+(done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+(S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+'</div>'+
+      '<div class="f-tags">'+kindBadges(f)+(done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+(rec?'<span class="badge">복습 '+((rec.stage||0)+1)+'단계</span>':'')+(S.bookmarks.includes(f.id)?'<span class="badge out">북마크</span>':'')+'</div>'+
     '</div>';
 
   const coords=sec(1,'성질 · 좌표 · 배지',
@@ -222,20 +202,15 @@ function viewFormula(id){
       safeTable(f)+(f.safenote?'<p class="hint" style="margin-top:6px">'+esc(f.safenote)+'</p>':'')+'</div>');
 
   let s5='';
-  if(lec||steps.length){
-    s5=sec(5,'연결 강의',
-      (lec? '<div class="ltie"><span class="badge">사례 강의</span><button class="ltie-t" data-act="go" data-to="l/'+lec.id+'">'+esc(lec.title)+'</button>'+
-        '<p class="hint">'+esc(lec.sub)+'</p></div>':'')+
-      (stepApprox?'<p class="hint" style="margin:0 0 7px">이 처방이 직접 나오는 스텝은 아직 없어, 같은 치법의 스텝을 붙였습니다.</p>':'')+
-      steps.map(x=>'<div class="ltie"><span class="badge gray">트랙 '+x.trackNo+(x.approx?' · 관련':'')+'</span>'+
-        '<button class="ltie-t" data-act="go" data-to="y/'+x.step.id+'">'+esc(x.step.title)+'</button>'+
-        (x.links.length? '<div class="lticks">'+x.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+ic('play',10)+esc(l.t)+'</a>').join('')+'</div>':'')+
-        (x.cards.length? '<div class="lticks">'+x.cards.map(c=>'<a href="'+esc(c.u||'#')+'" target="_blank" rel="noopener">'+ic('play',10)+esc(c.n)+'</a>').join('')+'</div>':'')+
-        '</div>').join('')+
-      '<a class="lticks all" href="https://drchoi2019.github.io/study/index.html?lang=ko" target="_blank" rel="noopener">'+ic('link',11)+'교수님 강의노트에서 「'+esc(f.name)+'」 관련 표 보기</a>');
+  if(bx){
+    const l=BOOK_LESSONS[bx.id];
+    s5=sec(5,'교재 연결',
+      '<div class="ltie"><span class="badge">'+(bx.vol===1?'1권 '+bx.chapNo+'. '+bx.chap+' · '+bx.sec:'3권 처방해설')+'</span>'+
+        '<button class="ltie-t" data-act="go" data-to="b/'+bx.id+'">'+esc(bx.title)+(bx.hanja?' '+esc(bx.hanja):'')+'</button>'+
+        '<p class="hint">'+esc(l? l.lead : '교재 사진 업로드 대기 중')+'</p></div>'+
+      '<p class="hint" style="margin-top:7px">교재 《30처방으로 보는 한방병리》에 실린 처방입니다. 본문·치험례·활용사례는 교재 화면에서 봅니다.</p>');
   } else {
-    s5=sec(5,'연결 강의','<p class="hint">이 처방에 바로 연결된 30처방 노트·유튜브 스텝은 아직 없습니다. 처방 이름으로 채널을 검색해 보세요.</p>'+
-      '<a class="lticks all" href="https://www.youtube.com/@acupunctureclass/search?query='+encodeURIComponent(f.name)+'" target="_blank" rel="noopener">'+ic('play',11)+'@acupunctureclass에서 「'+esc(f.name)+'」 검색</a>');
+    s5=sec(5,'교재 연결','<p class="hint">교재 1·3권의 30처방에는 들지 않은 처방입니다. 처방 사전의 성질·좌표·구성으로만 정리해 두었습니다.</p>');
   }
 
   return topbar(f.name, true)+'<div class="main">'+hero+coords+s2+s3+s4+s5+
