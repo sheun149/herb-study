@@ -3969,7 +3969,7 @@ function viewHome(){
   return topbar('한약 공부방', false)+'<div class="main">'+
     '<header class="bk-home-h">'+
       '<div class="bk-home-top"><span class="bk-date">'+fmtDate()+'</span>'+
-        '<span class="bk-streak">'+ic('flame',10)+'연속 '+streak()+'일</span></div>'+
+        (streak()>0? '<span class="bk-streak">'+ic('flame',10)+'연속 '+streak()+'일</span>' : '')+'</div>'+
       '<h1 class="bk-home-t">30처방으로 보는 한방병리</h1>'+
       '<p class="bk-home-s">이종대 · 1권 한약의 경험 · 2권 기초한방병리 · 3권 처방해설</p>'+
     '</header>'+
