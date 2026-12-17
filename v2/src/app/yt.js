@@ -124,12 +124,12 @@ function lsBlocks(blocks){
     if(b.t==='map') return '<div class="ls-map">'+b.items.map(it=>'<div class="ls-mapc">'+
       '<span class="ls-mapk">'+esc(it.k)+'</span><b>'+esc(it.n)+'</b>'+
       '<span class="ls-mapc-c">'+esc(it.c)+'</span><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='tiles') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+b.items.map(it=>'<div class="ls-tile">'+
-      '<span class="ls-tile-a">'+esc(it.a)+'</span><div class="ls-tile-b"><b>'+esc(it.n)+'</b><span>'+esc(it.d)+'</span></div></div>').join('')+'</div>';
-    if(b.t==='duo') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+b.items.map(it=>'<div class="ls-duoc">'+
-      '<span class="ls-duok">'+esc(it.k)+'</span><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='reasons') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+b.items.map(it=>'<div class="ls-reason">'+
-      '<span class="ls-reason-k">'+esc(it.k)+'</span><div><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div></div>').join('')+'</div>';
+    if(b.t==='tiles') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+(b.items||[]).map(it=>{const a=fld(it,['a','n','d']);return '<div class="ls-tile">'+
+      '<span class="ls-tile-a">'+esc(a[0])+'</span><div class="ls-tile-b"><b>'+esc(a[1])+'</b><span>'+esc(a[2])+'</span></div></div>';}).join('')+'</div>';
+    if(b.t==='duo') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-duoc">'+
+      '<span class="ls-duok">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';}).join('')+'</div>';
+    if(b.t==='reasons') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-reason">'+
+      '<span class="ls-reason-k">'+esc(a[0])+'</span><div><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div></div>';}).join('')+'</div>';
     return '';
   }).join('');
 }

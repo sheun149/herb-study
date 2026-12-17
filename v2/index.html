@@ -68803,6 +68803,22 @@ const todayISO = () => dayKey();
 function addDays(k,n){ const d=new Date(k+'T12:00:00'); d.setDate(d.getDate()+n); return dayKey(d); }
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
+/* 블록 항목은 두 형식이 섞여 있다.
+   · 배열 — 유튜브 카드(30c_cards.js) [0]=표지 [1]=이름 [2]=설명
+   · 객체 — 교재판(50_book.js) {a,n,d} 타일 · {k,h,d} 비교·이유 · {k,v} 줄
+   카드·본문 렌더러는 항상 이 함수로만 항목을 읽는다. 한 형식만 읽어 화면에
+   undefined가 찍히던 일(2026-12-17 보중익기탕 카드 8/24 타일)을 막는다. */
+function fld(it, keys){
+  if(it == null) return keys.map(()=>'');
+  if(Array.isArray(it)) return keys.map((k,i)=> it[i]==null ? '' : it[i]);
+  return keys.map(k=> it[k]==null ? '' : it[k]);
+}
+/* 배열 항목의 부가 표지(3번째 칸) 또는 객체 항목의 이름표 */
+function fldX(it, objKey){
+  if(it == null) return '';
+  if(Array.isArray(it)) return it[2]==null ? '' : it[2];
+  return (objKey && it[objKey]!=null) ? it[objKey] : (it[2]==null ? '' : it[2]);
+}
 const WD = ['일','월','화','수','목','금','토'];
 function fmtDate(){ const d=new Date(); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일'; }
 function fmtKo(k){ const p=String(k||'').split('-'); return (+p[1])+'월 '+(+p[2])+'일'; }
@@ -69167,13 +69183,13 @@ function bkBlocks(blocks){
       '<thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
       b.rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="ls-td-name"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(b.t==='rows') return '<div class="bk-rows">'+(b.title?'<div class="bk-rows-t"><b>'+esc(b.title)+'</b><span>'+esc(b.k||'')+'</span></div>':'')+
-      b.items.map(it=>'<div class="bk-row"><span class="bk-row-k">'+esc(it[0])+'</span><span class="bk-row-v">'+esc(it[1])+'</span></div>').join('')+'</div>';
-    if(b.t==='tiles') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+b.items.map(it=>'<div class="ls-tile">'+
-      '<span class="ls-tile-a">'+esc(it.a)+'</span><div class="ls-tile-b"><b>'+esc(it.n)+'</b><span>'+esc(it.d)+'</span></div></div>').join('')+'</div>';
-    if(b.t==='duo') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+b.items.map(it=>'<div class="ls-duoc">'+
-      '<span class="ls-duok">'+esc(it.k)+'</span><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='reasons') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+b.items.map(it=>'<div class="ls-reason">'+
-      '<span class="ls-reason-k">'+esc(it.k)+'</span><div><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div></div>').join('')+'</div>';
+      (b.items||[]).map(it=>{const a=fld(it,['k','v']);return '<div class="bk-row"><span class="bk-row-k">'+esc(a[0])+'</span><span class="bk-row-v">'+esc(a[1])+'</span></div>';}).join('')+'</div>';
+    if(b.t==='tiles') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+(b.items||[]).map(it=>{const a=fld(it,['a','n','d']);return '<div class="ls-tile">'+
+      '<span class="ls-tile-a">'+esc(a[0])+'</span><div class="ls-tile-b"><b>'+esc(a[1])+'</b><span>'+esc(a[2])+'</span></div></div>';}).join('')+'</div>';
+    if(b.t==='duo') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-duoc">'+
+      '<span class="ls-duok">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';}).join('')+'</div>';
+    if(b.t==='reasons') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-reason">'+
+      '<span class="ls-reason-k">'+esc(a[0])+'</span><div><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div></div>';}).join('')+'</div>';
     return '';
   }).join('');
 }
@@ -70060,12 +70076,12 @@ function lsBlocks(blocks){
     if(b.t==='map') return '<div class="ls-map">'+b.items.map(it=>'<div class="ls-mapc">'+
       '<span class="ls-mapk">'+esc(it.k)+'</span><b>'+esc(it.n)+'</b>'+
       '<span class="ls-mapc-c">'+esc(it.c)+'</span><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='tiles') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+b.items.map(it=>'<div class="ls-tile">'+
-      '<span class="ls-tile-a">'+esc(it.a)+'</span><div class="ls-tile-b"><b>'+esc(it.n)+'</b><span>'+esc(it.d)+'</span></div></div>').join('')+'</div>';
-    if(b.t==='duo') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+b.items.map(it=>'<div class="ls-duoc">'+
-      '<span class="ls-duok">'+esc(it.k)+'</span><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='reasons') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+b.items.map(it=>'<div class="ls-reason">'+
-      '<span class="ls-reason-k">'+esc(it.k)+'</span><div><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div></div>').join('')+'</div>';
+    if(b.t==='tiles') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+(b.items||[]).map(it=>{const a=fld(it,['a','n','d']);return '<div class="ls-tile">'+
+      '<span class="ls-tile-a">'+esc(a[0])+'</span><div class="ls-tile-b"><b>'+esc(a[1])+'</b><span>'+esc(a[2])+'</span></div></div>';}).join('')+'</div>';
+    if(b.t==='duo') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-duoc">'+
+      '<span class="ls-duok">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';}).join('')+'</div>';
+    if(b.t==='reasons') return (b.title?'<p class="ls-tiles-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-reason">'+
+      '<span class="ls-reason-k">'+esc(a[0])+'</span><div><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div></div>';}).join('')+'</div>';
     return '';
   }).join('');
 }
@@ -70746,13 +70762,16 @@ function viewCardStep(id){
 
 /* ── 블록 ────────────────────────────────── */
 function ycRowsHTML(b){
-  return '<div class="yc-rows">' + b.items.map(it =>
-    '<div class="yc-r'+(it[2]?' key':'')+'"><span class="yc-k">'+it[0]+'</span><span class="yc-v">'+it[1]+'</span></div>').join('') + '</div>';
+  return '<div class="yc-rows">' + (b.items||[]).map(it => {
+    const a = fld(it, ['k','v']);
+    return '<div class="yc-r'+(fldX(it,'key')?' key':'')+'"><span class="yc-k">'+esc(a[0])+'</span><span class="yc-v">'+esc(a[1])+'</span></div>';
+  }).join('') + '</div>';
 }
 function ycTableHTML(b){
   const cells = [];
-  b.head.forEach(h => cells.push('<div class="yc-th">'+h+'</div>'));
-  b.rows.forEach(r => r.forEach((c,i) => cells.push('<div class="yc-td'+(i===0?' h':'')+'">'+c+'</div>')));
+  const head = b.head || [];
+  head.forEach(h => cells.push('<div class="yc-th">'+esc(h)+'</div>'));
+  (b.rows||[]).forEach(r => (Array.isArray(r)? r : Object.keys(r||{}).map(k=>r[k])).forEach((c,i) => cells.push('<div class="yc-td'+(i===0?' h':'')+'">'+esc(c)+'</div>')));
   let w = (b.w && b.w.length) ? b.w.slice() : (b.widths && b.widths.length ? b.widths.slice() : null);
   if(w){
     const pct = w.map(x => parseFloat(x) || 0);
@@ -70763,29 +70782,37 @@ function ycTableHTML(b){
     }
     w = w.join(' ');
   } else {
-    w = 'repeat('+b.head.length+',1fr)';
+    w = 'repeat('+(head.length||1)+',1fr)';
   }
   return '<div class="yc-tbl" style="grid-template-columns:'+w+'">'+cells.join('')+'</div>';
 }
 function ycTilesHTML(b){
-  return '<div class="yc-tiles">' + b.items.map(t =>
-    '<div class="yc-ti"><b>'+t[0]+'</b><span class="yc-dir">'+t[1]+'</span><span class="yc-det">'+t[2]+'</span></div>').join('') + '</div>';
+  return '<div class="yc-tiles">' + (b.items||[]).map(t => {
+    const a = fld(t, ['a','n','d']);
+    return '<div class="yc-ti"><b>'+esc(a[0])+'</b><span class="yc-dir">'+esc(a[1])+'</span><span class="yc-det">'+esc(a[2])+'</span></div>';
+  }).join('') + '</div>';
 }
 function ycDuoHTML(b){
-  return '<div class="yc-duo">' + b.items.map(t =>
-    '<div class="yc-duoc"><span class="yc-duok">'+t[0]+'</span><b>'+t[1]+'</b><p>'+t[2]+'</p></div>').join('') + '</div>';
+  return '<div class="yc-duo">' + (b.items||[]).map(t => {
+    const a = fld(t, ['k','h','d']);
+    return '<div class="yc-duoc"><span class="yc-duok">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';
+  }).join('') + '</div>';
 }
 function ycReasonsHTML(b){
-  return '<div class="yc-reasons">' + b.items.map(t =>
-    '<div class="yc-reason"><span class="yc-reason-k">'+t[0]+'</span><div><b>'+t[1]+'</b><p>'+t[2]+'</p></div></div>').join('') + '</div>';
+  return '<div class="yc-reasons">' + (b.items||[]).map(t => {
+    const a = fld(t, ['k','h','d']);
+    return '<div class="yc-reason"><span class="yc-reason-k">'+esc(a[0])+'</span><div><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div></div>';
+  }).join('') + '</div>';
 }
 function ycChipsHTML(b){
-  return '<div class="yc-chips">' + b.items.map(c =>
-    '<span class="yc-chip '+(c[2]||'')+'"><b>'+c[0]+'</b>'+c[1]+'</span>').join('') + '</div>';
+  return '<div class="yc-chips">' + (b.items||[]).map(c => {
+    const a = fld(c, ['k','t','c']);
+    return '<span class="yc-chip '+esc(fldX(c,'cls'))+'"><b>'+esc(a[0])+'</b>'+esc(a[1])+'</span>';
+  }).join('') + '</div>';
 }
 function ycBulletsHTML(b){
-  return '<ul class="yc-bul">' + b.items.map(x =>
-    '<li>' + x + '</li>').join('') + '</ul>';
+  return '<ul class="yc-bul">' + (b.items||[]).map(x =>
+    '<li>' + (Array.isArray(x) ? esc(x.filter(v=>v!=null).join(' · ')) : (x && typeof x==='object' ? esc(fld(x,['t','d','text']).filter(v=>v!=='').join(' · ')) : x)) + '</li>').join('') + '</ul>';
 }
 function ycBlockHTML(b){
   if(!b) return '';
@@ -70794,7 +70821,7 @@ function ycBlockHTML(b){
   if(b.t === 'lead')   return '<p class="yc-lead">'+b.text+'</p>';
   if(b.t === 'h')      return '<span class="yc-h">'+b.text+'</span>';
   if(b.t === 'rows')   return '<div class="yc-box"><div class="yc-bt"><b>'+(b.title||'한눈에')+'</b><span>'+(b.k||'')+'</span></div>'+ycRowsHTML(b)+'</div>';
-  if(b.t === 'tbl' || b.t === 'table') return '<div class="yc-box"><div class="yc-bt"><b>'+b.head.filter(Boolean).join(' · ')+'</b><span>표</span></div>'+ycTableHTML(b)+'</div>';
+  if(b.t === 'tbl' || b.t === 'table') return '<div class="yc-box"><div class="yc-bt"><b>'+(b.head||[]).filter(Boolean).join(' · ')+'</b><span>표</span></div>'+ycTableHTML(b)+'</div>';
   if(b.t === 'tiles')  return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>짝</span></div>':'')+ycTilesHTML(b)+'</div>';
   if(b.t === 'duo')    return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>비교</span></div>':'')+ycDuoHTML(b)+'</div>';
   if(b.t === 'reasons')return '<div class="yc-box">'+((b.title)?'<div class="yc-bt"><b>'+b.title+'</b><span>이유</span></div>':'')+ycReasonsHTML(b)+'</div>';

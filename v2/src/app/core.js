@@ -28,6 +28,22 @@ const todayISO = () => dayKey();
 function addDays(k,n){ const d=new Date(k+'T12:00:00'); d.setDate(d.getDate()+n); return dayKey(d); }
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s||'').toLowerCase().replace(/\s+/g,'');
+/* 블록 항목은 두 형식이 섞여 있다.
+   · 배열 — 유튜브 카드(30c_cards.js) [0]=표지 [1]=이름 [2]=설명
+   · 객체 — 교재판(50_book.js) {a,n,d} 타일 · {k,h,d} 비교·이유 · {k,v} 줄
+   카드·본문 렌더러는 항상 이 함수로만 항목을 읽는다. 한 형식만 읽어 화면에
+   undefined가 찍히던 일(2026-12-17 보중익기탕 카드 8/24 타일)을 막는다. */
+function fld(it, keys){
+  if(it == null) return keys.map(()=>'');
+  if(Array.isArray(it)) return keys.map((k,i)=> it[i]==null ? '' : it[i]);
+  return keys.map(k=> it[k]==null ? '' : it[k]);
+}
+/* 배열 항목의 부가 표지(3번째 칸) 또는 객체 항목의 이름표 */
+function fldX(it, objKey){
+  if(it == null) return '';
+  if(Array.isArray(it)) return it[2]==null ? '' : it[2];
+  return (objKey && it[objKey]!=null) ? it[objKey] : (it[2]==null ? '' : it[2]);
+}
 const WD = ['일','월','화','수','목','금','토'];
 function fmtDate(){ const d=new Date(); return (d.getMonth()+1)+'월 '+d.getDate()+'일 '+WD[d.getDay()]+'요일'; }
 function fmtKo(k){ const p=String(k||'').split('-'); return (+p[1])+'월 '+(+p[2])+'일'; }

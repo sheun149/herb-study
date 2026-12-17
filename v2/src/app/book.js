@@ -56,13 +56,13 @@ function bkBlocks(blocks){
       '<thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
       b.rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="ls-td-name"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(b.t==='rows') return '<div class="bk-rows">'+(b.title?'<div class="bk-rows-t"><b>'+esc(b.title)+'</b><span>'+esc(b.k||'')+'</span></div>':'')+
-      b.items.map(it=>'<div class="bk-row"><span class="bk-row-k">'+esc(it[0])+'</span><span class="bk-row-v">'+esc(it[1])+'</span></div>').join('')+'</div>';
-    if(b.t==='tiles') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+b.items.map(it=>'<div class="ls-tile">'+
-      '<span class="ls-tile-a">'+esc(it.a)+'</span><div class="ls-tile-b"><b>'+esc(it.n)+'</b><span>'+esc(it.d)+'</span></div></div>').join('')+'</div>';
-    if(b.t==='duo') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+b.items.map(it=>'<div class="ls-duoc">'+
-      '<span class="ls-duok">'+esc(it.k)+'</span><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div>').join('')+'</div>';
-    if(b.t==='reasons') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+b.items.map(it=>'<div class="ls-reason">'+
-      '<span class="ls-reason-k">'+esc(it.k)+'</span><div><b>'+esc(it.h)+'</b><p>'+esc(it.d)+'</p></div></div>').join('')+'</div>';
+      (b.items||[]).map(it=>{const a=fld(it,['k','v']);return '<div class="bk-row"><span class="bk-row-k">'+esc(a[0])+'</span><span class="bk-row-v">'+esc(a[1])+'</span></div>';}).join('')+'</div>';
+    if(b.t==='tiles') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-tiles">'+(b.items||[]).map(it=>{const a=fld(it,['a','n','d']);return '<div class="ls-tile">'+
+      '<span class="ls-tile-a">'+esc(a[0])+'</span><div class="ls-tile-b"><b>'+esc(a[1])+'</b><span>'+esc(a[2])+'</span></div></div>';}).join('')+'</div>';
+    if(b.t==='duo') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-duo">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-duoc">'+
+      '<span class="ls-duok">'+esc(a[0])+'</span><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div>';}).join('')+'</div>';
+    if(b.t==='reasons') return (b.title?'<p class="bk-block-t">'+esc(b.title)+'</p>':'')+'<div class="ls-reasons">'+(b.items||[]).map(it=>{const a=fld(it,['k','h','d']);return '<div class="ls-reason">'+
+      '<span class="ls-reason-k">'+esc(a[0])+'</span><div><b>'+esc(a[1])+'</b><p>'+esc(a[2])+'</p></div></div>';}).join('')+'</div>';
     return '';
   }).join('');
 }
