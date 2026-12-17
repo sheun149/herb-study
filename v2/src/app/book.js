@@ -208,7 +208,7 @@ function bkWaitCard(st){
 function viewBook(sub){
   const tab = sub==='cur'? 'cur' : sub==='quiz'? 'quiz' : '';
   const body = tab==='cur' ? viewBookCur() : tab==='quiz' ? viewBookQuizDash() : viewBookToday();
-  return topbar('한약 공부방', false)+'<div class="tabbar">'+subTabs('rx',tab)+'</div>'+
+  return topbar('30처방으로 보는 한방병리', false)+'<div class="tabbar">'+subTabs('b',tab)+'</div>'+
     '<div class="main">'+bkPillarHead()+body+'</div>';
 }
 function bkPillarHead(){
@@ -224,7 +224,7 @@ function bkPillarHead(){
 }
 function viewBookToday(){
   const st = bkNext();
-  const due = dueList();
+  const due = pillarDue('rx');
   const tod = S.cur[st.id] && S.cur[st.id].at;
   const g = bkGate(st.id);
   return '<div class="sect-t"><h2>오늘 공부</h2><span>'+esc(bkWhereShort(st))+'</span></div>'+
@@ -322,60 +322,6 @@ function bkWrongList(){
     '<span class="bk-wrong-t">'+esc(x.q.q)+'</span><span class="bk-wrong-s">'+esc(x.st?x.st.title:'')+' · '+(x.i+1)+'번</span>'+ic('chev',14)+'</button>').join('');
 }
 
-/* ---------- 홈 ---------- */
-function viewHome(){
-  const st = bkNext();
-  const s1=bkVolStat(1), s2=bkVolStat(2), s3=bkVolStat(3);
-  const due = dueList();
-  const g = bkGate(st.id);
-  const doneAll = bkDoneN(), readyAll = bkReadyN();
-  return topbar('한약 공부방', false)+'<div class="main">'+
-    '<header class="bk-home-h">'+
-      '<div class="bk-home-top"><span class="bk-date">'+fmtDate()+'</span>'+
-        (streak()>0? '<span class="bk-streak">'+ic('flame',10)+'연속 '+streak()+'일</span>' : '')+'</div>'+
-      '<h1 class="bk-home-t">30처방으로 보는 한방병리</h1>'+
-      '<p class="bk-home-s">이종대 · 1권 한약의 경험 · 2권 기초한방병리 · 3권 처방해설</p>'+
-    '</header>'+
-
-    '<section class="bk-next'+(bkDone(st)?' done':'')+'">'+
-      '<div class="bk-next-h"><span class="bk-next-k">'+ic('book',13)+' 오늘의 공부</span>'+
-        '<span class="bk-next-p">'+esc(bkPages(st))+'</span></div>'+
-      '<p class="bk-next-n">'+esc(st.title)+' <span class="bk-today-hj">'+esc(st.hanja)+'</span></p>'+
-      '<p class="bk-next-l">'+esc((BOOK_LESSONS[st.id]||{}).lead||'')+'</p>'+
-      '<div class="bk-next-m"><span>확인 '+g.qs.length+'문항</span><span>카드 '+(BOOK_CARDS[st.id]||[]).length+'장</span>'+
-        '<span>'+(bkDone(st)? '완료':g.n+'/'+g.qs.length+' 통과')+'</span></div>'+
-      '<div class="bk-next-btn">'+
-        '<button class="btn btn-pri" data-act="go" data-to="b/'+st.id+'">'+ic('book',15)+' 교재로 읽기</button>'+
-        '<button class="btn btn-soft" data-act="go" data-to="bc/'+st.id+'">'+ic('play',14)+' 카드</button>'+
-      '</div>'+
-    '</section>'+
-
-    '<div class="sect-t"><h2>진도</h2><span>본문 '+readyAll+'강 · 완료 '+doneAll+'</span></div>'+
-    '<div class="bk-prog">'+
-      '<div class="bk-prog-i"><div class="bk-prog-h"><b>1권 한약의 경험</b><span>'+s1.ready+'/'+s1.all+' 처방</span></div>'+
-        '<div class="bk-prog-bar"><i style="width:'+pctOf(s1.ready,s1.all)+'%"></i></div>'+
-        '<p>30처방 중 본문이 들어온 처방 '+s1.ready+' · 학습 완료 '+s1.done+'</p></div>'+
-      '<div class="bk-prog-i"><div class="bk-prog-h"><b>2권 기초한방병리</b><span>'+s2.all+'단원</span></div>'+
-        '<div class="bk-prog-bar wait"><i style="width:0%"></i></div>'+
-        '<p>목차만 잡아 둠 · 사진 대기</p></div>'+
-      '<div class="bk-prog-i"><div class="bk-prog-h"><b>3권 처방해설</b><span>'+s3.all+'처방</span></div>'+
-        '<div class="bk-prog-bar wait"><i style="width:0%"></i></div>'+
-        '<p>목차만 잡아 둠 · 사진 대기</p></div>'+
-    '</div>'+
-
-    '<div class="sect-t"><h2>오늘 복습</h2><span>'+(due.length? due.length+'건':'없음')+'</span></div>'+
-    revRows('rx')+revGoBtn('rx', due.length)+
-
-    '<div class="sect-t"><h2>바로 가기</h2><span>참고 사전</span></div>'+
-    '<div class="bk-links">'+
-      '<button class="bk-link" data-act="go" data-to="b/cur">'+ic('layers',16)+'<b>커리큘럼</b><span>1~3권 목차</span></button>'+
-      '<button class="bk-link" data-act="go" data-to="formulas">'+ic('book',16)+'<b>처방 사전</b><span>218방</span></button>'+
-      '<button class="bk-link" data-act="go" data-to="herbs">'+ic('leaf',16)+'<b>본초 사전</b><span>191종</span></button>'+
-    '</div>'+
-    '<p class="hint" style="margin:14px 2px 2px">학습·복습용 정리입니다. 처방의 선택·용량·금기는 교재 원문과 환자 상태로 확인하세요.</p>'+
-    '<div style="height:6px"></div></div>';
-}
-
 /* ---------- 사진 대기 안내 시트 ---------- */
 function bkWaitSheet(id){
   const st = bookStepById(id);
@@ -389,90 +335,4 @@ function bkWaitSheet(id){
     '<div class="bk-waitsheet"><b>찍어 주실 쪽</b><span>'+esc(line)+'</span></div>'+
     '<p class="hint" style="margin-top:10px">사진을 보내 주시면 이 자리에 본문·비교표·도식·치험례 표·카드가 들어갑니다. 없는 내용은 채우지 않습니다.</p>'+
     '<button class="btn btn-pri" style="width:100%;margin-top:12px" data-act="closesheet">알겠어요</button>');
-}
-
-/* ---------- 오늘 복습 목록 (홈·오늘 공부) ---------- */
-function revRows(pillar, max){
-  const list=pillarDue(pillar);
-  if(!list.length){
-    return '<div class="revnone">'+ic('check',15)+'<div><b>오늘 복습은 없어요</b><span>'+esc(nextDueText())+'</span></div></div>';
-  }
-  const show=list.slice(0, max||6);
-  return '<div class="revlist">'+show.map(key=>{
-    const r=reviewCard(key); if(!r) return '';
-    const tag=reviewTag(key);
-    const open=ui.revOpen.has(key);
-    const id=esc(key);
-    return '<div class="revitem'+(open?' open':'')+'">'+
-      '<button class="ri-head" data-act="reveal" data-id="'+id+'">'+
-        '<span class="rtag '+tag.cls+'">'+esc(tag.t)+'</span>'+
-        '<span class="ri-name">'+esc(r.q)+'</span>'+
-        '<span class="ri-kind">'+esc(KIND_SHORT[r.kind]||r.kind)+'</span>'+
-        '<span class="ri-chev">'+ic('down',13)+'</span>'+
-      '</button>'+
-      (open? '<div class="ri-ans">'+r.a+'</div>'+
-        '<div class="ri-act">'+
-          '<button class="ri-b no" data-act="revq" data-id="'+id+'" data-ok="0">'+ic('x',12)+'다시 볼래요</button>'+
-          '<button class="ri-b yes" data-act="revq" data-id="'+id+'" data-ok="1">'+ic('check',12)+'기억함</button>'+
-        '</div>' : '')+
-    '</div>';
-  }).join('')+'</div>'+
-  (list.length>show.length? '<p class="hint" style="margin:8px 2px 0">외 '+(list.length-show.length)+'건은 복습에서 이어서</p>':'')+
-  '<p class="hint" style="margin:8px 2px 0">이름을 누르면 답이 펼쳐지고, 거기서 기억함·다시 볼래요를 고릅니다.</p>';
-}
-function revGoBtn(pillar, n){
-  return '<button class="btn '+(n?'btn-pri':'btn-ghost')+' btn-block" style="margin-top:9px" data-act="go" data-to="review">'+
-    ic('calendar',15)+(n? '바로 복습 · '+n+'건' : '복습 노트 열기')+ic('chev',14)+'</button>';
-}
-
-/* ---------- 오늘의 복습 ---------- */
-function revQueue(){ return dueList(); }
-function viewReview(){
-  const due=revQueue();
-  if(!due.length){
-    return topbar('오늘의 복습', false)+'<div class="main"><div class="card done-card"><div class="d-ico">'+ic('check',26)+'</div>'+
-      '<h3>복습할 것이 없어요</h3><p>'+esc(nextDueText())+'</p>'+
-      '<button class="btn btn-ghost btn-block" style="margin-top:14px" data-act="go" data-to="home">홈으로</button></div></div>';
-  }
-  const key=due[0]; const r=reviewCard(key);
-  if(!r){ delete S.review[key]; save(); return viewReview(); }
-  const st=(S.review[key].stage||0);
-  const tag=reviewTag(key);
-  return topbar('오늘의 복습', false)+'<div class="main">'+
-    '<div class="listcount"><h3>남은 복습</h3><span>'+due.length+'개</span></div>'+
-    '<div class="rev-card"><span class="rev-kind">'+esc(r.kind)+' · '+(st+1)+'단계</span>'+
-      '<span class="rtag '+tag.cls+'" style="margin-left:5px">'+esc(tag.t)+'</span>'+
-      '<p class="rev-q">'+esc(r.q)+'</p>'+
-      (ui.revShown? '<p class="rev-a">'+r.a+'</p>' : '<p class="hint" style="margin-top:10px">먼저 머릿속으로 답해 보세요 — 기전과 증상.</p>')+
-    '</div>'+
-    (ui.revShown? '<div class="flash-foot"><button class="btn btn-ghost" data-act="revno">'+ic('x',15)+' 헷갈려요</button><button class="btn btn-pri" data-act="revyes">'+ic('check',15)+' 기억났어요</button></div>'
-      : '<button class="btn btn-pri btn-block" style="margin-top:11px" data-act="revshow">답 보기</button>')+
-    '<div class="stage-note">'+['1일','3일','7일','21일','45일'].map((t,i)=>'<span class="'+(i===st?'on':'')+'">'+t+'</span>').join('')+'</div>'+
-    '<button class="btn btn-ghost btn-block" style="margin-top:12px" data-act="go" data-to="home">나중에 하기</button></div>';
-}
-
-/* ---------- 참고 · 기록 ---------- */
-function refCard(href, color, ico, title, sub){
-  return '<a class="chcard card" href="'+esc(href)+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit">'+
-    '<span class="ch-ico" style="background:'+color+'">'+ic(ico,17)+'</span>'+
-    '<span style="flex:1;min-width:0"><span class="ch-t">'+esc(title)+'</span><span class="ch-s">'+esc(sub)+'</span></span>'+ic('chev',16)+'</a>';
-}
-function viewChannels(){
-  const st=bkVolStat(1);
-  return topbar('참고', false)+'<div class="main">'+
-    '<div class="section-t" style="margin-top:12px"><h2>교재</h2><span class="tiny muted">1~3권</span></div>'+
-    '<div class="bk-book"><div class="bk-book-h"><b>'+esc(BOOK.title)+'</b><span>'+esc(BOOK.author)+'</span></div>'+
-      '<p class="hint">'+esc(BOOK.pub)+' · '+esc(BOOK.note)+'</p>'+
-      '<div class="bk-book-n"><span>1권 본문 '+st.ready+'/'+st.all+'</span><span>2권 '+bkVolStat(2).all+'단원</span><span>3권 '+bkVolStat(3).all+'처방</span></div>'+
-    '</div>'+
-    '<div class="section-t" style="margin-top:18px"><h2>참고 사이트</h2><span class="tiny muted">3곳</span></div>'+
-    refCard('https://aikmp.or.kr','#1d4ed8','link','대한임상방제학회','상태의학 · 변증도표')+
-    refCard('https://nedrug.mfds.go.kr/','#0d9488','flask','의약품안전나라','일반의약품 완제품 허가 정보 · 식약처')+
-    refCard('https://www.jbmd.co.kr','#7c3aed','book','도서출판 정담','《30처방으로 보는 한방병리》 출판사')+
-    '<div class="section-t" style="margin-top:18px"><h2>기록</h2><span class="tiny muted">'+esc(syncStatusText())+'</span></div>'+
-    '<button class="chcard card" data-act="datasheet" style="width:100%;text-align:left">'+
-      '<span class="ch-ico" style="background:#475569">'+ic('sync',17)+'</span>'+
-      '<span style="flex:1;min-width:0"><span class="ch-t">기록 · 동기화</span><span class="ch-s">'+esc(syncCardSub())+'</span></span>'+ic('chev',16)+'</button>'+
-    '<p class="hint refnote">학습용 정리 · 처방 선택·용량·금기는 교재 원문으로 확인 · 기록은 이 기기와 내 방 코드에 저장</p>'+
-    '<div style="height:6px"></div></div>';
 }

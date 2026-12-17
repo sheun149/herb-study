@@ -1,4 +1,4 @@
-/* ===== 한약 공부방 · 교재판 (events) ===== */
+/* ===== 한약 공부방 v2 · events (30처방 교재판 + 한의학강의 유튜브 7트랙) ===== */
 
 document.addEventListener('click', function(e){
   const t=e.target.closest('[data-act]');
@@ -9,8 +9,20 @@ document.addEventListener('click', function(e){
   if(act==='channels'){ go('channels'); return; }
   if(act==='closesheet'){ closeSheet(); return; }
   if(act==='datasheet'){ openDataSheet(); return; }
+  if(act==='features'){ openFeatures(); return; }
 
-  /* --- 교재 --- */
+  /* --- 한의학강의 · 오늘 완료 --- */
+  if(act==='daycheck'){
+    const p=dailyPlan();
+    const it=planItems();
+    const cur=(id==='yt')? it.yt.done : false;
+    p.done=Object.assign({},p.done); p.done[id]=!cur;
+    save(); ui.keepScroll=true;
+    toast(!cur?'한의학강의 오늘 완료':'완료를 풀었어요');
+    route(); return;
+  }
+
+  /* --- 교재(30처방으로 보는 한방병리) --- */
   if(act==='bkanchor'){
     const el=document.getElementById(t.dataset.to);
     if(el){
@@ -50,6 +62,121 @@ document.addEventListener('click', function(e){
       toast('완료를 풀었어요');
     }
     save(); ui.keepScroll=true; route(); return;
+  }
+
+  /* --- 한의학강의 · 스텝 완료 · 확인 문제 --- */
+  if(act==='ytdone'){
+    const willDone=!(S.cur[id]&&S.cur[id].done);
+    if(willDone){
+      const hit=ytStepById(id);
+      const gs=hit?gateState(hit.step):null;
+      if(!gs||!gs.qs.length||!gs.pass){
+        toast('확인 문제 '+(gs?gs.n+'/'+gs.qs.length:'0/0')+' — 모두 맞혀야 완료할 수 있어요');
+        if(hit && parseHash()[0]!=='y'){ ui.keepScroll=false; go('y/'+id); }
+        return;
+      }
+    }
+    S.cur[id]=Object.assign({},S.cur[id],{done:willDone});
+    if(willDone){ markStudy(); probeMark('y:'+id, true); }
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='gateans'){
+    const stepId=t.dataset.step, qi=+t.dataset.qi, oi=+t.dataset.oi;
+    const hit=ytStepById(stepId); if(!hit) return;
+    const qs=gateQuestions(hit.step);
+    const rec=S.cur[stepId]||{};
+    const g=Array.isArray(rec.gate)?rec.gate.slice():[];
+    if(g[qi]!=null && g[qi]===qs[qi].ans) return;
+    g[qi]=oi; rec.gate=g; S.cur[stepId]=rec;
+    const ok=oi===qs[qi].ans;
+    probeMark('y:'+stepId, ok);
+    if(ok && qs.every((q,i)=>g[i]===q.ans)) toast(qs.length+'문항 통과 · 이제 완료로 표시할 수 있어요');
+    save(); ui.keepScroll=true; route(); return;
+  }
+
+  /* --- 한의학강의 실전훈련: 카운터 · 레고 · 한 줄 설명 · 약징 퀴즈 · 교수님 퀴즈 --- */
+  if(act==='kcpick'){
+    if(!ui.kc) ui.kc={idx:0,picked:null,showed:false};
+    const k=COUNTER[ui.kc.idx%COUNTER.length];
+    ui.kc.picked=+id; ui.kc.showed=false;
+    probeMark('f:'+k.ref, +id===k.ans);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='kcshow'){
+    const k=COUNTER[ui.kc.idx%COUNTER.length];
+    const ta=document.getElementById('kcguide');
+    if(ta) S.memos['kc:'+k.id]=ta.value;
+    ui.kc.showed=true; save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='kcnext'){
+    ui.kc={idx:(ui.kc?ui.kc.idx+1:1), picked:null, showed:false, draft:null};
+    route(); return;
+  }
+  if(act==='legooff'){
+    const st=legoState();
+    if(st.off.has(id)) st.off.delete(id); else st.off.add(id);
+    st.checked=false; ui.keepScroll=true; route(); return;
+  }
+  if(act==='legoadd'){
+    const st=legoState();
+    if(st.add.has(id)) st.add.delete(id); else st.add.add(id);
+    st.checked=false; ui.keepScroll=true; route(); return;
+  }
+  if(act==='legocheck'){
+    const d=legoViewData();
+    d.st.checked=true; d.st.ok=d.okNow;
+    if(d.okNow) probeMark('f:'+d.target.id, true);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='legosel'){
+    const st=legoState(); st.idx=+id; legoInit(); route(); return;
+  }
+  if(act==='legoreset'){
+    legoInit(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='legonext'){
+    const st=legoState(); st.idx=(st.idx+1)%LEGO.length; legoInit(); route(); return;
+  }
+  if(act==='saycheck'){
+    const e=EXPLAIN[ui.ex.idx%EXPLAIN.length];
+    const ta=document.getElementById('saytext');
+    const txt=ta?ta.value:'';
+    if(ta) S.memos['ex:'+e.id]=txt;
+    ui.ex.draft=txt; ui.ex.shown=true;
+    const hits=e.keys.filter(k=>txt.includes(k)).length;
+    probeMark(e.key, hits>=2);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='saynext'){
+    ui.ex={idx:(ui.ex?ui.ex.idx+1:1), shown:false, draft:null};
+    route(); return;
+  }
+  if(act==='hqopt'){
+    const item=hqQueue()[ui.hqPos]; if(!item) return;
+    const ok=(+id)===item.ans;
+    ui.hqPicked=+id;
+    S.cards[item.id]={ok:ok, at:todayISO()};
+    probeMark('h:'+item.h.name, ok);
+    save(); refreshTrainBody(); return;
+  }
+  if(act==='hqnext'){ ui.hqPos++; ui.hqPicked=null; route(); return; }
+  if(act==='hqrestart'){ ui.hqList=null; ui.hqPos=0; ui.hqPicked=null; route(); return; }
+  if(act==='dqopt'){
+    const cat=(parseHash()[1]||''); const st=dqState(cat);
+    const idx=st.order[st.pos]; const it=dqItem(cat,idx); if(!it||st.picked!=null) return;
+    const picked=+id; st.picked=picked;
+    if(picked===it.answer){ st.ok=(st.ok||0)+1; }
+    st.done=(st.done||0)+1;
+    S.quiz['d:'+cat+':'+idx]={pick:picked, ok:picked===it.answer, at:todayISO()};
+    probeMark('d:'+cat+':'+idx, picked===it.answer);
+    save(); ui.keepScroll=true; route(); return;
+  }
+  if(act==='dqnext'){
+    const cat=(parseHash()[1]||''); const st=dqState(cat);
+    st.pos++; st.picked=null; ui.keepScroll=true; route(); return;
+  }
+  if(act==='dqrestart'){
+    ui.dq=null; ui.keepScroll=false; route(); return;
   }
 
   /* --- 복습 --- */
@@ -95,12 +222,6 @@ document.addEventListener('click', function(e){
     return;
   }
   if(act==='hmclearq'){ hm2.q=''; ui.keepScroll=true; route(); return; }
-  if(act==='hcat'){ ui.hcat=id; var el2=document.getElementById('hlist'); if(el2){ el2.innerHTML=herbListHtml(el2.dataset.nohead==='1'); }
-    document.querySelectorAll('[data-act="hcat"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
-  if(act==='axisf'){ ui.axis=id; var el=document.getElementById('flist'); if(el){ el.innerHTML=formulaListHtml(el.dataset.nohead==='1'); } else { route(); }
-    document.querySelectorAll('[data-act="axisf"]').forEach(b=>b.classList.toggle('on', b.dataset.id===id)); return; }
-  if(act==='clearq'){ ui.q=''; route(); return; }
-  if(act==='clearhq'){ ui.hq=''; route(); return; }
   if(act==='bookmark'){ toggleBookmark(id); ui.keepScroll=true; route(); return; }
   if(act==='addrev'){ enqueue(id); toast('복습에 넣었어요 · 1·3·7·21·45일 뒤 다시'); return; }
   if(act==='studydone'){
@@ -121,27 +242,33 @@ document.addEventListener('click', function(e){
   }
 });
 
+/* 약징 퀴즈 화면 안에서만 쓰는 부분 갱신 (718c981 train.js의 refreshTrainBody) */
+function refreshTrainBody(){
+  const el=document.getElementById('trainbody');
+  if(!el){ route(); return; }
+  const p=parseHash(); const sub=p[1]||'';
+  const y=window.scrollY;
+  let html='';
+  if(sub==='hq') html=renderHq();
+  el.innerHTML=html+'<div style="height:8px"></div>';
+  window.scrollTo({top:y});
+}
+
 document.addEventListener('input', function(e){
   const t=e.target;
-  if(t.id==='fq'){
-    ui.q=t.value;
-    const list=document.getElementById('flist'); if(list) list.innerHTML=formulaListHtml(list.dataset.nohead==='1');
-    const btn=t.parentNode.querySelector('[data-act="clearq"]'); if(btn) btn.style.display=t.value?'grid':'none';
-  }
-  if(t.id==='hq'){
-    ui.hq=t.value;
-    const list=document.getElementById('hlist'); if(list) list.innerHTML=herbListHtml(list.dataset.nohead==='1');
-    const btn=t.parentNode.querySelector('[data-act="clearhq"]'); if(btn) btn.style.display=t.value?'grid':'none';
+  if(t.id==='hmq'){
+    hm2.q=t.value;
+    const list=document.getElementById('hmlist'); if(list) list.innerHTML=hmListHtml();
+    const btn=t.parentNode.querySelector('[data-act="hmclearq"]'); if(btn) btn.style.display=t.value?'grid':'none';
   }
   if(t.id==='fmq'){
     fm.q=t.value;
     const list=document.getElementById('fmlist'); if(list) list.innerHTML=fmListHtml();
     const btn=t.parentNode.querySelector('[data-act="fmclearq"]'); if(btn) btn.style.display=t.value?'grid':'none';
   }
-  if(t.id==='hmq'){
-    hm2.q=t.value;
-    const list=document.getElementById('hmlist'); if(list) list.innerHTML=hmListHtml();
-    const btn=t.parentNode.querySelector('[data-act="hmclearq"]'); if(btn) btn.style.display=t.value?'grid':'none';
+  if(t.id==='saytext'){
+    const c=t.parentNode.querySelector('.memo-foot span');
+    if(c) c.textContent=t.value.length+'자 · 이 기기에만 저장';
   }
   if(t.id==='fmemo'){
     const fid=t.dataset.fid; if(!fid) return;

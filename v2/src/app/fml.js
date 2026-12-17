@@ -129,6 +129,29 @@ function bookRxFor(name){
   const hit3 = BOOK_STEPS.find(x=>x.vol===3 && x.title===name);
   return hit3 || null;
 }
+/* 718c981 유튜브 232편 — 이 처방이 나오는 강의 스텝(본문·링크·처방 카드에 이름이 있으면) */
+function ytStepsFor(name){
+  const out=[];
+  CURRICULUM.forEach(t=>t.steps.forEach(st=>{
+    let hit = (st.memo||'').includes(name) || (st.title||'').includes(name);
+    const links=(st.links||[]).filter(l=>String(l.t||'').includes(name));
+    const cards=(st.cards||[]).filter(c=>String(c.n||'').includes(name)||String(c.d||'').includes(name));
+    if(hit||links.length||cards.length) out.push({trackNo:t.no+1, track:t.title, step:st, links, cards});
+  }));
+  return out;
+}
+const STEP_FALLBACK = {
+  '발한':'m4', '청열':'m4', '온리':'m7', '보익':'m8', '소도':'c3', '거담이수':'c2'
+};
+function fallbackStep(f){
+  let id=null;
+  if((f.matter||[]).includes('혈')) id='c4b';
+  if(!id) for(const m of (f.method||[])){ if(STEP_FALLBACK[m]){ id=STEP_FALLBACK[m]; break; } }
+  if(!id && (f.wei||[]).includes('하초')) id='m8b';
+  if(!id) id='m1';
+  for(const t of CURRICULUM){ const st=t.steps.find(x=>x.id===id); if(st) return {trackNo:t.no+1, track:t.title, step:st, links:[], cards:[], approx:true}; }
+  return null;
+}
 
 function safeTable(f){
   const keys=Object.keys(COND).filter(c=>f.safety&&f.safety[c]);
@@ -157,6 +180,9 @@ function viewFormula(id){
   const rec=S.review['f:'+f.id];
   const done=!!S.visited[f.id];
   const bx=bookRxFor(f.name);
+  let steps=ytStepsFor(f.name);
+  let stepApprox=false;
+  if(!steps.length){ const fb=fallbackStep(f); if(fb){ steps=[fb]; stepApprox=true; } }
   const sec=(n,t,body)=>'<div class="f-sec"><h4><span class="n">'+n+'</span>'+t+'</h4>'+body+'</div>';
 
   const hero='<div class="f-hero">'+
@@ -202,15 +228,25 @@ function viewFormula(id){
       safeTable(f)+(f.safenote?'<p class="hint" style="margin-top:6px">'+esc(f.safenote)+'</p>':'')+'</div>');
 
   let s5='';
-  if(bx){
-    const l=BOOK_LESSONS[bx.id];
-    s5=sec(5,'교재 연결',
-      '<div class="ltie"><span class="badge">'+(bx.vol===1?'1권 '+bx.chapNo+'. '+bx.chap+' · '+bx.sec:'3권 처방해설')+'</span>'+
-        '<button class="ltie-t" data-act="go" data-to="b/'+bx.id+'">'+esc(bx.title)+(bx.hanja?' '+esc(bx.hanja):'')+'</button>'+
-        '<p class="hint">'+esc(l? l.lead : '교재 사진 업로드 대기 중')+'</p></div>'+
-      '<p class="hint" style="margin-top:7px">교재 《30처방으로 보는 한방병리》에 실린 처방입니다. 본문·치험례·활용사례는 교재 화면에서 봅니다.</p>');
-  } else {
-    s5=sec(5,'교재 연결','<p class="hint">교재 1·3권의 30처방에는 들지 않은 처방입니다. 처방 사전의 성질·좌표·구성으로만 정리해 두었습니다.</p>');
+  {
+    const bookHtml = bx
+      ? '<div class="ltie"><span class="badge">'+(bx.vol===1?'1권 '+bx.chapNo+'. '+bx.chap+' · '+bx.sec:'3권 처방해설')+'</span>'+
+          '<button class="ltie-t" data-act="go" data-to="b/'+bx.id+'">'+esc(bx.title)+(bx.hanja?' '+esc(bx.hanja):'')+'</button>'+
+          '<p class="hint">'+esc((BOOK_LESSONS[bx.id]||{}).lead || '교재 사진 업로드 대기 중')+'</p></div>'
+      : '<p class="hint" style="margin-bottom:7px">교재 1·3권의 30처방에는 들지 않은 처방입니다. 처방 사전의 성질·좌표·구성으로만 정리해 두었습니다.</p>';
+    const ytHtml = (steps.length
+      ? (stepApprox?'<p class="hint" style="margin:0 0 7px">이 처방이 직접 나오는 스텝은 아직 없어, 같은 치법의 스텝을 붙였습니다.</p>':'')+
+        steps.map(x=>'<div class="ltie"><span class="badge gray">트랙 '+x.trackNo+(x.approx?' · 관련':'')+'</span>'+
+          '<button class="ltie-t" data-act="go" data-to="y/'+x.step.id+'">'+esc(x.step.title)+'</button>'+
+          (x.links.length? '<div class="lticks">'+x.links.map(l=>'<a href="'+esc(l.u)+'" target="_blank" rel="noopener">'+ic('play',10)+esc(l.t)+'</a>').join('')+'</div>':'')+
+          (x.cards.length? '<div class="lticks">'+x.cards.map(c=>'<a href="'+esc(c.u||'#')+'" target="_blank" rel="noopener">'+ic('play',10)+esc(c.n)+'</a>').join('')+'</div>':'')+
+          '</div>').join('')
+      : '<p class="hint" style="margin-bottom:7px">이 처방에 바로 연결된 유튜브 스텝은 아직 없습니다. 처방 이름으로 채널을 검색해 보세요.</p>'+
+        '<a class="lticks all" href="https://www.youtube.com/@acupunctureclass/search?query='+encodeURIComponent(f.name)+'" target="_blank" rel="noopener">'+ic('play',11)+'@acupunctureclass에서 「'+esc(f.name)+'」 검색</a>')+
+      '<a class="lticks all" href="https://drchoi2019.github.io/study/index.html?lang=ko" target="_blank" rel="noopener">'+ic('link',11)+'교수님 강의노트에서 「'+esc(f.name)+'」 관련 표 보기</a>';
+    s5=sec(5,'교재 · 연결 강의', bookHtml +
+      '<p class="hint" style="margin:9px 0 2px">《30처방으로 보는 한방병리》에 실린 처방은 교재 화면에서 본문·치험례·활용사례를 봅니다.</p>'+
+      '<div style="margin-top:10px;padding-top:3px;border-top:1px solid var(--soft2)">'+ytHtml+'</div>');
   }
 
   return topbar(f.name, true)+'<div class="main">'+hero+coords+s2+s3+s4+s5+

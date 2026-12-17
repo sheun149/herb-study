@@ -2,6 +2,10 @@
 # -*- coding: utf-8 -*-
 """한약 공부방 v2 본편 빌드 — src/data·src/app 소스를 v2/index.html 한 파일로 묶는다.
 
+두 공부방 공존판(2026-12-17):
+  ① 30처방으로 보는 한방병리 — 교재판(50_book.js·book.js·book.css, 52d5b6b)
+  ② 한의학 강의 — 유튜브 232편·7트랙(30b_lesson_steps·30c_cards·40_drchoi·curriculum.js·yt.js, 718c981 그대로)
+
 사용: python3 v2/build.py
 결과: v2/index.html  (GitHub Pages: /herb-study/v2/)
 데이터는 v2/gen/build_data.py 가 만든 src/data/*.js 와 src/app/*.js 를 읽기만 한다.
@@ -19,16 +23,25 @@ def safe(text):
     return text.replace('</script', '<\\/script')
 
 DATA = [
-    ('data/10_formulas.js', '처방 사전 218방'),
-    ('data/20_herbs.js',    '본초 사전 191종'),
+    ('data/10_formulas.js', '처방 218방'),
+    ('data/20_herbs.js',    '본초 191종'),
+    ('data/30_lessons.js',  '예전 34스텝 줄글 본문(대체 렌더)'),
+    ('data/30b_lesson_steps.js', '46스텝 232편 본문 블록(표·도식)'),
+    ('data/40_drchoi.js',   '교수님 퀴즈 306'),
+    ('data/30c_cards.js',   '7트랙 46스텝 카드 모드'),
     ('data/50_book.js',     '《30처방으로 보는 한방병리》 1~3권 목차·보중익기탕 본문·카드·확인 문제'),
+    ('app/curriculum.js',   '7트랙 46스텝 232편'),
 ]
 JS = [
     ('app/core.js',    '상태·라우터'),
-    ('app/book.js',    '교재 화면 — 홈·커리큘럼·본문·확인 문제·복습'),
-    ('app/cards.js',   '카드(쇼츠) 모드'),
+    ('app/book.js',    '교재 화면 — 30처방으로 보는 한방병리'),
     ('app/fml.js',     '처방 218·본초 191'),
     ('app/ui.js',      '시트·북마크'),
+    ('app/yt.js',      '한의학강의 기둥'),
+    ('app/yt-train.js','한의학강의 실전훈련·약징 퀴즈·교수님 퀴즈'),
+    ('app/probe.js',   '확인 문제 통과제·카운터·레고·한 줄 설명'),
+    ('app/cards.js',   '카드 모드 — 교재 카드 + 유튜브 46스텝 카드'),
+    ('app/home.js',    '홈 — 두 공부방'),
     ('app/sync.js',    '기록 동기화·JSON'),
     ('app/events.js',  '이벤트'),
 ]
