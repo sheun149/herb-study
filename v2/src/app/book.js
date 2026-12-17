@@ -104,7 +104,7 @@ function bkUseSection(id){
   const groups0 = bkUseGroups(id);
   const head = '<div class="bk-usedash">'+
     '<div class="bk-usedash-n"><b>'+bkUseCount(groups0)+'</b><span>건 · '+groups0.length+'묶음</span></div>'+
-    '<div class="bk-usedash-b">'+groups0.map(g=>'<span class="bk-usechip">'+esc(g.g)+(g.items.length>1?'-x':'')+'<b>'+g.items.length+'</b></span>').join('')+'</div>'+
+    '<div class="bk-usedash-b">'+groups0.map(g=>'<span class="bk-usechip">'+esc(g.g)+(g.items.length>1?'-x<b>'+g.items.length+'</b>':'')+'</span>').join('')+'</div>'+
     '</div>'+
     '<p class="hint" style="margin:8px 2px 10px">교재는 같은 처방을 쓴 증례를 증상별로 묶어 번호만 달아 두었습니다. 묶음을 누르면 그 안의 사례가 펼쳐집니다.</p>';
   const groups = groups0.map(g=>{
