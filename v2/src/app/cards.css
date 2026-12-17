@@ -275,6 +275,14 @@ body.yc-mode .topbar{display:none}
 .yc-next:active{transform:translateY(3px);box-shadow:0 1px 0 #0B7C57}
 .yc-next svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .yc-next.pulse{animation:yc-npulse 1.1s ease-out 2}
+/* 맨 처음 카드로 */
+.yc-first{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:3px;height:43px;padding:0 10px;border-radius:13px;
+  border:1px solid #CDE6D9;background:#ffffff;color:#0F766E;font-size:11.2px;font-weight:900;letter-spacing:-0.03em;
+  box-shadow:0 3px 0 #DCEBE3;transition:transform .12s,box-shadow .12s,opacity .12s}
+.yc-first:active{transform:translateY(2px);box-shadow:0 1px 0 #DCEBE3}
+.yc-first svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2.8;stroke-linecap:round;stroke-linejoin:round}
+.yc-first:disabled{opacity:.4;background:#F2F8F4;border-color:#E4EFE8;color:#7C9A8C;box-shadow:none}
+@media (max-width:370px){ .yc-dock{gap:7px;padding:8px 10px 11px} .yc-first{padding:0 8px} .yc-next{padding:0 12px;font-size:11.6px} }
 @keyframes yc-npulse{0%{box-shadow:0 4px 0 #0B7C57,0 0 0 0 rgba(18,185,129,.45)}70%{box-shadow:0 4px 0 #0B7C57,0 0 0 12px rgba(18,185,129,0)}100%{box-shadow:0 4px 0 #0B7C57,0 0 0 0 rgba(18,185,129,0)}}
 
 /* 토스트 */

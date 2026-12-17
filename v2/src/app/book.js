@@ -68,12 +68,13 @@ function bkBlocks(blocks){
 }
 
 /* ---------- 치험례 ---------- */
+function bkCaseNo(c){ return c? (c.no!=null? c.no : c.id) : ''; }
 function bkCaseRows(label, arr){
   if(!arr || !arr.length) return '';
   return '<div class="bk-case-k">'+label+'</div><ul class="bk-bul bk-case-l">'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 }
 function bkCase(c){
-  return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+c.id+'</span>'+
+  return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+bkCaseNo(c)+'</span>'+
       '<span class="bk-case-t">원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
     '<div class="bk-case-b">'+
       '<p class="bk-case-sub">'+esc(c.sub)+'</p>'+
@@ -93,13 +94,20 @@ function bkCase(c){
 }
 
 /* ---------- 활용사례 ---------- */
-function bkUseSection(){
+/* 처방(강의)마다 활용사례 묶음이 다르다 — BOOK_USE[id] 가 있으면 그것을, 없으면 p01의 BK_USE 를 쓴다 */
+function bkUseGroups(id){
+  if(typeof BOOK_USE !== 'undefined' && BOOK_USE && BOOK_USE[id]) return BOOK_USE[id];
+  return (typeof BK_USE !== 'undefined' && BK_USE) ? BK_USE : [];
+}
+function bkUseCount(groups){ return (groups||[]).reduce((a,g)=>a+((g.items||[]).length),0); }
+function bkUseSection(id){
+  const groups0 = bkUseGroups(id);
   const head = '<div class="bk-usedash">'+
-    '<div class="bk-usedash-n"><b>'+BK_USE_N+'</b><span>건 · 15묶음</span></div>'+
-    '<div class="bk-usedash-b">'+BK_USE.map(g=>'<span class="bk-usechip">'+g.g+'-x<b>'+g.items.length+'</b></span>').join('')+'</div>'+
+    '<div class="bk-usedash-n"><b>'+bkUseCount(groups0)+'</b><span>건 · '+groups0.length+'묶음</span></div>'+
+    '<div class="bk-usedash-b">'+groups0.map(g=>'<span class="bk-usechip">'+esc(g.g)+(g.items.length>1?'-x':'')+'<b>'+g.items.length+'</b></span>').join('')+'</div>'+
     '</div>'+
-    '<p class="hint" style="margin:8px 2px 10px">교재는 같은 처방을 쓴 증례를 증상별로 묶어 1-1~15로 번호만 달아 두었습니다. 묶음을 누르면 그 안의 사례가 펼쳐집니다.</p>';
-  const groups = BK_USE.map(g=>{
+    '<p class="hint" style="margin:8px 2px 10px">교재는 같은 처방을 쓴 증례를 증상별로 묶어 번호만 달아 두었습니다. 묶음을 누르면 그 안의 사례가 펼쳐집니다.</p>';
+  const groups = groups0.map(g=>{
     return '<details class="bk-use"><summary><span class="bk-use-no">'+g.g+'</span>'+
         '<span class="bk-use-t">'+esc(g.ttl)+'</span><span class="bk-use-n">'+g.items.length+'건</span>'+
         '<span class="bk-chev">'+ic('down',15)+'</span></summary>'+
@@ -163,7 +171,7 @@ function viewBookStep(id){
   const body = lesson.sections.map((s,i)=>{
     let inner = '';
     if(s.caseId){ const c = BK_CASES.find(x=>x.id===s.caseId); inner = c? bkCase(c) : ''; }
-    else if(s.useList){ inner = bkUseSection(); }
+    else if(s.useList){ inner = bkUseSection(id); }
     else inner = bkBlocks(s.blocks);
     return '<section class="f-sec bk-sec" id="bk-s'+i+'"><h4><span class="n">'+(++no)+'</span>'+esc(s.t)+
       (s.sub?' <span class="sub">'+esc(s.sub)+'</span>':'')+'</h4>'+inner+'</section>';
@@ -184,7 +192,7 @@ function viewBookStep(id){
     '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(BOOK_QUIZ[id]||[]).length+'문항 · 모두 맞히면 완료</span></div>'+
     bkQuizBlock(id)+
     '<div style="margin:14px 0 6px">'+bkDoneBtn(id)+'</div>'+
-    '<p class="hint" style="margin:8px 2px 4px">교재 《30처방으로 보는 한방병리》 1권 p.17~29와 3권 목차를 옮겨 정리한 학습용 본문입니다. 사진에서 읽지 못한 글자는 넣지 않았고, 원문과 다른 부분이 있으면 교재를 우선하세요.</p>'+
+    '<p class="hint" style="margin:8px 2px 4px">교재 《30처방으로 보는 한방병리》 1권 '+esc(bkPages(st))+' 사진을 옮겨 정리한 학습용 본문입니다. 사진에서 읽지 못한 글자는 넣지 않았고, 원문과 다른 부분이 있으면 교재를 우선하세요.</p>'+
     '<div style="height:6px"></div></div>';
 }
 

@@ -91,6 +91,7 @@ function viewCardStep(id){
           '<div class="yc-plabel"><span>'+esc(plabel)+' · '+data.length+'장</span><b><span id="ycDoneN">0</span>/<span id="ycTot">'+data.length+'</span>장 완료</b></div>'+
           '<div class="yc-track"><i id="ycProgFill"></i></div>'+
         '</div>'+
+        '<button class="yc-first" id="ycFirst" type="button" aria-label="맨 처음 카드로">'+ic('back',13)+'<span>처음</span></button>'+
         '<button class="yc-next" id="ycNext">다음 카드 <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>'+
       '</div>'+
     '</div>'+
@@ -328,6 +329,13 @@ function mountCardStep(id){
     if(i >= total-1){ feed.scrollTo({top:0, behavior:'smooth'}); return; }
     ycJump(i+1, true);
   }, {once: false});
+  const firstBtn = document.getElementById('ycFirst');
+  if(firstBtn) firstBtn.addEventListener('click', () => {
+    if(ycCurIdx() === 0) return;
+    const nb = document.getElementById('ycNext'); if(nb) nb.classList.remove('pulse');
+    ycJump(0, true);
+    ycToast('맨 처음 카드로', 0);
+  });
   feed.addEventListener('click', (e) => {
     const go = e.target.closest('.yc-go'); if(!go) return;
     const card = e.target.closest('.yc-card'); const i = card.dataset.i|0;
@@ -395,6 +403,7 @@ function ycPaint(){
   q('ycDoneChip').textContent = dn+'/'+total;
   q('ycProgFill').style.width = (dn/total*100).toFixed(1)+'%';
   const cur = ycCurIdx();
+  const fb = q('ycFirst'); if(fb) fb.disabled = (cur <= 0);
   YC.segEls.forEach((s,i) => { s.classList.toggle('done', !!YC.S.done[i]); s.classList.toggle('cur', i === cur); });
   const fx = q('ycFinishXp'); if(fx) fx.textContent = YC.S.xp.toLocaleString('ko-KR')+' XP';
 }
