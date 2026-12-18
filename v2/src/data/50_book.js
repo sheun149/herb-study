@@ -39,47 +39,47 @@ const BOOK_V1_CH = [
   ]},
   { id:'III', title:'체액', secs:[
     { id:'III-1', title:'혈액부족(血虛)', rx:[
-      { id:'p10', name:'사물탕', hanja:'四物湯', p:{body:126, comic:126, case:127, use:135} }
+      { id:'p10', name:'사물탕', hanja:'四物湯', p:{body:126, comic:126, case:127, use:135}, ready:true }
     ]},
     { id:'III-2', title:'조직액과다', rx:[
-      { id:'p11', name:'오령산', hanja:'五苓散', p:{body:136, comic:136, case:137, use:147} },
-      { id:'p12', name:'이진탕', hanja:'二陳湯', p:{body:148, comic:148, case:149, use:162} }
+      { id:'p11', name:'오령산', hanja:'五苓散', p:{body:136, comic:136, case:137, use:147}, ready:true },
+      { id:'p12', name:'이진탕', hanja:'二陳湯', p:{body:148, comic:148, case:149, use:162}, ready:true }
     ]},
     { id:'III-3', title:'세포액부족(精虛)', rx:[
-      { id:'p13', name:'청아환', hanja:'靑娥丸', p:{body:163, comic:163, case:164, use:170} }
+      { id:'p13', name:'청아환', hanja:'靑娥丸', p:{body:163, comic:163, case:164, use:170}, ready:true }
     ]}
   ]},
   { id:'IV', title:'순환', secs:[
     { id:'IV-1', title:'심장', rx:[
-      { id:'p14', name:'귀비탕', hanja:'歸脾湯', p:{body:171, comic:171, case:172, use:181} },
-      { id:'p15', name:'귀기탕', hanja:'歸芪湯', p:{body:183, comic:183, case:184, use:193} }
+      { id:'p14', name:'귀비탕', hanja:'歸脾湯', p:{body:171, comic:171, case:172, use:181}, ready:true },
+      { id:'p15', name:'귀기탕', hanja:'歸芪湯', p:{body:183, comic:183, case:184, use:193}, ready:true }
     ]},
     { id:'IV-2', title:'혈관', rx:[
-      { id:'p16', name:'서각지황탕', hanja:'犀角地黃湯', p:{body:194, comic:194, case:195, use:201} },
-      { id:'p17', name:'용석산', hanja:'龍石散', p:{body:202, comic:202, case:203, use:210} },
-      { id:'p18', name:'사위탕', hanja:'瀉胃湯', p:{body:211, comic:211, case:212, use:219} },
-      { id:'p19', name:'소풍탕', hanja:'疎風湯', p:{body:220, comic:220, case:221, use:230} }
+      { id:'p16', name:'서각지황탕', hanja:'犀角地黃湯', p:{body:194, comic:194, case:195, use:201}, ready:true },
+      { id:'p17', name:'용석산', hanja:'龍石散', p:{body:202, comic:202, case:203, use:210}, ready:true },
+      { id:'p18', name:'사위탕', hanja:'瀉胃湯', p:{body:211, comic:211, case:212, use:219}, ready:true },
+      { id:'p19', name:'소풍탕', hanja:'疎風湯', p:{body:220, comic:220, case:221, use:230}, ready:true }
     ]}
   ]},
   { id:'V', title:'형체', secs:[
     { id:'V-1', title:'긴장', rx:[
-      { id:'p20', name:'소건중탕', hanja:'小建中湯', p:{body:231, comic:231, case:232, use:239} },
-      { id:'p21', name:'향소산', hanja:'香蘇散', p:{body:241, comic:241, case:242, use:250} },
-      { id:'p22', name:'승마갈근탕', hanja:'升麻葛根湯', p:{body:251, comic:251, case:252, use:262} },
-      { id:'p23', name:'인삼패독산', hanja:'人蔘敗毒散', p:{body:263, comic:263, case:264, use:275} },
-      { id:'p24', name:'마황탕', hanja:'麻黃湯', p:{body:276, comic:276, case:277, use:285} }
+      { id:'p20', name:'소건중탕', hanja:'小建中湯', p:{body:231, comic:231, case:232, use:239}, ready:true },
+      { id:'p21', name:'향소산', hanja:'香蘇散', p:{body:241, comic:241, case:242, use:250}, ready:true },
+      { id:'p22', name:'승마갈근탕', hanja:'升麻葛根湯', p:{body:251, comic:251, case:252, use:262}, ready:true },
+      { id:'p23', name:'인삼패독산', hanja:'人蔘敗毒散', p:{body:263, comic:263, case:264, use:275}, ready:true },
+      { id:'p24', name:'마황탕', hanja:'麻黃湯', p:{body:276, comic:276, case:277, use:285}, ready:true }
     ]},
     { id:'V-2', title:'이완', rx:[
-      { id:'p25', name:'사군자탕', hanja:'四君子湯', p:{body:286, comic:286, case:287, use:295} },
-      { id:'p26', name:'육미지황원', hanja:'六味地黃元', p:{body:297, comic:297, case:298, use:307} },
-      { id:'p27', name:'육화탕', hanja:'六和湯', p:{body:310, comic:310, case:311, use:321} },
-      { id:'p28', name:'태음조위탕', hanja:'太陰調胃湯', p:{body:322, comic:322, case:323, use:338} }
+      { id:'p25', name:'사군자탕', hanja:'四君子湯', p:{body:286, comic:286, case:287, use:295}, ready:true },
+      { id:'p26', name:'육미지황원', hanja:'六味地黃元', p:{body:297, comic:297, case:298, use:307}, ready:true },
+      { id:'p27', name:'육화탕', hanja:'六和湯', p:{body:310, comic:310, case:311, use:321}, ready:true },
+      { id:'p28', name:'태음조위탕', hanja:'太陰調胃湯', p:{body:322, comic:322, case:323, use:338}, ready:true }
     ]},
     { id:'V-3', title:'감염', rx:[
-      { id:'p29', name:'탁리소독음', hanja:'托裏消毒飮', p:{body:339, comic:339, case:340, use:349} }
+      { id:'p29', name:'탁리소독음', hanja:'托裏消毒飮', p:{body:339, comic:339, case:340, use:349}, ready:true }
     ]},
     { id:'V-4', title:'손상', rx:[
-      { id:'p30', name:'당귀수산', hanja:'當歸鬚散', p:{body:350, comic:350, case:351, use:359} }
+      { id:'p30', name:'당귀수산', hanja:'當歸鬚散', p:{body:350, comic:350, case:351, use:359}, ready:true }
     ]}
   ]}
 ];
