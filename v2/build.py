@@ -42,6 +42,7 @@ DATA = [
 ]
 JS = [
     ('app/core.js',    '상태·라우터'),
+    ('app/study.js',   '회독 · 공부 기록 — S.log · 기록 탭 · 오늘 요약 띠'),
     ('app/book.js',    '교재 화면 — 30처방으로 보는 한방병리'),
     ('app/fml.js',     '처방 218·본초 191'),
     ('app/ui.js',      '시트·북마크'),
@@ -56,7 +57,7 @@ JS = [
 
 data = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in DATA)
 js   = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in JS)
-css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css') + '\n' + read(P, 'app', 'cards.css') + '\n' + read(P, 'app', 'book.css') + '\n' + read(P, 'app', 'tablet.css')
+css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css') + '\n' + read(P, 'app', 'cards.css') + '\n' + read(P, 'app', 'book.css') + '\n' + read(P, 'app', 'study.css') + '\n' + read(P, 'app', 'tablet.css')
 
 html = read(P, 'shell.html').replace('{{CSS}}', css).replace('{{DATA}}', data).replace('{{JS}}', js)
 out = os.path.join(BASE, 'index.html')

@@ -100,7 +100,9 @@ function ic(name, size){
     clip:'M9 4h6a2 2 0 012 2v14l-5-3-5 3V6a2 2 0 012-2z',
     layers:'M12 3l9 5-9 5-9-5 9-5z M3 13l9 5 9-5',
     refresh:'M20 11a8 8 0 10-2.3 5.7 M20 5v6h-6',
-    gear:'M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z'
+    gear:'M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
+    chart:'M3 20h18M7 20v-7M12 20V6M17 20v-10',
+    card:'M4 7h11v11H4z M8 4h12v11'
   };
   const d = P[name] || P.check;
   return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -109,7 +111,7 @@ function ic(name, size){
 /* ---------- state ---------- */
 function defaultState(){
   return { v:1, memos:{}, bookmarks:[], visited:{}, lessons:{}, cur:{}, quiz:{}, cards:{},
-           review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null,
+           review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null, log:{},
            sync:{auto:false, room:'', verified:false, lastAt:null},
            ui:{seg:'rx', mini:'case'} };
 }
@@ -118,7 +120,8 @@ let loadIssue = null;
 const BROKEN_KEY = PK + '-broken';
 function normalizeState(o){
   const st=Object.assign(defaultState(), o);
-  ['memos','lessons','visited','cur','quiz','cards','review','reactions','daily'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k])) st[k]={}; });
+  ['memos','lessons','visited','cur','quiz','cards','review','reactions','daily','log'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k])) st[k]={}; });
+  Object.keys(st.log).forEach(k=>{ if(!Array.isArray(st.log[k])) delete st.log[k]; });
   ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
   st.ui=Object.assign({seg:'rx',mini:'case'}, st.ui||{});
   st.sync=Object.assign({auto:false, room:'', verified:false, lastAt:null}, st.sync||{});
@@ -258,7 +261,8 @@ const ui = { axis:'all', q:'', memoOnly:false, hq:'', hcat:'all',
   train:'menu', deck:null, dIdx:0, flipped:false,
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},
-  hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), revPillar:null, keepScroll:false };
+  hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), revPillar:null, keepScroll:false,
+  recDate:null, sess:{} };
 
 function parseHash(){ const h=location.hash.replace(/^#\/?/,''); return h? h.split('/') : []; }
 function go(p){ if(location.hash === '#/'+p){ route(); } else { location.hash = '#/'+p; } }
@@ -294,6 +298,7 @@ const NAVS = [
   {k:'home', t:'공부', i:'home', h:'home'},
   {k:'herbs', t:'본초', i:'leaf', h:'herbs'},
   {k:'formulas', t:'처방', i:'book', h:'formulas'},
+  {k:'record', t:'기록', i:'chart', h:'record'},
   {k:'channels', t:'참고', i:'link', h:'channels'}
 ];
 function renderNav(cur){
@@ -334,6 +339,7 @@ function route(){
   }
   else if(v==='t'){ html=viewTrain(sub); nav='home'; title='훈련'; back=true; }
   else if(v==='dq'){ html=viewDq(sub); nav='home'; title='교수님 퀴즈'; back=true; }
+  else if(v==='record'){ html=viewRecord(); nav='record'; title='공부 기록'; ui.revPillar=null; }
   else if(v==='channels'){ html=viewChannels(); nav='channels'; title='참고 · 기록'; }
   else { html=viewHome(); nav='home'; }
   mainEl().innerHTML = html;

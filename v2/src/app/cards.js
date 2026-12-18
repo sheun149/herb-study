@@ -86,13 +86,14 @@ function viewCardStep(id){
         '</div>'+
       '</header>'+
       '<main class="yc-feed" id="ycFeed"></main>'+
-      '<div class="yc-dock">'+
+      '<div class="yc-dock" id="ycDock">'+
         '<div class="yc-prog">'+
           '<div class="yc-plabel"><span>'+esc(plabel)+' · '+data.length+'장</span><b><span id="ycDoneN">0</span>/<span id="ycTot">'+data.length+'</span>장 완료</b></div>'+
           '<div class="yc-track"><i id="ycProgFill"></i></div>'+
         '</div>'+
         '<button class="yc-first" id="ycFirst" type="button" aria-label="맨 처음 카드로">'+ic('back',13)+'<span>처음</span></button>'+
         '<button class="yc-next" id="ycNext">다음 카드 <svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>'+
+        '<button class="rd-dock-btn" id="ycFinish" type="button" hidden></button>'+
       '</div>'+
     '</div>'+
     '<div class="yc-toast" id="ycToast"><span class="yc-ti2">⚡</span><span id="ycToastText">+20 XP</span></div>'+
@@ -200,7 +201,7 @@ function ycCardHTML(c, i, total){
           '<a href="'+esc(l[1])+'" target="_blank" rel="noopener"><span class="yc-ic">▶</span><span>'+l[0]+'</span><span class="yc-ar">↗</span></a>').join('') +
         (c.app ? '<a class="step" href="'+esc(c.app)+'"><span class="yc-ic">藥</span><span>교재 모드에서 이 스텝 보기</span><span class="yc-ar">↗</span></a>' : '') +
         '</div>' : '') +
-      (c.t === 'close' ? ycSyncHTML() : '') +
+      (i === total-1 ? ycSyncHTML() : '') +
       ycFootHTML(c);
   }
   if(c.t === 'qa'){
@@ -247,28 +248,22 @@ function ycCardHTML(c, i, total){
     '<div class="yc-body"><div class="yc-fit"><div class="yc-in'+(hasFig?' yc-in-fig':'')+'">'+tpl.innerHTML+'</div></div>'+(sh?sh.outerHTML:'')+'</div></article></section>';
 }
 
-/* 완료 연동 박스 (마지막 장) */
+/* 마지막 카드의 완료 안내 박스 — 아래 독의 `오늘 공부 완료`와 같은 상태를 보여준다 */
 function ycSyncHTML(){
   const id = YC.id; if(!id) return '';
-  if(ycIsBook(id)){
-    const done = bkDone(bookStepById(id));
-    const g = bkGate(id);
-    const label = done ? '학습 완료로 표시됨 ✓' : '학습 완료로도 표시';
+  const pillar = stepPillar(id);
+  const reads = stepReads(id);
+  const ent = logTodayEntry(id, pillar, 'card');
+  if(ent){
     return '<div class="yc-sync" id="ycSyncBox">'+
-      '<div class="yc-sync-h">'+ic('checkc',13)+' 교재 화면 학습 기록과 연동</div>'+
-      '<p>'+(done ? '이 강의는 교재 화면에서도 완료로 표시돼 있어요.' :
-        '카드에서 맞힌 확인 문제는 교재 화면의 확인 문제 기록과 같은 곳에 남습니다. ('+g.n+'/'+g.qs.length+' 통과)')+'</p>'+
-      '<button class="'+(done?'done':'')+'" data-yc="sync">'+(done?'✓ ':'')+label+'</button>'+
+      '<div class="yc-sync-h">'+ic('checkc',13)+' 오늘 공부 완료 · 카드 '+reads.card+'독</div>'+
+      '<p>오늘 기록에 '+(ent.mins|0)+'분 · 카드 '+reads.card+'독이 쌓였어요. 교재로 마쳤다면 교재 화면에서 <b>교재 '+(reads.book+1)+'독</b>으로 완료 — 교재·카드는 따로 쌓입니다.</p>'+
+      '<button class="yc-undo" data-act="readundo" data-id="'+esc(id)+'" data-mode="card" data-pillar="'+pillar+'">오늘 카드 완료 되돌리기</button>'+
     '</div>';
   }
-  const done = !!(S.cur[id] && S.cur[id].done);
-  const gs = (function(){ const hit = ytStepById(id); return hit ? gateState(hit.step) : null; })();
-  const label = done ? 'v2에 학습 완료로 표시됨 ✓' : 'v2 학습 완료로도 표시';
   return '<div class="yc-sync" id="ycSyncBox">'+
-    '<div class="yc-sync-h">'+ic('checkc',13)+' v2 학습 기록과 연동</div>'+
-    '<p>'+(done ? '이 스텝은 교재 화면에서도 완료로 표시돼 있어요.' :
-      '카드에서 맞힌 확인 문제는 교재 화면의 확인 문제 기록과 같은 곳에 남습니다.')+'</p>'+
-    '<button class="'+(done?'done':'')+'" data-yc="sync">'+(done?'✓ ':'')+label+'</button>'+
+    '<div class="yc-sync-h">'+ic('checkc',13)+' 마지막 카드까지 봤어요</div>'+
+    '<p>아래 <b>오늘 공부 완료</b>를 누르면 오늘 기록에 소요 시간과 <b>카드 '+(reads.card+1)+'독</b>이 쌓여요. 교재로 봤다면 교재 화면 아래 <b>교재 '+(reads.book+1)+'독</b>으로 완료 — 어느 쪽이든 진도·회독·기록이 함께 남아요.</p>'+
   '</div>';
 }
 
@@ -280,6 +275,7 @@ function mountCardStep(id){
   if(!data) return;
   YC.id = id; YC.data = data; YC.cur = -1; YC.ready = false; YC.scales = [];
   YC.S = ycLoad(id);
+  sessStart(stepPillar(id)+'|card|'+id);
   const feed = document.getElementById('ycFeed');
   if(!feed) return;
   const total = data.length;
@@ -317,11 +313,9 @@ function mountCardStep(id){
         }
       }));
     }
-    if(c.t === 'close' || c.t === 'final'){
-      const b = card.querySelector('[data-yc="sync"]');
-      if(b) b.addEventListener('click', () => ycMarkDone(id));
-    }
   });
+  const finBtn = document.getElementById('ycFinish');
+  if(finBtn) finBtn.addEventListener('click', () => ycFinish());
   document.getElementById('ycNext').addEventListener('click', () => {
     const nb = document.getElementById('ycNext');
     nb.classList.remove('pulse');
@@ -406,6 +400,26 @@ function ycPaint(){
   const fb = q('ycFirst'); if(fb) fb.disabled = (cur <= 0);
   YC.segEls.forEach((s,i) => { s.classList.toggle('done', !!YC.S.done[i]); s.classList.toggle('cur', i === cur); });
   const fx = q('ycFinishXp'); if(fx) fx.textContent = YC.S.xp.toLocaleString('ko-KR')+' XP';
+  ycUpdateDock();
+}
+/* 마지막 카드에서 하단 `다음 카드` 자리가 `오늘 공부 완료`로 바뀐다 */
+function ycUpdateDock(){
+  const dock = ycEl('ycDock'), next = ycEl('ycNext'), fin = ycEl('ycFinish');
+  if(!dock || !next || !fin || !YC.data.length) return;
+  const last = YC.data.length - 1;
+  const onLast = ycCurIdx() >= last;
+  dock.classList.toggle('rd-dock2', onLast);
+  if(!onLast){ next.hidden = false; fin.hidden = true; return; }
+  next.hidden = true; fin.hidden = false;
+  const id = YC.id;
+  const ent = logTodayEntry(id, stepPillar(id), 'card');
+  if(ent){
+    fin.classList.add('done'); fin.disabled = true;
+    fin.innerHTML = ic('check',15)+'<span>오늘 완료됨 · 카드 '+stepReads(id).card+'독</span>';
+  } else {
+    fin.classList.remove('done'); fin.disabled = false;
+    fin.innerHTML = ic('check',15)+'<span>오늘 공부 완료</span>';
+  }
 }
 function ycBumpCombo(){
   ['ycComboPill'].forEach(sel => { const el = ycEl(sel); if(!el) return; el.classList.remove('bump'); void el.offsetWidth; el.classList.add('bump'); });
@@ -423,6 +437,17 @@ function ycCurIdx(){
   const feed = ycEl('ycFeed'); if(!feed) return 0;
   const h = feed.clientHeight || 1;
   return Math.max(0, Math.min(YC.data.length-1, Math.round(feed.scrollTop/h)));
+}
+/* 오늘 공부 완료 — 카드 +1독 · 오늘 기록(강·분·장)에 쌓는다 */
+function ycFinish(){
+  const id = YC.id; if(!id) return;
+  const pillar = stepPillar(id);
+  if(logTodayEntry(id, pillar, 'card')) return;
+  const res = addRead(id, 'card', { pillar: pillar, cards: YC.data.length });
+  const box = document.querySelector('#ycSyncBox');
+  if(box) box.outerHTML = ycSyncHTML();
+  ycUpdateDock();
+  ycToast('오늘 공부 완료 · 카드 '+res.reads.card+'독 · '+res.mins+'분', 0);
 }
 function ycArmConcept(i){
   clearTimeout(YC.timer);
@@ -566,96 +591,6 @@ function ycRetry(card){
   }
   ycPaint(); ycSave();
   ycToast('다시 풀어 보세요', 0);
-}
-
-/* ── v2 학습 완료 연동 ───────────────────── */
-function ycUnesc(s){
-  return String(s == null ? '' : s).replace(/<[^>]*>/g,' ')
-    .replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,'&')
-    .replace(/\s+/g,'').trim();
-}
-function ycQuizPicks(){
-  /* 확인문제 카드(src:'quiz', q:원문 문항 순번)에서 고른 보기 문장만 돌려준다.
-     보기 순서가 원문과 달라도 되도록 인덱스가 아니라 문장으로 맞춘다. */
-  const out = {};
-  YC.data.forEach((c,i) => {
-    if(c.t === 'qa' && c.src === 'quiz' && c.q != null && YC.S.ans[i] != null && c.opts[YC.S.ans[i]] != null)
-      out[c.q] = c.opts[YC.S.ans[i]];
-  });
-  return out;
-}
-function ycMarkDone(id){
-  if(ycIsBook(id)){
-    const st = bookStepById(id); if(!st) return;
-    const g = bkGate(id);
-    const rec = Object.assign({}, S.cur[id]||{});
-    const picks = ycQuizPicks();
-    let correct = 0;
-    g.qs.forEach((q,qi) => {
-      const pick = picks[qi];
-      if(pick == null) return;
-      const want = ycUnesc(q.opts[q.ans]);
-      const idx = q.opts.findIndex(o => ycUnesc(o) === ycUnesc(pick));
-      if(idx < 0) return;
-      const gate = Array.isArray(rec.gate) ? rec.gate.slice() : [];
-      gate[qi] = idx;
-      rec.gate = gate;
-      if(ycUnesc(pick) === want) correct++;
-    });
-    S.cur[id] = rec;
-    if(correct === g.qs.length && g.qs.length){
-      rec.done = true; rec.at = todayISO();
-      markStudy(); probeMark('b:'+id, true);
-      save();
-      ycToast('교재 화면에도 학습 완료로 표시했어요', 0);
-      const box = document.querySelector('#ycSyncBox');
-      if(box) box.outerHTML = ycSyncHTML();
-      return;
-    }
-    save();
-    const box = document.querySelector('#ycSyncBox');
-    if(box){
-      box.innerHTML = '<div class="yc-sync-h">'+ic('alert',13)+' 아직 '+correct+'/'+g.qs.length+'문항</div>'+
-        '<p>카드에서 틀린 확인 문제는 해설을 읽고 <b>다시 풀기</b>로 한 번 더 풀 수 있어요. 교재 화면의 확인 문제에서도 이어서 풀 수 있습니다.</p>'+
-        '<a class="yc-sync-link" href="#/b/'+esc(id)+'">교재에서 확인 문제 풀기 →</a>';
-    }
-    ycToast('확인 문제 '+correct+'/'+g.qs.length+' — 틀린 문항을 다시 풀어 보세요', 0);
-    return;
-  }
-  const hit = ytStepById(id); if(!hit) return;
-  const qs = gateQuestions(hit.step);
-  const rec = Object.assign({}, S.cur[id]||{});
-  const g = Array.isArray(rec.gate) ? rec.gate.slice() : [];
-  const picks = ycQuizPicks();
-  let correct = 0;
-  qs.forEach((q,qi) => {
-    const pick = picks[qi];
-    if(pick == null) return;
-    const want = ycUnesc(q.opts[q.ans]);
-    const idx = q.opts.findIndex(o => ycUnesc(o) === ycUnesc(pick));
-    if(idx < 0) return;
-    g[qi] = idx;
-    if(ycUnesc(pick) === want) correct++;
-  });
-  rec.gate = g;
-  S.cur[id] = rec;
-  if(correct === qs.length && qs.length){
-    rec.done = true;
-    markStudy(); probeMark('y:'+id, true);
-    save();
-    ycToast('v2에도 학습 완료로 표시했어요', 0);
-    const box = document.querySelector('#ycSyncBox');
-    if(box) box.outerHTML = ycSyncHTML();
-    return;
-  }
-  save();
-  const box = document.querySelector('#ycSyncBox');
-  if(box){
-    box.innerHTML = '<div class="yc-sync-h">'+ic('alert',13)+' 아직 '+correct+'/'+qs.length+'문항</div>'+
-      '<p>카드에서 틀린 확인 문제는 해설을 읽고 <b>다시 풀기</b>로 한 번 더 풀 수 있어요. 교재 화면의 확인 문제에서도 이어서 풀 수 있습니다.</p>'+
-      '<a class="yc-sync-link" href="#/y/'+esc(id)+'">강의에서 확인 문제 풀기 →</a>';
-  }
-  ycToast('확인 문제 '+correct+'/'+qs.length+' — 틀린 문항을 다시 풀어 보세요', 0);
 }
 
 /* ── 복원 ────────────────────────────────── */

@@ -134,6 +134,7 @@ function viewHomeGlass(){
           '<span class="hg-left">'+(p.all? '두 공부방 완료' : '약 '+leftM+'분 남음')+'</span>'+
         '</div></div>'+
     '</header>'+
+    homeTodayStrip()+
     hgCard(p.rx)+hgCard(p.yt)+
   '</div>';
 }

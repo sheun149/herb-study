@@ -12,6 +12,7 @@ function ytHead(){
     '<div class="ph-meter"><span class="pc-bar yt"><i style="width:'+p+'%"></i></span>'+
       '<span class="pc-pct" style="color:#b91c1c">'+p+'%</span></div>'+
     '<p class="hint" style="margin-top:6px">7트랙 '+pr.total+'스텝 · '+pr.done+'/'+pr.total+' 완료 · 영상 '+ytVideos()+'편</p>'+
+    readSumHTML('yt')+
   '</div>';
 }
 function viewYt(sub){
@@ -80,7 +81,7 @@ function viewYtTrain(){
     '<a class="curch" href="'+YT_CH+'" target="_blank" rel="noopener">'+
       '<span class="curch-ico">'+ic('play',16)+'</span>'+
       '<span class="curch-b"><b>채널 열기</b><span>한의학 강의 · @acupunctureclass</span></span>'+ic('chev',14)+'</a>'+
-    '<p class="hint" style="margin:12px 2px 0">스텝마다 붙은 확인 문제를 모두 맞혀야 완료로 넘길 수 있습니다.</p>';
+    '<p class="hint" style="margin:12px 2px 0">스텝을 완료하면(교재 1독 · 카드 1독) 그 스텝의 복습이 1·3·7·21·45일 간격으로 다시 나옵니다. 확인 문제는 완료 조건이 아니에요.</p>';
 }
 
 /* ---------- 커리큘럼 (7트랙 46스텝 232편 · 스텝마다 완료 전 확인 문제) ---------- */
@@ -94,17 +95,19 @@ function viewYtCur(){
         const done=!!(S.cur[st.id]&&S.cur[st.id].done);
         const notes=(st.links||[]).filter(l=>!/youtu/.test(l.u)).length;
         const gs=gateState(st);
+        const r=stepReads(st.id);
+        const rd=(r.book||r.card) ? '<span class="yt-read">'+readBadges(st.id)+'</span>' : '';
         return '<div class="yt-step '+(done?'done':'')+'">'+
-          '<button class="yt-check '+(done?'on':(gs.pass?'':'lock'))+'" data-act="ytdone" data-id="'+st.id+'" aria-label="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제를 먼저 풀어야 완료할 수 있어요'))+'" title="'+(done?'완료 해제':(gs.pass?'완료로 표시':'확인 문제 '+gs.n+'/'+gs.qs.length+' — 먼저 풀어야 해요'))+'">'+ic(done?'check':'clip',12)+'</button>'+
+          '<button class="yt-check '+(done?'on':'')+'" data-act="ytdone" data-id="'+st.id+'" aria-label="'+(done?'완료 되돌리기':'완료로 표시')+'" title="'+(done?'완료 되돌리기 — 마지막 1독을 뺍니다':'완료로 표시 · 교재 '+(r.book+1)+'독')+'">'+ic(done?'check':'clip',12)+'</button>'+
           '<button class="txt" data-act="go" data-to="y/'+st.id+'" style="flex:1;min-width:0">'+
             '<span class="tt">'+esc(st.title)+'</span>'+
             '<span class="ss">'+esc(st.memo)+'</span>'+
             '<span class="ss" style="color:#94a3b8;margin-top:2px">영상 '+(st.vids||0)+'편'+(notes?' · 노트 '+notes+'개':'')+' · 확인 '+gs.qs.length+'문항 '+(gs.pass?'통과':gs.n+'/'+gs.qs.length)+(st.note?' · 정리 노트':'')+'</span>'+
-          '</button>'+ic('chev',15)+'</div>';
+          '</button>'+rd+ic('chev',15)+'</div>';
       }).join('')+'</div></div></div>';
   }).join('')+
   '<p class="hint" style="margin:14px 2px 2px">영상 232편은 2026-12-10 통합 커리큘럼(7트랙 46스텝) 기준입니다. 링크가 바뀌면 채널에서 제목으로 다시 찾아 주세요.</p>'+
-  '<p class="hint" style="margin:6px 2px 2px">스텝을 완료로 표시하려면 확인 문제를 모두 맞혀야 합니다. 스텝을 열어 본문과 문제를 함께 보세요.</p>';
+  '<p class="hint" style="margin:6px 2px 2px">확인 문제는 완료 조건이 아니에요. 스텝을 교재로 끝내면 교재 1독, 카드로 끝내면 카드 1독이 쌓입니다.</p>';
 }
 /* ---------- 강의 본문 블록 렌더러 (표 · 도식 · 콜아웃 · 2단 카드) ---------- */
 function lsBlocks(blocks){
@@ -159,6 +162,8 @@ function viewYtStep(id){
   const hit=ytStepById(id);
   if(!hit) return viewYt('cur');
   const t=hit.track, st=hit.step, done=!!(S.cur[st.id]&&S.cur[st.id].done);
+  sessStart('yt|book|'+st.id);
+  const reads=stepReads(st.id);
   const note=st.note&&CUR_NOTES[st.note];
   const ls=(typeof LESSON_STEPS!=='undefined')?LESSON_STEPS[st.id]:null;
   const lec=(typeof LESSON_BODY!=='undefined')?LESSON_BODY[st.id]:null;
@@ -185,12 +190,12 @@ function viewYtStep(id){
       '<div class="f-tags"><span class="badge gray">영상 '+vids.length+'편</span>'+(notes.length?'<span class="badge gray">노트 '+notes.length+'</span>':'')+
       (st.cards&&st.cards.length?'<span class="badge">처방 카드 '+st.cards.length+'</span>':'')+
       (ls?'<span class="badge out">'+esc(ls.badge||'강의 본문')+'</span>':(lec?'<span class="badge out">본문 '+(lec.lecture||'').length+'자</span>':''))+
-      (done?'<span class="badge">'+ic('check',11)+' 완료</span>':'')+'</div></div>'+
+      (done?'<span class="badge">'+ic('check',11)+' '+(reads.book?'교재 '+reads.book+'독':'')+(reads.book&&reads.card?' · ':'')+(reads.card?'카드 '+reads.card+'독':'')+'</span>':'')+'</div></div>'+
     secs.map(s=>'<div class="f-sec"><h4><span class="n">'+(++no)+'</span>'+s.title+(s.sub?' <span class="sub">'+s.sub+'</span>':'')+'</h4>'+s.body+'</div>').join('')+
     (note? '<details class="yt-note"><summary>'+esc(note.title)+'</summary><div class="yt-note-body">'+note.body+'</div></details>':'')+
-    '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(gateQuestions(st).length)+'문항</span></div>'+
+    '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(gateQuestions(st).length)+'문항 · 확인용</span></div>'+
     gateBlock(st)+
-    '<div style="margin:14px 0 6px">'+gateDoneBtn(st,done)+'</div>'+
+    gateDoneBtn(st,done)+
     '<p class="hint" style="margin:6px 2px 4px">본문은 영상 자막과 교수님 강의노트(drchoi2019.github.io/study)를 학습용으로 정리한 것입니다. 영상과 다르게 이해한 부분은 내 필기에 남겨 두세요.</p>'+
     '<div style="height:6px"></div></div>';
 }
@@ -262,12 +267,17 @@ function openFeatures(){
     '<p class="hint" style="margin-top:12px">학습·복습용 정리입니다. 진료 판단을 대신하지 않습니다.</p>');
 }
 
-/* 스텝 완료 버튼 — 확인 문제를 다 맞혀야 열린다 */
+/* 스텝 완료 버튼 — 확인 문제와 상관없이 언제나 누를 수 있고, 누를 때마다 교재 +1독 */
 function gateDoneBtn(st, done){
-  if(done) return '<button class="btn btn-out" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('check',15)+' 완료 표시됨 — 해제</button>';
-  const gs=gateState(st);
-  if(gs.pass) return '<button class="btn btn-pri" data-act="ytdone" data-id="'+st.id+'" style="width:100%">'+ic('checkc',15)+' 이 스텝 완료로 표시</button>';
-  return '<button class="btn btn-ghost" disabled style="width:100%">'+ic('clip',15)+' 확인 '+gs.qs.length+'문항 '+gs.n+'/'+gs.qs.length+' — 모두 맞히면 완료</button>';
+  const reads=stepReads(st.id);
+  const todayDone=!!logTodayEntry(st.id, 'yt', 'book');
+  if(todayDone){
+    return '<div class="rd-fin"><div class="rd-fin-done">'+ic('check',15)+' 오늘 교재 '+reads.book+'독 완료</div>'+
+      '<div class="rd-fin-row"><span class="rd-fin-note">오늘 기록에 교재 '+reads.book+'독이 쌓였어요. 내일 다시 보면 교재 '+(reads.book+1)+'독으로 쌓입니다.</span>'+
+      '<button class="rd-undo" data-act="readundo" data-id="'+esc(st.id)+'" data-mode="book" data-pillar="yt">되돌리기</button></div></div>';
+  }
+  return '<div class="rd-fin"><button class="btn btn-pri rd-finbtn" data-act="ytbookdone" data-id="'+esc(st.id)+'">'+ic('check',15)+' 이 스텝 완료 · 교재 '+(reads.book+1)+'독</button>'+
+    '<p class="rd-fin-note">확인 문제는 완료 조건이 아니에요 — 본문을 다 봤으면 완료할 수 있어요. 누르면 오늘 기록에 소요 시간과 함께 <b>교재 '+(reads.book+1)+'독</b>이 쌓여요.</p></div>';
 }
 
 /* ---------- 한의학강의 실전훈련 카드 (718c981 rx.js에서 이 기둥 전용으로 옮김) ---------- */

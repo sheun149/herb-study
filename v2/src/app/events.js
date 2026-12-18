@@ -11,6 +11,21 @@ document.addEventListener('click', function(e){
   if(act==='datasheet'){ openDataSheet(); return; }
   if(act==='features'){ openFeatures(); return; }
 
+  /* --- 기록 탭: 날짜 고르기 · 완료 되돌리기 --- */
+  if(act==='recday'){ ui.recDate=t.dataset.date||null; ui.keepScroll=true; route(); return; }
+  if(act==='readundo'){
+    const mode=t.dataset.mode||''; const pillar=t.dataset.pillar||stepPillar(id);
+    const res=removeLastRead(id, pillar, mode);
+    if(!res){ toast('되돌릴 기록이 없어요'); return; }
+    toast('오늘 기록을 되돌렸어요');
+    const box=document.querySelector('#ycSyncBox');
+    if(box && document.body.classList.contains('yc-mode')){
+      box.outerHTML=ycSyncHTML();
+      if(typeof ycUpdateDock==='function') ycUpdateDock();
+    } else { ui.keepScroll=true; route(); }
+    return;
+  }
+
   /* --- 한의학강의 · 오늘 완료 --- */
   if(act==='daycheck'){
     const p=dailyPlan();
@@ -42,43 +57,36 @@ document.addEventListener('click', function(e){
     g[qi]=oi; rec.gate=g; S.cur[stepId]=rec;
     const ok = oi===q.ans;
     probeMark('b:'+stepId, ok);
-    if(ok && qs.every((x,i)=>g[i]===x.ans)) toast(qs.length+'문항 통과 · 이제 완료로 표시할 수 있어요');
+    if(ok && qs.every((x,i)=>g[i]===x.ans)) toast(qs.length+'문항 통과 — 확인 문제는 완료 조건이 아니에요');
     save(); ui.keepScroll=true; route(); return;
   }
+  /* 30처방 교재 화면 완료 — 확인 문제와 상관없이 누를 수 있고 누를 때마다 교재 +1독 */
   if(act==='bkdone'){
     const st=bookStepById(id); if(!st) return;
-    const done=bkDone(st);
-    if(!done){
-      const g=bkGate(id);
-      if(!g.pass){
-        toast('확인 문제 '+g.n+'/'+g.qs.length+' — 모두 맞히면 완료할 수 있어요');
-        return;
-      }
-      S.cur[id]=Object.assign({}, S.cur[id]||{}, {done:true, at:todayISO()});
-      markStudy(); probeMark('b:'+id, true);
-      toast('학습 완료로 표시했어요 · 복습 1·3·7·21·45일');
-    } else {
-      S.cur[id]=Object.assign({}, S.cur[id]||{}, {done:false});
-      toast('완료를 풀었어요');
-    }
-    save(); ui.keepScroll=true; route(); return;
+    if(logTodayEntry(id,'rx','book')){ toast('오늘은 이미 교재로 완료했어요'); return; }
+    const res=addRead(id,'book',{pillar:'rx'});
+    toast('이 강의 완료 · 교재 '+res.reads.book+'독 · '+res.mins+'분 기록');
+    ui.keepScroll=true; route(); return;
   }
 
   /* --- 한의학강의 · 스텝 완료 · 확인 문제 --- */
+  if(act==='ytbookdone'){
+    const hit=ytStepById(id); if(!hit) return;
+    if(logTodayEntry(id,'yt','book')){ toast('오늘은 이미 교재로 완료했어요'); return; }
+    const res=addRead(id,'book',{pillar:'yt'});
+    toast('스텝 완료 · 교재 '+res.reads.book+'독 · '+res.mins+'분 기록');
+    ui.keepScroll=true; route(); return;
+  }
   if(act==='ytdone'){
-    const willDone=!(S.cur[id]&&S.cur[id].done);
-    if(willDone){
-      const hit=ytStepById(id);
-      const gs=hit?gateState(hit.step):null;
-      if(!gs||!gs.qs.length||!gs.pass){
-        toast('확인 문제 '+(gs?gs.n+'/'+gs.qs.length:'0/0')+' — 모두 맞혀야 완료할 수 있어요');
-        if(hit && parseHash()[0]!=='y'){ ui.keepScroll=false; go('y/'+id); }
-        return;
-      }
+    const hit=ytStepById(id); if(!hit) return;
+    if(S.cur[id]&&S.cur[id].done){
+      removeLastRead(id,'yt');
+      toast('완료를 풀었어요');
+    } else {
+      const res=addRead(id,'book',{pillar:'yt'});
+      toast('완료 · 교재 '+res.reads.book+'독');
     }
-    S.cur[id]=Object.assign({},S.cur[id],{done:willDone});
-    if(willDone){ markStudy(); probeMark('y:'+id, true); }
-    save(); ui.keepScroll=true; route(); return;
+    ui.keepScroll=true; route(); return;
   }
   if(act==='gateans'){
     const stepId=t.dataset.step, qi=+t.dataset.qi, oi=+t.dataset.oi;
@@ -90,7 +98,7 @@ document.addEventListener('click', function(e){
     g[qi]=oi; rec.gate=g; S.cur[stepId]=rec;
     const ok=oi===qs[qi].ans;
     probeMark('y:'+stepId, ok);
-    if(ok && qs.every((q,i)=>g[i]===q.ans)) toast(qs.length+'문항 통과 · 이제 완료로 표시할 수 있어요');
+    if(ok && qs.every((q,i)=>g[i]===q.ans)) toast(qs.length+'문항 통과 — 확인 문제는 완료 조건이 아니에요');
     save(); ui.keepScroll=true; route(); return;
   }
 

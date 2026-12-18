@@ -139,14 +139,20 @@ function bkQuizBlock(id){
     '</div>';
   }).join('')+'</div>'+
   '<div class="bk-qsum"><span class="'+(g.pass?'on':'')+'">'+g.n+'/'+g.qs.length+' 통과</span>'+
-    '<span class="hint">'+(g.pass?'이제 완료로 표시할 수 있어요.':'모두 맞히면 완료로 넘길 수 있습니다.')+'</span></div>';
+    '<span class="hint">확인 문제는 완료 조건이 아니에요 — 본문을 다 봤으면 완료할 수 있어요.</span></div>';
 }
+/* 완료 버튼 — 확인 문제와 상관없이 언제나 누를 수 있고, 누를 때마다 교재 +1독 */
 function bkDoneBtn(id){
-  const st = bookStepById(id);
-  const done = bkDone(st), g = bkGate(id);
-  if(done) return '<button class="btn btn-out" data-act="bkdone" data-id="'+esc(id)+'" style="width:100%">'+ic('check',15)+' 학습 완료 표시됨 — 해제</button>';
-  if(g.pass) return '<button class="btn btn-pri" data-act="bkdone" data-id="'+esc(id)+'" style="width:100%">'+ic('checkc',15)+' 이 강의 완료로 표시</button>';
-  return '<button class="btn btn-ghost" disabled style="width:100%">'+ic('clip',15)+' 확인 문제 '+g.n+'/'+g.qs.length+' — 모두 맞히면 완료</button>';
+  const st = bookStepById(id); if(!st) return '';
+  const reads = stepReads(id);
+  const todayDone = !!logTodayEntry(id, 'rx', 'book');
+  if(todayDone){
+    return '<div class="rd-fin"><div class="rd-fin-done">'+ic('check',15)+' 오늘 교재 '+reads.book+'독 완료</div>'+
+      '<div class="rd-fin-row"><span class="rd-fin-note">오늘 기록에 교재 '+reads.book+'독이 쌓였어요. 내일 다시 보면 교재 '+(reads.book+1)+'독으로 쌓입니다.</span>'+
+      '<button class="rd-undo" data-act="readundo" data-id="'+esc(id)+'" data-mode="book" data-pillar="rx">되돌리기</button></div></div>';
+  }
+  return '<div class="rd-fin"><button class="btn btn-pri rd-finbtn" data-act="bkdone" data-id="'+esc(id)+'">'+ic('check',15)+' 이 강의 완료 · 교재 '+(reads.book+1)+'독</button>'+
+    '<p class="rd-fin-note">확인 문제는 완료 조건이 아니에요 — 본문을 다 봤으면 완료할 수 있어요. 누르면 오늘 기록에 소요 시간과 함께 <b>교재 '+(reads.book+1)+'독</b>이 쌓여요.</p></div>';
 }
 
 /* ---------- 목차 ---------- */
@@ -167,6 +173,8 @@ function viewBookStep(id){
     return topbar(st.title, true)+'<div class="main">'+bkWaitCard(st)+'</div>';
   }
   const done = bkDone(st);
+  sessStart('rx|book|'+id);
+  const reads = stepReads(id);
   let no = 0;
   const body = lesson.sections.map((s,i)=>{
     let inner = '';
@@ -183,15 +191,15 @@ function viewBookStep(id){
       '<p class="bk-lead">'+esc(lesson.lead)+'</p>'+
       '<div class="f-tags"><span class="badge">교재 본문</span><span class="badge gray">'+esc(bkPages(st))+'</span>'+
         (BOOK_CARDS[id]?'<span class="badge out">카드 '+BOOK_CARDS[id].length+'장</span>':'')+
-        (done?'<span class="badge">'+ic('check',11)+' 학습 완료</span>':'')+'</div>'+
+        (done?'<span class="badge">'+ic('check',11)+' '+(reads.book?'교재 '+reads.book+'독':'')+(reads.book&&reads.card?' · ':'')+(reads.card?'카드 '+reads.card+'독':'')+'</span>':'')+'</div>'+
       '<div class="bk-meta">'+lesson.meta.map(m=>'<div class="bk-meta-i"><span>'+esc(m[0])+'</span><b>'+esc(m[1])+'</b></div>').join('')+'</div>'+
     '</div>'+
     ycModeBar(id,'book')+
     bkToc(lesson)+
     body+
-    '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(BOOK_QUIZ[id]||[]).length+'문항 · 모두 맞히면 완료</span></div>'+
+    '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(BOOK_QUIZ[id]||[]).length+'문항 · 확인용</span></div>'+
     bkQuizBlock(id)+
-    '<div style="margin:14px 0 6px">'+bkDoneBtn(id)+'</div>'+
+    bkDoneBtn(id)+
     '<p class="hint" style="margin:8px 2px 4px">교재 《30처방으로 보는 한방병리》 1권 '+esc(bkPages(st))+' 사진을 옮겨 정리한 학습용 본문입니다. 사진에서 읽지 못한 글자는 넣지 않았고, 원문과 다른 부분이 있으면 교재를 우선하세요.</p>'+
     '<div style="height:6px"></div></div>';
 }
@@ -228,6 +236,7 @@ function bkPillarHead(){
     '<div class="ph-meter"><span class="pc-bar"><i style="width:'+p+'%"></i></span>'+
       '<span class="pc-pct">'+st.ready+'/'+st.all+'</span></div>'+
     '<p class="hint" style="margin-top:6px">1권 30처방 중 본문이 들어온 처방 <b>'+st.ready+'</b> · 학습 완료 <b>'+d+'/'+r+'</b> · 2·3권은 목차만</p>'+
+    readSumHTML('rx')+
   '</div>';
 }
 function viewBookToday(){
@@ -260,10 +269,13 @@ function viewBookCur(){
     const secs = ch.secs.map(sec=>{
       const rows = sec.rx.map(rx=>{
         const st=BOOK_STEP_BY_ID[rx.id], done=bkDone(st), ready=!!rx.ready;
+        const r=stepReads(rx.id);
+        const rd=(r.book||r.card) ? '<span class="bk-rx-r">'+readBadges(rx.id)+'</span>' : '';
         return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+rx.id+'" data-id="'+rx.id+'">'+
           '<span class="bk-rx-n">'+esc(rx.name)+'<i>'+esc(rx.hanja)+'</i></span>'+
-          '<span class="bk-rx-s">p.'+rx.p.body+(ready?' · 본문·치험례·활용사례':' · 사진 대기')+'</span>'+
           '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span>'+
+          '<span class="bk-rx-s">p.'+rx.p.body+(ready?' · 본문·치험례·활용사례':' · 사진 대기')+'</span>'+
+          rd+
         '</button>';
       }).join('');
       return '<div class="bk-sec-g"><div class="bk-sec-gt"><span class="bk-sec-no">'+esc(sec.id.split('-')[1])+'</span>'+esc(sec.title)+

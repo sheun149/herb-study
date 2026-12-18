@@ -1,0 +1,142 @@
+/* ===== 한약 공부방 v2 · 회독·공부 기록 (2026-12-18) =====
+   2안(달력 히트맵 · 기록 탭) + 1안 커리큘럼 회독 배지(오른쪽 끝 · 박스 없이) */
+
+/* ── 회독 글자 — 박스(테두리·배경) 없이 아이콘 + 글자 ── */
+.rd{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:850;letter-spacing:-.2px;line-height:1;white-space:nowrap;flex:none;font-variant-numeric:tabular-nums}
+.rd svg{flex:none;width:11px;height:11px}
+.rd-k-book{color:#0F766E}
+.rd-k-card{color:#B45309}
+.rd.zero,.rd-k-book.zero,.rd-k-card.zero{color:#A3B0C0}
+
+/* 커리큘럼 머리의 회독 합계 줄 */
+.rd-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:7px}
+.rd-sum .rd{font-size:10.5px}
+.rd-sum-t{font-size:9.5px;font-weight:750;color:#94A3B8;letter-spacing:-.15px}
+.rd-sum-t b{color:#0F766E;font-weight:850}
+
+/* 30처방 커리큘럼 행 — 회독 표시를 오른쪽 끝(아래 줄 오른쪽)에 */
+.bk-rx{column-gap:8px}
+.bk-rx-s{grid-column:1;grid-row:2;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bk-rx-b{grid-row:1;grid-column:2;align-self:center;justify-self:end}
+.bk-rx-r{grid-column:2;grid-row:2;justify-self:end;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.bk-rx-r .rd{font-size:9.5px}
+
+/* 한의학 강의 커리큘럼 행 — 회독 표시를 오른쪽 끝(화살표 앞)에 세로로 */
+.yt-step .yt-read{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding-top:1px}
+.yt-step .yt-read .rd{font-size:9.5px}
+
+/* ── 홈 · 오늘 요약 띠 (2안) ── */
+.rd-strip{display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;background:#fff;border-radius:18px;
+  padding:9px 11px 9px 10px;box-shadow:0 16px 36px -26px rgba(15,23,42,.55),0 2px 6px -4px rgba(15,23,42,.1);text-align:left}
+.rd-strip-ico{width:36px;height:36px;border-radius:12px;background:#ECFDF5;display:grid;place-items:center;flex:none}
+.rd-strip-b{flex:1;min-width:0}
+.rd-strip-b b{display:block;font-size:13px;font-weight:850;letter-spacing:-.35px;color:#0F172A;font-variant-numeric:tabular-nums}
+.rd-strip-b span{display:block;font-size:10px;font-weight:750;color:#94A3B8;margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-strip-go{flex:none;display:inline-flex;align-items:center;gap:1px;height:28px;padding:0 9px 0 10px;border-radius:999px;
+  background:#F1F5F9;color:#115E59;font-size:10.5px;font-weight:850;white-space:nowrap}
+
+/* ── 기록 탭 (2안) ── */
+.rd-main{padding-top:9px}
+.rd-rhd{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;padding:0 2px 4px}
+.rd-rhd h1{font-size:19px;font-weight:900;letter-spacing:-.7px;line-height:1.15;color:#0F172A}
+.rd-rhd .eyebrow{margin-bottom:2px}
+.rd-rhd-r{text-align:right;flex:none;padding-bottom:2px}
+.rd-rhd-r b{display:block;font-size:12px;font-weight:850;color:#0F766E;font-variant-numeric:tabular-nums}
+.rd-rhd-r span{display:block;font-size:10px;font-weight:750;color:#94A3B8;margin-top:1px;font-variant-numeric:tabular-nums}
+
+.rd-card{background:#fff;border-radius:22px;padding:8px 12px 8px;box-shadow:0 16px 36px -26px rgba(15,23,42,.55),0 2px 6px -4px rgba(15,23,42,.1)}
+.rd-card + .rd-card{margin-top:7px}
+.rd-ch{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px}
+.rd-ch b{font-size:13px;font-weight:850;letter-spacing:-.35px;color:#0F172A}
+.rd-ch span{font-size:10px;font-weight:800;color:#94A3B8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.rd-ch span em{font-style:normal;color:#0F766E}
+.rd-today-k{font-style:normal;font-size:8.5px;font-weight:900;color:#0F766E;background:#ECFDF5;border-radius:5px;padding:1.5px 4px;margin-left:3px;vertical-align:1px}
+
+.rd-heat-wd{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:5px;padding:0 1px}
+.rd-heat-wd span{text-align:center;font-size:9px;font-weight:800;color:#A3B0C0}
+.rd-heat-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:2px}
+.rd-cell{height:26px;border-radius:8px;background:#F1F5F9;padding:2.5px 5px 2.5px 6px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative;border:0;text-align:left;font-family:inherit}
+.rd-cell b{font-size:10px;font-weight:850;line-height:1;color:#94A3B8;font-variant-numeric:tabular-nums}
+.rd-cell i{font-style:normal;font-size:8px;font-weight:800;line-height:1;text-align:right;color:#0F766E;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.rd-cell.lv1{background:#D5FBF1}
+.rd-cell.lv2{background:#A7F3E4}
+.rd-cell.lv3{background:#5EEAD4}
+.rd-cell.lv4{background:#0D9488}
+.rd-cell.lv1 b,.rd-cell.lv1 i{color:#0F766E}
+.rd-cell.lv2 b,.rd-cell.lv2 i{color:#0B5F55}
+.rd-cell.lv3 b,.rd-cell.lv3 i{color:#0B4F45}
+.rd-cell.lv4 b{color:#fff}
+.rd-cell.lv4 i{color:#D5FBF1}
+.rd-cell.out{background:transparent}
+.rd-cell.out b{color:#D5DCE6}
+.rd-cell.future{background:#F8FAFC}
+.rd-cell.future b{color:#CBD5E1}
+.rd-cell.today{box-shadow:inset 0 0 0 2px #0F766E}
+.rd-cell.sel{box-shadow:inset 0 0 0 2px #0F172A}
+button.rd-cell:active{opacity:.75}
+.rd-heat-lg{display:flex;align-items:center;gap:3px;margin-top:5px;padding:0 2px}
+.rd-heat-lg span{font-size:8.5px;font-weight:750;color:#94A3B8}
+.rd-heat-lg i{width:9px;height:9px;border-radius:3px;display:block}
+.rd-heat-lg em{margin-left:auto;font-style:normal;font-size:9px;font-weight:800;color:#0F766E;display:inline-flex;align-items:center;gap:3px}
+.rd-heat-lg em:before{content:'';width:8px;height:8px;border-radius:3px;box-shadow:inset 0 0 0 1.5px #0F766E;display:block}
+.rd-hwline{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-top:5px;padding:5px 2px 0;border-top:1px solid #EEF2F7}
+.rd-hwline b{font-size:10.5px;font-weight:850;color:#334155}
+.rd-hwline span{font-size:10px;font-weight:850;color:#0F766E;font-variant-numeric:tabular-nums}
+
+.rd-empty{padding:10px 2px 8px;font-size:10.5px;line-height:1.55;font-weight:750;color:#94A3B8}
+.rd-empty b{color:#0F766E;font-weight:850}
+
+.rd-tl-list{display:flex;flex-direction:column;margin-top:4px}
+.rd-tl-i{display:flex;align-items:flex-start;gap:7px;padding:4px 0 3px;position:relative;min-width:0}
+.rd-tl-i + .rd-tl-i{border-top:1px solid #F4F7FA}
+.rd-tl-time{flex:none;width:31px;font-size:9.5px;font-weight:850;color:#94A3B8;padding-top:2px;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.rd-tl-rail{flex:none;width:8px;display:flex;justify-content:center;padding-top:5px}
+.rd-tl-rail i{width:7px;height:7px;border-radius:50%;background:#0D9488;box-shadow:0 0 0 2px #CCFBF1;display:block}
+.rd-tl-i.yt .rd-tl-rail i{background:#E11D48;box-shadow:0 0 0 2px #FFE4E6}
+.rd-tl-c{flex:1;min-width:0}
+.rd-tl-top{display:flex;align-items:center;gap:5px;min-width:0}
+.rd-tag{flex:none;display:inline-flex;align-items:center;height:17px;padding:0 5px;border-radius:6px;font-size:8.5px;font-weight:850;letter-spacing:-.15px;white-space:nowrap}
+.rd-tag.rx{background:#ECFDF5;color:#115E59}
+.rd-tag.yt{background:#FFF1F2;color:#BE123C}
+.rd-tl-top b{font-size:11.5px;font-weight:800;color:#0F172A;letter-spacing:-.25px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rd-tl-sub{display:flex;align-items:center;gap:4px;margin-top:2px;font-size:9.5px;font-weight:750;color:#94A3B8;min-width:0;flex-wrap:wrap}
+.rd-tl-min{flex:none;font-size:11px;font-weight:850;color:#334155;padding-top:2px;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.rd-rt-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 2px 2px}
+.rd-rt-h b{font-size:13px;font-weight:850;letter-spacing:-.35px;color:#0F172A}
+.rd-rt-h span{font-size:9.5px;font-weight:800;color:#94A3B8}
+.rd-rt-g{display:flex;align-items:center;gap:5px;font-size:9.5px;font-weight:850;color:#64748B;padding:4px 2px 2px}
+.rd-rt-g i{width:6px;height:6px;border-radius:50%;display:block;flex:none}
+.rd-rt-g.rx i{background:#0D9488}
+.rd-rt-g.yt i{background:#E11D48}
+.rd-rt-g em{margin-left:auto;font-style:normal;font-size:9px;font-weight:800;color:#94A3B8;font-variant-numeric:tabular-nums}
+.rd-rt-r{display:grid;grid-template-columns:22px minmax(0,1fr) 50px 50px;align-items:center;gap:5px;padding:2px 2px;border-radius:7px}
+.rd-rt-r + .rd-rt-r{border-top:1px solid #F6F8FB}
+.rd-rt-n{font-size:9px;font-weight:900;color:#94A3B8;font-variant-numeric:tabular-nums}
+.rd-rt-r b{font-size:10.5px;font-weight:800;color:#1E293B;letter-spacing:-.25px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.rd-rt-r .rd{justify-content:flex-start;font-size:9px;gap:2px}
+.rd-rt-none{margin:0 2px 2px;font-size:9.5px;font-weight:750;color:#A3B0C0}
+
+/* ── 교재·스텝 화면 아래 완료 버튼 ── */
+.rd-fin{margin:14px 0 6px}
+.rd-finbtn{width:100%;height:46px;font-size:13.5px}
+.rd-fin-done{display:flex;width:100%;height:46px;align-items:center;justify-content:center;gap:6px;border-radius:999px;
+  background:#ECFDF5;color:#115E59;font-size:13.5px;font-weight:900;border:1px solid #99F6E4}
+.rd-fin-note{margin:8px 2px 0;font-size:11px;line-height:1.55;color:#64748B;font-weight:700}
+.rd-fin-note b{color:#0F766E;font-weight:850}
+.rd-fin-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.rd-fin-row .rd-fin-note{flex:1;min-width:0}
+.rd-undo{flex:none;font-size:10.5px;font-weight:800;color:#94A3B8;text-decoration:underline;text-underline-offset:2px;padding-top:8px}
+
+/* ── 카드 마지막 장 하단 독 (2안) ── */
+.yc-dock.rd-dock2{flex-wrap:wrap;row-gap:7px}
+.yc-dock.rd-dock2 .yc-prog{flex:1 1 100%}
+.yc-dock.rd-dock2 .yc-first{flex:none;height:44px;padding:0 12px;border-radius:999px;background:#fff;border:1px solid #DDEDE4;color:#3E5C50;font-size:11px;font-weight:850;box-shadow:0 2px 0 #E4F1EA}
+.rd-dock-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:44px;border-radius:999px;
+  background:linear-gradient(135deg,#0D9488,#14B8A6);color:#fff;font-size:13px;font-weight:900;letter-spacing:-.3px;
+  box-shadow:0 10px 22px -14px rgba(13,148,136,.95);border:0}
+.rd-dock-btn svg{flex:none}
+.rd-dock-btn.done{background:#ECFDF5;color:#0B5F44;box-shadow:none;border:1px solid #B4EBD5}
+.rd-dock-btn:disabled{opacity:1}
+#ycNext[hidden],#ycFinish[hidden]{display:none}
+.yc .yc-sync .yc-undo{display:inline-flex;width:auto;height:auto;margin-top:6px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font-size:9.6px;font-weight:800;color:#94A3B8;text-decoration:underline;text-underline-offset:2px}
