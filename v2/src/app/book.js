@@ -235,7 +235,7 @@ function bkPillarHead(){
     '<h1 class="h1" style="font-size:21px;margin-top:3px">30처방으로 보는 한방병리</h1>'+
     '<div class="ph-meter"><span class="pc-bar"><i style="width:'+p+'%"></i></span>'+
       '<span class="pc-pct">'+st.ready+'/'+st.all+'</span></div>'+
-    '<p class="hint" style="margin-top:6px">1권 30처방 중 본문이 들어온 처방 <b>'+st.ready+'</b> · 학습 완료 <b>'+d+'/'+r+'</b> · 2·3권은 목차만</p>'+
+    '<p class="hint" style="margin-top:6px">1권 30처방 중 본문이 들어온 처방 <b>'+st.ready+'</b> · 학습 완료 <b>'+d+'/'+r+'</b> · 2권 33단원 · 3권 30처방도 본문이 들어왔습니다</p>'+
     readSumHTML('rx')+
   '</div>';
 }
@@ -287,34 +287,34 @@ function viewBookCur(){
 
   const v2 = BOOK_V2_CH.map(ch=>{
     const rows = ch.units.map(u=>{
-      const st=BOOK_STEP_BY_ID[u.id];
-      return '<button class="bk-rx" data-act="bkwait" data-id="'+u.id+'">'+
+      const st=BOOK_STEP_BY_ID[u.id], done=bkDone(st), ready=!!(BOOK_LESSONS[u.id]||BOOK_CARDS[u.id]);
+      return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+u.id+'" data-id="'+u.id+'">'+
         '<span class="bk-rx-n">'+esc(u.name)+'</span>'+
         '<span class="bk-rx-s">p.'+u.page+'</span>'+
-        '<span class="bk-rx-b">대기</span></button>';
+        '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span></button>';
     }).join('');
     return '<div class="bk-chap"><div class="bk-chap-h"><b>'+esc(ch.title)+'</b><span class="bk-chap-n">'+ch.units.length+'단원</span></div>'+
       (ch.desc?'<p class="bk-chap-d">'+esc(ch.desc)+'</p>':'')+rows+'</div>';
   }).join('');
 
   const v3 = BOOK_V3.map(([id,name,p])=>{
-    const st=BOOK_STEP_BY_ID['q'+id];
-    return '<button class="bk-rx" data-act="bkwait" data-id="'+st.id+'">'+
+    const st=BOOK_STEP_BY_ID['q'+id], done=bkDone(st), ready=!!(BOOK_LESSONS[st.id]||BOOK_CARDS[st.id]);
+    return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+st.id+'" data-id="'+st.id+'">'+
       '<span class="bk-rx-n">'+esc(name)+'<i>'+esc(BOOK_HANJA[id]||'')+'</i></span>'+
       '<span class="bk-rx-s">설명 p.'+p[0]+' · 단방복방 p.'+p[1]+' · 병신상증 p.'+p[2]+' · 계통 p.'+p[3]+' · 도표 p.'+p[4]+'</span>'+
-      '<span class="bk-rx-b">대기</span></button>';
+      '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span></button>';
   }).join('');
 
   const s1=bkVolStat(1), s2=bkVolStat(2), s3=bkVolStat(3);
   return '<div class="bk-vols">'+
       '<div class="bk-volstat"><b>1권</b><span>한약의 경험</span><i>본문 '+s1.ready+'/'+s1.all+'</i></div>'+
-      '<div class="bk-volstat"><b>2권</b><span>기초한방병리</span><i>목차 '+s2.all+'단원</i></div>'+
-      '<div class="bk-volstat"><b>3권</b><span>처방해설</span><i>목차 '+s3.all+'처방</i></div>'+
+      '<div class="bk-volstat"><b>2권</b><span>기초한방병리</span><i>본문 '+s2.ready+'/'+s2.all+'단원</i></div>'+
+      '<div class="bk-volstat"><b>3권</b><span>처방해설</span><i>본문 '+s3.ready+'/'+s3.all+'처방</i></div>'+
     '</div>'+
     '<div class="sect-t"><h2>1권 · 한약의 경험</h2><span>I 에너지 ~ V 형체 · 30처방</span></div>'+v1+
     '<div class="sect-t"><h2>2권 · 기초한방병리</h2><span>도표 · 5축 · 문답</span></div>'+v2+
     '<div class="sect-t"><h2>3권 · 처방해설</h2><span>30처방 × 5부</span></div>'+v3+
-    '<p class="hint" style="margin:14px 2px 2px">‘대기’는 교재 사진이 아직 오지 않은 자리입니다. 사진을 보내 주시면 그 단원부터 채웁니다 — 보중익기탕(1권 p.17~29)이 그렇게 들어와 있습니다.</p>';
+    '<p class="hint" style="margin:14px 2px 2px">1·2·3권 본문이 모두 들어왔습니다(1권 30처방 · 2권 33단원 · 3권 30처방). ‘대기’는 아직 본문이 없는 자리입니다.</p>';
 }
 function viewBookQuizDash(){
   const st = bkNext();

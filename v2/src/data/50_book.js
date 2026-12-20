@@ -180,7 +180,7 @@ BOOK_V2_CH.forEach(ch=>{
   ch.units.forEach(u=>{
     const st = { id:u.id, vol:2, volName:'2권 기초한방병리',
       chapNo: ch.id, chap: ch.title, sec:'', title:u.name, hanja:'',
-      memo:'', p:{body:u.page}, ready:false, kind:'unit' };
+      memo:'', p:{body:u.page}, ready:true, kind:'unit' };
     BOOK_STEPS.push(st); BOOK_STEP_BY_ID[st.id] = st;
   });
 });
@@ -188,7 +188,7 @@ BOOK_V3.forEach(([id,name,p])=>{
   const st = { id:'q'+id, vol:3, volName:'3권 처방해설',
     chapNo:'', chap:'처방해설', sec:'', title:name, hanja: BOOK_HANJA[id]||'',
     memo:'처방설명 p.'+p[0]+' · 단방·복방 p.'+p[1]+' · 병·신·상·증 p.'+p[2]+' · 계통처방 p.'+p[3]+' · 도표 p.'+p[4],
-    p:{body:p[0], parts:p}, ready:false, kind:'v3rx' };
+    p:{body:p[0], parts:p}, ready:true, kind:'v3rx' };
   BOOK_STEPS.push(st); BOOK_STEP_BY_ID[st.id] = st;
 });
 
