@@ -204,3 +204,27 @@ details[open] > summary .bk-chev{transform:rotate(180deg)}
 
 /* 카드 화면 머리글의 한자 */
 .yc-hj{font-style:normal;font-size:11px;font-weight:700;color:var(--muted2)}
+
+/* --- 커리큘럼 1·2·3권 탭 (2026-12-29) — top 은 route() 가 탭바 아래 실측값으로 맞춘다 --- */
+.volbar{position:sticky;top:150px;z-index:34;padding:0 16px 10px;background:rgba(244,246,249,.94);backdrop-filter:saturate(1.3) blur(10px)}
+.volseg{display:flex;gap:2px;padding:4px;border-radius:18px;background:#E7ECF3}
+.vseg{flex:1;min-width:0;padding:6px 4px 7px;border-radius:14px;text-align:center;line-height:1.15}
+.vseg b{display:block;font-size:12.5px;font-weight:850;letter-spacing:-.3px;color:#475569;white-space:nowrap}
+.vseg b em{font-style:normal;font-weight:800;color:#94A3B8;margin-left:1px}
+.vseg span{display:block;font-size:10px;font-weight:750;color:#94A3B8;margin-top:2px;letter-spacing:-.2px;white-space:nowrap}
+.vseg.on{background:#fff;box-shadow:0 3px 10px -3px rgba(15,23,42,.28)}
+.vseg.on b{color:#0F172A}
+.vseg.on b em{color:#0D9488}
+.vseg.on span{color:#0F766E}
+.sect-t.volhead{align-items:center;gap:6px;margin:14px 2px 8px}
+.sect-t.volhead h2{flex:none}
+.sect-t.volhead .volmeta{margin-left:auto;font-size:11px;font-weight:800;color:#94A3B8;white-space:nowrap}
+.volpdf{flex:none;display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 10px 0 8px;border-radius:999px;
+  background:#ECFDF5;color:#115E59;font-size:11.5px;font-weight:850;letter-spacing:-.2px;white-space:nowrap}
+.volpdf svg{color:#0D9488}
+@media (min-width:768px){
+  .vseg b{font-size:14px}
+  .vseg span{font-size:11.5px}
+  .volpdf{height:32px;padding:0 12px 0 10px;font-size:13px}
+  .sect-t.volhead .volmeta{font-size:12.5px}
+}

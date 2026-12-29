@@ -38,6 +38,7 @@ document.addEventListener('click', function(e){
   }
 
   /* --- 교재(30처방으로 보는 한방병리) --- */
+  if(act==='bkvol'){ ui.bkVol=Math.max(1,Math.min(3,+t.dataset.vol||1)); ui.keepScroll=false; route(); return; }
   if(act==='bkanchor'){
     const el=document.getElementById(t.dataset.to);
     if(el){

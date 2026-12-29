@@ -4,7 +4,7 @@
    · 공부 기록은 S.log = { 'YYYY-MM-DD': [ {t, pillar, id, mode, mins, cards, pages, readNo} ] }.
    · 소요 시간은 화면에 들어온 시각(ui.sess)부터 완료를 누른 시각까지(최소 1분, 최대 90분). */
 
-const RD_MODE = { book:'교재', card:'카드' };
+const RD_MODE = { book:'교재', card:'카드', pdf:'PDF' };
 const RD_PILLAR = { rx:'30처방', yt:'한의학 강의' };
 
 /* ---------- 회독 ---------- */
@@ -14,34 +14,37 @@ function stepPillar(id){
 function stepReads(id){
   const rec = S.cur[id] || {};
   const r = (rec.reads && typeof rec.reads === 'object') ? rec.reads : null;
-  if(r) return { book: Math.max(0, r.book|0), card: Math.max(0, r.card|0) };
-  return { book: rec.done ? 1 : 0, card: 0 };   /* 예전 완료 기록 — 교재 1독으로 이어 받는다 */
+  if(r) return { book: Math.max(0, r.book|0), card: Math.max(0, r.card|0), pdf: Math.max(0, r.pdf|0) };
+  return { book: rec.done ? 1 : 0, card: 0, pdf: 0 };   /* 예전 완료 기록 — 교재 1독으로 이어 받는다 */
 }
-function stepReadSum(id){ const r=stepReads(id); return r.book + r.card; }
+function stepReadSum(id){ const r=stepReads(id); return r.book + r.card + (r.pdf||0); }
+/* 저장 모양은 예전 그대로 {book, card} — pdf 독이 있을 때만 pdf 키를 더한다(하위 호환) */
+function packReads(r){ const o = { book: Math.max(0, r.book|0), card: Math.max(0, r.card|0) }; if(r.pdf) o.pdf = Math.max(0, r.pdf|0); return o; }
 /* 박스(테두리·배경) 없이 아이콘 + 글자만 — 교재·카드 같은 모양, 같은 크기 */
 function readBadge(kind, n, opt){
   opt = opt || {};
   if(!n && !opt.zero) return '';
-  return '<span class="rd rd-k-'+kind+(n?'':' zero')+'">'+ic(kind==='book'?'book':'card',11)+(kind==='book'?'교재':'카드')+' '+(n|0)+'독</span>';
+  return '<span class="rd rd-k-'+kind+(n?'':' zero')+'">'+ic(kind==='book'?'book':(kind==='pdf'?'clip':'card'),11)+(kind==='book'?'교재':(kind==='pdf'?'PDF':'카드'))+' '+(n|0)+'독</span>';
 }
 function readBadges(id, opt){
   const r=stepReads(id); let out='';
   if(r.book) out+=readBadge('book', r.book);
   if(r.card) out+=readBadge('card', r.card);
+  if(r.pdf) out+=readBadge('pdf', r.pdf);
   if(!out && opt && opt.zero) out=readBadge('book',0,{zero:1})+readBadge('card',0,{zero:1});
   return out;
 }
 function pillarReadTotals(pillar){
-  let book=0, card=0, n=0;
-  const add = id => { const r=stepReads(id); book+=r.book; card+=r.card; if(r.book+r.card) n++; };
+  let book=0, card=0, pdf=0, n=0;
+  const add = id => { const r=stepReads(id); book+=r.book; card+=r.card; pdf+=(r.pdf||0); if(r.book+r.card+(r.pdf||0)) n++; };
   if(pillar==='rx'){ BOOK_READY.forEach(st=>add(st.id)); }
   else { CURRICULUM.forEach(t=>t.steps.forEach(st=>add(st.id))); }
-  return { book:book, card:card, total:book+card, n:n };
+  return { book:book, card:card, pdf:pdf, total:book+card+pdf, n:n };
 }
 function readSumHTML(pillar){
   const x=pillarReadTotals(pillar);
   if(!x.total) return '';
-  return '<div class="rd-sum">'+readBadge('book', x.book, {zero:1})+readBadge('card', x.card, {zero:1})+
+  return '<div class="rd-sum">'+readBadge('book', x.book, {zero:1})+readBadge('card', x.card, {zero:1})+(x.pdf?readBadge('pdf', x.pdf):'')+
     '<span class="rd-sum-t">'+x.n+'강 합쳐 <b>'+x.total+'독</b> · 완료할 때마다 +1독</span></div>';
 }
 
@@ -116,7 +119,7 @@ function addRead(id, mode, opt){
   const rec = Object.assign({}, S.cur[id] || {});
   const reads = stepReads(id);
   reads[mode] = (reads[mode]||0) + 1;
-  rec.reads = reads;
+  rec.reads = packReads(reads);
   rec.done = true;
   rec.at = todayISO();
   S.cur[id] = rec;
@@ -128,7 +131,7 @@ function addRead(id, mode, opt){
   if(!S.log || typeof S.log!=='object' || Array.isArray(S.log)) S.log = {};
   if(!Array.isArray(S.log[date])) S.log[date] = [];
   const entry = { t: hhmmNow(), pillar: pillar, id: id, mode: mode, mins: mins,
-    cards: (mode==='card' ? (opt.cards|0) : 0), pages: (mode==='book' ? (opt.pages|0) : 0), readNo: reads[mode] };
+    cards: (mode==='card' ? (opt.cards|0) : 0), pages: ((mode==='book' || mode==='pdf') ? (opt.pages|0) : 0), readNo: reads[mode] };
   S.log[date].push(entry);
   markStudy();
   try{ probeMark((pillar==='rx' ? 'b:' : 'y:') + id, true); }catch(e){}
@@ -140,7 +143,7 @@ function renumberReads(id, pillar){
   Object.keys(S.log||{}).sort().forEach(d=>{
     (S.log[d]||[]).forEach((e,idx)=>{ if(e && e.id===id && e.pillar===pillar) all.push(e); });
   });
-  ['book','card'].forEach(m=>{
+  ['book','card','pdf'].forEach(m=>{
     let n=0;
     all.filter(e=>e.mode===m).forEach(e=>{ e.readNo = ++n; });
   });
@@ -162,8 +165,8 @@ function removeLastRead(id, pillar, wantMode){
   const mode = wantMode || (found ? found.e.mode : (reads.card > reads.book ? 'card' : 'book'));
   if(!reads[mode]) return null;
   reads[mode]--;
-  rec.reads = reads;
-  rec.done = (reads.book + reads.card) > 0;
+  rec.reads = packReads(reads);
+  rec.done = (reads.book + reads.card + (reads.pdf||0)) > 0;
   S.cur[id] = rec;
   if(found){
     S.log[found.d].splice(found.i, 1);
@@ -277,7 +280,7 @@ function rdTimelineCard(sel, today){
       sub='카드 '+(e.cards||0)+'장'+(e.readNo ? ' · '+readBadge('card', e.readNo) : '');
     } else {
       const pg = e.pillar==='rx' ? rxPageRange(e.id) : '';
-      sub=(pg ? pg+' · ' : '')+(e.readNo ? readBadge('book', e.readNo) : '');
+      sub=(pg ? pg+' · ' : '')+(e.readNo ? readBadge(e.mode==='pdf' ? 'pdf' : 'book', e.readNo) : '');
     }
     return '<div class="rd-tl-i'+(isYt?' yt':'')+'">'+
       '<span class="rd-tl-time">'+esc(e.t||'')+'</span>'+
@@ -295,12 +298,12 @@ function rdReadTable(){
   const row=x=>{
     const r=stepReads(x.id);
     return '<div class="rd-rt-r" data-id="'+esc(x.id)+'"><span class="rd-rt-n">'+esc(x.no||'')+'</span><b>'+esc(x.name)+'</b>'+
-      readBadge('book', r.book, {zero:1})+readBadge('card', r.card, {zero:1})+'</div>';
+      readBadge('book', r.book, {zero:1})+readBadge('card', r.card, {zero:1})+(r.pdf?readBadge('pdf', r.pdf):'')+'</div>';
   };
   const rt=pillarReadTotals('rx'), ytT=pillarReadTotals('yt');
   return '<section class="rd-card rd-rt" id="rdReadTable">'+
     '<div class="rd-rt-h"><b>회독 현황</b><span>완료할 때마다 교재·카드 +1독</span></div>'+
-    '<div class="rd-rt-g rx"><i></i>30처방으로 보는 한방병리'+(rt.total?'<em>교재 '+rt.book+' · 카드 '+rt.card+'</em>':'')+'</div>'+
+    '<div class="rd-rt-g rx"><i></i>30처방으로 보는 한방병리'+(rt.total?'<em>교재 '+rt.book+' · 카드 '+rt.card+(rt.pdf?' · PDF '+rt.pdf:'')+'</em>':'')+'</div>'+
     (rx.length ? rx.map(row).join('') : '<p class="rd-rt-none">아직 회독 기록이 없어요.</p>')+
     '<div class="rd-rt-g yt"><i></i>한의학 강의'+(ytT.total?'<em>교재 '+ytT.book+' · 카드 '+ytT.card+'</em>':'')+'</div>'+
     (yt.length ? yt.map(row).join('') : '<p class="rd-rt-none">아직 회독 기록이 없어요.</p>')+

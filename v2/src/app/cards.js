@@ -644,6 +644,7 @@ function ycModeBar(id, cur){
     '<div class="ymode-seg">'+
       '<a class="'+(cur==='book'?'on':'')+'" href="'+bookHref+'">교재</a>'+
       '<a class="'+(cur==='card'?'on':'')+'" href="'+cardHref+'">카드</a>'+
+      '<a class="'+(cur==='pdf'?'on':'')+'" href="#/pdf/'+esc(id)+'">PDF</a>'+
     '</div>'+
   '</div>';
 }

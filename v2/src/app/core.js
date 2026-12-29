@@ -112,6 +112,7 @@ function ic(name, size){
 function defaultState(){
   return { v:1, memos:{}, bookmarks:[], visited:{}, lessons:{}, cur:{}, quiz:{}, cards:{},
            review:{}, reactions:{}, safety:[], studyDates:[], demo:false, daily:{}, mini:null, log:{},
+           pdf:{v:1, docs:{}, anno:{}, last:null},
            sync:{auto:false, room:'', verified:false, lastAt:null},
            ui:{seg:'rx', mini:'case'} };
 }
@@ -123,6 +124,11 @@ function normalizeState(o){
   ['memos','lessons','visited','cur','quiz','cards','review','reactions','daily','log'].forEach(k=>{ if(!st[k]||typeof st[k]!=='object'||Array.isArray(st[k])) st[k]={}; });
   Object.keys(st.log).forEach(k=>{ if(!Array.isArray(st.log[k])) delete st.log[k]; });
   ['bookmarks','safety','studyDates'].forEach(k=>{ if(!Array.isArray(st[k])) st[k]=[]; });
+  /* 교재 PDF 뷰어 — 추가(additive) 키. 예전 저장값에는 없어도 빈 모양으로 채운다. */
+  if(!st.pdf || typeof st.pdf!=='object' || Array.isArray(st.pdf)) st.pdf={v:1,docs:{},anno:{},last:null};
+  st.pdf.v=1;
+  if(!st.pdf.docs || typeof st.pdf.docs!=='object' || Array.isArray(st.pdf.docs)) st.pdf.docs={};
+  if(!st.pdf.anno || typeof st.pdf.anno!=='object' || Array.isArray(st.pdf.anno)) st.pdf.anno={};
   st.ui=Object.assign({seg:'rx',mini:'case'}, st.ui||{});
   st.sync=Object.assign({auto:false, room:'', verified:false, lastAt:null}, st.sync||{});
   return st;
@@ -258,6 +264,7 @@ function worst(f){
 
 /* ---------- ui / router ---------- */
 const ui = { axis:'all', q:'', memoOnly:false, hq:'', hcat:'all',
+  gsq:'', gsqCat:'all', bkVol:1,
   train:'menu', deck:null, dIdx:0, flipped:false,
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},
@@ -282,6 +289,7 @@ function topbar(title, back){
     (back ? '<button class="iconbtn" data-act="back" aria-label="뒤로">'+ic('back',22)+'</button>'
           : '<button class="iconbtn" data-act="channels" aria-label="기록과 참고">'+ic('gear',19)+'</button>')+
     '<div class="tb-title">'+esc(title)+'</div>'+
+    '<button class="iconbtn" data-act="go" data-to="search" aria-label="통합 검색">'+ic('search',20)+'</button>'+
     '<button class="iconbtn" data-act="go" data-to="review" aria-label="오늘의 복습">'+ic('bell',21)+(due?'<i class="dot"></i>':'')+'</button>'+
   '</div></div>';
 }
@@ -341,15 +349,27 @@ function route(){
   else if(v==='dq'){ html=viewDq(sub); nav='home'; title='교수님 퀴즈'; back=true; }
   else if(v==='record'){ html=viewRecord(); nav='record'; title='공부 기록'; ui.revPillar=null; }
   else if(v==='channels'){ html=viewChannels(); nav='channels'; title='참고 · 기록'; }
+  else if(v==='search'){ html=viewSearch(); nav='home'; title='통합 검색'; }
+  else if(v==='pdf'){
+    const popts = pvRouteOpts(p);
+    html = popts ? viewPdfViewerShell() : viewPdfHome();
+    nav='home'; title='교재 PDF';
+  }
   else { html=viewHome(); nav='home'; }
   mainEl().innerHTML = html;
   document.body.classList.toggle('yc-mode', v==='yc' || v==='bc');
+  document.body.classList.toggle('pdf-mode', v==='pdf' && !!pvRouteOpts(p));
   if((v==='yc' || v==='bc') && typeof mountCardStep==='function') mountCardStep(sub);
   if(v==='h' && typeof bindHerbGroups==='function') bindHerbGroups();
+  if(v==='search' && typeof gsRefresh==='function'){ const g=document.getElementById('gsq'); if(g) try{ g.focus(); }catch(e){} }
+  if(v==='pdf'){ const po=pvRouteOpts(p); if(po){ if(typeof mountPdf==='function') mountPdf(po); } else if(typeof mountPdfLibrary==='function') mountPdfLibrary(); }
   { const pv=document.getElementById('pvbar'); if(pv) pv.innerHTML = renderPvBar(); }
   renderNav(nav);
   if(!ui.keepScroll) window.scrollTo({top:0});
   ui.keepScroll=false;
+  /* 권별 탭 막대는 탭바 바로 밑에 sticky 로 붙는다 — 상단바·탭바 높이를 실측해 top 을 맞춘다 */
+  { const vb=document.querySelector('.volbar'); if(vb){ const tb=document.querySelector('.tabbar');
+      if(tb){ const r=tb.getBoundingClientRect(); vb.style.top=Math.round(r.bottom)+'px'; } } }
 }
 
 window.addEventListener('hashchange', route);

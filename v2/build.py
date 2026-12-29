@@ -29,39 +29,14 @@ DATA = [
     ('data/30b_lesson_steps.js', '46스텝 232편 본문 블록(표·도식)'),
     ('data/40_drchoi.js',   '교수님 퀴즈 306'),
     ('data/30c_cards.js',   '7트랙 46스텝 카드 모드'),
-    ('data/50_book.js',     '《30처방으로 보는 한방병리》 1~3권 목차·보중익기탕 본문·카드·확인 문제'),
-    ('data/52_book_p02.js', '1권 2강 대화중음 — 본문·치험례·활용사례·카드'),
-    ('data/53_book_p03.js', '1권 3강 평위산 — 본문·치험례·활용사례·카드'),
-    ('data/54_book_p04.js', '1권 4강 소승기탕 — 본문·치험례·활용사례·카드'),
-    ('data/55_book_p05.js', '1권 5강 계지탕 — 본문·치험례·활용사례·카드'),
-    ('data/56_book_p06.js', '1권 6강 부자이중탕 — 본문·치험례·활용사례·카드'),
-    ('data/57_book_p07.js', '1권 7강 백호탕 — 본문·치험례·활용사례·카드'),
-    ('data/58_book_p08.js', '1권 8강 황련해독탕 — 본문·치험례·활용사례·카드'),
-    ('data/59_book_p09.js', '1권 9강 소시호탕 — 본문·치험례·활용사례·카드'),
-    ('data/60_book_p10.js', '1권 10강 사물탕 — 본문·치험례·활용사례·카드'),
-    ('data/61_book_p11.js', '1권 11강 오령산'),
-    ('data/62_book_p12.js', '1권 12강 이진탕'),
-    ('data/63_book_p13.js', '1권 13강 청아환'),
-    ('data/64_book_p14.js', '1권 14강 귀비탕'),
-    ('data/65_book_p15.js', '1권 15강 귀기탕'),
-    ('data/66_book_p16.js', '1권 16강 서각지황탕'),
-    ('data/67_book_p17.js', '1권 17강 용석산'),
-    ('data/68_book_p18.js', '1권 18강 사위탕'),
-    ('data/69_book_p19.js', '1권 19강 소풍탕'),
-    ('data/70_book_p20.js', '1권 20강 소건중탕'),
-    ('data/71_book_p21.js', '1권 21강 향소산'),
-    ('data/72_book_p22.js', '1권 22강 승마갈근탕'),
-    ('data/73_book_p23.js', '1권 23강 인삼패독산'),
-    ('data/74_book_p24.js', '1권 24강 마황탕'),
-    ('data/75_book_p25.js', '1권 25강 사군자탕'),
-    ('data/76_book_p26.js', '1권 26강 육미지황원'),
-    ('data/77_book_p27.js', '1권 27강 육화탕'),
-    ('data/78_book_p28.js', '1권 28강 태음조위탕'),
-    ('data/79_book_p29.js', '1권 29강 탁리소독음'),
-    ('data/80_book_p30.js', '1권 30강 당귀수산'),
-    ('data/81_book_v2.js',  '2권 기초한방병리 33단원 — 본문·확인 문제·카드'),
-    ('data/90_book_v3.js',  '3권 처방해설 30처방 — 본문·확인 문제·카드'),
+    ('data/50_book.js',     '교재 메타·1~3권 목차·단계 색인 (+ p01 확인문제·카드)'),
+    ('data/55_v1_svg.js',  '1권 옛 확인문제·카드가 쓰는 도식 상수 14개'),
+    ('data/60_v1.js',       '1권 한약의 경험 30처방 — 최종 교정본 · 치험례 · 활용사례 (그림 121장)'),
+    ('data/70_v2.js',       '2권 기초한방병리 33단원 — 최종 교정본 (도판·삽화 22장)'),
+    ('data/80_v3.js',       '3권 처방해설 30처방 — 최종 교정본 (처방 도표 30장)'),
+    ('data/85_extra.js',    '책 앞부분·3권 도표 6~8·2권 처방색인·처방색인 (도판 3장)'),
     ('app/curriculum.js',   '7트랙 46스텝 232편'),
+    ('app/pdfmap.js',        '교재 PDF 판본 지도 — 최종 출판본 4종(773·356·134·306쪽) 원서 쪽 → PDF 쪽'),
 ]
 JS = [
     ('app/core.js',    '상태·라우터'),
@@ -75,12 +50,14 @@ JS = [
     ('app/cards.js',   '카드 모드 — 교재 카드 + 유튜브 46스텝 카드'),
     ('app/home.js',    '홈 — 두 공부방'),
     ('app/sync.js',    '기록 동기화·JSON'),
+    ('app/search.js',  '전체 통합 검색 — 교재·카드·본초·처방·강의'),
+    ('app/pdf.js',     '교재 PDF 뷰어 — IndexedDB · 형광펜·펜·핀 메모 · pdf-lib 내보내기'),
     ('app/events.js',  '이벤트'),
 ]
 
 data = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in DATA)
 js   = '\n'.join('/* ---- %s (%s) ---- */\n%s' % (f, d, safe(read(P, f))) for f, d in JS)
-css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css') + '\n' + read(P, 'app', 'cards.css') + '\n' + read(P, 'app', 'book.css') + '\n' + read(P, 'app', 'study.css') + '\n' + read(P, 'app', 'tablet.css')
+css  = read(P, 'app', 'app.css') + '\n' + read(P, 'app', 'add.css') + '\n' + read(P, 'app', 'cards.css') + '\n' + read(P, 'app', 'book.css') + '\n' + read(P, 'app', 'study.css') + '\n' + read(P, 'app', 'tablet.css') + '\n' + read(P, 'app', 'search.css') + '\n' + read(P, 'app', 'pdf.css')
 
 html = read(P, 'shell.html').replace('{{CSS}}', css).replace('{{DATA}}', data).replace('{{JS}}', js)
 out = os.path.join(BASE, 'index.html')

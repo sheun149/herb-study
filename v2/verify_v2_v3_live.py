@@ -37,8 +37,13 @@ with sync_playwright() as p:
         pg.on('console', lambda m: errs.append('console: '+m.text) if m.type=='error' else None)
         print('\n===== %d×%d ====='%(W,H))
         pg.goto(HTML+'#/b/cur'); pg.wait_for_timeout(900)
-        info = pg.evaluate("()=>({ready:document.querySelectorAll('.bk-rx.ready').length, wait:document.querySelectorAll('.bk-rx:not(.ready)').length})")
-        chk('%dx%d 목차 — ready 버튼 93(1권30·2권33·3권30) 이상'%(W,H), info['ready']>=93, info)
+        # 2026-12-29: 커리큘럼이 1·2·3권 탭으로 갈라졌다 — 세 탭을 차례로 눌러 93자리를 센다
+        info = {'ready':0, 'wait':0}
+        for v in (1,2,3):
+            pg.click('.vseg[data-vol="%d"]' % v); pg.wait_for_timeout(350)
+            r = pg.evaluate("()=>({ready:document.querySelectorAll('.bk-rx.ready').length, wait:document.querySelectorAll('.bk-rx:not(.ready)').length})")
+            info['ready'] += r['ready']; info['wait'] += r['wait']
+        chk('%dx%d 목차 — 권 탭 3개에서 ready 버튼 93(1권30·2권33·3권30) 이상'%(W,H), info['ready']>=93, info)
         # 전수: 2권 33 + 3권 30 교재 화면
         ids = pg.evaluate("()=>Object.keys(BOOK_LESSONS).filter(k=>k.startsWith('v2')||k.startsWith('q'))")
         chk('BOOK_LESSONS 2·3권 %d개(63)'%len(ids), len(ids)==63, len(ids))

@@ -1217,12 +1217,20 @@ p.ls-q-by{font-size:13px;color:#5E8F89;margin-top:6px;line-height:1.45}
 .ls-fig{margin:14px 0 10px;padding:11px 11px 9px;background:#fff;border:1px solid var(--line);border-radius:16px}
 .ls-fig figcaption{font-size:11.5px;font-weight:850;color:var(--muted2);letter-spacing:-.1px;margin:0 2px 8px}
 .ls-svg{display:block;width:100%;height:auto}
+/* 2026-12-30 동기화 — 최종 도판·만화·처방 도표(WebP) */
+.ls-img{display:block;width:100%;height:auto;border-radius:10px;background:#fff}
+.ls-fig img.ls-img{max-width:560px;margin:0 auto}
+p.ls-cap:empty{display:none}
 /* 세로로 길어진 도식을 넓은 화면에서도 폰과 같은 크기로 보이게 — 가운데 정렬·폭 상한 */
 @media (min-width:700px){.ls-fig .ls-svg{max-width:470px;margin-left:auto;margin-right:auto}}
 p.ls-cap{font-size:13px;line-height:1.5;color:var(--muted);margin:8px 2px 0}
 
 /* 비교표 */
 .ls-tblwrap{margin:12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.ls-tblhint{font-size:11px;font-weight:750;color:var(--muted2);margin:10px 2px -2px}
+.ls-tblwrap.wide .ls-tbl{min-width:660px}
+.ls-tblwrap.wide .ls-tbl td{font-size:11.5px;line-height:1.45}
+.ls-tblwrap.wide .ls-tbl th{font-size:10px}
 .ls-tbl{width:100%;border-collapse:collapse;table-layout:fixed}
 .ls-tbl th{font-size:10.5px;font-weight:850;color:var(--muted2);letter-spacing:-.1px;text-align:left;padding:0 6px 6px 0;border-bottom:1px solid var(--line)}
 .ls-tbl td{font-size:12px;line-height:1.5;color:var(--ink2);padding:9px 6px 9px 0;border-bottom:1px solid var(--soft2);vertical-align:top;word-break:keep-all;overflow-wrap:anywhere}

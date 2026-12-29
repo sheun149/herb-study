@@ -34,6 +34,7 @@ function bkWhereShort(st){
 }
 function bkPages(st){
   if(!st || !st.p) return '';
+  if(st.extra) return st.pspan || '';
   const p=st.p;
   if(st.vol===1) return '본문 p.'+p.body+' · 치험례 p.'+p.case+' · 활용사례 p.'+p.use;
   if(st.vol===3 && p.parts) return 'p.'+p.parts.join(' · ');
@@ -52,7 +53,7 @@ function bkBlocks(blocks){
     if(b.t==='quote') return '<blockquote class="ls-quote"><p>'+esc(b.text)+'</p>'+(b.by?'<cite>'+esc(b.by)+'</cite>':'')+'</blockquote>';
     if(b.t==='note') return '<div class="ls-note '+(b.kind||'')+'">'+(b.title?'<b>'+esc(b.title)+'</b>':'')+'<p>'+esc(b.text)+'</p></div>';
     if(b.t==='fig') return '<figure class="ls-fig">'+(b.title?'<figcaption>'+esc(b.title)+'</figcaption>':'')+b.svg+(b.cap?'<p class="ls-cap">'+esc(b.cap)+'</p>':'')+'</figure>';
-    if(b.t==='tbl') return '<div class="ls-tblwrap"><table class="ls-tbl"><colgroup>'+(b.widths||[]).map(w=>'<col style="width:'+w+'">').join('')+'</colgroup>'+
+    if(b.t==='tbl') return (b.wide?'<p class="ls-tblhint">표가 넓어 좌우로 밀어 볼 수 있어요 →</p>':'')+'<div class="ls-tblwrap'+(b.wide?' wide':'')+'"><table class="ls-tbl"><colgroup>'+(b.widths||[]).map(w=>'<col style="width:'+w+'">').join('')+'</colgroup>'+
       '<thead><tr>'+b.head.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+
       b.rows.map(r=>'<tr>'+r.map((c,i)=>'<td'+(i===0?' class="ls-td-name"':'')+'>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
     if(b.t==='rows') return '<div class="bk-rows">'+(b.title?'<div class="bk-rows-t"><b>'+esc(b.title)+'</b><span>'+esc(b.k||'')+'</span></div>':'')+
@@ -74,6 +75,15 @@ function bkCaseRows(label, arr){
   return '<div class="bk-case-k">'+label+'</div><ul class="bk-bul bk-case-l">'+arr.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>';
 }
 function bkCase(c){
+  if(c.blocks){
+    return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+bkCaseNo(c)+'</span>'+
+        '<span class="bk-case-t">'+esc(c.ttl||'원문 그대로 펼쳐 보기')+'</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
+      '<div class="bk-case-b">'+
+        (c.sub?'<p class="bk-case-sub">'+esc(c.sub)+'</p>':'')+
+        (c.who?'<p class="bk-case-who">'+esc(c.who)+'</p>':'')+
+        bkBlocks(c.blocks)+
+      '</div></details>';
+  }
   return '<details class="bk-case"><summary><span class="bk-case-id">치험례 '+bkCaseNo(c)+'</span>'+
       '<span class="bk-case-t">원문 그대로 펼쳐 보기</span><span class="bk-chev">'+ic('down',15)+'</span></summary>'+
     '<div class="bk-case-b">'+
@@ -159,7 +169,7 @@ function bkDoneBtn(id){
 function bkToc(lesson){
   if(!lesson) return '';
   const items = lesson.sections.map((s,i)=>'<button class="bk-toc-i" data-act="bkanchor" data-to="bk-s'+i+'">'+
-      '<span class="bk-toc-n">'+String(i+1).padStart(2,'0')+'</span><span class="bk-toc-t">'+esc(s.t.replace(/\s*·.*$/,''))+'</span></button>').join('');
+      '<span class="bk-toc-n">'+String(i+1).padStart(2,'0')+'</span><span class="bk-toc-t">'+esc(s.t.replace(/\s+·.*$/,''))+'</span></button>').join('');
   return '<div class="bk-toc"><div class="bk-toc-h">'+ic('menu',13)+' 이 강의 목차 <span>'+lesson.sections.length+'절</span></div>'+
     '<div class="bk-toc-list">'+items+'</div></div>';
 }
@@ -191,7 +201,8 @@ function viewBookStep(id){
       '<p class="bk-lead">'+esc(lesson.lead)+'</p>'+
       '<div class="f-tags"><span class="badge">교재 본문</span><span class="badge gray">'+esc(bkPages(st))+'</span>'+
         (BOOK_CARDS[id]?'<span class="badge out">카드 '+BOOK_CARDS[id].length+'장</span>':'')+
-        (done?'<span class="badge">'+ic('check',11)+' '+(reads.book?'교재 '+reads.book+'독':'')+(reads.book&&reads.card?' · ':'')+(reads.card?'카드 '+reads.card+'독':'')+'</span>':'')+'</div>'+
+        '<button class="badge" data-act="go" data-to="pdf/'+esc(id)+'" style="background:#0F766E;color:#fff">'+ic('clip',11)+' PDF로 보기</button>'+
+        (done?'<span class="badge">'+ic('check',11)+' '+(reads.book?'교재 '+reads.book+'독':'')+(reads.book&&reads.card?' · ':'')+(reads.card?'카드 '+reads.card+'독':'')+(reads.pdf?' PDF '+reads.pdf+'독':'')+'</span>':'')+'</div>'+
       '<div class="bk-meta">'+lesson.meta.map(m=>'<div class="bk-meta-i"><span>'+esc(m[0])+'</span><b>'+esc(m[1])+'</b></div>').join('')+'</div>'+
     '</div>'+
     ycModeBar(id,'book')+
@@ -224,8 +235,21 @@ function bkWaitCard(st){
 function viewBook(sub){
   const tab = sub==='cur'? 'cur' : sub==='quiz'? 'quiz' : '';
   const body = tab==='cur' ? viewBookCur() : tab==='quiz' ? viewBookQuizDash() : viewBookToday();
-  return topbar('30처방으로 보는 한방병리', false)+'<div class="tabbar">'+subTabs('b',tab)+'</div>'+
+  const volbar = tab==='cur' ? bkVolBar() : '';
+  return topbar('30처방으로 보는 한방병리', false)+'<div class="tabbar">'+subTabs('b',tab)+'</div>'+volbar+
     '<div class="main">'+bkPillarHead()+body+'</div>';
+}
+/* ---------- 커리큘럼 1·2·3권 탭 (2026-12-29) — 탭바 바로 밑에 sticky ---------- */
+function bkVolBar(){
+  const cur = [1,2,3].includes(ui.bkVol|0) ? (ui.bkVol|0) : 1;
+  const seg = (v, name) => {
+    const s = bkVolStat(v);
+    return '<button class="vseg'+(cur===v?' on':'')+'" data-act="bkvol" data-vol="'+v+'"><b>'+v+'권 <em>'+s.all+'</em></b><span>'+name+'</span></button>';
+  };
+  return '<div class="volbar"><div class="volseg">'+seg(1,'한약의 경험')+seg(2,'기초한방병리')+seg(3,'처방해설')+'</div></div>';
+}
+function bkVolPdfBtn(v){
+  return '<button class="volpdf" data-act="go" data-to="pdf/view/vol'+v+'">'+ic('clip',12)+v+'권 PDF</button>';
 }
 function bkPillarHead(){
   const st=bkVolStat(1), p=pctOf(st.ready, st.all);
@@ -306,15 +330,26 @@ function viewBookCur(){
   }).join('');
 
   const s1=bkVolStat(1), s2=bkVolStat(2), s3=bkVolStat(3);
-  return '<div class="bk-vols">'+
-      '<div class="bk-volstat"><b>1권</b><span>한약의 경험</span><i>본문 '+s1.ready+'/'+s1.all+'</i></div>'+
-      '<div class="bk-volstat"><b>2권</b><span>기초한방병리</span><i>본문 '+s2.ready+'/'+s2.all+'단원</i></div>'+
-      '<div class="bk-volstat"><b>3권</b><span>처방해설</span><i>본문 '+s3.ready+'/'+s3.all+'처방</i></div>'+
-    '</div>'+
-    '<div class="sect-t"><h2>1권 · 한약의 경험</h2><span>I 에너지 ~ V 형체 · 30처방</span></div>'+v1+
-    '<div class="sect-t"><h2>2권 · 기초한방병리</h2><span>도표 · 5축 · 문답</span></div>'+v2+
-    '<div class="sect-t"><h2>3권 · 처방해설</h2><span>30처방 × 5부</span></div>'+v3+
-    '<p class="hint" style="margin:14px 2px 2px">1·2·3권 본문이 모두 들어왔습니다(1권 30처방 · 2권 33단원 · 3권 30처방). ‘대기’는 아직 본문이 없는 자리입니다.</p>';
+  const vNow = [1,2,3].includes(ui.bkVol|0) ? (ui.bkVol|0) : 1;
+  const done1 = BOOK_V1_CH.reduce((a,ch)=>a+ch.secs.reduce((x,s)=>x+s.rx.filter(r=>bkDone(BOOK_STEP_BY_ID[r.id])).length,0),0);
+  const head = (v, title, sub, doneN, allN) => '<div class="sect-t volhead"><h2>'+title+'</h2>'+
+    '<span class="volmeta">완료 '+doneN+'/'+allN+'</span>'+bkVolPdfBtn(v)+'</div>';
+  const extraRows = (vol) => {
+    const ex = (typeof BOOK_EXTRA !== 'undefined' ? BOOK_EXTRA : []).filter(x=>x.vol===vol);
+    if(!ex.length) return '';
+    return '<div class="sect-t" style="margin-top:18px"><h2>부록</h2><span>'+ex.length+'개</span></div>'+
+      ex.map(x=>'<button class="bk-rx ready" data-act="go" data-to="b/'+x.id+'" data-id="'+x.id+'">'+
+        '<span class="bk-rx-n">'+esc(x.title)+'</span><span class="bk-rx-s">'+esc(x.sub||'')+'</span>'+
+        '<span class="bk-rx-b">열기</span></button>').join('');
+  };
+  let out = '';
+  if(vNow===1) out = head(1, '1권 · 한약의 경험', '', done1, s1.all) + v1 + extraRows(1) +
+    '<p class="hint" style="margin:14px 2px 2px">1권 30처방의 본문·치험례·활용사례가 모두 들어왔습니다. ‘대기’는 아직 본문이 없는 자리입니다.</p>';
+  else if(vNow===2) out = head(2, '2권 · 기초한방병리', '', s2.done, s2.all) + v2 + extraRows(2) +
+    '<p class="hint" style="margin:14px 2px 2px">2권은 기초한방병리 33단원 — 도표·5축·문답으로 정리했습니다.</p>';
+  else out = head(3, '3권 · 처방해설', '', s3.done, s3.all) + extraRows(3) + v3 +
+    '<p class="hint" style="margin:14px 2px 2px">3권은 처방해설 30처방 — 처방마다 설명·단방복방·병신상증·계통처방·도표 5부입니다.</p>';
+  return out;
 }
 function viewBookQuizDash(){
   const st = bkNext();

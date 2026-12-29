@@ -23,6 +23,8 @@
 window.__errors=[];
 window.addEventListener('error',function(e){ window.__errors.push(String(e.message||'')+' @'+(e.lineno||'')); });
 </script>
+<script src="vendor/pdf.min.js"></script>
+<script src="vendor/pdf-lib.min.js"></script>
 <script>
 {{DATA}}
 </script>

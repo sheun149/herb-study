@@ -73,7 +73,7 @@ function pillars(){
 
 /* ---------- HOME ---------- */
 function viewHome(){
-  return topbar('한약 공부방', false)+viewHomeGlass()+homeBookProgress()+
+  return topbar('한약 공부방', false)+viewHomeGlass()+homeBookProgress()+homePdfEntry()+
     '<p class="hg-legal">학습·복습용 정리 · 처방 선택·용량·금기는 교재 원문과 환자 상태로 확인</p>'+
     '<div style="height:6px"></div>';
 }
@@ -84,18 +84,49 @@ function homeBookProgress(){
       '<div class="bk-prog-i"><div class="bk-prog-h"><b>1권 한약의 경험</b><span>'+s1.ready+'/'+s1.all+' 처방</span></div>'+
         '<div class="bk-prog-bar"><i style="width:'+pctOf(s1.ready,s1.all)+'%"></i></div>'+
         '<p>30처방 중 본문이 들어온 처방 '+s1.ready+' · 학습 완료 '+s1.done+'</p></div>'+
-      '<div class="bk-prog-i"><div class="bk-prog-h"><b>2권 기초한방병리</b><span>'+s2.all+'단원</span></div>'+
-        '<div class="bk-prog-bar wait"><i style="width:0%"></i></div>'+
-        '<p>목차만 잡아 둠 · 사진 대기</p></div>'+
-      '<div class="bk-prog-i"><div class="bk-prog-h"><b>3권 처방해설</b><span>'+s3.all+'처방</span></div>'+
-        '<div class="bk-prog-bar wait"><i style="width:0%"></i></div>'+
-        '<p>목차만 잡아 둠 · 사진 대기</p></div>'+
+      '<div class="bk-prog-i"><div class="bk-prog-h"><b>2권 기초한방병리</b><span>'+s2.ready+'/'+s2.all+' 단원</span></div>'+
+        '<div class="bk-prog-bar"><i style="width:'+pctOf(s2.done,s2.all)+'%"></i></div>'+
+        '<p>'+s2.all+'단원 중 본문 '+s2.ready+' 수록 완료 · 학습 완료 '+s2.done+'</p></div>'+
+      '<div class="bk-prog-i"><div class="bk-prog-h"><b>3권 처방해설</b><span>'+s3.ready+'/'+s3.all+' 처방</span></div>'+
+        '<div class="bk-prog-bar"><i style="width:'+pctOf(s3.done,s3.all)+'%"></i></div>'+
+        '<p>'+s3.all+'처방 중 본문 '+s3.ready+' 수록 완료 · 학습 완료 '+s3.done+'</p></div>'+
     '</div>'+
     '<div class="bk-links">'+
       '<button class="bk-link" data-act="go" data-to="b/cur">'+ic('layers',16)+'<b>커리큘럼</b><span>1~3권 목차</span></button>'+
       '<button class="bk-link" data-act="go" data-to="formulas">'+ic('book',16)+'<b>처방 사전</b><span>218방</span></button>'+
       '<button class="bk-link" data-act="go" data-to="herbs">'+ic('leaf',16)+'<b>본초 사전</b><span>'+HERBS_ALL.length+'종</span></button>'+
     '</div>';
+}
+/* ---------- 홈 · 교재 PDF 진입 (2026-12-29) ---------- */
+function homePdfEntry(){
+  const P = (S.pdf && S.pdf.docs) || {};
+  const full = P.full, d1 = P.vol1, d2 = P.vol2, d3 = P.vol3;
+  const last = S.pdf && S.pdf.last;
+  let recent = '';
+  if (last && last.fp) {
+    const st = last.stepId ? bookStepById(last.stepId) : null;
+    const a = (S.pdf.anno && S.pdf.anno[last.fp]) || {};
+    let cnt = 0; Object.keys(a.pages || {}).forEach(k => { const x = a.pages[k] || {}; cnt += (x.hl || []).length + (x.pen || []).length + (x.pin || []).length; });
+    recent = '<div class="pdf-recent"><div class="pdf-rec-l"><span class="pdf-k">최근 이어보기</span><b>' +
+      (st ? esc(st.title) + ' <em>PDF ' + last.page + '</em>' : esc((typeof pvSlotName === 'function' ? pvSlotName(last.slot || 'full') : '전권')) + ' <em>PDF ' + last.page + '</em>') +
+      (cnt ? ' <span>· 필기 ' + cnt + '개</span>' : '') + '</b></div>' +
+      '<button class="pdf-go sm" data-act="go" data-to="' + (st ? 'pdf/' + st.id : 'pdf/view/' + (last.slot || 'full')) + '">이어보기' + ic('chev', 11) + '</button></div>';
+  }
+  const volBtn = (slot, no, name, pages) => {
+    const d = P[slot];
+    return '<button class="pdf-vol" data-act="go" data-to="pdf/view/' + slot + '"><div class="r"><i>' + no + '</i><span>' + (d ? d.pages : pages) + '쪽</span></div><b>' + name + '</b></button>';
+  };
+  const sub = full ? ('전권 ' + full.pages + '쪽 · ' + pvFmtSize(full.size)) : ((d1 || d2 || d3) ? '권별 PDF 저장됨' : '이 기기에만 저장 · 서버 업로드 없음');
+  return '<div class="sect-t pdf-sect"><h2>교재 PDF</h2><span>' + esc(sub) + '</span></div>' +
+    '<section class="pdf-entry">' +
+      '<div class="pdf-main">' +
+        '<span class="pdf-ic">' + pvIcon('pdf', 18) + '</span>' +
+        '<div class="pdf-tx"><b>' + (full ? '전권 PDF' : '교재 PDF 올리기') + '</b><span>' + (full ? '30처방으로 보는 한방병리 1~3권 · ' + full.pages + '쪽' : '형광펜·펜·메모와 함께 읽는 내 교재 PDF') + '</span></div>' +
+        '<button class="pdf-go" data-act="go" data-to="' + (full ? 'pdf/view/full' : 'pdf') + '">' + (full ? '열기' : 'PDF') + ic('chev', 12) + '</button>' +
+      '</div>' +
+      '<div class="pdf-vols">' + volBtn('vol1', '1권', '한약의 경험', 356) + volBtn('vol2', '2권', '기초한방병리', 134) + volBtn('vol3', '3권', '처방해설', 306) + '</div>' +
+      recent +
+    '</section>';
 }
 
 /* =========================================================
