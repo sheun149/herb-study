@@ -102,7 +102,8 @@ function ic(name, size){
     refresh:'M20 11a8 8 0 10-2.3 5.7 M20 5v6h-6',
     gear:'M12 15.5a3.5 3.5 0 100-7 3.5 3.5 0 000 7z M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z',
     chart:'M3 20h18M7 20v-7M12 20V6M17 20v-10',
-    card:'M4 7h11v11H4z M8 4h12v11'
+    card:'M4 7h11v11H4z M8 4h12v11',
+    sliders:'M4 7h8M16 7h4M4 17h4M12 17h8 M14 5a2 2 0 100 4 2 2 0 000-4z M10 15a2 2 0 100 4 2 2 0 000-4z'
   };
   const d = P[name] || P.check;
   return '<svg viewBox="0 0 24 24" width="'+s+'" height="'+s+'" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
@@ -269,7 +270,7 @@ const ui = { axis:'all', q:'', memoOnly:false, hq:'', hcat:'all',
   sx:new Set(), rIdx:0, rPicked:null,
   qQueue:null, qPos:0, qPicked:null, qFilter:'all', lq:{},
   hqList:null, hqPos:0, hqPicked:null, revShown:false, revOpen:new Set(), revPillar:null, keepScroll:false,
-  recDate:null, sess:{} };
+  recDate:null, sess:{}, homeBookTab:'pdf' };
 
 function parseHash(){ const h=location.hash.replace(/^#\/?/,''); return h? h.split('/') : []; }
 function go(p){ if(location.hash === '#/'+p){ route(); } else { location.hash = '#/'+p; } }
@@ -322,10 +323,20 @@ function route(){
   let html='', nav='home', title='한약 공부방', back=false;
   if(v==='home'){ html=viewHome(); nav='home'; ui.revPillar=null; }
   else if(v==='b'){
-    /* #/b/<단원> = 교재로 읽기, #/b · #/b/cur · #/b/quiz = 30처방 공부방 기둥 안쪽 */
+    /* #/b/<단원> = 교재(=PDF 뷰어)로 열기 — 요약 교재 화면은 없앴다.
+       부록(책 앞부분·색인)은 PDF 쪽 지도가 없어 기존 정리 화면을 그대로 연다. */
     if(sub && sub!=='cur' && sub!=='quiz' && bookStepById(sub)){
-      html=viewBookStep(sub); nav='home'; title=(bookStepById(sub)||{}).title||'교재'; back=true; ui.revPillar=null;
+      const bst=bookStepById(sub);
+      if(bst.extra){ html=viewBookStep(sub); nav='home'; title=bst.title||'교재'; back=true; ui.revPillar=null; }
+      else { location.replace('#/pdf/'+sub); return; }
     } else { html=viewBook(sub==='cur'||sub==='quiz'?sub:''); nav='home'; title='30처방으로 보는 한방병리'; ui.revPillar=null; }
+  }
+  else if(v==='book'){
+    /* 옛 해시 링크(#/book/<단원|슬롯> …) — 요약 교재는 없어졌다. PDF 뷰어/교재 관리로 안전하게 넘긴다. */
+    const bid = (sub==='view' && p[2]) ? p[2] : sub;
+    if(bid && bookStepById(bid) && !bookStepById(bid).extra){ location.replace('#/pdf/'+bid); return; }
+    if(bid && ['full','vol1','vol2','vol3'].includes(bid)){ location.replace('#/pdf/view/'+bid); return; }
+    location.replace('#/pdf'); return;
   }
   else if(v==='bc'){ html=viewCardStep(sub); nav='home'; title='카드 학습'; back=true; }
   else if(v==='yt'){ html=viewYt(sub); nav='home'; title='한의학강의'; ui.revPillar=null; }

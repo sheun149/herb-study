@@ -73,7 +73,7 @@ function pillars(){
 
 /* ---------- HOME ---------- */
 function viewHome(){
-  return topbar('한약 공부방', false)+viewHomeGlass()+homeBookProgress()+homePdfEntry()+
+  return topbar('한약 공부방', false)+viewHomeGlass()+homeBookProgress()+homeBookSection()+
     '<p class="hg-legal">학습·복습용 정리 · 처방 선택·용량·금기는 교재 원문과 환자 상태로 확인</p>'+
     '<div style="height:6px"></div>';
 }
@@ -97,10 +97,19 @@ function homeBookProgress(){
       '<button class="bk-link" data-act="go" data-to="herbs">'+ic('leaf',16)+'<b>본초 사전</b><span>'+HERBS_ALL.length+'종</span></button>'+
     '</div>';
 }
-/* ---------- 홈 · 교재 PDF 진입 (2026-12-29) ---------- */
+/* ---------- 홈 · 교재(=PDF) | 카드 2탭 (2026-12-30) ---------- */
+function homeBookSection(){
+  const tab = ui.homeBookTab === 'card' ? 'card' : 'pdf';
+  const head = '<div class="sect-t pdf-sect" style="align-items:center">' +
+    '<h2>교재</h2>' +
+    '<div class="modeSeg"><button class="' + (tab === 'pdf' ? 'on' : '') + '" data-act="hometab" data-t="pdf">교재</button>' +
+    '<button class="' + (tab === 'card' ? 'on' : '') + '" data-act="hometab" data-t="card">카드</button></div></div>';
+  return head + (tab === 'card' ? homeCardEntry() : homePdfEntry());
+}
 function homePdfEntry(){
   const P = (S.pdf && S.pdf.docs) || {};
   const full = P.full, d1 = P.vol1, d2 = P.vol2, d3 = P.vol3;
+  const any = !!(full || d1 || d2 || d3);
   const last = S.pdf && S.pdf.last;
   let recent = '';
   if (last && last.fp) {
@@ -109,24 +118,56 @@ function homePdfEntry(){
     let cnt = 0; Object.keys(a.pages || {}).forEach(k => { const x = a.pages[k] || {}; cnt += (x.hl || []).length + (x.pen || []).length + (x.pin || []).length; });
     recent = '<div class="pdf-recent"><div class="pdf-rec-l"><span class="pdf-k">최근 이어보기</span><b>' +
       (st ? esc(st.title) + ' <em>PDF ' + last.page + '</em>' : esc((typeof pvSlotName === 'function' ? pvSlotName(last.slot || 'full') : '전권')) + ' <em>PDF ' + last.page + '</em>') +
-      (cnt ? ' <span>· 필기 ' + cnt + '개</span>' : '') + '</b></div>' +
-      '<button class="pdf-go sm" data-act="go" data-to="' + (st ? 'pdf/' + st.id : 'pdf/view/' + (last.slot || 'full')) + '">이어보기' + ic('chev', 11) + '</button></div>';
+      (cnt ? ' <span>· 필기 ' + cnt + '개</span>' : '') + '</b></div></div>';
   }
-  const volBtn = (slot, no, name, pages) => {
+  const volBtn = (slot, no, name, pages, vol) => {
     const d = P[slot];
-    return '<button class="pdf-vol" data-act="go" data-to="pdf/view/' + slot + '"><div class="r"><i>' + no + '</i><span>' + (d ? d.pages : pages) + '쪽</span></div><b>' + name + '</b></button>';
+    let to = 'pdf/view/' + slot;
+    if (!d && full) { const st = BOOK_STEPS.find(s => s.vol === vol); if (st) to = 'pdf/' + st.id; }
+    return '<button class="pdf-vol" data-act="go" data-to="' + to + '"><div class="r"><i>' + no + '</i><span>' + (d ? d.pages : pages) + '쪽</span></div><b>' + name + '</b></button>';
   };
-  const sub = full ? ('전권 ' + full.pages + '쪽 · ' + pvFmtSize(full.size)) : ((d1 || d2 || d3) ? '권별 PDF 저장됨' : '이 기기에만 저장 · 서버 업로드 없음');
-  return '<div class="sect-t pdf-sect"><h2>교재 PDF</h2><span>' + esc(sub) + '</span></div>' +
-    '<section class="pdf-entry">' +
-      '<div class="pdf-main">' +
-        '<span class="pdf-ic">' + pvIcon('pdf', 18) + '</span>' +
-        '<div class="pdf-tx"><b>' + (full ? '전권 PDF' : '교재 PDF 올리기') + '</b><span>' + (full ? '30처방으로 보는 한방병리 1~3권 · ' + full.pages + '쪽' : '형광펜·펜·메모와 함께 읽는 내 교재 PDF') + '</span></div>' +
-        '<button class="pdf-go" data-act="go" data-to="' + (full ? 'pdf/view/full' : 'pdf') + '">' + (full ? '열기' : 'PDF') + ic('chev', 12) + '</button>' +
-      '</div>' +
-      '<div class="pdf-vols">' + volBtn('vol1', '1권', '한약의 경험', 356) + volBtn('vol2', '2권', '기초한방병리', 134) + volBtn('vol3', '3권', '처방해설', 306) + '</div>' +
-      recent +
-    '</section>';
+  let sub;
+  if (full) sub = '30처방으로 보는 한방병리 1~3권 · 전권 ' + full.pages + '쪽' + (full.size ? ' · ' + pvFmtSize(full.size) : '');
+  else if (any) sub = ['vol1', 'vol2', 'vol3'].map((k, i) => P[k] ? (i + 1) + '권 ' + P[k].pages + '쪽' : '').filter(Boolean).join(' · ');
+  else sub = '아직 올린 PDF가 없어요 — 이 기기에만 저장 · 서버 업로드 없음';
+  /* 메인 CTA 교재 읽기 › — 마지막으로 보던 처방(PDF) → 다음 처방 → 남은 권 PDF → 교재 관리 */
+  let to = 'pdf';
+  if (last && last.fp && (last.stepId || last.slot)) {
+    to = last.stepId ? 'pdf/' + last.stepId : 'pdf/view/' + (last.slot || 'full');
+  } else if (any) {
+    if (full) { const nx = bkNext(); to = 'pdf/' + (nx && bookStepById(nx.id) && !bookStepById(nx.id).extra ? nx.id : 'p01'); }
+    else {
+      const k = ['vol1', 'vol2', 'vol3'].find(x => P[x]);
+      const st = k ? BOOK_STEPS.find(s => s.vol === +k.slice(3)) : null;
+      if (st) to = 'pdf/' + st.id;
+    }
+  }
+  return '<section class="pdf-entry bookcard">' +
+    '<div class="bc-h">' +
+      '<span class="pdf-ic">' + ic('book', 19) + '</span>' +
+      '<div class="pdf-tx"><b>내 교재</b></div>' +
+      '<button class="bc-manage" data-act="go" data-to="pdf">' + ic('sliders', 13) + '파일 관리</button>' +
+    '</div>' +
+    '<p class="bc-sub">' + esc(sub) + '</p>' +
+    '<div class="pdf-vols">' + volBtn('vol1', '1권', '한약의 경험', 356, 1) + volBtn('vol2', '2권', '기초한방병리', 134, 2) + volBtn('vol3', '3권', '처방해설', 306, 3) + '</div>' +
+    recent +
+    '<button class="bc-read" data-act="go" data-to="' + to + '">교재 읽기' + ic('chev', 13) + '</button>' +
+  '</section>';
+}
+function homeCardEntry(){
+  const st = bkNext() || BOOK_READY[0];
+  if (!st) return '';
+  const cards = (typeof BOOK_CARDS !== 'undefined' && BOOK_CARDS && BOOK_CARDS[st.id]) || [];
+  return '<section class="pdf-entry bookcard">' +
+    '<div class="bc-h">' +
+      '<span class="pdf-ic">' + ic('card', 19) + '</span>' +
+      '<div class="pdf-tx"><b>카드로 넘기기</b></div>' +
+    '</div>' +
+    '<p class="bc-sub">개념 1장 · 확인 1장 교대 · 보던 자리에서 이어보기</p>' +
+    '<div class="pdf-recent"><div class="pdf-rec-l"><span class="pdf-k">다음 카드</span><b>' + esc(st.title) + (st.hanja ? ' <em>' + esc(st.hanja) + '</em>' : '') + '</b>' +
+      '<span class="bc-cardmeta">카드 ' + cards.length + '장 · ' + esc(bkWhereShort(st)) + '</span></div></div>' +
+    '<button class="bc-read" data-act="go" data-to="bc/' + st.id + '">카드로 넘기기' + ic('chev', 13) + '</button>' +
+  '</section>';
 }
 
 /* =========================================================

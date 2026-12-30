@@ -65,7 +65,7 @@ function viewCardStep(id){
   const nameHtml = isBook
     ? '<b>'+esc(st.title)+(st.hanja?' <i class="yc-hj">'+esc(st.hanja)+'</i>':'')+'</b><span>'+esc(bookWhere(st))+' · 카드 '+data.length+'장</span>'
     : '<b>'+esc(stepShort(hit.step.title))+'</b><span>트랙 '+(hit.track.no+1)+' · '+esc(hit.track.title)+' · 카드 '+data.length+'장</span>';
-  const bookHref = isBook ? '#/b/'+esc(id) : '#/y/'+esc(id);
+  const bookHref = isBook ? '#/pdf/'+esc(id) : '#/y/'+esc(id);
   const lvl = isBook ? '1강' : (stepCode(hit.step.title)||'스텝');
   const plabel = isBook ? st.title : (stepCode(hit.step.title)||'스텝');
   return '<div class="yc" id="ycRoot" data-step="'+esc(id)+'">'+
@@ -634,9 +634,21 @@ function ycBoot(){
   document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'hidden' && YC.id) ycSave(); });
 }
 
-/* ── 교재 화면 상단의 `카드 | 교재` 토글 ───────────────── */
+/* ── 교재 화면 상단의 `교재 | 카드` 2탭 토글 ───────────
+   한방병리 교재는 PDF 뷰어가 곧 교재다 — 교재(PDF) | 카드 딱 2개.
+   유튜브 강의 쪽은 기존 그대로 (교재 | 카드 | PDF). */
 function ycModeBar(id, cur){
-  const bookHref = ycIsBook(id) ? '#/b/'+esc(id) : '#/y/'+esc(id);
+  if (ycIsBook(id)) {
+    return '<div class="ymode">'+
+      '<div class="ymode-b"><b>PDF 교재로 읽을까요?</b>'+
+        '<span>형광펜·펜·메모로 바로 필기 · 카드는 한 장씩</span></div>'+
+      '<div class="ymode-seg">'+
+        '<a class="'+(cur==='pdf'?'on':'')+'" href="#/pdf/'+esc(id)+'">교재</a>'+
+        '<a class="'+(cur==='card'?'on':'')+'" href="#/bc/'+esc(id)+'">카드</a>'+
+      '</div>'+
+    '</div>';
+  }
+  const bookHref = ycIsBook(id) ? '#/pdf/'+esc(id) : '#/y/'+esc(id);
   const cardHref = ycIsBook(id) ? '#/bc/'+esc(id) : '#/yc/'+esc(id);
   return '<div class="ymode">'+
     '<div class="ymode-b"><b>카드로 한 장씩 볼까요?</b>'+

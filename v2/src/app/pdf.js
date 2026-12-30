@@ -10,11 +10,18 @@ const PV_INK_DEFAULT = { hl: '#FACC15', pen: '#0F766E' };
 const PV_HL_COLORS = ['#FACC15', '#2DD4BF', '#FB7185'];
 const PV_PEN_COLORS = ['#1E293B', '#0F766E', '#DC2626'];
 const PV_PEN_WIDTHS = [0.0035, 0.005, 0.0075];
+const PV_PEN_WIDTH_LABELS = ['가늘게', '보통', '굵게'];
+/* 3단 수평 직선 형광펜 — 페이지 높이 대비 비율(450×615px 기준 6 / 9.5 / 19px).
+   보통(0.0154)은 1권 본문 줄간격 14.83pt(0.0204)보다 얇아 연속 두 줄에도 흰 틈이 남는다. */
+const PV_HL_TIERS = [0.0098, 0.0154, 0.0309];
+const PV_HL_TIER_LABELS = [['얇게', '각주'], ['보통', '본문'], ['두껍게', '제목']];
+const PV_HL_DEFAULT_TIER = 1;
 
 let PV = { slot: null, fp: null, doc: null, numPages: 0, page: 1, stepId: null, tool: 'read',
-  col: { hl: PV_INK_DEFAULT.hl, pen: PV_INK_DEFAULT.pen }, penW: PV_PEN_WIDTHS[0],
+  col: { hl: PV_INK_DEFAULT.hl, pen: PV_INK_DEFAULT.pen }, penW: PV_PEN_WIDTHS[0], hlTier: PV_HL_DEFAULT_TIER,
   dtab: 'toc', hist: [], fut: [], seq: 0, renderTask: null, dim: null, drag: null, draft: null,
-  popId: null, mismatchDismissed: false, buf: null, busy: false, drawerOpen: false };
+  popId: null, mismatchDismissed: false, buf: null, busy: false, drawerOpen: false,
+  activePid: null, expFp: null };
 let PV_READY = false;
 
 /* ---------- 상태 기본값 ---------- */
@@ -158,39 +165,44 @@ function pvOrigLabel(step, page, slot) {
 function pvFmtSize(n) { if (!n) return ''; const mb = n / 1048576; return mb >= 1 ? mb.toFixed(1) + 'MB' : Math.round(n / 1024) + 'KB'; }
 
 /* ---------- 파일 저장 · 판별 ---------- */
+/* 쪽수로 슬롯을 판별한다 — 최종 출판본 표준 쪽수(전권 773 · 1권 356 · 2권 134 · 3권 306)와 일치하는 슬롯 */
+function pvSlotByPages(pages) {
+  for (const s of PV_SLOT_ORDER) { const m = pvStandard(s); if (m && m.pages === pages) return s; }
+  return null;
+}
+/* 저장할 슬롯과 다른 권(또는 합본)의 쪽수면 그 추천 슬롯을 돌려준다 */
+function pvSlotMismatch(slot, pages) {
+  const by = pvSlotByPages(pages);
+  return (by && by !== slot) ? by : null;
+}
 function pdfGuessSlot(name, pages) {
+  /* 쪽수가 최종 출판본 표준과 정확히 맞으면 이름보다 쪽수를 믿는다 */
+  const by = pvSlotByPages(pages); if (by) return by;
   const nm = String(name || '');
   /* ‘전권(1-3권)’ 처럼 합본 이름은 권별 정규식보다 먼저 잡는다 */
-  if (/전권|통합|1\s*[-~]\s*3\s*권/.test(nm)) return 'full';
+  if (/전권|통합|합본|1\s*[-~]\s*3\s*권/.test(nm)) return 'full';
   if (/3권|처방해설|제3권/.test(nm)) return 'vol3';
   if (/2권|기초한방병리|제2권/.test(nm)) return 'vol2';
   if (/1권|한약의\s*경험|제1권/.test(nm)) return 'vol1';
-  if (pages === 773) return 'full'; if (pages === 356) return 'vol1'; if (pages === 134) return 'vol2'; if (pages === 306) return 'vol3';
   return 'full';
 }
-async function pdfSaveFile(slot, file) {
-  if (!window.pdfjsLib) throw new Error('PDF 엔진(PDF.js)을 불러오지 못했어요 — 연결을 확인하고 새로고침해 주세요');
-  const buf = await file.arrayBuffer();
-  const fp = await pdfFp(buf);
-  let pages = 0;
-  let doc = null;
-  try { doc = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise; pages = doc.numPages; } catch (e) { throw new Error('PDF를 읽지 못했어요 — 손상됐거나 암호가 걸린 파일일 수 있어요'); }
-  try { if (doc && doc.destroy) doc.destroy(); } catch (e) {}
+async function pdfStoreBuf(slot, file) {
   const P = pdfEnsure();
   const old = P.docs[slot];
-  const meta = { name: file.name || (pvSlotLabel(slot) + '.pdf'), size: file.size, fp: fp, pages: pages, at: new Date().toISOString() };
-  if (old && old.fp && old.fp !== fp) {
+  const meta = { name: file.name || (pvSlotLabel(slot) + '.pdf'), size: file.size, fp: file.fp, pages: file.pages, at: new Date().toISOString() };
+  if (old && old.fp && old.fp !== file.fp) {
     const prev = Array.isArray(old.prev) ? old.prev.slice() : [];
     if (!prev.includes(old.fp)) prev.push(old.fp);
     meta.prev = prev; meta.found = {};   /* 판본이 바뀌면 쪽 찾기 캐시도 새로 */
   } else if (old && old.found) meta.found = old.found;
   if (old && old.prev && !meta.prev) meta.prev = old.prev;
-  await pdfIdbPut({ slot: slot, name: meta.name, size: meta.size, fp: fp, pages: pages, at: meta.at, buf: buf });
+  await pdfIdbPut({ slot: slot, name: meta.name, size: meta.size, fp: meta.fp, pages: meta.pages, at: meta.at, buf: file.buf });
   P.docs[slot] = meta;
   save();
   return meta;
 }
 let pdfPickSlotWanted = null;
+let pdfPending = null;   /* 슬롯 불일치 경고 시트를 띄워 둔 채 기다리는 파일 */
 function pdfPickFile(slot) {
   pdfPickSlotWanted = slot || 'full';
   let inp = document.getElementById('pdfFileInput');
@@ -209,23 +221,97 @@ async function pdfOnFilePicked(e) {
   const slot = pdfPickSlotWanted || 'full';
   toast('PDF를 읽는 중…');
   try {
+    if (!window.pdfjsLib) throw new Error('PDF 엔진(PDF.js)을 불러오지 못했어요 — 연결을 확인하고 새로고침해 주세요');
+    const buf = await f.arrayBuffer();
+    const fp = await pdfFp(buf);
+    let pages = 0; let d = null;
+    try { d = await pdfjsLib.getDocument({ data: buf.slice(0) }).promise; pages = d.numPages; } catch (er) { throw new Error('PDF를 읽지 못했어요 — 손상됐거나 암호가 걸린 파일일 수 있어요'); }
+    try { if (d && d.destroy) d.destroy(); } catch (er) {}
+    const name = f.name || '';
+    const inf = { name: name, size: f.size || buf.byteLength, fp: fp, pages: pages, buf: buf };
     if (slot === 'auto') {
-      /* 먼저 쪽수를 읽어 슬롯을 정한다 */
-      const b = await f.arrayBuffer();
-      let n = 0; try { const d = await pdfjsLib.getDocument({ data: b.slice(0) }).promise; n = d.numPages; if (d.destroy) d.destroy(); } catch (er) {}
-      const g = pdfGuessSlot(f.name, n);
-      const meta = await pdfSaveFile(g, f);
+      /* 쪽수를 읽어 슬롯을 정한다 — 쪽수가 표준과 정확히 맞으면 그 권으로 */
+      const g = pdfGuessSlot(name, pages);
+      const meta = await pdfStoreBuf(g, inf);
       toast(pvSlotLabel(g) + ' PDF로 저장했어요 · ' + meta.pages + '쪽');
+      route();
     } else {
-      const meta = await pdfSaveFile(slot, f);
+      const by = pvSlotMismatch(slot, pages);
+      if (by) { pdfPending = Object.assign({ slot: slot, by: by }, inf); pvMismatchSheet(); return; }
+      const meta = await pdfStoreBuf(slot, inf);
       toast(pvSlotLabel(slot) + ' PDF를 이 기기에 저장했어요 · ' + meta.pages + '쪽 · ' + pvFmtSize(meta.size));
+      route();
     }
-    const p = parseHash();
-    if (p[0] === 'pdf') { if (PV_READY) route(); else route(); }
-    else { route(); }
   } catch (err) {
     toast(String((err && err.message) || 'PDF를 저장하지 못했어요'));
   }
+}
+/* ---------- 슬롯 불일치 경고 시트 ---------- */
+function pvMismatchSheet() {
+  const p = pdfPending; if (!p) return;
+  const std = pvStandard(p.slot);
+  const tgt = pvSlotLabel(p.slot), rec = pvSlotLabel(p.by);
+  const body = '<div class="pv-mis">' +
+    '<div class="pv-mis-ic">' + pvIcon('alert', 24) + '</div>' +
+    '<h3 class="pv-mis-t">' + esc(tgt) + ' 칸에 ' + esc(rec) + '(' + p.pages + '쪽) PDF를 고르셨어요 <br>— ' + esc(rec) + ' 칸에 넣을까요?</h3>' +
+    '<p class="pv-mis-p">「' + esc(pvSlotName(p.slot)) + '」은 <b>' + (std ? std.pages : '?') + '쪽</b>이에요. 고르신 파일은 ' + esc(pvSlotName(p.by)) + ' <b>' + p.pages + '쪽</b>이라 ' + esc(tgt) + ' 칸에 두면 쪽 번호가 어긋나요.</p>' +
+    '<div class="pv-mis-b">' +
+      '<button class="pv-mis-pri" data-act="pvmiss-go">' + esc(rec) + ' 칸으로 이동</button>' +
+      '<button class="pv-mis-sec" data-act="pvmiss-any">그래도 ' + esc(tgt) + '에 넣기</button>' +
+    '</div></div>';
+  openSheet('PDF 칸이 달라요', body);
+}
+async function pvMissSave(useRecommended) {
+  const p = pdfPending; if (!p) return;
+  pdfPending = null;
+  const slot = useRecommended ? p.by : p.slot;
+  try {
+    const meta = await pdfStoreBuf(slot, p);
+    closeSheet();
+    toast(pvSlotLabel(slot) + ' PDF를 이 기기에 저장했어요 · ' + meta.pages + '쪽 · ' + pvFmtSize(meta.size));
+    route();
+  } catch (err) {
+    toast(String((err && err.message) || 'PDF를 저장하지 못했어요'));
+  }
+}
+/* ---------- 잘못 들어간 슬롯을 쪽수가 맞는 칸으로 옮기기 ---------- */
+async function pvMoveSlot(from, to, force) {
+  const P = pdfEnsure();
+  const rec = await pdfIdbGet(from);
+  if (!rec) { toast('이 기기에 PDF 파일이 없어요'); return; }
+  let recTo = null; try { recTo = await pdfIdbGet(to); } catch (e) { recTo = null; }
+  const hasTo = !!(P.docs[to] || recTo);
+  if (hasTo && !force) { pvMoveAsk(from, to); return; }
+  const meta = Object.assign({}, P.docs[from] || { name: rec.name, size: rec.size, fp: rec.fp, pages: rec.pages, at: rec.at });
+  if (hasTo) {
+    const oldTo = P.docs[to] || (recTo ? { fp: recTo.fp, name: recTo.name, pages: recTo.pages, size: recTo.size, at: recTo.at } : null);
+    if (oldTo && oldTo.fp && oldTo.fp !== meta.fp) {
+      const prev = Array.isArray(meta.prev) ? meta.prev.slice() : [];
+      if (!prev.includes(oldTo.fp)) prev.push(oldTo.fp);
+      meta.prev = prev;
+    }
+    delete meta.found;
+  }
+  await pdfIdbPut(Object.assign({}, rec, { slot: to, name: meta.name, size: meta.size, fp: meta.fp, pages: meta.pages, at: meta.at }));
+  await pdfIdbDel(from);
+  P.docs[to] = meta; delete P.docs[from];
+  save();
+  closeSheet();
+  toast(pvSlotLabel(to) + ' 칸으로 옮겼어요 · ' + meta.pages + '쪽');
+  route();
+}
+function pvMoveAsk(from, to) {
+  const P = pdfEnsure(); const dTo = P.docs[to] || {}; const dFrom = P.docs[from] || {};
+  const body = '<div class="pv-mis">' +
+    '<div class="pv-mis-ic">' + pvIcon('alert', 24) + '</div>' +
+    '<h3 class="pv-mis-t">' + esc(pvSlotLabel(to)) + ' 칸에 이미 PDF가 있어요</h3>' +
+    '<p class="pv-mis-p">「' + esc(pvSlotName(to)) + '」 칸에 <b>' + esc(dTo.name || 'PDF') + ' (' + (dTo.pages || '?') + '쪽)</b>이 있어요.<br>' +
+      esc(pvSlotLabel(from)) + ' 칸의 <b>' + esc(dFrom.name || 'PDF') + ' (' + (dFrom.pages || '?') + '쪽)</b>으로 바꿀까요?<br>예전 파일은 이 기기에서 지워지고, 형광펜·펜·메모는 지워지지 않아요.</p>' +
+    '<div class="pv-mis-b">' +
+      '<button class="pv-mis-pri" data-act="pvmove-do" data-from="' + esc(from) + '" data-to="' + esc(to) + '">' + esc(pvSlotLabel(to)) + ' 칸으로 옮기며 바꾸기</button>' +
+      '<button class="pv-mis-sec" data-act="closesheet">취소</button>' +
+    '</div></div>';
+  openSheet('이미 PDF가 있어요', body);
 }
 
 /* ---------- 화면: 라이브러리(#/pdf) ---------- */
@@ -236,30 +322,34 @@ function pvLibraryHtml() {
     const d = docs[slot]; const st = pvStandard(slot);
     const prevN = (d && d.prev) ? d.prev.reduce((a, fp) => a + pdfAnnoTotal(fp), 0) : 0;
     const oldFp = d && d.prev && d.prev.length ? d.prev[d.prev.length - 1] : null;
-    return '<section class="pv-lcard' + (d ? ' has' : '') + '" data-slot="' + slot + '">' +
+    /* 잘못 들어간 슬롯 — 쪽수가 다른 권(또는 합본)의 표준 쪽수와 맞을 때 */
+    const by = (d && st) ? pvSlotMismatch(slot, d.pages) : null;
+    return '<section class="pv-lcard' + (d ? ' has' : '') + (by ? ' mis' : '') + '" data-slot="' + slot + '">' +
       '<div class="pv-lc-h"><span class="pv-lc-ic">' + pvIcon('pdf', 16) + '</span>' +
         '<div class="pv-lc-t"><b>' + esc(pvSlotName(slot)) + '</b><span>' + (d ? esc(d.name) : (st ? '최종 출판본 ' + st.pages + '쪽' : '')) + '</span></div>' +
-        '<span class="pv-lc-pg">' + (d ? d.pages + '쪽' : '—') + '</span></div>' +
+        '<span class="pv-lc-pg' + (by ? ' bad' : '') + '">' + (d ? d.pages + '쪽' : '—') + '</span></div>' +
       (d ? '<div class="pv-lc-m"><span>지문 ' + esc(d.fp) + '</span><span>' + pvFmtSize(d.size) + '</span><span>' + esc((d.at || '').slice(0, 10)) + '</span></div>' +
+           (by ? '<div class="lc-bad">' + pvIcon('alert', 13) + '<span>' + esc(pvSlotLabel(slot)) + '은 ' + (st ? st.pages : '?') + '쪽이에요 — ' + esc(pvSlotLabel(by)) + '(' + d.pages + '쪽) PDF가 들어 있어요</span></div>' : '') +
            (prevN ? '<div class="pv-lc-warn">' + pvIcon('alert', 12) + '이전 판본 필기 ' + prevN + '개 보관 중 (판본 ' + esc(oldFp || '') + ')' + '</div>' : '') +
+           (by ? '<div class="pv-lc-mv"><button class="pv-mvbtn" data-act="pvmove" data-slot="' + slot + '" data-to="' + by + '">' + pvIcon('swap', 12) + esc(pvSlotLabel(by)) + ' 칸으로 이동</button></div>' : '') +
            '<div class="pv-lc-b"><button class="pv-btn pri" data-act="pvopen" data-slot="' + slot + '">열기</button>' +
-             '<button class="pv-btn" data-act="pvpick" data-slot="' + slot + '">다른 파일로 교체</button>' +
-             '<button class="pv-btn ghost" data-act="pvdelask" data-slot="' + slot + '">이 기기에서 삭제</button></div>'
+             '<button class="pv-btn" data-act="pvpick" data-slot="' + slot + '">' + pvIcon('swap', 12) + '교체</button>' +
+             '<button class="pv-btn ghost" data-act="pvdelask" data-slot="' + slot + '">' + pvIcon('trash', 12) + '삭제</button></div>'
          : '<div class="pv-lc-b"><button class="pv-btn pri" data-act="pvpick" data-slot="' + slot + '">PDF 고르기</button></div>' +
            '<p class="pv-lc-io" data-io="' + slot + '"></p>') +
     '</section>';
   }).join('');
   return '<div class="pv-lib">' +
-    '<div class="pv-lib-head"><p class="eyebrow">교재 PDF 뷰어</p><h1 class="h1" style="font-size:22px;margin-top:3px">내 필기와 함께 읽는 PDF</h1>' +
-      '<p class="hint" style="margin-top:6px">PDF 파일은 <b>이 기기(IndexedDB)에만</b> 저장되고 서버에 올라가지 않아요. 형광펜·펜·핀 메모·책갈피만 동기화돼 아이패드와 폰에서 함께 보입니다.</p></div>' +
+    '<div class="pv-lib-head"><p class="eyebrow">이 기기에만 저장 · 서버 업로드 없음</p><h1 class="h1" style="font-size:21px;margin-top:2px">내 교재 파일</h1>' +
+      '<p class="hint" style="margin-top:5px">PDF는 이 기기(IndexedDB)에만 저장돼요. 형광펜·펜·메모·책갈피만 아이패드와 폰에서 함께 보여요.</p></div>' +
     '<button class="pv-auto" data-act="pvpick" data-slot="auto">' + pvIcon('plus', 15) + 'PDF 한 번에 고르기 · 자동으로 전권/1권/2권/3권 판별</button>' +
     cards +
-    '<div class="pv-tip-box"><b>최종 출판본으로 바꿀 때</b><p>같은 슬롯에서 <b>다른 파일로 교체</b>를 누르면 돼요. 새 PDF의 지문이 이전과 다르면 “판본이 달라 형광펜 위치가 어긋날 수 있어요” 안내가 뜨고, <b>예전 필기는 지우지 않고</b> 불러오기·내보내기·새로 시작 중에서 고를 수 있어요.</p></div>' +
+    '<div class="pv-tip-box"><b>쪽수가 다른 칸에 넣었을 때</b><p>1권 칸에는 356쪽, 2권 134쪽, 3권 306쪽, 전권 773쪽이 맞아요. 다른 권(또는 합본) PDF를 고르면 <b>맞는 칸으로 옮길지</b> 먼저 물어보고, 이미 잘못 들어간 칸은 주황 줄과 <b>칸으로 이동</b> 버튼으로 한 번에 고칠 수 있어요.</p></div>' +
     '<div class="pv-tip">' + pvIcon('alert', 13) + '<span>아이패드·폰 브라우저마다 저장 공간이 따로예요. 한 기기에서 올린 PDF는 다른 기기에서 한 번 더 골라 주면 됩니다(필기는 그대로).</span></div>' +
   '</div>';
 }
 function viewPdfHome() {
-  return topbar('교재 PDF', true) + '<div class="main">' + pvLibraryHtml() + '<div style="height:8px"></div></div>';
+  return topbar('교재 관리', true) + '<div class="main">' + pvLibraryHtml() + '<div style="height:8px"></div></div>';
 }
 async function mountPdfLibrary() {
   for (const slot of PV_SLOT_ORDER) {
@@ -307,7 +397,11 @@ function pvIcon(name, size) {
     plus: '<path d="M12 5v14M5 12h14"/>', check: '<path d="M4 12.5l5 5L20 6.5"/>',
     back: '<path d="M15 18l-6-6 6-6"/>', x: '<path d="M6 6l12 12M18 6L6 18"/>',
     alert: '<path d="M12 8v5M12 17h.01"/><path d="M10.3 3.5L2.5 17a1.7 1.7 0 001.5 2.5h16a1.7 1.7 0 001.5-2.5L13.7 3.5a2 2 0 00-3.4 0z"/>',
-    search: '<path d="M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="8"/>'
+    search: '<path d="M21 21l-4.3-4.3"/><circle cx="11" cy="11" r="8"/>',
+    sliders: '<path d="M4 7h8M16 7h4M4 17h4M12 17h8"/><circle cx="14" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>',
+    swap: '<path d="M4 8h13l-3-3M20 16H7l3 3"/>',
+    trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14"/>',
+    line: '<path d="M4 12h16"/>'
   };
   return '<svg viewBox="0 0 24 24" width="' + (size || 18) + '" height="' + (size || 18) + '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (P[name] || P.check) + '</svg>';
 }
@@ -319,15 +413,18 @@ function viewPdfViewerShell() {
         '<button class="pv-tbtn back" data-act="back">' + pvIcon('back', 20) + '<span>뒤로</span></button>' +
         '<span class="pv-tdiv"></span>' +
         '<div class="pv-ttl"><b id="pvTitle">교재 PDF</b><span id="pvHanja"></span></div>' +
+        '<div class="pv-mode" id="pvMode"><button class="on" data-act="pvtab" data-t="book">교재</button><button data-act="pvtab" data-t="card">카드</button></div>' +
       '</div>' +
       '<div class="pv-tr">' +
-        '<button class="pv-tbtn toc" data-act="pvtoc">' + pvIcon('menu', 15) + '<span>목차(93단원)</span></button>' +
-        '<button class="pv-tbtn exp" data-act="pvexp">' + pvIcon('download', 15) + '<span>내보내기</span></button>' +
+        '<button class="pv-tbtn pill" data-act="go" data-to="pdf" aria-label="파일 관리" title="파일 관리">' + pvIcon('sliders', 14) + '<span>파일 관리</span></button>' +
+        '<button class="pv-tbtn toc" data-act="pvtoc" aria-label="목차">' + pvIcon('menu', 15) + '<span>목차(93단원)</span></button>' +
+        '<button class="pv-tbtn exp" data-act="pvexp" aria-label="내보내기">' + pvIcon('download', 15) + '<span>내보내기</span></button>' +
         '<span class="pv-orig" id="pvOrig"></span>' +
         '<span class="pv-pagechip"><b id="pvPdfNo">1</b><span id="pvPdfTot">/ 1</span></span>' +
         '<span class="pv-saved" id="pvSaved">' + pvIcon('check', 13) + '<span>자동저장됨</span></span>' +
       '</div>' +
     '</header>' +
+    '<span class="pv-pencil" id="pvPencil">' + pvIcon('pen', 15) + 'Apple Pencil 필기 <i>·</i> 손가락 스크롤</span>' +
     '<aside class="pv-drawer" id="pvDrawer">' +
       '<div class="pv-dtabs">' +
         '<button data-act="pvdt" data-t="toc" class="on">교재 목차</button>' +
@@ -354,7 +451,10 @@ function viewPdfViewerShell() {
       '</div>' +
       '<div class="pv-loading" id="pvLoading">PDF 불러오는 중…</div>' +
     '</main>' +
-    '<div class="pv-toolbar" id="pvToolbar"></div>' +
+    '<div class="pv-dock" id="pvDock">' +
+      '<div class="pv-chips" id="pvChips"></div>' +
+      '<div class="pv-toolbar" id="pvToolbar"></div>' +
+    '</div>' +
   '</div>';
 }
 
@@ -397,16 +497,18 @@ async function mountPdf(opts) {
   }
   PV = Object.assign(PV, { slot: slot, fp: rec.fp, numPages: rec.pages, page: 1, stepId: step ? step.id : null,
     tool: 'read', dtab: PV.dtab || 'toc', hist: [], fut: [], seq: 0, dim: null, draft: null, popId: null,
-    mismatchDismissed: false, buf: rec.buf, busy: false, ready: false, error: null });
+    mismatchDismissed: false, buf: rec.buf, busy: false, ready: false, error: null,
+    activePid: null, drag: null, expFp: null });
   PV.col = { hl: PV.col.hl || PV_INK_DEFAULT.hl, pen: PV.col.pen || PV_INK_DEFAULT.pen };
   PV.penW = PV.penW || PV_PEN_WIDTHS[0];
+  if (typeof PV.hlTier !== 'number') PV.hlTier = PV_HL_DEFAULT_TIER;
 
   document.getElementById('pvTitle').textContent = step ? (step.vol + '권 ' + pvStepNo(step) + ' · ' + step.title) : pvSlotName(slot);
   document.getElementById('pvHanja').textContent = step ? (step.hanja || '') : (rec.name || '');
   document.getElementById('pvPdfTot').textContent = '/ ' + rec.pages;
   document.getElementById('pvGotoTot').textContent = '/ ' + rec.pages;
   document.getElementById('pvGoto').max = rec.pages;
-  document.getElementById('pvToolbar').innerHTML = pvToolbarHtml();
+  pvRenderTools();
   pvRenderDrawer();
 
   if (!window.pdfjsLib) {
@@ -610,24 +712,20 @@ function pvDrawOverlay() {
   const A = pdfPageAnno(PV.fp, PV.page) || { hl: [], pen: [], pin: [] };
   let s = '';
   (A.hl || []).forEach(h => {
-    s += '<rect x="' + (h.x * dim.w).toFixed(2) + '" y="' + (h.y * dim.h).toFixed(2) + '" width="' + Math.max(1, h.w * dim.w).toFixed(2) + '" height="' + Math.max(1, h.h * dim.h).toFixed(2) + '" rx="3" fill="' + esc(h.c) + '" fill-opacity="0.45"/>';
+    /* 새 직선 형광펜(k:'line')과 예전 자유 사각형(rect) 모두 rect 로 그린다 — 좌표 형식이 같아 100% 호환 */
+    const hp = Math.max(1, h.h * dim.h), wp = Math.max(1, h.w * dim.w);
+    const rx = h.k === 'line' ? Math.min(4.5, Math.max(1.5, hp / 2)) : 3;
+    s += '<rect x="' + (h.x * dim.w).toFixed(2) + '" y="' + (h.y * dim.h).toFixed(2) + '" width="' + wp.toFixed(2) + '" height="' + hp.toFixed(2) + '" rx="' + rx.toFixed(2) + '" fill="' + esc(h.c) + '" fill-opacity="0.5" style="mix-blend-mode:multiply"/>';
   });
   (A.pen || []).forEach(p => {
     const pts = pvSnapPts(p.pts, dim);
     s += '<polyline points="' + pts + '" fill="none" stroke="' + esc(p.c) + '" stroke-width="' + Math.max(1.2, p.w * dim.w).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>';
   });
-  const d = PV.drag;
-  if (d) {
-    if (d.mode === 'hl' && d.temp) {
-      const h = d.temp;
-      s += '<rect x="' + (h.x * dim.w).toFixed(2) + '" y="' + (h.y * dim.h).toFixed(2) + '" width="' + Math.max(1, h.w * dim.w).toFixed(2) + '" height="' + Math.max(1, h.h * dim.h).toFixed(2) + '" rx="3" fill="' + esc(PV.col.hl) + '" fill-opacity="0.35"/>';
-    }
-    if (d.mode === 'pen' && d.pts && d.pts.length > 1) {
-      s += '<polyline points="' + pvSnapPts(d.pts, dim) + '" fill="none" stroke="' + esc(PV.col.pen) + '" stroke-width="' + Math.max(1.2, PV.penW * dim.w).toFixed(2) + '" stroke-linecap="round" stroke-linejoin="round" opacity="0.8"/>';
-    }
-  }
   svg.innerHTML = s;
   svg.classList.toggle('active', PV.tool !== 'read');
+  /* 필기·형광펜·지우개 활성 모드일 때만 스크롤을 잠근다(touch-action:none) — 읽기·메모 모드는 스크롤·확대 허용 */
+  const stage = document.getElementById('pvStage');
+  if (stage) stage.classList.toggle('pv-ink-lock', PV.tool === 'hl' || PV.tool === 'pen' || PV.tool === 'eraser');
   const pinsEl = document.getElementById('pvPins');
   if (pinsEl) {
     pinsEl.innerHTML = (A.pin || []).map(p => '<button class="pv-pin' + (PV.popId === p.id ? ' on' : '') + '" data-act="pvpin" data-id="' + esc(p.id) + '" style="left:' + (p.x * dim.w).toFixed(1) + 'px;top:' + (p.y * dim.h).toFixed(1) + 'px">' + p.n + '</button>').join('');
@@ -637,53 +735,163 @@ function pvSnapPts(pts, dim) {
   return (pts || []).map(q => (q[0] * dim.w).toFixed(1) + ',' + (q[1] * dim.h).toFixed(1)).join(' ');
 }
 
-/* ---------- 포인터(그리기) ---------- */
+/* ---------- 지우개 판정 (선분-점 거리) ---------- */
+function pvClamp01(v) { return Math.max(0, Math.min(1, v)); }
+function pvPtSegDist(px, py, ax, ay, bx, by) {
+  const vx = bx - ax, vy = by - ay; const l2 = vx * vx + vy * vy;
+  let t = l2 ? ((px - ax) * vx + (py - ay) * vy) / l2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  return Math.hypot(px - (ax + vx * t), py - (ay + vy * t));
+}
+function pvSegSegDist(a, b, c, d) {
+  /* 두 선분 — 교차하면 0, 아니면 네 끝점에서 상대 선분까지 거리 중 최솟값 */
+  const cr = (p, q, r) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  const d1 = cr(c, d, a), d2 = cr(c, d, b), d3 = cr(a, b, c), d4 = cr(a, b, d);
+  if (((d1 > 0 && d2 < 0) || (d1 < 0 && d2 > 0)) && ((d3 > 0 && d4 < 0) || (d3 < 0 && d4 > 0))) return 0;
+  return Math.min(
+    pvPtSegDist(a[0], a[1], c[0], c[1], d[0], d[1]),
+    pvPtSegDist(b[0], b[1], c[0], c[1], d[0], d[1]),
+    pvPtSegDist(c[0], c[1], a[0], a[1], b[0], b[1]),
+    pvPtSegDist(d[0], d[1], a[0], a[1], b[0], b[1])
+  );
+}
+const PV_ERASE_PEN = 0.014;
+const PV_ERASE_PIN = 0.024;
+/* ax,ay → bx,by 로 지나간 자리의 형광펜·펜 획·핀 메모를 지운다 (펜 획·직선 형광펜·기존 rect 형광펜 모두) */
+function pvEraseSpan(ax, ay, bx, by) {
+  const A = pdfPageAnno(PV.fp, PV.page); if (!A) return 0;
+  const P = pdfEnsurePageAnno(PV.fp, PV.page);
+  const del = { hl: [], pen: [], pin: [] };
+  (A.hl || []).forEach(h => {
+    const hh = Math.max(0.002, h.h || 0.01);
+    const cy = h.y + hh / 2;
+    const d = pvSegSegDist([ax, ay], [bx, by], [h.x, cy], [h.x + h.w, cy]);
+    const inA = ax >= h.x - 0.004 && ax <= h.x + h.w + 0.004 && ay >= h.y - 0.004 && ay <= h.y + hh + 0.004;
+    const inB = bx >= h.x - 0.004 && bx <= h.x + h.w + 0.004 && by >= h.y - 0.004 && by <= h.y + hh + 0.004;
+    if (inA || inB || d <= hh / 2 + 0.008) del.hl.push(h.id);
+  });
+  (A.pen || []).forEach(p => {
+    const pts = p.pts || [];
+    let hit = false;
+    if (pts.length === 1) hit = pvPtSegDist(pts[0][0], pts[0][1], ax, ay, bx, by) <= PV_ERASE_PEN;
+    for (let i = 1; i < pts.length && !hit; i++) {
+      if (pvSegSegDist([ax, ay], [bx, by], pts[i - 1], pts[i]) <= PV_ERASE_PEN) hit = true;
+    }
+    if (hit) del.pen.push(p.id);
+  });
+  (A.pin || []).forEach(p => { if (pvPtSegDist(p.x, p.y, ax, ay, bx, by) <= PV_ERASE_PIN) del.pin.push(p.id); });
+  const n = del.hl.length + del.pen.length + del.pin.length;
+  if (!n) return 0;
+  if (del.hl.length) P.hl = P.hl.filter(z => !del.hl.includes(z.id));
+  if (del.pen.length) P.pen = P.pen.filter(z => !del.pen.includes(z.id));
+  if (del.pin.length) P.pin = P.pin.filter(z => !del.pin.includes(z.id));
+  return n;
+}
+function pvEraseAt(x, y) { return pvEraseSpan(x, y, x, y); }
+
+/* ---------- 포인터(그리기) — Apple Pencil·마우스만, 진행 중인 임시 요소 1개만 갱신 ---------- */
 function pvBind() {
   const svg = document.getElementById('pvInk'); if (!svg || svg._pvBound) return;
   svg._pvBound = true;
-  const ptOf = e => { const r = svg.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
+  const NS = 'http://www.w3.org/2000/svg';
+  const ptOf = e => { const r = svg.getBoundingClientRect(); return [pvClamp01((e.clientX - r.left) / r.width), pvClamp01((e.clientY - r.top) / r.height)]; };
+  const tmpHl = () => {
+    const d = PV.drag; if (!d || !d.el || !PV.dim) return;
+    const x = Math.min(d.x0, d.x1), w = Math.abs(d.x1 - d.x0);
+    d.el.setAttribute('x', (x * PV.dim.w).toFixed(2));
+    d.el.setAttribute('y', (d.y * PV.dim.h).toFixed(2));
+    d.el.setAttribute('width', Math.max(1, w * PV.dim.w).toFixed(2));
+    d.el.setAttribute('height', Math.max(1, d.h * PV.dim.h).toFixed(2));
+  };
+  const tmpPen = () => {
+    const d = PV.drag; if (!d || !d.el || !PV.dim) return;
+    d.el.setAttribute('points', pvSnapPts(d.pts, PV.dim));
+  };
   svg.addEventListener('pointerdown', e => {
-    if (PV.tool === 'read') return;
-    e.preventDefault();
-    try { svg.setPointerCapture(e.pointerId); } catch (er) {}
+    const tool = PV.tool;
+    if (tool === 'read') return;
+    const isInk = tool === 'hl' || tool === 'pen' || tool === 'eraser';
+    /* Apple Pencil('pen')과 PC 테스트·사용용 마우스만 필기 — 손가락·손바닥('touch')은 스크롤·쪽 넘기기 전용(팜 리젝션) */
+    if (isInk && e.pointerType === 'touch') return;
+    if (PV.activePid != null) return;      /* 한 획을 그리는 동안 두 번째 포인터가 끼어들어 획을 덮어쓰지 않는다 */
     const pt = ptOf(e);
-    if (PV.tool === 'hl') { PV.drag = { mode: 'hl', x0: pt[0], y0: pt[1], temp: null }; }
-    else if (PV.tool === 'pen') { PV.drag = { mode: 'pen', pts: [pt] }; }
-    else if (PV.tool === 'eraser') { pvEraseAt(pt[0], pt[1]); }
-    else if (PV.tool === 'memo') { pvOpenMemoEditor(null, pt[0], pt[1]); }
+    if (tool === 'memo') { e.preventDefault(); pvOpenMemoEditor(null, pt[0], pt[1]); return; }
+    e.preventDefault();
+    PV.activePid = e.pointerId;
+    try { svg.setPointerCapture(e.pointerId); } catch (er) {}
+    if (tool === 'hl') {
+      const h = PV_HL_TIERS[PV.hlTier != null ? PV.hlTier : PV_HL_DEFAULT_TIER] || PV_HL_TIERS[1];
+      const y = Math.max(0, Math.min(1 - h, pt[1] - h / 2));   /* y는 시작점에 고정 — 수평 직선 스냅 */
+      const el = document.createElementNS(NS, 'rect');
+      el.setAttribute('class', 'pv-temp');
+      el.setAttribute('rx', Math.min(4.5, Math.max(1.5, h * (PV.dim ? PV.dim.h : 615) * 0.26)).toFixed(2));
+      el.setAttribute('fill', PV.col.hl); el.setAttribute('fill-opacity', '0.5');
+      el.style.mixBlendMode = 'multiply';
+      svg.appendChild(el);
+      PV.drag = { mode: 'hl', x0: pt[0], x1: pt[0], y: y, h: h, el: el };
+      tmpHl();
+    } else if (tool === 'pen') {
+      const el = document.createElementNS(NS, 'polyline');
+      el.setAttribute('class', 'pv-temp');
+      el.setAttribute('fill', 'none'); el.setAttribute('stroke', PV.col.pen);
+      el.setAttribute('stroke-width', Math.max(1.2, PV.penW * PV.dim.w).toFixed(2));
+      el.setAttribute('stroke-linecap', 'round'); el.setAttribute('stroke-linejoin', 'round');
+      el.setAttribute('opacity', '0.9');
+      svg.appendChild(el);
+      PV.drag = { mode: 'pen', pts: [pt], el: el };
+      tmpPen();
+    } else if (tool === 'eraser') {
+      /* 드래그하는 내내 지나간 자리를 지운다 — 실행취소는 한 번만 */
+      PV.drag = { mode: 'eraser', last: pt, undo: JSON.stringify(pdfPageAnno(PV.fp, PV.page) || { hl: [], pen: [], pin: [] }), changed: false };
+      if (pvEraseSpan(pt[0], pt[1], pt[0], pt[1])) { PV.drag.changed = true; pvDrawOverlay(); }
+    }
   });
   svg.addEventListener('pointermove', e => {
-    const d = PV.drag; if (!d) return;
+    const d = PV.drag; if (!d || e.pointerId !== PV.activePid) return;
     e.preventDefault();
     const pt = ptOf(e);
     if (d.mode === 'hl') {
-      d.temp = { x: Math.min(d.x0, pt[0]), y: Math.min(d.y0, pt[1]), w: Math.abs(pt[0] - d.x0), h: Math.abs(pt[1] - d.y0), c: PV.col.hl };
-      pvDrawOverlay();
+      d.x1 = pt[0];          /* x만 좌우로 — 수평 직선 */
+      tmpHl();               /* 진행 중 임시 rect 1개만 갱신 */
     } else if (d.mode === 'pen') {
       const last = d.pts[d.pts.length - 1];
-      if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) > 0.003) { d.pts.push(pt); pvDrawOverlay(); }
+      if (Math.hypot(pt[0] - last[0], pt[1] - last[1]) > 0.003) { d.pts.push(pt); tmpPen(); }  /* 임시 polyline 1개만 갱신 */
+    } else if (d.mode === 'eraser') {
+      if (pvEraseSpan(d.last[0], d.last[1], pt[0], pt[1])) { d.changed = true; pvDrawOverlay(); }
+      d.last = pt;
     }
   });
   const end = e => {
-    const d = PV.drag; if (!d) return; PV.drag = null;
-    if (d.mode === 'hl' && d.temp) {
-      const t = d.temp;
-      if (t.w > 0.006 && t.h > 0.004) {
+    if (PV.activePid == null || (e && e.pointerId !== PV.activePid)) return;
+    const d = PV.drag; PV.drag = null; PV.activePid = null;
+    if (!d) return;
+    if (d.mode === 'hl') {
+      const w = Math.abs(d.x1 - d.x0);
+      if (w >= 0.015) {   /* 너무 짧은 탭은 무시 */
         const A = pdfEnsurePageAnno(PV.fp, PV.page); pvPushUndo();
-        A.hl.push({ id: pvId(), x: +t.x.toFixed(4), y: +t.y.toFixed(4), w: +t.w.toFixed(4), h: +t.h.toFixed(4), c: PV.col.hl });
-        pvAfterEdit();
-      } else { pvDrawOverlay(); toast('형광펜은 끌어서 칠해 주세요'); }
-    } else if (d.mode === 'pen' && d.pts && d.pts.length > 1) {
+        A.hl.push({ id: pvId(), x: +Math.min(d.x0, d.x1).toFixed(4), y: +d.y.toFixed(4), w: +w.toFixed(4), h: +d.h.toFixed(4), c: PV.col.hl, k: 'line', t: PV.hlTier });
+        pvAfterEdit();    /* pointerup 에 1회만 커밋·저장 */
+      } else { pvDrawOverlay(); toast('형광펜은 좌우로 그어 주세요'); }
+    } else if (d.mode === 'pen') {
       const pts = pvSimplify(d.pts, 0.0012);
       if (pts.length > 1) {
         const A = pdfEnsurePageAnno(PV.fp, PV.page); pvPushUndo();
         A.pen.push({ id: pvId(), c: PV.col.pen, w: PV.penW, pts: pts.map(p => [+p[0].toFixed(4), +p[1].toFixed(4)]) });
+        pvAfterEdit();    /* pointerup 에 1회만 커밋·저장 */
+      } else pvDrawOverlay();
+    } else if (d.mode === 'eraser') {
+      if (d.changed) {
+        PV.hist.push({ page: PV.page, state: d.undo });
+        if (PV.hist.length > 60) PV.hist.shift();
+        PV.fut = [];
         pvAfterEdit();
+        toast('지웠어요 — 실행취소로 되돌릴 수 있어요');
       } else pvDrawOverlay();
     } else pvDrawOverlay();
   };
   svg.addEventListener('pointerup', end);
   svg.addEventListener('pointercancel', end);
+  svg.addEventListener('lostpointercapture', e => { if (PV.activePid === e.pointerId) end(e); });
   /* 스와이프로 쪽 넘기기 (읽기 도구일 때, 손가락 한 번) */
   const stage = document.getElementById('pvStage');
   if (stage && !stage._pvSw) {
@@ -713,21 +921,6 @@ function pvAfterEdit() { PV.popId = null; pvDrawOverlay(); pvRenderDrawer(); sav
 function pvFlashSaved() {
   const s = document.getElementById('pvSaved'); if (!s) return;
   s.classList.add('on'); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove('on'), 900);
-}
-function pvEraseAt(x, y) {
-  const A = pdfPageAnno(PV.fp, PV.page); if (!A) return;
-  let best = null;
-  (A.hl || []).forEach(h => { if (x >= h.x && x <= h.x + h.w && y >= h.y && y <= h.y + h.h) { const d = Math.abs(x - (h.x + h.w / 2)); if (!best || d < best.d) best = { kind: 'hl', id: h.id, d: d }; } });
-  (A.pen || []).forEach(p => { (p.pts || []).forEach(pt => { const d = Math.hypot(pt[0] - x, pt[1] - y); if (d < 0.015 && (!best || d < best.d)) best = { kind: 'pen', id: p.id, d: d }; }); });
-  (A.pin || []).forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (d < 0.022 && (!best || d < best.d)) best = { kind: 'pin', id: p.id, d: d }; });
-  if (!best) return;
-  pvPushUndo();
-  const P = pdfEnsurePageAnno(PV.fp, PV.page);
-  if (best.kind === 'hl') P.hl = P.hl.filter(z => z.id !== best.id);
-  if (best.kind === 'pen') P.pen = P.pen.filter(z => z.id !== best.id);
-  if (best.kind === 'pin') P.pin = P.pin.filter(z => z.id !== best.id);
-  pvAfterEdit();
-  toast('지웠어요 — 실행취소로 되돌릴 수 있어요');
 }
 function pvUndo() {
   const h = PV.hist.pop(); if (!h) { toast('되돌릴 것이 없어요'); return; }
@@ -817,7 +1010,7 @@ function pvEstOrig(page) {
 /* ---------- 도구막대 · 완료 ---------- */
 function pvDoneBtnHtml() {
   const st = PV.stepId ? bookStepById(PV.stepId) : null;
-  if (!st) return '<button class="pv-done" data-act="pvdonepdf" disabled>완료 · 단원을 고르세요</button>';
+  if (!st) return '<button class="pv-done" data-act="pvdonepdf" disabled>완료</button>';
   const reads = stepReads(st.id);
   const today = logTodayEntry(st.id, 'rx', 'pdf');
   if (today) {
@@ -827,24 +1020,44 @@ function pvDoneBtnHtml() {
   return '<button class="pv-done" data-act="pvdonepdf">' + pvIcon('check', 14) + '완료 · PDF ' + ((reads.pdf || 0) + 1) + '독</button>';
 }
 function pvToolbarHtml() {
-  const tool = (k, label, opt) => {
-    opt = opt || {};
-    const dots = (opt.dots || []).map(c => '<i class="' + (PV.col[opt.key] === c ? 'on' : '') + '" style="background:' + c + '" data-act="pvcolor" data-key="' + opt.key + '" data-c="' + c + '"></i>').join('');
-    return '<button class="pv-tool' + (PV.tool === k ? ' sel' : '') + (dots ? ' wide' : '') + '" data-act="pvtool" data-tool="' + k + '">' +
-      pvIcon(k === 'hl' ? 'hl' : k === 'pen' ? 'pen' : k === 'memo' ? 'memo' : k === 'eraser' ? 'eraser' : 'hand', 18) +
-      '<span class="lb">' + esc(label) + '</span>' + (dots ? '<span class="dots">' + dots + '</span>' : '') + '</button>';
-  };
+  const tool = (k, label) => '<button class="pv-tool' + (PV.tool === k ? ' sel' : '') + '" data-act="pvtool" data-tool="' + k + '">' +
+    pvIcon(k === 'hl' ? 'hl' : k === 'pen' ? 'pen' : k === 'memo' ? 'memo' : k === 'eraser' ? 'eraser' : 'hand', 18) +
+    '<span class="lb">' + esc(label) + '</span></button>';
   const A = pdfAnnoRoot(PV.fp);
   const marked = A && A.marks && A.marks.some(m => m.page === PV.page && m.fp === PV.fp);
   const tools = tool('read', '읽기') + '<span class="pv-tbdiv"></span>' +
-    tool('hl', '형광펜', { key: 'hl', dots: PV_HL_COLORS }) +
-    tool('pen', '펜', { key: 'pen', dots: PV_PEN_COLORS }) +
+    tool('hl', '형광펜') + tool('pen', '펜') +
     '<span class="pv-tbdiv"></span>' +
     tool('memo', '메모') + tool('eraser', '지우개') +
     '<button class="pv-tool" data-act="pvundo">' + pvIcon('undo', 18) + '<span class="lb">실행취소</span></button>' +
-    '<button class="pv-tool pv-redo" data-act="pvredo">' + pvIcon('redo', 18) + '<span class="lb">다시실행</span></button>' +
     '<button class="pv-tool' + (marked ? ' sel' : '') + '" data-act="pvmark">' + pvIcon(marked ? 'markf' : 'mark', 18) + '<span class="lb">책갈피</span></button>';
   return '<div class="pv-tools">' + tools + '</div><div class="pv-tbend">' + pvDoneBtnHtml() + '</div>';
+}
+/* 위 칩 바 — 형광펜: 큰 스와치 3색 + 3단 두께 + 수평 직선 / 펜: 큰 스와치 3색 + 3단 굵기 */
+function pvChipsHtml() {
+  const sw = (key, colors) => '<div class="pv-swatches">' + colors.map(c =>
+    '<button class="pv-sw' + (PV.col[key] === c ? ' on' : '') + '" style="--c:' + c + '" data-act="pvcolor" data-key="' + key + '" data-c="' + c + '" aria-label="색상"><i></i></button>').join('') + '</div>';
+  if (PV.tool === 'hl') {
+    const tier = PV.hlTier != null ? PV.hlTier : PV_HL_DEFAULT_TIER;
+    return sw('hl', PV_HL_COLORS) + '<span class="pv-tbdiv"></span>' +
+      '<div class="pv-tiers">' + PV_HL_TIER_LABELS.map((t, i) =>
+        '<button class="pv-tier' + (tier === i ? ' on' : '') + '" data-act="pvtier" data-i="' + i + '"><span class="tb t' + (i + 1) + '"></span>' + t[0] + ' <em>· ' + t[1] + '</em></button>').join('') + '</div>' +
+      '<span class="pv-tbdiv"></span>' +
+      '<span class="pv-snap">' + pvIcon('line', 13) + '수평 직선</span>';
+  }
+  if (PV.tool === 'pen') {
+    const wi = Math.max(0, PV_PEN_WIDTHS.indexOf(PV.penW));
+    return sw('pen', PV_PEN_COLORS) + '<span class="pv-tbdiv"></span>' +
+      '<div class="pv-tiers">' + PV_PEN_WIDTH_LABELS.map((t, i) =>
+        '<button class="pv-tier' + (wi === i ? ' on' : '') + '" data-act="pvpenw" data-i="' + i + '"><span class="tb t' + (i + 1) + '"></span>' + t + '</button>').join('') + '</div>';
+  }
+  return '';
+}
+function pvRenderTools() {
+  const tb = document.getElementById('pvToolbar'); if (tb) tb.innerHTML = pvToolbarHtml();
+  const ch = document.getElementById('pvChips'); if (ch) ch.innerHTML = pvChipsHtml();
+  const root = document.getElementById('pvRoot');
+  if (root) root.classList.toggle('has-chips', PV.tool === 'hl' || PV.tool === 'pen');
 }
 
 function pvToggleMark() {
@@ -853,7 +1066,7 @@ function pvToggleMark() {
   if (i >= 0) { A.marks.splice(i, 1); toast('책갈피를 뺐어요'); }
   else { const stm = PV.stepId ? bookStepById(PV.stepId) : null; A.marks.push({ page: PV.page, stepId: PV.stepId || '', label: stm ? stm.title : (pvSlotLabel(PV.slot) + ' PDF ' + PV.page), at: new Date().toISOString() }); toast('책갈피를 꽂았어요'); }
   A.marks.sort((a, b) => a.page - b.page);
-  save(); document.getElementById('pvToolbar').innerHTML = pvToolbarHtml(); pvRenderDrawer(); pvFlashSaved();
+  save(); pvRenderTools(); pvRenderDrawer(); pvFlashSaved();
 }
 
 /* ---------- 좌측 서랍 (교재 목차 · 책갈피 · 내 메모) ---------- */
@@ -936,15 +1149,21 @@ function pvExportScopes() {
   out.push({ k: 'full', t: '전권', d: PV.numPages + '쪽 (이 PDF 전체)', a: 1, b: PV.numPages });
   return out;
 }
-function pvOpenExport() {
-  const sc = pvExportScopes();
+function pvOpenExport(oldMode) {
   const mm = pvMismatch();
+  /* ‘이전 필기 PDF로 내보내기’는 PV.fp(지금 판본)를 건드리지 않고, 내보낼 지문만 따로 들고 간다.
+     시트가 열린 뒤 내보내기가 실제로 끝날 때까지 기다려야 async 함수 안에서 확실히 쓰일 수 있다. */
+  PV.expFp = (oldMode && mm) ? mm.old : null;
+  const sc = pvExportScopes();
   const body = '<p class="hint" style="margin:-2px 0 10px">형광펜·펜 선은 PDF 벡터로, 핀 메모는 쪽 아래 메모 상자로 합쳐 새 PDF 파일로 내려받습니다. 원본 PDF는 바뀌지 않아요.</p>' +
-    (mm ? '<div class="notice" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412;margin-bottom:10px">이 PDF는 필기를 저장한 판본과 달라요. 지금 범위에는 새 판본 기준 필기만 들어갑니다.</div>' : '') +
+    (PV.expFp
+      ? '<div class="notice" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412;margin-bottom:10px">이전 판본(지문 ' + esc(PV.expFp) + ')에 저장된 필기로 내보내요. 지금 보는 새 판본 PDF 위에 예전 판본 기준 형광펜·펜·메모가 합쳐집니다.</div>'
+      : (mm ? '<div class="notice" style="background:#fff7ed;border-color:#fed7aa;color:#9a3412;margin-bottom:10px">이 PDF는 필기를 저장한 판본과 달라요. 지금 범위에는 새 판본 기준 필기만 들어갑니다.</div>' : '')) +
     sc.map(x => '<button class="pv-expopt" data-act="pvexpdo" data-scope="' + x.k + '" data-a="' + x.a + '" data-b="' + x.b + '">' +
       '<span class="pv-eo-ic">' + pvIcon('download', 16) + '</span><span class="pv-eo-t"><b>' + esc(x.t) + '</b><span>' + esc(x.d) + '</span></span>' + pvIcon('chevR', 14) + '</button>').join('') +
     '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="closesheet">취소</button>';
-  openSheet('PDF로 내보내기', body);
+  /* 시트를 취소(X·배경·취소 버튼)로 닫을 때만 PV.expFp 복원 — 내보내기 직후엔 PV.busy 로 구분 */
+  openSheet('PDF로 내보내기', body, false, function () { if (!PV.busy) PV.expFp = null; });
 }
 async function pvBuildExport(opts) {
   if (!window.PDFLib) throw new Error('pdf-lib을 불러오지 못했어요 — 연결을 확인해 주세요');
@@ -956,7 +1175,8 @@ async function pvBuildExport(opts) {
   const idxs = []; for (let p = a; p <= b; p++) idxs.push(p - 1);
   const copied = await out.copyPages(src, idxs);
   copied.forEach(p => out.addPage(p));
-  const A = pdfAnnoRoot(PV.fp);
+  const fp = PV.expFp || PV.fp;
+  const A = pdfAnnoRoot(fp);
   const pagesA = (A && A.pages) ? A.pages : {};
   const hex = h => { const s = String(h || '#000000').replace('#', ''); return rgb(parseInt(s.slice(0, 2), 16) / 255, parseInt(s.slice(2, 4), 16) / 255, parseInt(s.slice(4, 6), 16) / 255); };
   let drawn = { hl: 0, pen: 0, pin: 0, memoPages: 0 };
@@ -1100,9 +1320,9 @@ function pvMemoCanvas(Wpt, items, contPage) {
 }
 
 async function pvDoExport(scope, a, b) {
-  closeSheet();
   if (PV.busy) return;
-  PV.busy = true;
+  PV.busy = true;      /* pvBuildExport 가 PV.expFp 를 읽는 동안 유지 — 시트가 닫혀도 이때는 복원하지 않는다 */
+  closeSheet();
   toast('필기를 합쳐 PDF를 만드는 중…');
   try {
     const res = await pvBuildExport({ scope: scope, a: +a, b: +b });
@@ -1120,6 +1340,7 @@ async function pvDoExport(scope, a, b) {
     toast('내보내지 못했어요 — ' + String((e && e.message) || e));
   }
   PV.busy = false;
+  PV.expFp = null;   /* 내보내기 완료·취소 뒤에만 안전하게 복원 */
 }
 
 /* ---------- 클릭 이벤트 (뷰어·라이브러리 전부) ---------- */
@@ -1145,14 +1366,9 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (act === 'pvtool') {
-    const k = t.dataset.tool;
-    if (k === 'pen' && PV.tool === 'pen') {
-      const i = PV_PEN_WIDTHS.indexOf(PV.penW); PV.penW = PV_PEN_WIDTHS[(i + 1) % PV_PEN_WIDTHS.length];
-      toast('펜 굵기 ' + (PV.penW <= 0.004 ? '가늘게' : PV.penW <= 0.006 ? '보통' : '굵게'));
-    }
-    PV.tool = k; PV.popId = null;
+    PV.tool = t.dataset.tool; PV.popId = null;
     const pop = document.getElementById('pvMemoPop'); if (pop) pop.style.display = 'none';
-    document.getElementById('pvToolbar').innerHTML = pvToolbarHtml();
+    pvRenderTools();
     pvDrawOverlay();
     return;
   }
@@ -1160,9 +1376,32 @@ document.addEventListener('click', function (e) {
     e.stopPropagation();
     const key = t.dataset.key, c = t.dataset.c;
     PV.col[key] = c; PV.tool = key === 'hl' ? 'hl' : 'pen';
-    document.getElementById('pvToolbar').innerHTML = pvToolbarHtml(); pvDrawOverlay();
+    pvRenderTools(); pvDrawOverlay();
     return;
   }
+  if (act === 'pvtier') {
+    PV.hlTier = Math.max(0, Math.min(PV_HL_TIERS.length - 1, +t.dataset.i || 0)); PV.tool = 'hl';
+    pvRenderTools(); pvDrawOverlay();
+    return;
+  }
+  if (act === 'pvpenw') {
+    PV.penW = PV_PEN_WIDTHS[Math.max(0, Math.min(PV_PEN_WIDTHS.length - 1, +t.dataset.i || 0))]; PV.tool = 'pen';
+    pvRenderTools(); pvDrawOverlay();
+    return;
+  }
+  if (act === 'pvtab') {
+    if (t.dataset.t === 'card') {
+      let id = PV.stepId;
+      if (!id) { const s = (typeof pvStepAtPage === 'function') ? pvStepAtPage(PV.slot, PV.page) : null; if (s) id = s.id; }
+      if (id && typeof ycHas === 'function' && ycHas(id)) go('bc/' + id);
+      else toast('이 쪽에 해당하는 카드가 없어요');
+    }
+    return;
+  }
+  if (act === 'pvmiss-go') { pvMissSave(true); return; }
+  if (act === 'pvmiss-any') { pvMissSave(false); return; }
+  if (act === 'pvmove') { pvMoveSlot(t.dataset.slot, t.dataset.to); return; }
+  if (act === 'pvmove-do') { pvMoveSlot(t.dataset.from, t.dataset.to, true); return; }
   if (act === 'pvundo') { pvUndo(); return; }
   if (act === 'pvredo') { pvRedo(); return; }
   if (act === 'pvmark') { pvToggleMark(); return; }
@@ -1192,7 +1431,7 @@ document.addEventListener('click', function (e) {
     pvUpdateChrome();
     return;
   }
-  if (act === 'pvexp') { pvOpenExport(); return; }
+  if (act === 'pvexp') { pvOpenExport(false); return; }
   if (act === 'pvexpdo') { pvDoExport(t.dataset.scope, t.dataset.a, t.dataset.b); return; }
   if (act === 'pvbanner-load') {
     const mm = pvMismatch(); if (!mm) return;
@@ -1205,16 +1444,15 @@ document.addEventListener('click', function (e) {
     return;
   }
   if (act === 'pvbanner-exp') {
-    /* 이전 판본 필기로 PDF 내보내기: 임시로 지금 판본에 복사하지 않고, 그 지문 기준으로 내보낸다 */
+    /* 이전 판본 필기로 PDF 내보내기: PV.fp(새 판본)는 그대로 두고 PV.expFp 에 옛 지문을 들고 간다 —
+       시트가 열리고 내보내기가 실제로 끝날 때까지 유지되어야 async 내보내기가 예전 필기를 쓴다. */
     const mm = pvMismatch(); if (!mm) return;
-    const keepFp = PV.fp; PV.fp = mm.old;
-    pvOpenExport();
-    PV.fp = keepFp;
+    pvOpenExport(true);
     return;
   }
   if (act === 'pvbanner-hide') { PV.mismatchDismissed = true; pvRenderBanner(); toast('새 판본에서 새로 시작합니다 — 예전 필기는 보관돼 있어요'); return; }
   if (act === 'pvmarkdel') {
-    const A = pdfAnnoRoot(PV.fp, true); A.marks = A.marks.filter(m => m.page !== +t.dataset.page); save(); pvRenderDrawer(); document.getElementById('pvToolbar').innerHTML = pvToolbarHtml(); return;
+    const A = pdfAnnoRoot(PV.fp, true); A.marks = A.marks.filter(m => m.page !== +t.dataset.page); save(); pvRenderDrawer(); pvRenderTools(); return;
   }
 });
 document.addEventListener('change', function (e) {
@@ -1224,7 +1462,7 @@ document.addEventListener('change', function (e) {
   }
 });
 document.addEventListener('keydown', function (e) {
-  if (!PV_READY || document.body.classList.contains('pv-mode') === false) return;
+  if (!PV_READY || document.body.classList.contains('pdf-mode') === false) return;
   if (document.activeElement && /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   if (e.key === 'ArrowLeft') { if (PV.page > 1) pvGo(PV.page - 1); }
   else if (e.key === 'ArrowRight') { if (PV.page < PV.numPages) pvGo(PV.page + 1); }
@@ -1232,7 +1470,7 @@ document.addEventListener('keydown', function (e) {
 });
 let pvResizeT = null;
 window.addEventListener('resize', function () {
-  if (!PV_READY || !document.body.classList.contains('pv-mode')) return;
+  if (!PV_READY || !document.body.classList.contains('pdf-mode')) return;
   clearTimeout(pvResizeT);
   pvResizeT = setTimeout(() => { if (PV.doc && PV.page) { /* 리사이즈 후 다시 재기 */ PV.seq++; pvReflow(); } }, 220);
 });

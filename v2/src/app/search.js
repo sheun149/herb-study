@@ -54,7 +54,7 @@ function gsBuildIndex() {
     });
     items.push({ cat: 'book', id: st.id, title: st.title, hanja: st.hanja || '', where: gsWhereBook(st),
       titleKeys: [st.title, st.hanja || ''].filter(Boolean), text: parts.join(' \n ').replace(/\s+/g, ' '),
-      jump: 'b/' + st.id });
+      jump: st.extra ? ('b/' + st.id) : ('pdf/' + st.id) });
   });
   /* ---- 2) 카드 (교재 + 한의학강의) ---- */
   const addCards = (id, arr, isBook) => {

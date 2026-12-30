@@ -1,7 +1,9 @@
 /* ===== 한약 공부방 · 교재판 (공용 UI — 시트·북마크) ===== */
 
-function openSheet(title, body, center){
+let sheetOnClose=null;
+function openSheet(title, body, center, onClose){
   closeSheet();
+  sheetOnClose = (typeof onClose==='function') ? onClose : null;
   const m=document.createElement('div');
   m.className='mask'+(center?' center':'');
   m.id='mask';
@@ -11,7 +13,10 @@ function openSheet(title, body, center){
   m.addEventListener('click', e=>{ if(e.target===m) closeSheet(); });
   document.body.appendChild(m);
 }
-function closeSheet(){ const m=document.getElementById('mask'); if(m) m.remove(); }
+function closeSheet(){
+  const m=document.getElementById('mask'); if(m) m.remove();
+  if(sheetOnClose){ const f=sheetOnClose; sheetOnClose=null; try{ f(); }catch(e){} }
+}
 
 function toggleBookmark(id){
   const i=S.bookmarks.indexOf(id);

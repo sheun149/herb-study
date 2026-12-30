@@ -205,7 +205,7 @@ function viewBookStep(id){
         (done?'<span class="badge">'+ic('check',11)+' '+(reads.book?'교재 '+reads.book+'독':'')+(reads.book&&reads.card?' · ':'')+(reads.card?'카드 '+reads.card+'독':'')+(reads.pdf?' PDF '+reads.pdf+'독':'')+'</span>':'')+'</div>'+
       '<div class="bk-meta">'+lesson.meta.map(m=>'<div class="bk-meta-i"><span>'+esc(m[0])+'</span><b>'+esc(m[1])+'</b></div>').join('')+'</div>'+
     '</div>'+
-    ycModeBar(id,'book')+
+    (st.extra ? '' : ycModeBar(id,'book'))+
     bkToc(lesson)+
     body+
     '<div class="section-t"><h2>확인 문제</h2><span class="tiny muted">'+(BOOK_QUIZ[id]||[]).length+'문항 · 확인용</span></div>'+
@@ -277,7 +277,7 @@ function viewBookToday(){
       '<div class="bk-today-m"><span>확인 '+g.qs.length+'문항 '+(g.pass?'통과':g.n+'/'+g.qs.length)+'</span>'+
         '<span>카드 '+(BOOK_CARDS[st.id]||[]).length+'장</span></div>'+
       '<div class="bk-today-btn">'+
-        '<button class="btn btn-pri" data-act="go" data-to="b/'+st.id+'">교재로 읽기'+ic('chev',13)+'</button>'+
+        '<button class="btn btn-pri" data-act="go" data-to="pdf/'+st.id+'">교재로 읽기'+ic('chev',13)+'</button>'+
         '<button class="btn btn-soft" data-act="go" data-to="bc/'+st.id+'">카드로 넘기기</button>'+
       '</div>'+
     '</section>'+
@@ -295,7 +295,7 @@ function viewBookCur(){
         const st=BOOK_STEP_BY_ID[rx.id], done=bkDone(st), ready=!!rx.ready;
         const r=stepReads(rx.id);
         const rd=(r.book||r.card) ? '<span class="bk-rx-r">'+readBadges(rx.id)+'</span>' : '';
-        return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+rx.id+'" data-id="'+rx.id+'">'+
+        return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="pdf/'+rx.id+'" data-id="'+rx.id+'">'+
           '<span class="bk-rx-n">'+esc(rx.name)+'<i>'+esc(rx.hanja)+'</i></span>'+
           '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span>'+
           '<span class="bk-rx-s">p.'+rx.p.body+(ready?' · 본문·치험례·활용사례':' · 사진 대기')+'</span>'+
@@ -312,7 +312,7 @@ function viewBookCur(){
   const v2 = BOOK_V2_CH.map(ch=>{
     const rows = ch.units.map(u=>{
       const st=BOOK_STEP_BY_ID[u.id], done=bkDone(st), ready=!!(BOOK_LESSONS[u.id]||BOOK_CARDS[u.id]);
-      return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+u.id+'" data-id="'+u.id+'">'+
+      return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="pdf/'+u.id+'" data-id="'+u.id+'">'+
         '<span class="bk-rx-n">'+esc(u.name)+'</span>'+
         '<span class="bk-rx-s">p.'+u.page+'</span>'+
         '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span></button>';
@@ -323,7 +323,7 @@ function viewBookCur(){
 
   const v3 = BOOK_V3.map(([id,name,p])=>{
     const st=BOOK_STEP_BY_ID['q'+id], done=bkDone(st), ready=!!(BOOK_LESSONS[st.id]||BOOK_CARDS[st.id]);
-    return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="b/'+st.id+'" data-id="'+st.id+'">'+
+    return '<button class="bk-rx'+(ready?' ready':'')+(done?' done':'')+'" data-act="'+(ready?'go':'bkwait')+'" data-to="pdf/'+st.id+'" data-id="'+st.id+'">'+
       '<span class="bk-rx-n">'+esc(name)+'<i>'+esc(BOOK_HANJA[id]||'')+'</i></span>'+
       '<span class="bk-rx-s">설명 p.'+p[0]+' · 단방복방 p.'+p[1]+' · 병신상증 p.'+p[2]+' · 계통 p.'+p[3]+' · 도표 p.'+p[4]+'</span>'+
       '<span class="bk-rx-b">'+(done? ic('check',12)+'완료' : ready? '열기' : '대기')+'</span></button>';
@@ -358,7 +358,7 @@ function viewBookQuizDash(){
     '<div class="bk-qcard"><div class="bk-qcard-h"><span>'+esc(st.title)+'</span><b>'+g.n+'/'+g.qs.length+'</b></div>'+
       '<div class="bk-qcard-bar"><i style="width:'+pctOf(g.n,g.qs.length)+'%"></i></div>'+
       '<p class="hint">교재 본문·치험례·활용사례에서만 낸 문제입니다.</p>'+
-      '<button class="btn btn-pri" style="width:100%;margin-top:10px" data-act="go" data-to="b/'+st.id+'">이 강의에서 풀기'+ic('chev',13)+'</button>'+
+      '<button class="btn btn-pri" style="width:100%;margin-top:10px" data-act="go" data-to="pdf/'+st.id+'">교재 PDF 열기'+ic('chev',13)+'</button>'+
     '</div>'+
     '<div class="sect-t"><h2>틀린 문제</h2><span>'+bkWrongN()+'문항</span></div>'+
     (bkWrongList()||'<p class="hint" style="margin:0 2px">아직 틀린 문제가 없습니다.</p>');
@@ -373,7 +373,7 @@ function bkWrongList(){
     g.qs.forEach((q,i)=>{ if(g.g[i]!=null && g.g[i]!==q.ans) out.push({id:id, q:q, i:i, st:st}); });
   });
   if(!out.length) return '';
-  return out.map(x=>'<button class="bk-wrong" data-act="go" data-to="b/'+x.id+'">'+
+  return out.map(x=>'<button class="bk-wrong" data-act="go" data-to="pdf/'+x.id+'">'+
     '<span class="bk-wrong-t">'+esc(x.q.q)+'</span><span class="bk-wrong-s">'+esc(x.st?x.st.title:'')+' · '+(x.i+1)+'번</span>'+ic('chev',14)+'</button>').join('');
 }
 

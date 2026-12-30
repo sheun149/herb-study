@@ -231,7 +231,7 @@ function viewFormula(id){
   {
     const bookHtml = bx
       ? '<div class="ltie"><span class="badge">'+(bx.vol===1?'1권 '+bx.chapNo+'. '+bx.chap+' · '+bx.sec:'3권 처방해설')+'</span>'+
-          '<button class="ltie-t" data-act="go" data-to="b/'+bx.id+'">'+esc(bx.title)+(bx.hanja?' '+esc(bx.hanja):'')+'</button>'+
+          '<button class="ltie-t" data-act="go" data-to="pdf/'+bx.id+'">'+esc(bx.title)+(bx.hanja?' '+esc(bx.hanja):'')+'</button>'+
           '<p class="hint">'+esc((BOOK_LESSONS[bx.id]||{}).lead || '교재 사진 업로드 대기 중')+'</p></div>'
       : '<p class="hint" style="margin-bottom:7px">교재 1·3권의 30처방에는 들지 않은 처방입니다. 처방 사전의 성질·좌표·구성으로만 정리해 두었습니다.</p>';
     const ytHtml = (steps.length
